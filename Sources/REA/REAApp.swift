@@ -4,16 +4,21 @@ import REACore
 
 @main
 struct REAApp: App {
+    @AppStorage("appearance") private var appearance = AppAppearance.system
+
     var body: some Scene {
         Window("REA Account Manager", id: "organizer") {
             OrganizerView()
+                .preferredColorScheme(appearance.colorScheme)
         }
         .defaultSize(width: 850, height: 530)
+        Settings { PreferencesView() }
     }
 }
 
 private struct OrganizerView: View {
     @Environment(\.openURL) private var openURL
+    @AppStorage("recentLimit") private var recentLimit = 10
     @AppStorage("hideUsernames") private var hideUsernames = false
     @State private var organizer: Organizer?
     @State private var selected = Set<UUID>()
@@ -232,7 +237,7 @@ private struct OrganizerView: View {
             Text("Use the gear menu on Roblox to switch accounts. Confirm the active account before selecting Play.")
                 .foregroundStyle(.secondary)
             Toggle("Recently Opened", isOn: $showRecent)
-            List(showRecent ? organizer.recentExperiences : organizer.experiences) { experience in
+            List(showRecent ? Array(organizer.recentExperiences.prefix(max(1, recentLimit))) : organizer.experiences) { experience in
                 HStack {
                     Text(experience.name)
                     Spacer()

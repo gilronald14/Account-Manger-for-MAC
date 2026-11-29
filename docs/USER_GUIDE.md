@@ -5,3 +5,4 @@
 - Recently Opened records successful browser handoffs for saved favorites.
 - Paste an official private server invitation in Open Private Server Link. Roblox checks your account's invitation access.
 - Multi Roblox remains unavailable. Roblox web account switching is the sequential workflow.
+`nOpen REA > Settings to choose System, Light, or Dark appearance, set the recently opened limit, or reset the preferences. The About tab shows the running build architecture.
