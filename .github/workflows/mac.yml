@@ -13,6 +13,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Validate project records
+        run: python3 scripts/validate_requirements.py
       - name: Test organizer
         run: swift test
       - name: Build and verify Apple Silicon app

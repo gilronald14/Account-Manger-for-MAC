@@ -1,0 +1,639 @@
+{
+  "granularity": "Master sections. Atomic requirement breakdown remains pending.",
+  "required_documents": [
+    "AGENTS.md",
+    "MASTER_PROMPT.md",
+    "PROJECT_SPECIFICATION.md",
+    "TASKS.yaml",
+    "CHECKPOINT.yaml",
+    "PROJECT_STATE.md",
+    "DECISIONS.md",
+    "EVALUATION.md",
+    "BLOCKERS.md",
+    "CHANGELOG.md",
+    "docs/FEATURE_PARITY_MATRIX.md",
+    "docs/UPSTREAM_AUDIT.md",
+    "docs/ROBLOX_COMPLIANCE.md",
+    "docs/THREAT_MODEL.md"
+  ],
+  "requirements": [
+    {
+      "id": "REQ-SEC-1",
+      "section": "1",
+      "description": "ROLE AND MISSION",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-2",
+      "section": "2",
+      "description": "PROJECT REFERENCES",
+      "status": "IMPLEMENTED",
+      "dependencies": [],
+      "references": [
+        "PROJECT_SPECIFICATION.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-3",
+      "section": "3",
+      "description": "AUTONOMOUS DEVELOPMENT DIRECTIVE",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-4",
+      "section": "4",
+      "description": "TARGET HARDWARE",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-5",
+      "section": "5",
+      "description": "MANDATORY COMPLETE REPOSITORY AUDIT",
+      "status": "IMPLEMENTED",
+      "dependencies": [],
+      "references": [
+        "docs/UPSTREAM_AUDIT.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-6",
+      "section": "6",
+      "description": "FEATURE PARITY MATRIX",
+      "status": "IMPLEMENTED",
+      "dependencies": [],
+      "references": [
+        "docs/FEATURE_PARITY_MATRIX.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-7",
+      "section": "7",
+      "description": "ROBLOX REGULATORY COMPLIANCE",
+      "status": "IMPLEMENTED",
+      "dependencies": [],
+      "references": [
+        "docs/ROBLOX_COMPLIANCE.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-8",
+      "section": "8",
+      "description": "TECHNOLOGY STACK",
+      "status": "IMPLEMENTED",
+      "dependencies": [],
+      "references": [
+        "Package.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-9",
+      "section": "9",
+      "description": "SYSTEM ARCHITECTURE",
+      "status": "IMPLEMENTED",
+      "dependencies": [],
+      "references": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-10",
+      "section": "10",
+      "description": "MAIN APPLICATION INTERFACE",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-11",
+      "section": "11",
+      "description": "ACCOUNT MANAGEMENT",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-12",
+      "section": "12",
+      "description": "ADD ACCOUNT MENU",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-13",
+      "section": "13",
+      "description": "ACCOUNT AUTHENTICATION AND SESSION MANAGEMENT",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-14",
+      "section": "14",
+      "description": "GAME LAUNCHER",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-15",
+      "section": "15",
+      "description": "MULTIPLE ROBLOX INSTANCES",
+      "status": "BLOCKED",
+      "dependencies": [],
+      "references": [
+        "BLOCKERS.md",
+        "docs/ROBLOX_COMPLIANCE.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-16",
+      "section": "16",
+      "description": "GAME AND SERVER UTILITIES",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-17",
+      "section": "17",
+      "description": "OPEN BROWSER MENU",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-18",
+      "section": "18",
+      "description": "ACCOUNT UTILITIES",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-19",
+      "section": "19",
+      "description": "ACCOUNT CONTROL CENTER",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-20",
+      "section": "20",
+      "description": "ROBLOX PROCESS WATCHER",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-21",
+      "section": "21",
+      "description": "GENERAL SETTINGS",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-22",
+      "section": "22",
+      "description": "DEVELOPER SETTINGS",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-23",
+      "section": "23",
+      "description": "MISCELLANEOUS SETTINGS",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-24",
+      "section": "24",
+      "description": "THEME EDITOR",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-25",
+      "section": "25",
+      "description": "SECURE DATA STORAGE",
+      "status": "IMPLEMENTED",
+      "dependencies": [],
+      "references": [
+        "Sources/REA/KeychainStore.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-26",
+      "section": "26",
+      "description": "IMPORT, EXPORT AND MIGRATION",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-27",
+      "section": "27",
+      "description": "M1 8 GB PERFORMANCE OPTIMIZATION",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-28",
+      "section": "28",
+      "description": "NETWORK RELIABILITY",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-29",
+      "section": "29",
+      "description": "UPDATE SYSTEM",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-30",
+      "section": "30",
+      "description": "TESTING REQUIREMENTS",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-31",
+      "section": "31",
+      "description": "PERFORMANCE AND REGRESSION GATES",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-32",
+      "section": "32",
+      "description": "GITHUB WORKFLOW",
+      "status": "IMPLEMENTED",
+      "dependencies": [],
+      "references": [
+        "AGENTS.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-33",
+      "section": "33",
+      "description": "CONTINUOUS INTEGRATION",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-34",
+      "section": "34",
+      "description": "APPLICATION PACKAGING",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-35",
+      "section": "35",
+      "description": "LICENSE AND ATTRIBUTION",
+      "status": "IMPLEMENTED",
+      "dependencies": [],
+      "references": [
+        "THIRD_PARTY_NOTICES.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-36",
+      "section": "36",
+      "description": "CONTEXT ENGINEERING AND PROJECT MEMORY",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-37",
+      "section": "37",
+      "description": "IMPLEMENTATION MILESTONES",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-38",
+      "section": "38",
+      "description": "REPORTING FORMAT",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-39",
+      "section": "39",
+      "description": "FINAL ACCEPTANCE CRITERIA",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-40",
+      "section": "40",
+      "description": "EXECUTION ORDER",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-41.1",
+      "section": "41.1",
+      "description": "Permanent Project Authority",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-41.2",
+      "section": "41.2",
+      "description": "Persistent Instruction Storage",
+      "status": "IMPLEMENTED",
+      "dependencies": [],
+      "references": [
+        "MASTER_PROMPT.md",
+        "PROJECT_STATE.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-41.3",
+      "section": "41.3",
+      "description": "Mandatory Requirements Registry",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-41.4",
+      "section": "41.4",
+      "description": "Continuous Autonomous Development Loop",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-41.5",
+      "section": "41.5",
+      "description": "No Unnecessary Questions",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-41.6",
+      "section": "41.6",
+      "description": "Blocker Isolation",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-41.7",
+      "section": "41.7",
+      "description": "Context Recovery",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-41.8",
+      "section": "41.8",
+      "description": "Mandatory Quality Gates",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-41.9",
+      "section": "41.9",
+      "description": "Automated Requirement Enforcement",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-41.10",
+      "section": "41.10",
+      "description": "Independent Evaluation",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-41.11",
+      "section": "41.11",
+      "description": "GitHub Synchronization",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-41.12",
+      "section": "41.12",
+      "description": "Completion Enforcement",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-41.13",
+      "section": "41.13",
+      "description": "Authorized Stopping Conditions",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-SEC-41.14",
+      "section": "41.14",
+      "description": "Execution Command",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [],
+      "tests": [],
+      "evidence": "",
+      "remaining": "See the master section for outstanding detailed acceptance criteria."
+    }
+  ]
+}

@@ -21,6 +21,8 @@ private struct OrganizerView: View {
     @State private var confirmRemoval = false
     @State private var error: String?
     @State private var handoff = ""
+    @State private var invitation = ""
+    @State private var showInvitation = false
     private let store = KeychainStore()
 
     var body: some View {
@@ -50,6 +52,21 @@ private struct OrganizerView: View {
                     }
                 }
             }
+        }
+        .sheet(isPresented: $showInvitation, onDismiss: { invitation = "" }) {
+            VStack(alignment: .leading, spacing: 14) {
+                Text("Open Private Server Invitation").font(.headline)
+                SecureField("Paste a Roblox invitation link", text: $invitation)
+                HStack {
+                    Button("Cancel", role: .cancel) { showInvitation = false }
+                    Spacer()
+                    Button("Open on Roblox") { openInvitation() }
+                        .keyboardShortcut(.defaultAction)
+                        .disabled(invitation.isEmpty)
+                }
+            }
+            .padding(20)
+            .frame(width: 420)
         }
         .confirmationDialog("Remove selected local profiles?", isPresented: $confirmRemoval) {
             Button("Remove Profiles", role: .destructive) {
@@ -131,7 +148,7 @@ private struct OrganizerView: View {
                     if let url = experience.url {
                         Button("Open on Roblox") {
                             openURL(url) { accepted in
-                                handoff = accepted ? "Experience page opened in your browser." : "Could not open your browser."
+                                handoff = accepted ? "Experience link handed to your browser." : "Could not open your browser."
                             }
                         }
                     }
@@ -142,13 +159,30 @@ private struct OrganizerView: View {
                 .buttonStyle(.borderless)
             }
             .listStyle(.inset)
-            Button("Add Experience") { editor = Editor(.experience) }
+            HStack {
+                Button("Add Experience") { editor = Editor(.experience) }
+                Button("Open Private Server Link") { showInvitation = true }
+            }
             if !handoff.isEmpty { Text(handoff).foregroundStyle(.secondary) }
             LabeledContent("Multi Roblox", value: "Unavailable")
                 .foregroundStyle(.secondary)
                 .help("Concurrent signed-in Player windows require a validated Roblox launch method.")
         }
         .padding(16)
+    }
+
+    private func openInvitation() {
+        do {
+            let destination = try PrivateServerInvitation(input: invitation)
+            invitation = ""
+            showInvitation = false
+            openURL(destination.url) { accepted in
+                handoff = accepted ? "Invitation handed to your browser." : "Could not open your browser."
+            }
+        } catch {
+            handoff = "Enter an official Roblox private server invitation."
+            showInvitation = false
+        }
     }
 
     private func title(_ account: Account) -> String {
