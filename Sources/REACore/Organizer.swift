@@ -99,6 +99,27 @@ public struct Organizer: Codable, Equatable {
         return additions.count
     }
 
+    public mutating func renameGroup(_ oldName: String, to newName: String) throws {
+        let target = newName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !target.isEmpty, target.count <= 60 else { throw InputError.profileDetails }
+        guard oldName == target || !accounts.contains(where: { $0.group == target }) else {
+            throw InputError.duplicate
+        }
+        accounts = try accounts.map { account in
+            guard account.group == oldName else { return account }
+            return try Account(id: account.id, username: account.username, label: account.label,
+                               notes: account.notes ?? "", group: target)
+        }
+    }
+
+    public mutating func removeGroup(_ name: String) throws {
+        accounts = try accounts.map { account in
+            guard account.group == name else { return account }
+            return try Account(id: account.id, username: account.username, label: account.label,
+                               notes: account.notes ?? "")
+        }
+    }
+
     public mutating func recordHandoff(_ placeID: String) {
         guard experiences.contains(where: { $0.id == placeID }) else { return }
         let previous = (recentHandoffs ?? []).filter { $0 != placeID }

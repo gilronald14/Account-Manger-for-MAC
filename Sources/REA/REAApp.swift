@@ -25,6 +25,7 @@ private struct OrganizerView: View {
     @State private var usernames = ""
     @State private var importError: String?
     @State private var showRecent = false
+    @State private var groupToRemove: String?
     @State private var invitation = ""
     @State private var showInvitation = false
     private let store = KeychainStore()
@@ -53,6 +54,8 @@ private struct OrganizerView: View {
                                               label: editor.second, notes: editor.notes, group: editor.group))
                     case .experience:
                         try data.add(Experience(placeID: editor.first, name: editor.second))
+                    case .group:
+                        try data.renameGroup(editor.group, to: editor.first)
                     }
                 }
             }
@@ -98,6 +101,13 @@ private struct OrganizerView: View {
             .padding(20)
             .frame(width: 420)
         }
+        .confirmationDialog("Remove group and keep its profiles?", isPresented: Binding(
+            get: { groupToRemove != nil }, set: { if !$0 { groupToRemove = nil } }
+        ), presenting: groupToRemove) { group in
+            Button("Remove Group", role: .destructive) {
+                change { try $0.removeGroup(group) }
+            }
+        }
         .confirmationDialog("Remove selected local profiles?", isPresented: $confirmRemoval) {
             Button("Remove Profiles", role: .destructive) {
                 change { data in
@@ -129,7 +139,8 @@ private struct OrganizerView: View {
                 .textFieldStyle(.roundedBorder)
             List(selection: $selected) {
                 ForEach(groups.keys.sorted { $0.localizedStandardCompare($1) == .orderedAscending }, id: \.self) { group in
-                    Section(group.isEmpty ? "Ungrouped" : group) {
+                    Section {
+
                         ForEach((groups[group] ?? []).sorted {
                             title($0).localizedStandardCompare(title($1)) == .orderedAscending
                         }) { account in
@@ -144,6 +155,14 @@ private struct OrganizerView: View {
                             }
                             .tag(account.id)
                         }
+                    } header: {
+                        Text(group.isEmpty ? "Ungrouped" : group)
+                            .contextMenu {
+                                if !group.isEmpty {
+                                    Button("Rename Group") { editor = Editor(groupName: group) }
+                                    Button("Remove Group", role: .destructive) { groupToRemove = group }
+                                }
+                            }
                     }
                 }
             }
@@ -173,6 +192,12 @@ private struct OrganizerView: View {
             HStack {
                 Link("Sign in on Roblox", destination: URL(string: "https://www.roblox.com/login")!)
                 Link("Switch Account", destination: URL(string: "https://www.roblox.com/home")!)
+                Menu("Account Help") {
+                    Link("Roblox Settings", destination: URL(string: "https://www.roblox.com/my/account")!)
+                    Link("Quick Login", destination: URL(string: "https://en.help.roblox.com/hc/en-us/articles/360056582012-Quick-Login")!)
+                    Link("Keep Your Account Safe", destination: URL(string: "https://en.help.roblox.com/hc/en-us/articles/203313380-Keep-Your-Account-Safe")!)
+                }
+                .fixedSize()
             }
             Text("Use the gear menu on Roblox to switch accounts. Confirm the active account before selecting Play.")
                 .foregroundStyle(.secondary)
@@ -246,7 +271,7 @@ private struct OrganizerView: View {
 }
 
 private struct Editor: Identifiable {
-    enum Kind { case account, experience }
+    enum Kind { case account, experience, group }
     let id = UUID()
     let kind: Kind
     var accountID: UUID?
@@ -256,6 +281,12 @@ private struct Editor: Identifiable {
     var group = ""
 
     init(_ kind: Kind) { self.kind = kind }
+
+    init(groupName: String) {
+        kind = .group
+        first = groupName
+        group = groupName
+    }
 
     init(_ account: Account) {
         kind = .account
@@ -280,9 +311,11 @@ private struct EntryForm: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text(entry.kind == .account ? "Profile" : "Experience").font(.headline)
-            TextField(entry.kind == .account ? "Roblox username" : "Place ID or Roblox experience URL", text: $entry.first)
-            TextField(entry.kind == .account ? "Alias (optional)" : "Experience name", text: $entry.second)
+            Text(entry.kind == .group ? "Rename Group" : entry.kind == .account ? "Profile" : "Experience").font(.headline)
+            TextField(entry.kind == .group ? "Group name" : entry.kind == .account ? "Roblox username" : "Place ID or Roblox experience URL", text: $entry.first)
+            if entry.kind != .group {
+                TextField(entry.kind == .account ? "Alias (optional)" : "Experience name", text: $entry.second)
+            }
             if entry.kind == .account {
                 TextField("Group (optional)", text: $entry.group)
                 TextField("Notes (optional)", text: $entry.notes, axis: .vertical)

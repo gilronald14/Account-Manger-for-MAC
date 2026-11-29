@@ -40,4 +40,19 @@ final class ProfileDetailsTests: XCTestCase {
         decoded.removeExperience("1")
         XCTAssertEqual(decoded.recentExperiences.map(\.placeID), ["2"])
     }
+
+    func testGroupRenameAndRemovalPreserveProfiles() throws {
+        var organizer = Organizer()
+        let original = try Account(username: "Example_1", label: "Main", notes: "Local note", group: "Friends")
+        try organizer.save(original)
+        try organizer.save(Account(username: "Example_2", label: "", group: "Other"))
+        XCTAssertThrowsError(try organizer.renameGroup("Friends", to: "Other"))
+        try organizer.renameGroup("Friends", to: "Team")
+        XCTAssertEqual(organizer.accounts.first?.group, "Team")
+        try organizer.removeGroup("Team")
+        XCTAssertNil(organizer.accounts.first?.group)
+        XCTAssertEqual(organizer.accounts.first?.id, original.id)
+        XCTAssertEqual(organizer.accounts.first?.notes, original.notes)
+        XCTAssertEqual(organizer.accounts.last?.group, "Other")
+    }
 }

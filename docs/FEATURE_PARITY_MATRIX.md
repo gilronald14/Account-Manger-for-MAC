@@ -8,7 +8,7 @@ The reference is upstream Windows 3.7.2. Status applies to the REA implementatio
 | Account alias | AccountManager, Account | VERIFIED | Organizer.swift account label | Baseline model test passed. |
 | Description and arbitrary non-secret fields | AccountFields, Field, AccountManager | IMPLEMENTED | Local notes in Organizer.swift and REAApp.swift. Custom fields pending. | Edit a field, reload, and verify unchanged unrelated profiles. |
 | Account drag sorting | AccountManager | PLANNED | Native table order | Move a row, quit and verify order. |
-| Account grouping and group sorting | AccountManager | IMPLEMENTED | Editable profile group names and alphabetical sections. Group lifecycle and custom ordering pending. | Create, reorder and remove groups while retaining profiles. |
+| Account grouping and group sorting | AccountManager | IMPLEMENTED | Editable profile group names and alphabetical sections. Group rename and removal preserve members. Empty groups and custom ordering remain pending. | Create, reorder and remove groups while retaining profiles. |
 | Sort by last used | AccountManager | PLANNED | Record user-initiated handoff | Sort and verify underlying times survive reload. |
 | Profile grid, avatars and privacy masking | AccountRenderer, AvatarControl, AccountManager | ADAPTED | REAApp.swift native local profile list, username masking implemented and avatars pending | Check keyboard navigation, appropriate text masking and VoiceOver. |
 | Concurrent Roblox windows and batch same-server launch | AccountManager, Account, RobloxWatcher | BLOCKED | A documented or explicitly approved production Player mechanism is required | Two distinct real accounts in separate windows on one desktop join one permitted server, with verified behavior on M1. Not run. |
@@ -30,7 +30,7 @@ The reference is upstream Windows 3.7.2. Status applies to the REA implementatio
 | Join small servers | ServerList, Account | BLOCKED | Needs documented authorized server selection | Verify permitted target selection and a real join. |
 | Game discovery list | ServerList, GameClass | PLANNED | Official discovery links or a reviewed provider | Open discovery and render unavailable data honestly. |
 | Favorite games | AccountManager, GameControl, GameClass | VERIFIED | Organizer.swift local experience bookmarks | Baseline add, duplicate, serialization and removal tests passed. |
-| Recent games | RecentGamesForm, AccountManager | PLANNED | Local browser handoff history | Save history, limit length, and distinguish handoff from play. |
+| Recent games | RecentGamesForm, AccountManager | ADAPTED | Organizer records accepted browser handoffs for saved favorites. | Save history, limit length, and distinguish handoff from play. |
 | Join VIP and private server links | ServerList, Account | PLANNED | Explicit user handoff of recognized official links, preserving access control | Validate known URL shapes and handle denied access without exposing private links. |
 | Shuffle Job ID | ServerList, AccountManager | BLOCKED | Needs approved server listing and destination handoff | No selection from unauthorized or unverified instances. |
 | Save Place ID and Job ID per account | AccountManager, Account | PLANNED | Local place presets and documented support for other identifiers | Preset survives reload; verify it cannot assert a matched client session. |
