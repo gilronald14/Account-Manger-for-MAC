@@ -1,0 +1,19 @@
+tasks:
+  - id: M00
+    status: implemented
+    objective: Preserve repository and establish durable project context.
+  - id: M01-M02
+    status: in_progress
+    objective: Finish audit, feature inventory, and policy evidence.
+  - id: M03-M08
+    status: in_progress
+    objective: Native foundation, profiles, games and browser flows.
+  - id: M09-M13
+    status: pending
+    objective: Monitoring, capability review, settings, performance and security.
+  - id: M14
+    status: in_progress
+    objective: Build signed development ZIP and DMG with checksums.
+  - id: M15
+    status: blocked
+    objective: Validate on physical M1 hardware.

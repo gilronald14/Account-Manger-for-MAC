@@ -7,86 +7,56 @@ struct REAApp: App {
         Window("REA Account Manager", id: "organizer") {
             OrganizerView()
         }
-        .defaultSize(width: 720, height: 500)
+        .defaultSize(width: 850, height: 530)
     }
 }
 
 private struct OrganizerView: View {
     @Environment(\.openURL) private var openURL
+    @AppStorage("hideUsernames") private var hideUsernames = false
     @State private var organizer: Organizer?
+    @State private var selected = Set<UUID>()
+    @State private var search = ""
     @State private var editor: Editor?
+    @State private var confirmRemoval = false
     @State private var error: String?
+    @State private var handoff = ""
     private let store = KeychainStore()
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("REA Account Manager").font(.title.bold())
-            Text("Switch or sign in on Roblox. Confirm the active account before selecting Play.")
-                .foregroundStyle(.secondary)
-            HStack {
-                Link("Open Roblox", destination: URL(string: "https://www.roblox.com/")!)
-                Link("Sign in on Roblox", destination: URL(string: "https://www.roblox.com/login")!)
-                Link("Account Switcher Help", destination: URL(string:
-                    "https://en.help.roblox.com/hc/en-us/articles/21037888001044-Account-Switching"
-                )!)
-            }
+        Group {
             if let organizer {
-                List {
-                    Section("Accounts") {
-                        ForEach(organizer.accounts) { account in
-                            HStack {
-                                VStack(alignment: .leading) {
-                                    Text(account.label.isEmpty ? account.username : account.label)
-                                    if !account.label.isEmpty {
-                                        Text("@\(account.username)").foregroundStyle(.secondary)
-                                    }
-                                }
-                                Spacer()
-                                Button("Edit") { editor = Editor(account) }
-                                Button("Remove", role: .destructive) {
-                                    change { $0.removeAccount(account.id) }
-                                }
-                            }
-                            .buttonStyle(.borderless)
-                        }
-                        Button("Add Account") { editor = Editor(.account) }
-                    }
-                    Section("Experiences") {
-                        ForEach(organizer.experiences) { experience in
-                            HStack {
-                                Text(experience.name)
-                                Spacer()
-                                if let url = experience.url {
-                                    Button("Open on Roblox") { openURL(url) }
-                                }
-                                Button("Remove", role: .destructive) {
-                                    change { $0.removeExperience(experience.id) }
-                                }
-                            }
-                            .buttonStyle(.borderless)
-                        }
-                        Button("Add Experience") { editor = Editor(.experience) }
-                    }
+                HSplitView {
+                    accountPanel(organizer)
+                        .frame(minWidth: 320, idealWidth: 420)
+                    experiencePanel(organizer)
+                        .frame(minWidth: 310, idealWidth: 390)
                 }
-                .listStyle(.inset)
             } else {
                 Button("Retry Keychain") { load() }
-                Spacer()
             }
         }
-        .padding(24)
-        .frame(minWidth: 580, minHeight: 360)
+        .frame(minWidth: 650, minHeight: 420)
         .task { if organizer == nil { load() } }
         .sheet(item: $editor) { entry in
-            EntryForm(entry: entry) { first, second in
+            EntryForm(entry: entry) { editor in
                 try persist { data in
-                    switch entry.kind {
+                    switch editor.kind {
                     case .account:
-                        try data.save(Account(id: entry.accountID ?? UUID(), username: first, label: second))
+                        try data.save(Account(id: editor.accountID ?? UUID(), username: editor.first,
+                                              label: editor.second, notes: editor.notes, group: editor.group))
                     case .experience:
-                        try data.add(Experience(placeID: first, name: second))
+                        try data.add(Experience(placeID: editor.first, name: editor.second))
                     }
                 }
+            }
+        }
+        .confirmationDialog("Remove selected local profiles?", isPresented: $confirmRemoval) {
+            Button("Remove Profiles", role: .destructive) {
+                change { data in
+                    for id in selected { data.removeAccount(id) }
+                }
+                if error == nil { selected.removeAll() }
             }
         }
         .alert("Organizer Error", isPresented: Binding(
@@ -96,6 +66,94 @@ private struct OrganizerView: View {
         } message: {
             Text(error ?? "")
         }
+    }
+
+    private func accountPanel(_ organizer: Organizer) -> some View {
+        let accounts = organizer.accounts.filter { account in
+            search.isEmpty || title(account).localizedCaseInsensitiveContains(search) ||
+                (!hideUsernames && account.username.localizedCaseInsensitiveContains(search)) ||
+                (account.group?.localizedCaseInsensitiveContains(search) ?? false)
+        }
+        let groups = Dictionary(grouping: accounts) { $0.group ?? "" }
+        let editing = organizer.accounts.first { selected.contains($0.id) }
+        return VStack(alignment: .leading, spacing: 12) {
+            Text("Accounts").font(.title2.bold())
+            TextField("Search profiles", text: $search)
+                .textFieldStyle(.roundedBorder)
+            List(selection: $selected) {
+                ForEach(groups.keys.sorted { $0.localizedStandardCompare($1) == .orderedAscending }, id: \.self) { group in
+                    Section(group.isEmpty ? "Ungrouped" : group) {
+                        ForEach((groups[group] ?? []).sorted {
+                            title($0).localizedStandardCompare(title($1)) == .orderedAscending
+                        }) { account in
+                            VStack(alignment: .leading) {
+                                Text(title(account))
+                                if !hideUsernames, !account.label.isEmpty {
+                                    Text("@\(account.username)").foregroundStyle(.secondary)
+                                }
+                                if let notes = account.notes, !hideUsernames {
+                                    Text(notes).foregroundStyle(.secondary).lineLimit(2)
+                                }
+                            }
+                            .tag(account.id)
+                        }
+                    }
+                }
+            }
+            .listStyle(.inset)
+            .onChange(of: search) { _ in selected.formIntersection(accounts.map(\.id)) }
+            HStack {
+                Button("Add Profile") { editor = Editor(.account) }
+                Button("Edit") { if let editing { editor = Editor(editing) } }
+                    .disabled(selected.count != 1)
+                Button("Remove") { confirmRemoval = true }
+                    .disabled(selected.isEmpty)
+                Spacer()
+                Toggle("Hide Usernames", isOn: $hideUsernames)
+            }
+        }
+        .padding(16)
+    }
+
+    private func experiencePanel(_ organizer: Organizer) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Experiences").font(.title2.bold())
+            HStack {
+                Link("Sign in on Roblox", destination: URL(string: "https://www.roblox.com/login")!)
+                Link("Switch Account", destination: URL(string: "https://www.roblox.com/home")!)
+            }
+            Text("Use the gear menu on Roblox to switch accounts. Confirm the active account before selecting Play.")
+                .foregroundStyle(.secondary)
+            List(organizer.experiences) { experience in
+                HStack {
+                    Text(experience.name)
+                    Spacer()
+                    if let url = experience.url {
+                        Button("Open on Roblox") {
+                            openURL(url) { accepted in
+                                handoff = accepted ? "Experience page opened in your browser." : "Could not open your browser."
+                            }
+                        }
+                    }
+                    Button("Remove", role: .destructive) {
+                        change { $0.removeExperience(experience.id) }
+                    }
+                }
+                .buttonStyle(.borderless)
+            }
+            .listStyle(.inset)
+            Button("Add Experience") { editor = Editor(.experience) }
+            if !handoff.isEmpty { Text(handoff).foregroundStyle(.secondary) }
+            LabeledContent("Multi Roblox", value: "Unavailable")
+                .foregroundStyle(.secondary)
+                .help("Concurrent signed-in Player windows require a validated Roblox launch method.")
+        }
+        .padding(16)
+    }
+
+    private func title(_ account: Account) -> String {
+        if !account.label.isEmpty { return account.label }
+        return hideUsernames ? "Profile" : account.username
     }
 
     private func load() {
@@ -123,6 +181,8 @@ private struct Editor: Identifiable {
     var accountID: UUID?
     var first = ""
     var second = ""
+    var notes = ""
+    var group = ""
 
     init(_ kind: Kind) { self.kind = kind }
 
@@ -131,36 +191,38 @@ private struct Editor: Identifiable {
         accountID = account.id
         first = account.username
         second = account.label
+        notes = account.notes ?? ""
+        group = account.group ?? ""
     }
 }
 
 private struct EntryForm: View {
     @Environment(\.dismiss) private var dismiss
-    @State private var first: String
-    @State private var second: String
+    @State var entry: Editor
     @State private var error: String?
-    let entry: Editor
-    let save: (String, String) throws -> Void
+    let save: (Editor) throws -> Void
 
-    init(entry: Editor, save: @escaping (String, String) throws -> Void) {
-        self.entry = entry
+    init(entry: Editor, save: @escaping (Editor) throws -> Void) {
+        _entry = State(initialValue: entry)
         self.save = save
-        _first = State(initialValue: entry.first)
-        _second = State(initialValue: entry.second)
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text(entry.kind == .account ? "Account" : "Experience").font(.headline)
-            TextField(entry.kind == .account ? "Roblox username" : "Place ID", text: $first)
-            TextField(entry.kind == .account ? "Label (optional)" : "Experience name", text: $second)
+            Text(entry.kind == .account ? "Profile" : "Experience").font(.headline)
+            TextField(entry.kind == .account ? "Roblox username" : "Place ID or Roblox experience URL", text: $entry.first)
+            TextField(entry.kind == .account ? "Alias (optional)" : "Experience name", text: $entry.second)
+            if entry.kind == .account {
+                TextField("Group (optional)", text: $entry.group)
+                TextField("Notes (optional)", text: $entry.notes, axis: .vertical)
+            }
             if let error { Text(error).foregroundStyle(.red) }
             HStack {
                 Spacer()
                 Button("Cancel", role: .cancel) { dismiss() }.keyboardShortcut(.cancelAction)
                 Button("Save") {
                     do {
-                        try save(first, second)
+                        try save(entry)
                         dismiss()
                     } catch {
                         self.error = error.localizedDescription
@@ -170,6 +232,6 @@ private struct EntryForm: View {
             }
         }
         .padding(24)
-        .frame(width: 390)
+        .frame(width: 410)
     }
 }

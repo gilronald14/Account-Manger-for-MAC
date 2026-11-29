@@ -20,5 +20,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: REA-Account-Manager-arm64
-          path: dist/REA-Account-Manager-arm64.zip
+          path: |
+            dist/REA-Account-Manager-arm64.zip
+            dist/REA-Account-Manager-arm64.dmg
+            dist/SHA256SUMS.txt
           if-no-files-found: error

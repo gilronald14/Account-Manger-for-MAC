@@ -4,8 +4,10 @@ public struct Account: Identifiable, Codable, Equatable {
     public let id: UUID
     public let username: String
     public let label: String
+    public let notes: String?
+    public let group: String?
 
-    public init(id: UUID = UUID(), username: String, label: String) throws {
+    public init(id: UUID = UUID(), username: String, label: String, notes: String = "", group: String = "") throws {
         let name = username.trimmingCharacters(in: .whitespacesAndNewlines)
         let alias = label.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !name.isEmpty, name.utf8.count <= 20, name.utf8.allSatisfy({
@@ -16,6 +18,11 @@ public struct Account: Identifiable, Codable, Equatable {
         self.id = id
         self.username = name
         self.label = alias
+        let trimmedNotes = notes.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmedGroup = group.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard trimmedNotes.count <= 500, trimmedGroup.count <= 60 else { throw InputError.profileDetails }
+        self.notes = trimmedNotes.isEmpty ? nil : trimmedNotes
+        self.group = trimmedGroup.isEmpty ? nil : trimmedGroup
     }
 }
 
@@ -25,34 +32,27 @@ public struct Experience: Identifiable, Codable, Equatable {
     public let name: String
 
     public init(placeID: String, name: String) throws {
-        let input = placeID.trimmingCharacters(in: .whitespacesAndNewlines)
         let title = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard let value = Self.number(input) else { throw InputError.placeID }
+        let destination = try ExperienceDestination(input: placeID)
         guard !title.isEmpty, title.count <= 60 else { throw InputError.label }
-        self.placeID = String(value)
+        self.placeID = destination.placeID
         self.name = title
     }
 
     public var url: URL? {
-        guard let value = Self.number(placeID) else { return nil }
-        return URL(string: "https://www.roblox.com/games/\(value)")
-    }
-
-    private static func number(_ input: String) -> UInt64? {
-        guard !input.isEmpty, input.utf8.allSatisfy({ (48...57).contains($0) }),
-              let value = UInt64(input), value > 0 else { return nil }
-        return value
+        ExperienceDestination.publicURL(forPlaceID: placeID)
     }
 }
 
 public enum InputError: LocalizedError {
-    case username, label, placeID, duplicate
+    case username, label, placeID, duplicate, profileDetails
 
     public var errorDescription: String? {
         switch self {
         case .username: return "Enter up to 20 letters, digits, or underscores for the username."
         case .label: return "Enter a name of up to 60 characters. Account labels may be left blank."
-        case .placeID: return "Enter the numeric place ID from the Roblox experience page."
+        case .placeID: return "Enter a numeric place ID or a public HTTPS Roblox experience link."
+        case .profileDetails: return "Use up to 500 characters for notes and 60 for a group name."
         case .duplicate: return "This entry is already saved."
         }
     }

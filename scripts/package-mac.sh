@@ -14,3 +14,11 @@ plutil -lint "$app/Contents/Info.plist"
 codesign --force --sign - "$app"
 codesign --verify --strict "$app"
 ditto -c -k --keepParent "$app" "dist/REA-Account-Manager-arm64.zip"
+
+hdiutil create -volname "REA Account Manager" -srcfolder "$app" -format UDZO -ov "dist/REA-Account-Manager-arm64.dmg"
+hdiutil verify "dist/REA-Account-Manager-arm64.dmg"
+(
+    cd dist
+    shasum -a 256 REA-Account-Manager-arm64.zip REA-Account-Manager-arm64.dmg > SHA256SUMS.txt
+    shasum -a 256 -c SHA256SUMS.txt
+)
