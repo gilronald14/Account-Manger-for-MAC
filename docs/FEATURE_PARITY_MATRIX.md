@@ -7,7 +7,7 @@ The reference is upstream Windows 3.7.2. Status applies to the REA implementatio
 | Add, edit, remove and detect duplicate local accounts | AccountManager, Account | VERIFIED | Organizer.swift and OrganizerTests.swift | Baseline account editing, validation and duplicate model test passed. GUI regression remains separate. |
 | Account alias | AccountManager, Account | VERIFIED | Organizer.swift account label | Baseline model test passed. |
 | Description and arbitrary non-secret fields | AccountFields, Field, AccountManager | IMPLEMENTED | Local notes in Organizer.swift and REAApp.swift. Custom fields pending. | Edit a field, reload, and verify unchanged unrelated profiles. |
-| Account drag sorting | AccountManager | PLANNED | Native table order | Move a row, quit and verify order. |
+| Account drag sorting | AccountManager | ADAPTED | Order menu moves one profile within its group and persists the result. Drag-and-drop remains open. | Hosted model tests cover boundaries and reload. Target Mac UI test is pending. |
 | Account grouping and group sorting | AccountManager | IMPLEMENTED | Editable profile group names and alphabetical sections. Group rename and removal preserve members. Empty groups and custom ordering remain pending. | Create, reorder and remove groups while retaining profiles. |
 | Sort by last used | AccountManager | PLANNED | Record user-initiated handoff | Sort and verify underlying times survive reload. |
 | Profile grid, avatars and privacy masking | AccountRenderer, AvatarControl, AccountManager | ADAPTED | REAApp.swift native local profile list, username masking implemented and avatars pending | Check keyboard navigation, appropriate text masking and VoiceOver. |

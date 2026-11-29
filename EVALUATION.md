@@ -7,3 +7,7 @@ The automated cases cover model CRUD, older profile decoding, group changes, ato
 The requirements registry includes section-level coverage and selected atomic records. It does not yet enumerate every atomic requirement. Its validation establishes structural completeness for section coverage and evidence fields, not functional parity.
 
 Stable release approval remains open.
+
+## 0.3.0 continuation
+
+The first build passed at c1a2652. Run 46326036865 then exposed three recent-history assertions after stricter decoding. A stateful lazy filter was evaluated more than once. The single-pass correction passed all 19 Swift tests and 3 queue tests in run 46326112858 at c008143. ARM64, ad hoc signing, DMG and ZIP checks passed. The downloaded DMG and ZIP independently matched the manifest. Physical M1, normal user Keychain, actual Roblox handoff and GUI tests remain open.

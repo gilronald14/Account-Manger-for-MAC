@@ -46,13 +46,13 @@
         "REQ-ACC-002"
       ],
       "dependencies": [],
-      "status": "REVIEW_REQUIRED",
+      "status": "VERIFIED",
       "attempts": 1,
       "priority": 1,
       "acceptance": "Manual ordering persists and legacy profiles load in their prior default order.",
       "tests": "Model regression tests and ARM64 build.",
       "evidence": [
-        "Tests/REACoreTests/ProfileOrderingTests.swift"
+        "7889607, GitHub Actions run 46325919488; independent source review; model scope"
       ],
       "blockers": [],
       "updated": "2026-11-30"
@@ -68,12 +68,14 @@
       "dependencies": [
         "REA-103"
       ],
-      "status": "PENDING",
-      "attempts": 0,
+      "status": "VERIFIED",
+      "attempts": 1,
       "priority": 2,
       "acceptance": "Exact pushed source passes CI and yields a downloadable artifact.",
       "tests": "XCTest, package verification and checksum check.",
-      "evidence": [],
+      "evidence": [
+        "c1a2652, GitHub Actions run 46325955580; ARM64 artifact 15335532390"
+      ],
       "blockers": [],
       "updated": "2026-11-30"
     },
@@ -109,10 +111,52 @@
         "REA-101"
       ],
       "status": "PENDING",
-      "attempts": 0,
+      "attempts": 1,
       "priority": 2,
       "acceptance": "Map remaining master requirements to evidence and pending tasks.",
       "tests": "Registry and queue validation.",
+      "evidence": [
+        "V2 sections 17, 25 and 29 decomposed. Remaining sections still pending."
+      ],
+      "blockers": [],
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REA-107",
+      "title": "Repair recent-history validation regression",
+      "agent": "S00",
+      "requirements": [
+        "REQ-GAME-003"
+      ],
+      "dependencies": [
+        "REA-104"
+      ],
+      "status": "VERIFIED",
+      "attempts": 2,
+      "priority": 1,
+      "acceptance": "Valid history survives decoding while stale and duplicate entries are omitted.",
+      "tests": "OrganizerDecodingTests and ProfileDetailsTests in full CI.",
+      "evidence": [
+        "c008143, run 46326112858: 19 Swift tests with no failures"
+      ],
+      "blockers": [],
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REA-108",
+      "title": "Add keyboard-accessible profile and group interaction tests",
+      "agent": "A05",
+      "requirements": [
+        "REQ-ACC-003"
+      ],
+      "dependencies": [
+        "REA-107"
+      ],
+      "status": "PENDING",
+      "attempts": 0,
+      "priority": 2,
+      "acceptance": "Exercise keyboard selection, masking, ordering, invitation correction and profile reload through the app.",
+      "tests": "GUI harness on hosted macOS where available, plus physical acceptance.",
       "evidence": [],
       "blockers": [],
       "updated": "2026-11-30"

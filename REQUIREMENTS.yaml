@@ -1,5 +1,5 @@
 {
-  "granularity": "Full V2 section 17 feature breakdown plus prior section and selected implementation records. Other sections await complete atomic decomposition.",
+  "granularity": "215-plus records include atomic V2 functional scope, quality gates and CI. Other sections await complete atomic decomposition.",
   "required_documents": [
     "AGENTS.md",
     "MASTER_PROMPT.md",
@@ -2999,6 +2999,737 @@
       "evidence": "",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
       "remaining": "Assess and verify against current implementation.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-GATE-001",
+      "section": "25",
+      "specification": "Continuation §25 / Quality Gates G01",
+      "description": "Requirement traceability",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "scripts/validate_requirements.py"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "Traceability validation covers section presence and selected atomic records. Full decomposition and per-feature gate linkage remain open.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-GATE-002",
+      "section": "25",
+      "specification": "Continuation §25 / Quality Gates G02",
+      "description": "Successful build",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "VERIFIED",
+      "references": [
+        ".github/workflows/mac.yml",
+        "scripts/package-mac.sh"
+      ],
+      "tests": [
+        ".github/workflows/mac.yml"
+      ],
+      "evidence": "Hosted macOS run 46325955580 for c1a265225b044cc0e7c48b60d0caf04a4098dd2b.",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "The recorded pass applies to the cited SHA. Recheck each candidate.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-GATE-003",
+      "section": "25",
+      "specification": "Continuation §25 / Quality Gates G03",
+      "description": "Relevant unit tests",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "VERIFIED",
+      "references": [
+        ".github/workflows/mac.yml"
+      ],
+      "tests": [
+        ".github/workflows/mac.yml",
+        "Tests/REACoreTests/OrganizerTests.swift"
+      ],
+      "evidence": "Hosted macOS run 46325955580 for c1a265225b044cc0e7c48b60d0caf04a4098dd2b.",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "The recorded run covers organizer unit tests. Every changed model path requires a new run.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-GATE-004",
+      "section": "25",
+      "specification": "Continuation §25 / Quality Gates G04",
+      "description": "Relevant integration tests",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "PLANNED",
+      "references": [
+        "docs/TEST_PLAN.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "NOT RUN for installed app, Keychain, browser handoff and actual Player. No integration target at the cited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-GATE-005",
+      "section": "25",
+      "specification": "Continuation §25 / Quality Gates G05",
+      "description": "Regression tests",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "VERIFIED",
+      "references": [
+        "docs/REGRESSION_MATRIX.md"
+      ],
+      "tests": [
+        ".github/workflows/mac.yml",
+        "Tests/REACoreTests/ProfileDetailsTests.swift"
+      ],
+      "evidence": "Hosted macOS run 46325955580 for c1a265225b044cc0e7c48b60d0caf04a4098dd2b.",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "Hosted Codable, URL and organizer regressions passed at the cited SHA. GUI and physical regressions remain separate.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-GATE-006",
+      "section": "25",
+      "specification": "Continuation §25 / Quality Gates G06",
+      "description": "Functional acceptance criteria",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "PLANNED",
+      "references": [
+        "docs/TEST_PLAN.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "NOT RUN for end-to-end installed app, sign-in, and official Player at the cited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-GATE-007",
+      "section": "25",
+      "specification": "Continuation §25 / Quality Gates G07",
+      "description": "Security review",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "docs/SECURITY_REVIEW.md",
+        "docs/THREAT_MODEL.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "Static threat review documented. Keychain runtime and stable distribution security gates remain open.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-GATE-008",
+      "section": "25",
+      "specification": "Continuation §25 / Quality Gates G08",
+      "description": "Roblox compliance review",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "docs/ROBLOX_COMPLIANCE.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "Official-browser restrictions are documented. Recheck current policies for release or sensitive features.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-GATE-009",
+      "section": "25",
+      "specification": "Continuation §25 / Quality Gates G09",
+      "description": "Documentation review",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "docs/USER_GUIDE.md",
+        "docs/INSTALLATION.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "User, verification and installation guidance exists. Reconcile all documents against each artifact.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-GATE-010",
+      "section": "25",
+      "specification": "Continuation §25 / Quality Gates G10",
+      "description": "ARM64 verification where applicable",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "VERIFIED",
+      "references": [
+        "scripts/package-mac.sh"
+      ],
+      "tests": [
+        ".github/workflows/mac.yml"
+      ],
+      "evidence": "Hosted macOS run 46325955580 for c1a265225b044cc0e7c48b60d0caf04a4098dd2b.",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "Runner and executable architecture checks passed for the cited hosted SHA. This is not physical M1 evidence.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-GATE-011",
+      "section": "25",
+      "specification": "Continuation §25 / Quality Gates G11",
+      "description": "Git commit verification",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "docs/CONTINUATION_AUDIT.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "Baseline hash is documented. Verify each candidate SHA before integration.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-GATE-012",
+      "section": "25",
+      "specification": "Continuation §25 / Quality Gates G12",
+      "description": "GitHub push verification",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "docs/CONTINUATION_AUDIT.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "The audit records matching remote and local baseline SHAs. Verify each subsequent push.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-GATE-013",
+      "section": "25",
+      "specification": "Continuation §25 / Quality Gates G13",
+      "description": "CI verification",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "VERIFIED",
+      "references": [
+        "EVALUATION.md"
+      ],
+      "tests": [
+        ".github/workflows/mac.yml"
+      ],
+      "evidence": "Hosted macOS run 46325955580 for c1a265225b044cc0e7c48b60d0caf04a4098dd2b.",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "Historical hosted run and commit recorded. Every candidate requires a matching run.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-GATE-014",
+      "section": "25",
+      "specification": "Continuation §25 / Quality Gates G14",
+      "description": "Physical MacBook Air M1 validation",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "BLOCKED",
+      "references": [
+        "BLOCKERS.md",
+        "docs/PERFORMANCE_REPORT.md",
+        "docs/verification.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "NOT RUN. Requires the physical M1 8 GB device and owner interaction for official sign-in.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-GATE-015",
+      "section": "25",
+      "specification": "Continuation §25 / Quality Gates G15",
+      "description": "Independent evaluation",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "docs/CONTINUATION_AUDIT.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "Baseline independent audit recorded. Reevaluate the final candidate and each remaining release gate.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-GATE-016",
+      "section": "25",
+      "specification": "Continuation §25 / Quality Gates Enforcement",
+      "description": "Record unavailable gates as NOT RUN with reasons",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "docs/CONTINUATION_AUDIT.md",
+        "CHECKPOINT.yaml"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "Apply to each release candidate, especially physical M1 testing.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-GATE-017",
+      "section": "25",
+      "specification": "Continuation §25 / Quality Gates Enforcement",
+      "description": "Use genuine results and preserve test strength",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "EVALUATION.md",
+        "docs/CONTINUATION_AUDIT.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "Review CI logs and test diffs with each candidate. Source presence alone is not functional evidence.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-GATE-018",
+      "section": "25",
+      "specification": "Continuation §25 / Quality Gates Enforcement",
+      "description": "Prevent verification and stable publication while mandatory gates are incomplete",
+      "priority": "normal",
+      "dependencies": [
+        "REQ-V2-CI-014"
+      ],
+      "status": "PLANNED",
+      "references": [
+        "BLOCKERS.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "Implement programmatic stable-release gating. Preview artifact generation remains available.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-CI-001",
+      "section": "29",
+      "specification": "Continuation §29 / GitHub Actions and Build Validation",
+      "description": "Compile the project on hosted macOS",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "VERIFIED",
+      "references": [
+        ".github/workflows/mac.yml",
+        "scripts/package-mac.sh"
+      ],
+      "tests": [
+        ".github/workflows/mac.yml"
+      ],
+      "evidence": "Hosted macOS run 46325955580 for c1a265225b044cc0e7c48b60d0caf04a4098dd2b.",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "Cited SHA only.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-CI-002",
+      "section": "29",
+      "specification": "Continuation §29 / GitHub Actions and Build Validation",
+      "description": "Validate ARM64 architecture of the packaged executable",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "VERIFIED",
+      "references": [
+        "scripts/package-mac.sh"
+      ],
+      "tests": [
+        ".github/workflows/mac.yml"
+      ],
+      "evidence": "Hosted macOS run 46325955580 for c1a265225b044cc0e7c48b60d0caf04a4098dd2b.",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "Cited SHA only. Packaging checks native architecture with lipo.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-CI-003",
+      "section": "29",
+      "specification": "Continuation §29 / GitHub Actions and Build Validation",
+      "description": "Run unit tests in CI",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "VERIFIED",
+      "references": [
+        ".github/workflows/mac.yml"
+      ],
+      "tests": [
+        ".github/workflows/mac.yml"
+      ],
+      "evidence": "Hosted macOS run 46325955580 for c1a265225b044cc0e7c48b60d0caf04a4098dd2b.",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "Cited SHA only. GUI and real-account integration are separate.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-CI-004",
+      "section": "29",
+      "specification": "Continuation §29 / GitHub Actions and Build Validation",
+      "description": "Run supported integration tests in CI",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "PLANNED",
+      "references": [
+        ".github/workflows/mac.yml"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "No integration phase at audited baseline. GUI/Keychain/handoff needs its own test setup.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-CI-005",
+      "section": "29",
+      "specification": "Continuation §29 / GitHub Actions and Build Validation",
+      "description": "Run supported GUI tests in CI",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "PLANNED",
+      "references": [
+        ".github/workflows/mac.yml"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "No GUI test target or workflow phase at audited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-CI-006",
+      "section": "29",
+      "specification": "Continuation §29 / GitHub Actions and Build Validation",
+      "description": "Validate the requirements registry in CI",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        ".github/workflows/mac.yml",
+        "scripts/validate_requirements.py"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "The workflow validates records structurally. Full atomic coverage and runtime proof remain separate.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-CI-007",
+      "section": "29",
+      "specification": "Continuation §29 / GitHub Actions and Build Validation",
+      "description": "Validate the recovery checkpoint in CI",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        ".github/workflows/mac.yml",
+        "scripts/validate_requirements.py"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "The workflow validates required fields. Exact evidence and release state validation remain open.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-CI-008",
+      "section": "29",
+      "specification": "Continuation §29 / GitHub Actions and Build Validation",
+      "description": "Scan committed changes for secrets in CI",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "PLANNED",
+      "references": [
+        ".github/workflows/mac.yml"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "Dedicated scan remains open until code and a matching verified run are recorded.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-CI-009",
+      "section": "29",
+      "specification": "Continuation §29 / GitHub Actions and Build Validation",
+      "description": "Review dependencies in CI",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "PLANNED",
+      "references": [
+        "Package.swift",
+        ".github/workflows/mac.yml"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "The manifest has no external package dependencies. An auditable dependency review or zero-dependency gate is needed.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-CI-010",
+      "section": "29",
+      "specification": "Continuation §29 / GitHub Actions and Build Validation",
+      "description": "Generate application packages in CI",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "VERIFIED",
+      "references": [
+        "scripts/package-mac.sh"
+      ],
+      "tests": [
+        ".github/workflows/mac.yml"
+      ],
+      "evidence": "Hosted macOS run 46325955580 for c1a265225b044cc0e7c48b60d0caf04a4098dd2b.",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "Ad hoc development artifacts only at the cited SHA.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-CI-011",
+      "section": "29",
+      "specification": "Continuation §29 / GitHub Actions and Build Validation",
+      "description": "Verify distributed artifact integrity in CI",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "VERIFIED",
+      "references": [
+        "scripts/package-mac.sh"
+      ],
+      "tests": [
+        ".github/workflows/mac.yml"
+      ],
+      "evidence": "Hosted macOS run 46325955580 for c1a265225b044cc0e7c48b60d0caf04a4098dd2b.",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "DMG and ZIP checksum validation observed at cited SHA. This does not supply Apple notarization.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-CI-012",
+      "section": "29",
+      "specification": "Continuation §29 / GitHub Actions and Build Validation",
+      "description": "Check actual CI runner architecture",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "VERIFIED",
+      "references": [
+        "scripts/package-mac.sh"
+      ],
+      "tests": [
+        ".github/workflows/mac.yml"
+      ],
+      "evidence": "Hosted macOS run 46325955580 for c1a265225b044cc0e7c48b60d0caf04a4098dd2b.",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "Packaging fails when uname does not report arm64. Cited hosted SHA only.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-CI-013",
+      "section": "29",
+      "specification": "Continuation §29 / GitHub Actions and Build Validation",
+      "description": "Distinguish hosted ARM64 from physical M1 validation",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "EVALUATION.md",
+        "docs/PERFORMANCE_REPORT.md",
+        "docs/SYSTEM_DIAGNOSTICS.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "NOT RUN on a physical M1. Source review and diagnostics values supplement rather than replace that gate.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-CI-014",
+      "section": "29",
+      "specification": "Continuation §29 / GitHub Actions and Build Validation",
+      "description": "Use automated gates to prevent incomplete builds from stable release",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "PLANNED",
+      "references": [
+        ".github/workflows/mac.yml",
+        "BLOCKERS.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "Preview workflow does not implement an automated stable release gate.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-CI-015",
+      "section": "29",
+      "specification": "Continuation §29 / GitHub Actions and Build Validation",
+      "description": "Include native ARM64 application bundle in the release package",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "VERIFIED",
+      "references": [
+        "scripts/package-mac.sh"
+      ],
+      "tests": [
+        ".github/workflows/mac.yml"
+      ],
+      "evidence": "Hosted macOS run 46325955580 for c1a265225b044cc0e7c48b60d0caf04a4098dd2b.",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "Cited preview includes the application via its archives.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-CI-016",
+      "section": "29",
+      "specification": "Continuation §29 / GitHub Actions and Build Validation",
+      "description": "Include a DMG artifact",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "VERIFIED",
+      "references": [
+        "scripts/package-mac.sh"
+      ],
+      "tests": [
+        ".github/workflows/mac.yml"
+      ],
+      "evidence": "Hosted macOS run 46325955580 for c1a265225b044cc0e7c48b60d0caf04a4098dd2b.",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "Cited development artifact only.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-CI-017",
+      "section": "29",
+      "specification": "Continuation §29 / GitHub Actions and Build Validation",
+      "description": "Include a ZIP artifact",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "VERIFIED",
+      "references": [
+        "scripts/package-mac.sh"
+      ],
+      "tests": [
+        ".github/workflows/mac.yml"
+      ],
+      "evidence": "Hosted macOS run 46325955580 for c1a265225b044cc0e7c48b60d0caf04a4098dd2b.",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "Cited development artifact only.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-CI-018",
+      "section": "29",
+      "specification": "Continuation §29 / GitHub Actions and Build Validation",
+      "description": "Include a SHA-256 manifest",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "VERIFIED",
+      "references": [
+        "scripts/package-mac.sh"
+      ],
+      "tests": [
+        ".github/workflows/mac.yml"
+      ],
+      "evidence": "Hosted macOS run 46325955580 for c1a265225b044cc0e7c48b60d0caf04a4098dd2b.",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "Cited development artifact only.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-CI-019",
+      "section": "29",
+      "specification": "Continuation §29 / GitHub Actions and Build Validation",
+      "description": "Include release version information",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "scripts/Info.plist",
+        "CHANGELOG.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "Bundle version tracked. Verify metadata for every release candidate.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-CI-020",
+      "section": "29",
+      "specification": "Continuation §29 / GitHub Actions and Build Validation",
+      "description": "Include release notes",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "CHANGELOG.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "Changelog exists. Tie final published notes to the release artifact.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-CI-021",
+      "section": "29",
+      "specification": "Continuation §29 / GitHub Actions and Build Validation",
+      "description": "Include known release limitations",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "docs/KNOWN_ISSUES.md",
+        "docs/INSTALLATION.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "Preview limitations recorded. Keep the release and install paths aligned.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V2-CI-022",
+      "section": "29",
+      "specification": "Continuation §29 / GitHub Actions and Build Validation",
+      "description": "Verify authenticated download method for private artifacts",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "docs/INSTALLATION.md",
+        "EVALUATION.md"
+      ],
+      "tests": [],
+      "evidence": "Hosted macOS run 46324818164 for f0f232fb6ccbe04ca7345a154e5bfe3b3daf633e.",
+      "compliance": "Record hosted, source-review and physical evidence separately.",
+      "remaining": "Historical authorized artifact download is documented. Confirm project owner access for each new artifact. No anonymous availability assumption.",
       "updated": "2026-11-30"
     }
   ]
