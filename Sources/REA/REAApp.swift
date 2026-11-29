@@ -21,6 +21,10 @@ private struct OrganizerView: View {
     @State private var confirmRemoval = false
     @State private var error: String?
     @State private var handoff = ""
+    @State private var showImport = false
+    @State private var usernames = ""
+    @State private var importError: String?
+    @State private var showRecent = false
     @State private var invitation = ""
     @State private var showInvitation = false
     private let store = KeychainStore()
@@ -52,6 +56,32 @@ private struct OrganizerView: View {
                     }
                 }
             }
+        }
+        .sheet(isPresented: $showImport, onDismiss: { usernames = ""; importError = nil }) {
+            VStack(alignment: .leading, spacing: 14) {
+                Text("Import Roblox Usernames").font(.headline)
+                Text("Enter one username per line. Leave out passwords and other sign-in details.")
+                TextEditor(text: $usernames)
+                    .frame(height: 160)
+                    .accessibilityLabel("Roblox usernames")
+                if let importError { Text(importError).foregroundStyle(.red) }
+                HStack {
+                    Button("Cancel", role: .cancel) { showImport = false }
+                    Spacer()
+                    Button("Import") {
+                        do {
+                            try persist { data in _ = try data.importUsernames(usernames) }
+                            showImport = false
+                        } catch {
+                            importError = error.localizedDescription
+                        }
+                    }
+                    .keyboardShortcut(.defaultAction)
+                    .disabled(usernames.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                }
+            }
+            .padding(20)
+            .frame(width: 430)
         }
         .sheet(isPresented: $showInvitation, onDismiss: { invitation = "" }) {
             VStack(alignment: .leading, spacing: 14) {
@@ -120,7 +150,12 @@ private struct OrganizerView: View {
             .listStyle(.inset)
             .onChange(of: search) { _ in selected.formIntersection(accounts.map(\.id)) }
             HStack {
-                Button("Add Profile") { editor = Editor(.account) }
+                Menu("Add Profile") {
+                    Button("Create Local Profile") { editor = Editor(.account) }
+                    Button("Import Usernames") { showImport = true }
+                    Link("Sign in on Roblox", destination: URL(string: "https://www.roblox.com/login")!)
+                }
+                .fixedSize()
                 Button("Edit") { if let editing { editor = Editor(editing) } }
                     .disabled(selected.count != 1)
                 Button("Remove") { confirmRemoval = true }
@@ -141,7 +176,8 @@ private struct OrganizerView: View {
             }
             Text("Use the gear menu on Roblox to switch accounts. Confirm the active account before selecting Play.")
                 .foregroundStyle(.secondary)
-            List(organizer.experiences) { experience in
+            Toggle("Recently Opened", isOn: $showRecent)
+            List(showRecent ? organizer.recentExperiences : organizer.experiences) { experience in
                 HStack {
                     Text(experience.name)
                     Spacer()
@@ -149,6 +185,7 @@ private struct OrganizerView: View {
                         Button("Open on Roblox") {
                             openURL(url) { accepted in
                                 handoff = accepted ? "Experience link handed to your browser." : "Could not open your browser."
+                                if accepted { change { $0.recordHandoff(experience.id) } }
                             }
                         }
                     }

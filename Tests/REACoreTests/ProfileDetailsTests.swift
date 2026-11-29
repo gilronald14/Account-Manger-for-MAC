@@ -20,4 +20,24 @@ final class ProfileDetailsTests: XCTestCase {
         XCTAssertEqual(decoded.accounts.first?.group, "Friends")
         XCTAssertThrowsError(try Account(username: "Example_2", label: "", notes: String(repeating: "x", count: 501)))
     }
+
+    func testUsernameImportIsAtomicAndSkipsDuplicates() throws {
+        var organizer = Organizer()
+        XCTAssertEqual(try organizer.importUsernames("Example_1\nexample_1\r\nExample_2"), 2)
+        XCTAssertThrowsError(try organizer.importUsernames("Example_3\nplayer:password"))
+        XCTAssertEqual(organizer.accounts.map(\.username), ["Example_1", "Example_2"])
+    }
+
+    func testRecentHandoffsSurviveReloadAndRemoval() throws {
+        var organizer = Organizer()
+        try organizer.add(Experience(placeID: "1", name: "First"))
+        try organizer.add(Experience(placeID: "2", name: "Second"))
+        organizer.recordHandoff("1")
+        organizer.recordHandoff("2")
+        organizer.recordHandoff("1")
+        var decoded = try JSONDecoder().decode(Organizer.self, from: JSONEncoder().encode(organizer))
+        XCTAssertEqual(decoded.recentExperiences.map(\.placeID), ["1", "2"])
+        decoded.removeExperience("1")
+        XCTAssertEqual(decoded.recentExperiences.map(\.placeID), ["2"])
+    }
 }

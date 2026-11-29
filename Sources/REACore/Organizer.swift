@@ -61,6 +61,12 @@ public enum InputError: LocalizedError {
 public struct Organizer: Codable, Equatable {
     public private(set) var accounts: [Account] = []
     public private(set) var experiences: [Experience] = []
+    private var recentHandoffs: [String]?
+
+    public var recentExperiences: [Experience] {
+        let favorites = Dictionary(experiences.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        return (recentHandoffs ?? []).compactMap { favorites[$0] }
+    }
 
     public init() {}
 
@@ -80,11 +86,31 @@ public struct Organizer: Codable, Equatable {
         experiences.append(experience)
     }
 
+    @discardableResult
+    public mutating func importUsernames(_ input: String) throws -> Int {
+        guard input.utf8.count <= 24_000 else { throw InputError.profileDetails }
+        let candidates = try input.split(whereSeparator: \.isNewline).compactMap { line -> Account? in
+            let username = line.trimmingCharacters(in: .whitespaces)
+            return username.isEmpty ? nil : try Account(username: username, label: "")
+        }
+        var seen = Set(accounts.map { $0.username.lowercased() })
+        let additions = candidates.filter { seen.insert($0.username.lowercased()).inserted }
+        accounts.append(contentsOf: additions)
+        return additions.count
+    }
+
+    public mutating func recordHandoff(_ placeID: String) {
+        guard experiences.contains(where: { $0.id == placeID }) else { return }
+        let previous = (recentHandoffs ?? []).filter { $0 != placeID }
+        recentHandoffs = [placeID] + previous.prefix(9)
+    }
+
     public mutating func removeAccount(_ id: UUID) {
         accounts.removeAll { $0.id == id }
     }
 
     public mutating func removeExperience(_ id: String) {
         experiences.removeAll { $0.id == id }
+        recentHandoffs?.removeAll { $0 == id }
     }
 }
