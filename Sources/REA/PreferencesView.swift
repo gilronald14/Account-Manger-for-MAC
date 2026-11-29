@@ -50,12 +50,15 @@ struct PreferencesView: View {
             Form {
                 LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey:
                     "CFBundleShortVersionString") as? String ?? "Development")
-                LabeledContent("Build architecture", value: architecture)
+
                 LabeledContent("Profile storage", value: "Local Keychain")
                 LabeledContent("Authentication", value: "Roblox website")
             }
             .formStyle(.grouped)
             .tabItem { Label("About", systemImage: "info.circle") }
+
+            DiagnosticsView()
+                .tabItem { Label("Diagnostics", systemImage: "waveform.path.ecg") }
         }
         .padding(12)
         .frame(width: 450, height: 280)
@@ -68,15 +71,5 @@ struct PreferencesView: View {
                 recentLimit = 10
             }
         }
-    }
-
-    private var architecture: String {
-        #if arch(arm64)
-        return "ARM64"
-        #elseif arch(x86_64)
-        return "x86-64"
-        #else
-        return "Unknown"
-        #endif
     }
 }

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 development preview
+
+- Added persistent manual profile order within groups.
+- Kept invalid private invitations open for correction and cleared selections when search or masking hides the selected row.
+- Added native settings diagnostics for build architecture, macOS, installed memory and thermal state.
+- Added task dependencies, recovery snapshots and CI queue checks.
+
 ## 0.2.0 development preview
 
 - Recorded the master specification and its execution protocol.
