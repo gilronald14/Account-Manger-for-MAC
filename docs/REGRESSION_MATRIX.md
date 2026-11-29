@@ -8,3 +8,4 @@
 | Recent browser destinations | ProfileDetailsTests checks dedupe, reload and removal | Not run |
 | Open browser and start official Player | Browser handoff code compiles | Not run |
 | Package installation and update | ARM64 workflow verifies bundle, signature, disk image and checksums | Not run |
+| Backup validation and idempotent merge | OrganizerBackupTests | Not run |

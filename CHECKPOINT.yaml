@@ -1,8 +1,8 @@
 milestone: native-preview
 branch: main
-previous_verified_commit: 30a2567b16676ab007d1acc2e656f859ac9cdaf8
-previous_verified_run: 46324491250
+previous_verified_commit: 96c914a14b508a202e2944ed8a92e8432e117ed8
+previous_verified_run: 46324587596
 updated: 2026-11-30
 physical_m1: NOT RUN
 blockers: BLOCKERS.md
-next_task: Finish the profile group lifecycle and metadata backup, then validate on the target Mac.
+next_task: Validate metadata backup and group controls, then extend supported account utilities and run target-Mac acceptance tests.

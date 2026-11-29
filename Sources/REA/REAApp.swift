@@ -1,4 +1,5 @@
 import SwiftUI
+import UniformTypeIdentifiers
 import REACore
 
 @main
@@ -22,6 +23,10 @@ private struct OrganizerView: View {
     @State private var error: String?
     @State private var handoff = ""
     @State private var showImport = false
+    @State private var showBackupImport = false
+    @State private var showBackupExport = false
+    @State private var confirmBackupExport = false
+    @State private var backupDocument: BackupDocument?
     @State private var usernames = ""
     @State private var importError: String?
     @State private var showRecent = false
@@ -45,6 +50,23 @@ private struct OrganizerView: View {
         }
         .frame(minWidth: 650, minHeight: 420)
         .task { if organizer == nil { load() } }
+        .fileImporter(isPresented: $showBackupImport, allowedContentTypes: [.json]) { result in
+            do {
+                let data = try BackupDocument.read(result.get())
+                try persist { try $0.mergeBackup(data) }
+            } catch { self.error = error.localizedDescription }
+        }
+        .fileExporter(isPresented: $showBackupExport, document: backupDocument,
+                      contentType: .json, defaultFilename: "REA Organizer Backup") { result in
+            backupDocument = nil
+            if case let .failure(error) = result { self.error = error.localizedDescription }
+        }
+        .alert("Export local data?", isPresented: $confirmBackupExport) {
+            Button("Cancel", role: .cancel) {}
+            Button("Export") { exportBackup() }
+        } message: {
+            Text("The JSON file contains profile names, notes, and favorites in readable text.")
+        }
         .sheet(item: $editor) { entry in
             EntryForm(entry: entry) { editor in
                 try persist { data in
@@ -134,7 +156,15 @@ private struct OrganizerView: View {
         let groups = Dictionary(grouping: accounts) { $0.group ?? "" }
         let editing = organizer.accounts.first { selected.contains($0.id) }
         return VStack(alignment: .leading, spacing: 12) {
-            Text("Accounts").font(.title2.bold())
+            HStack {
+                Text("Accounts").font(.title2.bold())
+                Spacer()
+                Menu("Backup") {
+                    Button("Import Organizer Backup") { showBackupImport = true }
+                    Button("Export Organizer Backup") { confirmBackupExport = true }
+                }
+                .fixedSize()
+            }
             TextField("Search profiles", text: $search)
                 .textFieldStyle(.roundedBorder)
             List(selection: $selected) {
@@ -231,6 +261,14 @@ private struct OrganizerView: View {
                 .help("Concurrent signed-in Player windows require a validated Roblox launch method.")
         }
         .padding(16)
+    }
+
+    private func exportBackup() {
+        do {
+            guard let organizer else { return }
+            backupDocument = BackupDocument(data: try organizer.backupData())
+            showBackupExport = true
+        } catch { self.error = error.localizedDescription }
     }
 
     private func openInvitation() {
