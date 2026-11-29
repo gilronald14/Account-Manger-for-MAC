@@ -74,6 +74,35 @@ public struct Organizer: Codable, Equatable {
 
     public init() {}
 
+    private enum CodingKeys: String, CodingKey {
+        case accounts, experiences, recentHandoffs
+    }
+
+    public init(from decoder: Decoder) throws {
+        let payload = try decoder.container(keyedBy: CodingKeys.self)
+        let storedAccounts = try payload.decode([Account].self, forKey: .accounts)
+        let storedExperiences = try payload.decode([Experience].self, forKey: .experiences)
+        accounts = try storedAccounts.map {
+            try Account(id: $0.id, username: $0.username, label: $0.label,
+                        notes: $0.notes ?? "", group: $0.group ?? "")
+        }
+        experiences = try storedExperiences.map {
+            try Experience(placeID: $0.placeID, name: $0.name)
+        }
+        let placeIDs = Set(experiences.map(\.id))
+        guard Set(accounts.map(\.id)).count == accounts.count,
+              Set(accounts.map { $0.username.lowercased() }).count == accounts.count,
+              placeIDs.count == experiences.count else {
+            throw DecodingError.dataCorrupted(.init(
+                codingPath: payload.codingPath, debugDescription: "Duplicate organizer records."
+            ))
+        }
+        if let history = try payload.decodeIfPresent([String].self, forKey: .recentHandoffs) {
+            var seen = Set<String>()
+            recentHandoffs = Array(history.lazy.filter { placeIDs.contains($0) && seen.insert($0).inserted }.prefix(10))
+        }
+    }
+
     public mutating func save(_ account: Account) throws {
         guard !accounts.contains(where: {
             $0.id != account.id && $0.username.caseInsensitiveCompare(account.username) == .orderedSame
