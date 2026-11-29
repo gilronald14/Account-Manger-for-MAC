@@ -20,6 +20,7 @@ private struct OrganizerView: View {
     @Environment(\.openURL) private var openURL
     @AppStorage("recentLimit") private var recentLimit = 10
     @AppStorage("hideUsernames") private var hideUsernames = false
+    @AppStorage("manualAccountOrder") private var manualAccountOrder = false
     @State private var organizer: Organizer?
     @State private var selected = Set<UUID>()
     @State private var search = ""
@@ -37,6 +38,7 @@ private struct OrganizerView: View {
     @State private var showRecent = false
     @State private var groupToRemove: String?
     @State private var invitation = ""
+    @State private var invalidInvitation = false
     @State private var showInvitation = false
     private let store = KeychainStore()
 
@@ -113,10 +115,18 @@ private struct OrganizerView: View {
             .padding(20)
             .frame(width: 430)
         }
-        .sheet(isPresented: $showInvitation, onDismiss: { invitation = "" }) {
+        .sheet(isPresented: $showInvitation, onDismiss: {
+            invitation = ""
+            invalidInvitation = false
+        }) {
             VStack(alignment: .leading, spacing: 14) {
                 Text("Open Private Server Invitation").font(.headline)
                 SecureField("Paste a Roblox invitation link", text: $invitation)
+                    .onChange(of: invitation) { _ in invalidInvitation = false }
+                if invalidInvitation {
+                    Text("Enter an official Roblox private server invitation.")
+                        .foregroundStyle(.red)
+                }
                 HStack {
                     Button("Cancel", role: .cancel) { showInvitation = false }
                     Spacer()
@@ -158,12 +168,29 @@ private struct OrganizerView: View {
                 (!hideUsernames && account.username.localizedCaseInsensitiveContains(search)) ||
                 (account.group?.localizedCaseInsensitiveContains(search) ?? false)
         }
-        let groups = Dictionary(grouping: accounts) { $0.group ?? "" }
-        let editing = organizer.accounts.first { selected.contains($0.id) }
+        let displayedAccounts = manualAccountOrder ? accounts : accounts.sorted {
+            title($0).localizedStandardCompare(title($1)) == .orderedAscending
+        }
+        let groups = Dictionary(grouping: displayedAccounts) { $0.group ?? "" }
+        let editing = accounts.first { selected.contains($0.id) }
+        let moveID = manualAccountOrder && search.isEmpty && selected.count == 1 ? editing?.id : nil
         return VStack(alignment: .leading, spacing: 12) {
             HStack {
                 Text("Accounts").font(.title2.bold())
                 Spacer()
+                Menu("Order") {
+                    Toggle("Manual Profile Order", isOn: $manualAccountOrder)
+                    Divider()
+                    Button("Move Selected Profile Up") {
+                        if let moveID { change { $0.moveAccount(moveID, .up) } }
+                    }
+                    .disabled(moveID.map { !organizer.canMoveAccount($0, .up) } ?? true)
+                    Button("Move Selected Profile Down") {
+                        if let moveID { change { $0.moveAccount(moveID, .down) } }
+                    }
+                    .disabled(moveID.map { !organizer.canMoveAccount($0, .down) } ?? true)
+                }
+                .fixedSize()
                 Menu("Backup") {
                     Button("Import Organizer Backup") { showBackupImport = true }
                     Button("Export Organizer Backup") { confirmBackupExport = true }
@@ -175,10 +202,7 @@ private struct OrganizerView: View {
             List(selection: $selected) {
                 ForEach(groups.keys.sorted { $0.localizedStandardCompare($1) == .orderedAscending }, id: \.self) { group in
                     Section {
-
-                        ForEach((groups[group] ?? []).sorted {
-                            title($0).localizedStandardCompare(title($1)) == .orderedAscending
-                        }) { account in
+                        ForEach(groups[group] ?? []) { account in
                             VStack(alignment: .leading) {
                                 Text(title(account))
                                 if !hideUsernames, !account.label.isEmpty {
@@ -202,7 +226,9 @@ private struct OrganizerView: View {
                 }
             }
             .listStyle(.inset)
-            .onChange(of: search) { _ in selected.formIntersection(accounts.map(\.id)) }
+            .onChange(of: accounts.map(\.id)) { visibleIDs in
+                selected.formIntersection(visibleIDs)
+            }
             HStack {
                 Menu("Add Profile") {
                     Button("Create Local Profile") { editor = Editor(.account) }
@@ -285,8 +311,7 @@ private struct OrganizerView: View {
                 handoff = accepted ? "Invitation handed to your browser." : "Could not open your browser."
             }
         } catch {
-            handoff = "Enter an official Roblox private server invitation."
-            showInvitation = false
+            invalidInvitation = true
         }
     }
 

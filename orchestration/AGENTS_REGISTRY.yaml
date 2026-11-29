@@ -1,0 +1,11 @@
+{
+  "active_limit": 3,
+  "agents": {
+    "S00": "Supervisor and integration",
+    "A03": "Swift implementation",
+    "A05": "Independent QA and release verification",
+    "A08": "Official Multi Roblox feasibility",
+    "A10": "Requirements and source audit",
+    "A12": "Task harness and recovery"
+  }
+}

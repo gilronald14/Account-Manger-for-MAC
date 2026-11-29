@@ -14,7 +14,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Validate project records
-        run: python3 scripts/validate_requirements.py
+        run: |
+          python3 scripts/validate_requirements.py
+          python3 scripts/orchestrate.py validate
+          python3 -B -m unittest discover -s scripts -p test_orchestration.py
       - name: Test organizer
         run: swift test
       - name: Build and verify Apple Silicon app

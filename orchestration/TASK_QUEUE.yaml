@@ -1,0 +1,121 @@
+{
+  "tasks": [
+    {
+      "id": "REA-101",
+      "title": "Audit current source and acceptance evidence",
+      "agent": "A10",
+      "requirements": [
+        "REQ-SEC-5"
+      ],
+      "dependencies": [],
+      "status": "VERIFIED",
+      "attempts": 1,
+      "priority": 1,
+      "acceptance": "Document outstanding workflows and distinguish source, CI and physical evidence.",
+      "tests": "Check findings against source.",
+      "evidence": [
+        "docs/CONTINUATION_AUDIT.md"
+      ],
+      "blockers": [],
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REA-102",
+      "title": "Investigate documented concurrent Player flow",
+      "agent": "A08",
+      "requirements": [
+        "REQ-MULTI-001"
+      ],
+      "dependencies": [],
+      "status": "VERIFIED",
+      "attempts": 1,
+      "priority": 1,
+      "acceptance": "Document official same-desktop and same-server capabilities and limitations.",
+      "tests": "Verify primary sources.",
+      "evidence": [
+        "docs/MULTI_ROBLOX_FEASIBILITY.md"
+      ],
+      "blockers": [],
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REA-103",
+      "title": "Persist within-group profile ordering",
+      "agent": "A03",
+      "requirements": [
+        "REQ-ACC-002"
+      ],
+      "dependencies": [],
+      "status": "REVIEW_REQUIRED",
+      "attempts": 1,
+      "priority": 1,
+      "acceptance": "Manual ordering persists and legacy profiles load in their prior default order.",
+      "tests": "Model regression tests and ARM64 build.",
+      "evidence": [
+        "Tests/REACoreTests/ProfileOrderingTests.swift"
+      ],
+      "blockers": [],
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REA-104",
+      "title": "Verify integrated ARM64 artifact",
+      "agent": "A05",
+      "requirements": [
+        "REQ-MAC-001",
+        "REQ-MAC-002"
+      ],
+      "dependencies": [
+        "REA-103"
+      ],
+      "status": "PENDING",
+      "attempts": 0,
+      "priority": 2,
+      "acceptance": "Exact pushed source passes CI and yields a downloadable artifact.",
+      "tests": "XCTest, package verification and checksum check.",
+      "evidence": [],
+      "blockers": [],
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REA-105",
+      "title": "Physical MacBook Air acceptance",
+      "agent": "S00",
+      "requirements": [
+        "REQ-PERF-001"
+      ],
+      "dependencies": [
+        "REA-104"
+      ],
+      "status": "BLOCKED",
+      "attempts": 0,
+      "priority": 3,
+      "acceptance": "Run physical device tests and record measurements.",
+      "tests": "Physical M1 smoke and performance tests.",
+      "evidence": [],
+      "blockers": [
+        "Physical MacBook Air unavailable to this session."
+      ],
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REA-106",
+      "title": "Expand atomic requirements and acceptance tracking",
+      "agent": "A12",
+      "requirements": [
+        "REQ-SEC-41.3"
+      ],
+      "dependencies": [
+        "REA-101"
+      ],
+      "status": "PENDING",
+      "attempts": 0,
+      "priority": 2,
+      "acceptance": "Map remaining master requirements to evidence and pending tasks.",
+      "tests": "Registry and queue validation.",
+      "evidence": [],
+      "blockers": [],
+      "updated": "2026-11-30"
+    }
+  ]
+}

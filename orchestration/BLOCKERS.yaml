@@ -1,0 +1,3 @@
+source: TASK_QUEUE.yaml
+blocked_status: BLOCKED
+project_blockers: ../BLOCKERS.md

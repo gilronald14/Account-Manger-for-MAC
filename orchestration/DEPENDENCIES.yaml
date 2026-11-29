@@ -1,0 +1,3 @@
+canonical_queue: TASK_QUEUE.yaml
+dependency_field: dependencies
+validation: python scripts/orchestrate.py validate

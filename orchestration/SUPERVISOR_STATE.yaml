@@ -1,0 +1,4 @@
+supervisor: S00
+canonical_checkpoint: ../CHECKPOINT.yaml
+execution: native-session
+unattended_dispatch: unavailable

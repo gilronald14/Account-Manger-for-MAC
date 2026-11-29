@@ -18,6 +18,7 @@ enum AppAppearance: String, CaseIterable, Identifiable {
 
 struct PreferencesView: View {
     @AppStorage("hideUsernames") private var hideUsernames = false
+    @AppStorage("manualAccountOrder") private var manualAccountOrder = false
     @AppStorage("appearance") private var appearance = AppAppearance.system
     @AppStorage("recentLimit") private var recentLimit = 10
     @State private var confirmReset = false
@@ -62,6 +63,7 @@ struct PreferencesView: View {
         .confirmationDialog("Reset appearance and organizer preferences?", isPresented: $confirmReset) {
             Button("Reset Preferences", role: .destructive) {
                 hideUsernames = false
+                manualAccountOrder = false
                 appearance = .system
                 recentLimit = 10
             }

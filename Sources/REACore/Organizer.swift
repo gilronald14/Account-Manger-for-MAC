@@ -59,6 +59,10 @@ public enum InputError: LocalizedError {
 }
 
 public struct Organizer: Codable, Equatable {
+    public enum AccountMove {
+        case up, down
+    }
+
     public private(set) var accounts: [Account] = []
     public private(set) var experiences: [Experience] = []
     private var recentHandoffs: [String]?
@@ -128,6 +132,28 @@ public struct Organizer: Codable, Equatable {
 
     public mutating func removeAccount(_ id: UUID) {
         accounts.removeAll { $0.id == id }
+    }
+
+    public func canMoveAccount(_ id: UUID, _ direction: AccountMove) -> Bool {
+        moveIndices(for: id, direction) != nil
+    }
+
+    public mutating func moveAccount(_ id: UUID, _ direction: AccountMove) {
+        guard let (source, destination) = moveIndices(for: id, direction) else { return }
+        accounts.swapAt(source, destination)
+    }
+
+    private func moveIndices(for id: UUID, _ direction: AccountMove) -> (Int, Int)? {
+        guard let source = accounts.firstIndex(where: { $0.id == id }) else { return nil }
+        let group = accounts[source].group
+        let destination: Int?
+        switch direction {
+        case .up:
+            destination = accounts[..<source].lastIndex { $0.group == group }
+        case .down:
+            destination = accounts[(source + 1)...].firstIndex { $0.group == group }
+        }
+        return destination.map { (source, $0) }
     }
 
     public mutating func removeExperience(_ id: String) {
