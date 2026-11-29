@@ -27,4 +27,4 @@ for key in ("milestone", "branch", "previous_verified_commit", "physical_m1", "b
     assert re.search(rf"^{key}: .+", checkpoint, re.M), f"Missing checkpoint field {key}"
 for document in registry["required_documents"]:
     assert (root / document).is_file(), f"Missing project document {document}"
-print(f"Validated {len(ids)} section records and the recovery checkpoint.")
+print(f"Validated {len(ids)} requirement records and the recovery checkpoint.")

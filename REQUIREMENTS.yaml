@@ -1,5 +1,5 @@
 {
-  "granularity": "Master sections. Atomic requirement breakdown remains pending.",
+  "granularity": "54 section records and selected atomic implementation records. Exhaustive atomic breakdown remains pending.",
   "required_documents": [
     "AGENTS.md",
     "MASTER_PROMPT.md",
@@ -14,7 +14,18 @@
     "docs/FEATURE_PARITY_MATRIX.md",
     "docs/UPSTREAM_AUDIT.md",
     "docs/ROBLOX_COMPLIANCE.md",
-    "docs/THREAT_MODEL.md"
+    "docs/THREAT_MODEL.md",
+    "docs/ARCHITECTURE.md",
+    "docs/INSTALLATION.md",
+    "docs/KNOWN_ISSUES.md",
+    "docs/PERFORMANCE_REPORT.md",
+    "docs/RECOVERY_GUIDE.md",
+    "docs/REGRESSION_MATRIX.md",
+    "docs/SECURITY_REVIEW.md",
+    "docs/TEST_PLAN.md",
+    "docs/USER_GUIDE.md",
+    "SECURITY.md",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "requirements": [
     {
@@ -634,6 +645,252 @@
       "tests": [],
       "evidence": "",
       "remaining": "See the master section for outstanding detailed acceptance criteria."
+    },
+    {
+      "id": "REQ-ACC-001",
+      "section": "11",
+      "description": "Local profile CRUD and alias validation",
+      "status": "VERIFIED",
+      "dependencies": [],
+      "references": [
+        "Sources/REACore/Organizer.swift",
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [
+        "Tests/REACoreTests/OrganizerTests.swift"
+      ],
+      "evidence": "GitHub Actions run 46324688832",
+      "remaining": "Model only. GUI and actual Keychain pending."
+    },
+    {
+      "id": "REQ-ACC-002",
+      "section": "11",
+      "description": "Profile descriptions and group rename and removal",
+      "status": "VERIFIED",
+      "dependencies": [],
+      "references": [
+        "Sources/REACore/Organizer.swift",
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [
+        "Tests/REACoreTests/ProfileDetailsTests.swift"
+      ],
+      "evidence": "GitHub Actions run 46324688832",
+      "remaining": "Model only. Empty groups and custom order remain pending."
+    },
+    {
+      "id": "REQ-ACC-003",
+      "section": "10",
+      "description": "Username masking and native list selection",
+      "status": "IMPLEMENTED",
+      "dependencies": [],
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "Physical GUI, accessibility, and privacy inspection pending."
+    },
+    {
+      "id": "REQ-AUTH-001",
+      "section": "12",
+      "description": "Open official sign-in in the system browser",
+      "status": "ADAPTED",
+      "dependencies": [],
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "Real user-driven sign-in pending."
+    },
+    {
+      "id": "REQ-AUTH-002",
+      "section": "13",
+      "description": "Supported OAuth identity and token lifecycle",
+      "status": "BLOCKED",
+      "dependencies": [],
+      "references": [
+        "docs/ROBLOX_COMPLIANCE.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "Suitable scopes, registration, and ownership consent required."
+    },
+    {
+      "id": "REQ-AUTH-003",
+      "section": "12",
+      "description": "Import usernames without credentials",
+      "status": "VERIFIED",
+      "dependencies": [],
+      "references": [
+        "Sources/REACore/Organizer.swift",
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [
+        "Tests/REACoreTests/ProfileDetailsTests.swift"
+      ],
+      "evidence": "GitHub Actions run 46324688832",
+      "remaining": "Model tested. GUI and physical persistence pending."
+    },
+    {
+      "id": "REQ-AUTH-004",
+      "section": "12",
+      "description": "Legacy cookie, password, and arbitrary script entry",
+      "status": "RESTRICTED",
+      "dependencies": [],
+      "references": [
+        "docs/ROBLOX_COMPLIANCE.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "Use official login and username-only import."
+    },
+    {
+      "id": "REQ-GAME-001",
+      "section": "14",
+      "description": "Validate public game URLs and place IDs",
+      "status": "VERIFIED",
+      "dependencies": [],
+      "references": [
+        "Sources/REACore/ExperienceDestination.swift"
+      ],
+      "tests": [
+        "Tests/REACoreTests/ExperienceDestinationTests.swift"
+      ],
+      "evidence": "GitHub Actions run 46324688832",
+      "remaining": "URL handling tested. Game launch pending."
+    },
+    {
+      "id": "REQ-GAME-002",
+      "section": "14",
+      "description": "Validate authorized private server invitation links",
+      "status": "VERIFIED",
+      "dependencies": [],
+      "references": [
+        "Sources/REACore/ExperienceDestination.swift",
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [
+        "Tests/REACoreTests/PrivateServerInvitationTests.swift"
+      ],
+      "evidence": "GitHub Actions run 46324688832",
+      "remaining": "Parser tested. Real private invitation handoff pending."
+    },
+    {
+      "id": "REQ-GAME-003",
+      "section": "16",
+      "description": "Keep recent browser handoffs for favorites",
+      "status": "VERIFIED",
+      "dependencies": [],
+      "references": [
+        "Sources/REACore/Organizer.swift",
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [
+        "Tests/REACoreTests/ProfileDetailsTests.swift"
+      ],
+      "evidence": "GitHub Actions run 46324688832",
+      "remaining": "Model tested. Browser handoff and UI pending."
+    },
+    {
+      "id": "REQ-MULTI-001",
+      "section": "15",
+      "description": "Concurrent signed-in Players on one desktop",
+      "status": "BLOCKED",
+      "dependencies": [],
+      "references": [
+        "BLOCKERS.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "Supported launch mechanism and M1 validation required."
+    },
+    {
+      "id": "REQ-SEC-001",
+      "section": "25",
+      "description": "Keep local organizer in login Keychain",
+      "status": "IMPLEMENTED",
+      "dependencies": [],
+      "references": [
+        "Sources/REA/KeychainStore.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "Test a real login Keychain and preview upgrade."
+    },
+    {
+      "id": "REQ-BACKUP-001",
+      "section": "26",
+      "description": "Bounded local metadata backup and merge",
+      "status": "VERIFIED",
+      "dependencies": [],
+      "references": [
+        "Sources/REACore/OrganizerBackup.swift",
+        "Sources/REA/BackupDocument.swift"
+      ],
+      "tests": [
+        "Tests/REACoreTests/OrganizerBackupTests.swift"
+      ],
+      "evidence": "GitHub Actions run 46324818164",
+      "remaining": "Model only. Physical file picker validation pending."
+    },
+    {
+      "id": "REQ-THEME-001",
+      "section": "24",
+      "description": "Persist system, light, and dark appearance",
+      "status": "IMPLEMENTED",
+      "dependencies": [],
+      "references": [
+        "Sources/REA/PreferencesView.swift",
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "Custom themes and GUI validation pending."
+    },
+    {
+      "id": "REQ-PERF-001",
+      "section": "27",
+      "description": "Measure process and GUI performance on M1 8 GB",
+      "status": "BLOCKED",
+      "dependencies": [],
+      "references": [
+        "docs/PERFORMANCE_REPORT.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "Physical test device required."
+    },
+    {
+      "id": "REQ-MAC-001",
+      "section": "33",
+      "description": "Verify ARM64 bundle on hosted macOS",
+      "status": "VERIFIED",
+      "dependencies": [],
+      "references": [
+        "scripts/package-mac.sh"
+      ],
+      "tests": [
+        ".github/workflows/mac.yml"
+      ],
+      "evidence": "GitHub Actions run 46324688832",
+      "remaining": "Hosted build. No physical Mac evidence."
+    },
+    {
+      "id": "REQ-MAC-002",
+      "section": "34",
+      "description": "Create ad hoc signed DMG and checksum manifest",
+      "status": "VERIFIED",
+      "dependencies": [],
+      "references": [
+        "scripts/package-mac.sh"
+      ],
+      "tests": [
+        ".github/workflows/mac.yml"
+      ],
+      "evidence": "GitHub Actions run 46324688832",
+      "remaining": "Artifact verified in CI. Stable signing and install validation pending."
     }
   ]
 }

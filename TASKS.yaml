@@ -3,17 +3,20 @@ tasks:
     status: implemented
     objective: Preserve repository and establish durable project context.
   - id: M01-M02
-    status: in_progress
-    objective: Finish audit, feature inventory, and policy evidence.
+    status: partial
+    objective: File inventory, feature parity, official policies and threat model documented. Audit depth and release recheck remain open.
   - id: M03-M08
-    status: in_progress
-    objective: Native foundation, profiles, games and browser flows.
-  - id: M09-M13
-    status: pending
-    objective: Monitoring, capability review, settings, performance and security.
+    status: partial
+    objective: Native workspace, profile management, backups and official browser workflows implemented. Remaining group ordering, supported identities, and live utilities tracked in the specification.
+  - id: M09-M10
+    status: partial
+    objective: Multi Roblox capability is unavailable. Process observation and runtime validation remain open.
+  - id: M11-M13
+    status: partial
+    objective: Native settings and model regressions implemented. Advanced themes, GUI automation and performance measurements remain open.
   - id: M14
-    status: in_progress
-    objective: Build signed development ZIP and DMG with checksums.
+    status: partial
+    objective: ARM64 development ZIP and DMG validated. Production signing, notarization and remaining release gates are open.
   - id: M15
     status: blocked
     objective: Validate on physical M1 hardware.
