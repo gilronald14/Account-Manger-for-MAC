@@ -1,0 +1,24 @@
+name: Mac ARM64
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test organizer
+        run: swift test
+      - name: Build and verify Apple Silicon app
+        run: bash scripts/package-mac.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: REA-Account-Manager-arm64
+          path: dist/REA-Account-Manager-arm64.zip
+          if-no-files-found: error
