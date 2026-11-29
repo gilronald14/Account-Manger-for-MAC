@@ -99,7 +99,12 @@ public struct Organizer: Codable, Equatable {
         }
         if let history = try payload.decodeIfPresent([String].self, forKey: .recentHandoffs) {
             var seen = Set<String>()
-            recentHandoffs = Array(history.lazy.filter { placeIDs.contains($0) && seen.insert($0).inserted }.prefix(10))
+            var retained: [String] = []
+            for placeID in history where placeIDs.contains(placeID) && seen.insert(placeID).inserted {
+                retained.append(placeID)
+                if retained.count == 10 { break }
+            }
+            recentHandoffs = retained
         }
     }
 
