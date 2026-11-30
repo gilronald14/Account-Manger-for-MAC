@@ -1,9 +1,12 @@
+import AppKit
 import Combine
 import Foundation
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct DiagnosticsView: View {
     @State private var thermalState = ProcessInfo.processInfo.thermalState
+    @State private var exportError: String?
 
     var body: some View {
         Form {
@@ -11,6 +14,10 @@ struct DiagnosticsView: View {
             LabeledContent("macOS version", value: ProcessInfo.processInfo.operatingSystemVersionString)
             LabeledContent("Physical memory", value: physicalMemory)
             LabeledContent("System thermal state", value: thermalDescription)
+            Button("Export Diagnostics") { exportDiagnostics() }
+            if let exportError {
+                Text(exportError).foregroundStyle(.secondary)
+            }
         }
         .formStyle(.grouped)
         .onReceive(NotificationCenter.default.publisher(for: ProcessInfo.thermalStateDidChangeNotification)
@@ -19,6 +26,30 @@ struct DiagnosticsView: View {
             }
         .onAppear {
             thermalState = ProcessInfo.processInfo.thermalState
+        }
+    }
+
+    private func exportDiagnostics() {
+        let report = [
+            "appVersion": Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "Development",
+            "buildArchitecture": architecture,
+            "macOSVersion": ProcessInfo.processInfo.operatingSystemVersionString,
+            "installedMemoryBytes": String(ProcessInfo.processInfo.physicalMemory),
+            "thermalState": thermalDescription,
+        ]
+        let panel = NSSavePanel()
+        panel.allowedContentTypes = [.json]
+        panel.nameFieldStringValue = "REA Diagnostics.json"
+        exportError = nil
+        panel.begin { response in
+            guard response == .OK, let url = panel.url else { return }
+            do {
+                let encoder = JSONEncoder()
+                encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+                try encoder.encode(report).write(to: url, options: .atomic)
+            } catch {
+                exportError = "Could not save the diagnostics report."
+            }
         }
     }
 

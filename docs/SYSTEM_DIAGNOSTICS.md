@@ -10,3 +10,5 @@ The Diagnostics view shows the REA executable's architecture, macOS version, ins
 - Record the actual environment, duration and workload separately for any performance run. A thermal category and installed capacity are individual measurements. Memory pressure, swap, per-client resources and simultaneous play require independent validation.
 
 The physical Mac checks remain unexecuted.
+
+Export Diagnostics writes only the app version, architecture, macOS version, installed memory and thermal category to a local JSON file chosen by the user. It does not read profile records, logins, process identifiers or path names.
