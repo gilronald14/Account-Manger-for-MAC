@@ -195,8 +195,28 @@ end pressMenuItem
 on setFieldValue(processRef, identifier, fieldValue, tries)
 	set fieldRef to my waitForElement(processRef, identifier, "", tries)
 	if fieldRef is missing value then error "field " & identifier & " was unavailable"
-	tell application "System Events" to set value of attribute "AXValue" of fieldRef to fieldValue
+	tell application "System Events"
+		set focused of fieldRef to true
+		delay 0.3
+		keystroke "a" using command down
+		delay 0.2
+		keystroke fieldValue
+		delay 0.3
+	end tell
 end setFieldValue
+
+on clearField(processRef, identifier, tries)
+	set fieldRef to my waitForElement(processRef, identifier, "", tries)
+	if fieldRef is missing value then error "field " & identifier & " was unavailable"
+	tell application "System Events"
+		set focused of fieldRef to true
+		delay 0.3
+		keystroke "a" using command down
+		delay 0.2
+		key code 51
+		delay 0.3
+	end tell
+end clearField
 
 on pressIdentifier(processRef, identifier, buttonLabel, tries)
 	set controlRef to my waitForElement(processRef, identifier, buttonLabel, tries)
@@ -216,7 +236,7 @@ on run argv
 	if not (my identifierAbsent(testProcess, "entry-save-button", 16)) then
 		error "flow=profile-create: sheet remained after save; visible texts:" & my visibleTexts(testProcess)
 	end if
-	if not (my waitUntilText(testProcess, "guismokeprofile", 16)) then error "flow=profile-create: created profile did not appear in the workspace"
+	if not (my waitUntilText(testProcess, "GUI Smoke Alias", 16)) then error "flow=profile-create: created profile with alias did not appear in the workspace"
 
 	-- Flow 2: create a second profile assigned to a new group.
 	my pressMenuItem(testProcess, "add-profile-menu", "Add Profile", "Create Local Profile")
@@ -227,15 +247,45 @@ on run argv
 		error "flow=group-create: sheet remained after save; visible texts:" & my visibleTexts(testProcess)
 	end if
 	if not (my waitUntilText(testProcess, "guismokesecond", 24)) then error "flow=group-create: grouped profile row did not appear"
-	if not (my waitUntilText(testProcess, "guismokegroup", 24)) then error "flow=group-create: group section header did not appear; visible texts:" & my visibleTexts(testProcess)
+	tell application "System Events" to set frontmost of testProcess to true
+	delay 0.4
+	set rowText to my findTextElement(testProcess, "guismokesecond")
+	if rowText is missing value then error "flow=group-create: row text was not found for editor verification"
+	tell application "System Events"
+		set rowPosition to position of rowText
+		set rowSize to size of rowText
+	end tell
+	set clickX to (item 1 of rowPosition) + ((item 1 of rowSize) div 2)
+	set clickY to (item 2 of rowPosition) + ((item 2 of rowSize) div 2)
+	set editButton to my waitForElement(testProcess, "profile-edit-button", "Edit", 10)
+	if editButton is missing value then error "flow=group-create: Edit button unavailable"
+	set editorReady to false
+	repeat 3 times
+		tell application "System Events" to click at {clickX, clickY}
+		delay 0.6
+		tell application "System Events"
+			try
+				if (value of attribute "AXEnabled" of editButton) is true then
+					set editorReady to true
+					exit repeat
+				end if
+			end try
+		end tell
+	end repeat
+	if not editorReady then error "flow=group-create: clicking the row did not select it for editing"
+	tell application "System Events" to perform action "AXPress" of editButton
+	set groupField to my waitForElement(testProcess, "entry-group-field", "", 12)
+	if groupField is missing value then error "flow=group-create: editor group field unavailable"
+	tell application "System Events" to set savedGroup to value of attribute "AXValue" of groupField
+	if savedGroup is not "guismokegroup" then error "flow=group-create: editor shows group <" & savedGroup & "> instead of guismokegroup"
+	my pressIdentifier(testProcess, "entry-cancel-button", "Cancel", 12)
+	if not (my identifierAbsent(testProcess, "entry-group-field", 16)) then error "flow=group-create: editor sheet did not close after cancel"
 
 	-- Flow 3: search filtering narrows the list and restores it after clearing.
-	set searchField to my waitForElement(testProcess, "profile-search", "Search profiles", 10)
-	if searchField is missing value then error "flow=search-filter: search field unavailable"
-	tell application "System Events" to set value of attribute "AXValue" of searchField to "guismokesecond"
+	my setFieldValue(testProcess, "profile-search", "guismokesecond", 10)
 	if not (my waitUntilAbsent(testProcess, "GUI Smoke Alias", 14)) then error "flow=search-filter: list did not filter to the searched profile"
 	if not (my waitUntilText(testProcess, "guismokesecond", 6)) then error "flow=search-filter: searched profile missing after filtering"
-	tell application "System Events" to set value of attribute "AXValue" of searchField to ""
+	my clearField(testProcess, "profile-search", 10)
 	if not (my waitUntilText(testProcess, "GUI Smoke Alias", 14)) then error "flow=search-filter: list did not restore after clearing search"
 
 	-- Flow 4: username masking toggles on and back off.
@@ -248,9 +298,16 @@ on run argv
 	delay 0.5
 	tell application "System Events" to set maskAfter to value of attribute "AXValue" of maskToggle
 	if maskAfter is maskBefore then error "flow=username-masking: toggle value did not change"
-	if not (my waitUntilAbsent(testProcess, "@guismokeprofile", 14)) then error "flow=username-masking: username line remained visible while masked"
+	my setFieldValue(testProcess, "profile-search", "guismokeprofile", 10)
+	if not (my waitUntilAbsent(testProcess, "GUI Smoke Alias", 14)) then error "flow=username-masking: username search still matched while masked"
+	my clearField(testProcess, "profile-search", 10)
 	tell application "System Events" to perform action "AXPress" of maskToggle
-	if not (my waitUntilText(testProcess, "@guismokeprofile", 14)) then error "flow=username-masking: username line did not return after unmasking"
+	delay 0.5
+	tell application "System Events" to set maskRestored to value of attribute "AXValue" of maskToggle
+	if maskRestored is not maskBefore then error "flow=username-masking: toggle did not restore"
+	my setFieldValue(testProcess, "profile-search", "guismokeprofile", 10)
+	if not (my waitUntilText(testProcess, "GUI Smoke Alias", 14)) then error "flow=username-masking: username search did not return after unmasking"
+	my clearField(testProcess, "profile-search", 10)
 
 	-- Flow 5: backup export shows its confirmation dialog and cancels cleanly.
 	my pressMenuItem(testProcess, "backup-menu", "Backup", "Export Organizer Backup")
