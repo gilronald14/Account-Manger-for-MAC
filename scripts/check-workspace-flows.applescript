@@ -419,7 +419,7 @@ on run argv
 	my pressMenuItem(testProcess, "backup-menu", "Backup", "Export Organizer Backup")
 	if not (my waitUntilText(testProcess, "Export local data?", 14)) then error "flow=backup-export-dialog: export confirmation did not appear"
 	delay 0.4
-	key code 53
+	tell application "System Events" to key code 53
 	if not (my waitUntilAbsent(testProcess, "Export local data?", 14)) then error "flow=backup-export-dialog: dialog did not dismiss after cancel"
 
 	-- Flow 6: the Settings window opens and closes.
