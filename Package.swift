@@ -8,6 +8,7 @@ let package = Package(
     targets: [
         .target(name: "REACore"),
         .executableTarget(name: "REA", dependencies: ["REACore"]),
-        .testTarget(name: "REACoreTests", dependencies: ["REACore"])
+        .testTarget(name: "REACoreTests", dependencies: ["REACore"]),
+        .testTarget(name: "REAAppTests", dependencies: ["REA", "REACore"])
     ]
 )
