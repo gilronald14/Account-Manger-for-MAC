@@ -417,9 +417,10 @@ on run argv
 
 	-- Flow 5: backup export shows its confirmation dialog and cancels cleanly.
 	my pressMenuItem(testProcess, "backup-menu", "Backup", "Export Organizer Backup")
-	if my waitForDialogButton(testProcess, "Export", 14) is missing value then error "flow=backup-export-dialog: no Export button; visible texts:" & my visibleTexts(testProcess) & " buttons:" & my buttonTitles(testProcess)
-	my pressDialogButton(testProcess, "Cancel", 12)
-	if not (my waitUntilAbsent(testProcess, "Export local data?", 14)) then error "flow=backup-export-dialog: dialog did not dismiss after Cancel"
+	if not (my waitUntilText(testProcess, "Export local data?", 14)) then error "flow=backup-export-dialog: export confirmation did not appear"
+	delay 0.4
+	key code 53
+	if not (my waitUntilAbsent(testProcess, "Export local data?", 14)) then error "flow=backup-export-dialog: dialog did not dismiss after cancel"
 
 	-- Flow 6: the Settings window opens and closes.
 	tell application "System Events"
