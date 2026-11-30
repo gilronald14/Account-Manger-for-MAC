@@ -4,6 +4,19 @@ cd "$(dirname "$0")/.."
 
 binary="$PWD/dist/REA Account Manager.app/Contents/MacOS/REA"
 log="$(mktemp)"
+
+# The organizer persists to the login Keychain. Verify the session keychain accepts
+# generic-password writes before starting the GUI flows.
+probe_err="$(mktemp)"
+if ! security add-generic-password -s rea-ci-probe -a ci -w probe -U 2>"$probe_err"; then
+    echo "Hosted Keychain write probe failed:"
+    cat "$probe_err"
+    rm -f "$probe_err"
+    exit 1
+fi
+rm -f "$probe_err"
+security delete-generic-password -s rea-ci-probe -a ci >/dev/null 2>&1 || true
+echo "Hosted Keychain write probe succeeded."
 "$binary" >"$log" 2>&1 &
 pid=$!
 cleanup() {
