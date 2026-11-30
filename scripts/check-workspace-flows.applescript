@@ -173,9 +173,10 @@ on findTextElement(processRef, needle)
 	return missing value
 end findTextElement
 
-on selectProfileRow(processRef, needle)
+on selectProfileRow(processRef, needle, verifyButton)
 	set textRef to my findTextElement(processRef, needle)
 	if textRef is missing value then return false
+	if my verifyEnabled(verifyButton) then return true
 	tell application "System Events"
 		set rowElement to contents of textRef
 		set rowRole to ""
@@ -192,41 +193,70 @@ on selectProfileRow(processRef, needle)
 			end try
 			if not parentOk then exit repeat
 		end repeat
-		if rowRole is not "AXRow" then
-			try
-				perform action "AXPress" of textRef
-				return true
-			end try
-			return false
+		set containerRef to missing value
+		if rowRole is "AXRow" then
+			set containerRef to rowElement
+			set containerRole to ""
+			repeat 10 times
+				try
+					set containerRole to role of containerRef
+				end try
+				if containerRole is "AXOutline" or containerRole is "AXTable" then exit repeat
+				set parentOk to true
+				try
+					set containerRef to parent of containerRef
+				on error
+					set parentOk to false
+				end try
+				if not parentOk then exit repeat
+			end repeat
+			if not (containerRole is "AXOutline" or containerRole is "AXTable") then set containerRef to missing value
 		end if
-		set containerRef to rowElement
-		set containerRole to ""
-		repeat 10 times
-			try
-				set containerRole to role of containerRef
-			end try
-			if containerRole is "AXOutline" or containerRole is "AXTable" then exit repeat
-			set parentOk to true
-			try
-				set containerRef to parent of containerRef
-			on error
-				set parentOk to false
-			end try
-			if not parentOk then exit repeat
-		end repeat
-		if containerRole is "AXOutline" or containerRole is "AXTable" then
+		if containerRef is not missing value then
 			try
 				set value of attribute "AXSelectedRows" of containerRef to {rowElement}
-				return true
 			end try
+			if my verifyEnabled(verifyButton) then return true
 		end if
 		try
-			perform action "AXPress" of rowElement
-			return true
+			set value of attribute "AXSelected" of rowElement to true
 		end try
+		if my verifyEnabled(verifyButton) then return true
+		try
+			perform action "AXPress" of rowElement
+		end try
+		if my verifyEnabled(verifyButton) then return true
+		try
+			perform action "AXPress" of textRef
+		end try
+		if my verifyEnabled(verifyButton) then return true
+		if containerRef is not missing value then
+			try
+				set focused of containerRef to true
+			end try
+			delay 0.4
+			key code 125
+			delay 0.5
+			key code 125
+			delay 0.5
+			if my verifyEnabled(verifyButton) then return true
+		end if
 	end tell
 	return false
 end selectProfileRow
+
+on verifyEnabled(verifyButton)
+	if verifyButton is missing value then return false
+	repeat 4 times
+		tell application "System Events"
+			try
+				if (value of attribute "AXEnabled" of verifyButton) is true then return true
+			end try
+		end tell
+		delay 0.4
+	end repeat
+	return false
+end verifyEnabled
 
 on pressMenuItem(processRef, menuIdentifier, menuLabel, itemLabel)
 	set menuButton to my waitForElement(processRef, menuIdentifier, menuLabel, 10)
@@ -319,7 +349,7 @@ on run argv
 	if not (my waitUntilText(testProcess, "guismokesecond", 24)) then error "flow=group-create: grouped profile row did not appear"
 	set editButton to my waitForElement(testProcess, "profile-edit-button", "Edit", 10)
 	if editButton is missing value then error "flow=group-create: Edit button unavailable"
-	if not (my selectProfileRow(testProcess, "guismokesecond")) then error "flow=group-create: could not select the grouped profile row"
+	if not (my selectProfileRow(testProcess, "guismokesecond", editButton)) then error "flow=group-create: could not select the grouped profile row"
 	set editorReady to false
 	repeat 8 times
 		delay 0.4
@@ -442,7 +472,7 @@ on run argv
 	-- Flow 8: select a profile row and remove it after confirmation.
 	set removeButton to my waitForElement(testProcess, "profile-remove-button", "Remove", 10)
 	if removeButton is missing value then error "flow=profile-removal: Remove button unavailable"
-	if not (my selectProfileRow(testProcess, "guismokesecond")) then error "flow=profile-removal: could not select the profile row"
+	if not (my selectProfileRow(testProcess, "guismokesecond", removeButton)) then error "flow=profile-removal: could not select the profile row"
 	set rowSelected to false
 	repeat 8 times
 		delay 0.4
@@ -461,6 +491,7 @@ on run argv
 	if confirmButton is missing value then error "flow=profile-removal: removal confirmation did not appear"
 	tell application "System Events" to perform action "AXPress" of confirmButton
 	if not (my waitUntilAbsent(testProcess, "guismokesecond", 16)) then error "flow=profile-removal: profile remained after removal"
+	if not (my waitUntilText(testProcess, "GUI Smoke Alias", 10)) then error "flow=profile-removal: the wrong profile was removed"
 
 	return "Hosted workspace GUI flows passed: profile create, group assign, search filter, username masking, backup dialog, settings, browser menu, removal."
 end run
