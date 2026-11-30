@@ -215,7 +215,8 @@ on run argv
 		if my sheetSaveFailed(testProcess) then error "flow=group-create: save failed with an Organizer Error (possible hosted Keychain write denial)"
 		error "flow=group-create: profile sheet did not close after save"
 	end if
-	if not (my waitUntilText(testProcess, "guismokegroup", 16)) then error "flow=group-create: group section header did not appear"
+	if not (my waitUntilText(testProcess, "guismokesecond", 24)) then error "flow=group-create: grouped profile row did not appear"
+	if not (my waitUntilText(testProcess, "guismokegroup", 24)) then error "flow=group-create: group section header did not appear; visible texts:" & my visibleTexts(testProcess)"
 
 	-- Flow 3: search filtering narrows the list and restores it after clearing.
 	set searchField to my waitForElement(testProcess, "profile-search", "Search profiles", 10)
