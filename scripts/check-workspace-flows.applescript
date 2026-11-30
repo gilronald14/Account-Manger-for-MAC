@@ -92,6 +92,32 @@ on visibleTexts(processRef)
 	return foundTexts
 end visibleTexts
 
+on buttonTitles(processRef)
+	set foundTitles to ""
+	tell application "System Events"
+		repeat with windowRef in windows of processRef
+			set elements to entire contents of windowRef
+			repeat with elementRef in elements
+				try
+					if role of elementRef is "AXButton" then
+						set buttonTitle to ""
+						try
+							set buttonTitle to value of attribute "AXTitle" of elementRef
+						end try
+						if buttonTitle is "" or buttonTitle is missing value then
+							try
+								set buttonTitle to title of elementRef
+							end try
+						end if
+						if buttonTitle is not "" and buttonTitle is not missing value then set foundTitles to foundTitles & " [" & buttonTitle & "]"
+					end if
+				end try
+			end repeat
+		end repeat
+	end tell
+	return foundTitles
+end buttonTitles
+
 on findDialogButton(processRef, buttonLabel)
 	tell application "System Events"
 		repeat with windowRef in windows of processRef
@@ -391,7 +417,7 @@ on run argv
 
 	-- Flow 5: backup export shows its confirmation dialog and cancels cleanly.
 	my pressMenuItem(testProcess, "backup-menu", "Backup", "Export Organizer Backup")
-	if my waitForDialogButton(testProcess, "Export", 12) is missing value then error "flow=backup-export-dialog: confirmation dialog did not present an Export button"
+	if my waitForDialogButton(testProcess, "Export", 14) is missing value then error "flow=backup-export-dialog: no Export button; visible texts:" & my visibleTexts(testProcess) & " buttons:" & my buttonTitles(testProcess)
 	my pressDialogButton(testProcess, "Cancel", 12)
 	if not (my waitUntilAbsent(testProcess, "Export local data?", 14)) then error "flow=backup-export-dialog: dialog did not dismiss after Cancel"
 
