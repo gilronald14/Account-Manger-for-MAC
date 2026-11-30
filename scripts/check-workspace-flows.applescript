@@ -208,12 +208,11 @@ on setFieldValue(processRef, identifier, fieldValue, tries)
 			set value of attribute "AXValue" of fieldRef to fieldValue
 		end try
 		delay 0.2
-	end tell
-	try
-		set readBack to value of attribute "AXValue" of fieldRef
-	on error
 		set readBack to "?"
-	end try
+		try
+			set readBack to value of attribute "AXValue" of fieldRef
+		end try
+	end tell
 	if readBack is not fieldValue then error "field " & identifier & " holds <" & readBack & "> instead of <" & fieldValue & ">"
 end setFieldValue
 
