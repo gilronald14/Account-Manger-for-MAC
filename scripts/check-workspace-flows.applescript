@@ -427,20 +427,7 @@ on run argv
 		set frontmost of testProcess to true
 		delay 0.4
 		set beforeCount to count of windows of testProcess
-		set appMenu to menu bar item 1 of menu bar 1 of testProcess
-		perform action "AXPress" of appMenu
-		delay 0.5
-		set settingsItem to missing value
-		repeat with mi in menu items of menu 1 of appMenu
-			try
-				if title of mi begins with "Settings" then
-					set settingsItem to contents of mi
-					exit repeat
-				end if
-			end try
-		end repeat
-		if settingsItem is missing value then error "flow=settings: Settings menu item was not found"
-		perform action "AXPress" of settingsItem
+		keystroke "," using command down
 	end tell
 	set opened to false
 	repeat 14 times
