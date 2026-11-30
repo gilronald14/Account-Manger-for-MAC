@@ -1,32 +1,34 @@
-on namedButton(windowRef, wanted)
+on matchingElement(processRef, identifier, labelText)
     tell application "System Events"
-        set elements to entire contents of windowRef
-        repeat with elementRef in elements
-            try
-                if role of elementRef is "AXButton" then
-                    if name of elementRef is wanted or description of elementRef is wanted then return contents of elementRef
-                end if
-            end try
+        repeat with windowRef in windows of processRef
+            set elements to entire contents of windowRef
+            repeat with elementRef in elements
+                try
+                    if value of attribute "AXIdentifier" of elementRef is identifier then return contents of elementRef
+                end try
+                try
+                    if value of attribute "AXTitle" of elementRef is labelText then return contents of elementRef
+                end try
+                try
+                    if value of attribute "AXDescription" of elementRef is labelText then return contents of elementRef
+                end try
+            end repeat
         end repeat
     end tell
     return missing value
-end namedButton
+end matchingElement
 
 on run argv
     set appPID to item 1 of argv as integer
-    tell application "System Events"
-        set testProcess to first application process whose unix id is appPID
-        set mainWindow to first window of testProcess
-    end tell
-    set accountControl to my namedButton(mainWindow, "Account Control")
-    if accountControl is missing value then error "Account Control button was not accessible"
-    tell application "System Events" to click accountControl
+    tell application "System Events" to set testProcess to first application process whose unix id is appPID
+    set accountControl to my matchingElement(testProcess, "account-control", "Account Control")
+    if accountControl is missing value then error "Account Control accessibility element was unavailable"
+    tell application "System Events" to perform action "AXPress" of accountControl
 
     repeat 15 times
-        tell application "System Events" to set activeWindow to first window of testProcess
-        set doneButton to my namedButton(activeWindow, "Done")
+        set doneButton to my matchingElement(testProcess, "account-control-done", "Done")
         if doneButton is not missing value then
-            tell application "System Events" to click doneButton
+            tell application "System Events" to perform action "AXPress" of doneButton
             return "Hosted GUI interaction opened and dismissed Account Control."
         end if
         delay 0.2

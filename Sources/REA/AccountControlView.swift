@@ -89,6 +89,7 @@ struct AccountControlView: View {
             HStack {
                 Spacer()
                 Button("Done") { dismiss() }
+                    .accessibilityIdentifier("account-control-done")
                     .keyboardShortcut(.defaultAction)
             }
             .padding()

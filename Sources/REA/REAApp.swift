@@ -342,6 +342,7 @@ private struct OrganizerView: View {
                 )
                 .accessibilityIdentifier("roblox-browser-menu")
                 Button("Account Control") { showAccountControl = true }
+                    .accessibilityIdentifier("account-control")
                 if let placeID = singleSelectedAccount?.preferredPlaceID,
                    let experience = try? Experience(placeID: placeID, name: "Preferred experience"),
                    let url = experience.url {
