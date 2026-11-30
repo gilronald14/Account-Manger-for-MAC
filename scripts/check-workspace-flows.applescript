@@ -10,12 +10,14 @@ on matchingElement(processRef, identifier, labelText)
 				try
 					if value of attribute "AXIdentifier" of elementRef is identifier then return contents of elementRef
 				end try
-				try
-					if value of attribute "AXTitle" of elementRef is labelText then return contents of elementRef
-				end try
-				try
-					if value of attribute "AXDescription" of elementRef is labelText then return contents of elementRef
-				end try
+				if labelText is not "" then
+					try
+						if value of attribute "AXTitle" of elementRef is labelText then return contents of elementRef
+					end try
+					try
+						if value of attribute "AXDescription" of elementRef is labelText then return contents of elementRef
+					end try
+				end if
 			end repeat
 		end repeat
 	end tell
@@ -64,13 +66,18 @@ on waitUntilAbsent(processRef, needle, tries)
 	return false
 end waitUntilAbsent
 
-on elementAbsent(processRef, identifier, tries)
+on identifierAbsent(processRef, identifier, tries)
 	repeat tries times
 		if my matchingElement(processRef, identifier, "") is missing value then return true
 		delay 0.3
 	end repeat
 	return false
-end elementAbsent
+end identifierAbsent
+
+on sheetSaveFailed(processRef)
+	if my containsText(processRef, "Organizer Error") then return true
+	return false
+end sheetSaveFailed
 
 on findDialogButton(processRef, buttonLabel)
 	tell application "System Events"
@@ -193,14 +200,21 @@ on run argv
 	my setFieldValue(testProcess, "entry-first-field", "gui-smoke-profile", 12)
 	my setFieldValue(testProcess, "entry-second-field", "GUI Smoke Alias", 12)
 	my pressIdentifier(testProcess, "entry-save-button", "Save", 12)
+	if not (my identifierAbsent(testProcess, "entry-save-button", 10)) then
+		if my sheetSaveFailed(testProcess) then error "flow=profile-create: save failed with an Organizer Error (possible hosted Keychain write denial)"
+		error "flow=profile-create: profile sheet did not close after save"
+	end if
 	if not (my waitUntilText(testProcess, "gui-smoke-profile", 16)) then error "flow=profile-create: created profile did not appear in the workspace"
-	if not (my elementAbsent(testProcess, "entry-first-field", 10)) then error "flow=profile-create: profile sheet did not close"
 
 	-- Flow 2: create a second profile assigned to a new group.
 	my pressMenuItem(testProcess, "add-profile-menu", "Add Profile", "Create Local Profile")
 	my setFieldValue(testProcess, "entry-first-field", "gui-smoke-second", 12)
 	my setFieldValue(testProcess, "entry-group-field", "gui-smoke-group", 12)
 	my pressIdentifier(testProcess, "entry-save-button", "Save", 12)
+	if not (my identifierAbsent(testProcess, "entry-save-button", 10)) then
+		if my sheetSaveFailed(testProcess) then error "flow=group-create: save failed with an Organizer Error (possible hosted Keychain write denial)"
+		error "flow=group-create: profile sheet did not close after save"
+	end if
 	if not (my waitUntilText(testProcess, "gui-smoke-group", 16)) then error "flow=group-create: group section header did not appear"
 
 	-- Flow 3: search filtering narrows the list and restores it after clearing.
