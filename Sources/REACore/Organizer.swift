@@ -1,13 +1,47 @@
 import Foundation
 
+public struct AccountField: Codable, Equatable {
+    public let name: String
+    public let value: String
+
+    public init(name: String, value: String) throws {
+        let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        let value = value.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !name.isEmpty, name.count <= 40, value.count <= 250 else { throw InputError.profileMetadata }
+        self.name = name
+        self.value = value
+    }
+}
+
+public struct AccountGroup: Identifiable, Codable, Equatable {
+    public let id: UUID
+    public let name: String
+    public var isCollapsed: Bool
+
+    fileprivate init(id: UUID = UUID(), name: String, isCollapsed: Bool = false) throws {
+        let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !name.isEmpty, name.count <= 60 else { throw InputError.profileDetails }
+        self.id = id
+        self.name = name
+        self.isCollapsed = isCollapsed
+    }
+}
+
 public struct Account: Identifiable, Codable, Equatable {
     public let id: UUID
     public let username: String
     public let label: String
     public let notes: String?
     public let group: String?
+    public let description: String?
+    public let customFields: [AccountField]?
+    public let preferredPlaceID: String?
+    public let lastUsed: Date?
+    public let recentPlaceIDs: [String]?
 
-    public init(id: UUID = UUID(), username: String, label: String, notes: String = "", group: String = "") throws {
+    public init(id: UUID = UUID(), username: String, label: String, notes: String = "", group: String = "",
+                description: String = "", customFields: [AccountField] = [], preferredPlaceID: String? = nil,
+                lastUsed: Date? = nil, recentPlaceIDs: [String]? = nil) throws {
         let name = username.trimmingCharacters(in: .whitespacesAndNewlines)
         let alias = label.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !name.isEmpty, name.utf8.count <= 20, name.utf8.allSatisfy({
@@ -23,6 +57,19 @@ public struct Account: Identifiable, Codable, Equatable {
         guard trimmedNotes.count <= 500, trimmedGroup.count <= 60 else { throw InputError.profileDetails }
         self.notes = trimmedNotes.isEmpty ? nil : trimmedNotes
         self.group = trimmedGroup.isEmpty ? nil : trimmedGroup
+        let description = description.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard description.count <= 250, customFields.count <= 10,
+              (recentPlaceIDs?.count ?? 0) <= 10 else { throw InputError.profileMetadata }
+        let fields = try customFields.map { try AccountField(name: $0.name, value: $0.value) }
+        guard Set(fields.map { $0.name.lowercased() }).count == fields.count else { throw InputError.profileMetadata }
+        let preferred = preferredPlaceID?.trimmingCharacters(in: .whitespacesAndNewlines)
+        self.description = description.isEmpty ? nil : description
+        self.customFields = fields.isEmpty ? nil : fields
+        self.preferredPlaceID = preferred == "" ? nil : try preferred.map { try ExperienceDestination(input: $0).placeID }
+        self.lastUsed = lastUsed
+        let history = try recentPlaceIDs?.map { try ExperienceDestination(input: $0).placeID }
+        var seen = Set<String>()
+        self.recentPlaceIDs = history?.filter { seen.insert($0).inserted }
     }
 }
 
@@ -45,7 +92,7 @@ public struct Experience: Identifiable, Codable, Equatable {
 }
 
 public enum InputError: LocalizedError {
-    case username, label, placeID, duplicate, profileDetails
+    case username, label, placeID, duplicate, profileDetails, profileMetadata, missingGroup, missingProfile
 
     public var errorDescription: String? {
         switch self {
@@ -54,16 +101,20 @@ public enum InputError: LocalizedError {
         case .placeID: return "Enter a numeric place ID or a public HTTPS Roblox experience link."
         case .profileDetails: return "Use up to 500 characters for notes and 60 for a group name."
         case .duplicate: return "This entry is already saved."
+        case .profileMetadata: return "Use up to 250 characters for a description and up to 10 unique fields."
+        case .missingGroup: return "This group no longer exists."
+        case .missingProfile: return "This profile no longer exists."
         }
     }
 }
 
 public struct Organizer: Codable, Equatable {
-    public enum AccountMove {
+    public enum AccountMove: Equatable {
         case up, down
     }
 
     public private(set) var accounts: [Account] = []
+    public private(set) var groups: [AccountGroup] = []
     public private(set) var experiences: [Experience] = []
     private var recentHandoffs: [String]?
 
@@ -75,16 +126,24 @@ public struct Organizer: Codable, Equatable {
     public init() {}
 
     private enum CodingKeys: String, CodingKey {
-        case accounts, experiences, recentHandoffs
+        case accounts, experiences, recentHandoffs, groups
     }
 
     public init(from decoder: Decoder) throws {
         let payload = try decoder.container(keyedBy: CodingKeys.self)
         let storedAccounts = try payload.decode([Account].self, forKey: .accounts)
         let storedExperiences = try payload.decode([Experience].self, forKey: .experiences)
-        accounts = try storedAccounts.map {
-            try Account(id: $0.id, username: $0.username, label: $0.label,
-                        notes: $0.notes ?? "", group: $0.group ?? "")
+        accounts = try storedAccounts.map { try $0.validated() }
+        let storedGroups = try payload.decodeIfPresent([AccountGroup].self, forKey: .groups) ?? []
+        groups = try storedGroups.map { try AccountGroup(id: $0.id, name: $0.name, isCollapsed: $0.isCollapsed) }
+        var knownGroups = Set(groups.map(\.name))
+        guard knownGroups.count == groups.count, Set(groups.map(\.id)).count == groups.count else {
+            throw DecodingError.dataCorrupted(.init(
+                codingPath: payload.codingPath, debugDescription: "Duplicate account groups."
+            ))
+        }
+        for name in accounts.compactMap(\.group) where knownGroups.insert(name).inserted {
+            groups.append(try AccountGroup(name: name))
         }
         experiences = try storedExperiences.map {
             try Experience(placeID: $0.placeID, name: $0.name)
@@ -109,9 +168,11 @@ public struct Organizer: Codable, Equatable {
     }
 
     public mutating func save(_ account: Account) throws {
+        let account = try account.validated()
         guard !accounts.contains(where: {
             $0.id != account.id && $0.username.caseInsensitiveCompare(account.username) == .orderedSame
         }) else { throw InputError.duplicate }
+        if let name = account.group, !groups.contains(where: { $0.name == name }) { try createGroup(name) }
         if let index = accounts.firstIndex(where: { $0.id == account.id }) {
             accounts[index] = account
         } else {
@@ -137,25 +198,82 @@ public struct Organizer: Codable, Equatable {
         return additions.count
     }
 
+    public mutating func createGroup(_ name: String) throws {
+        let group = try AccountGroup(name: name)
+        guard !groups.contains(where: { $0.name == group.name }) else { throw InputError.duplicate }
+        groups.append(group)
+    }
+
     public mutating func renameGroup(_ oldName: String, to newName: String) throws {
-        let target = newName.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !target.isEmpty, target.count <= 60 else { throw InputError.profileDetails }
-        guard oldName == target || !accounts.contains(where: { $0.group == target }) else {
+        let index = try groupIndex(oldName)
+        let replacement = try AccountGroup(id: groups[index].id, name: newName,
+                                           isCollapsed: groups[index].isCollapsed)
+        guard replacement.name == oldName || !groups.contains(where: { $0.name == replacement.name }) else {
             throw InputError.duplicate
         }
         accounts = try accounts.map { account in
             guard account.group == oldName else { return account }
-            return try Account(id: account.id, username: account.username, label: account.label,
-                               notes: account.notes ?? "", group: target)
+            return try account.reassigned(to: replacement.name)
         }
+        groups[index] = replacement
     }
 
     public mutating func removeGroup(_ name: String) throws {
+        let index = try groupIndex(name)
         accounts = try accounts.map { account in
             guard account.group == name else { return account }
-            return try Account(id: account.id, username: account.username, label: account.label,
-                               notes: account.notes ?? "")
+            return try account.reassigned(to: "")
         }
+        groups.remove(at: index)
+    }
+
+    public mutating func setGroupCollapsed(_ name: String, to collapsed: Bool) throws {
+        let index = try groupIndex(name)
+        groups[index].isCollapsed = collapsed
+    }
+
+    public func canMoveGroup(_ name: String, _ direction: AccountMove) -> Bool {
+        groupMoveIndices(name, direction) != nil
+    }
+
+    public mutating func moveGroup(_ name: String, _ direction: AccountMove) {
+        guard let (source, destination) = groupMoveIndices(name, direction) else { return }
+        groups.swapAt(source, destination)
+    }
+
+    private func groupIndex(_ name: String) throws -> Int {
+        guard let index = groups.firstIndex(where: { $0.name == name }) else { throw InputError.missingGroup }
+        return index
+    }
+
+    private func groupMoveIndices(_ name: String, _ direction: AccountMove) -> (Int, Int)? {
+        guard let source = groups.firstIndex(where: { $0.name == name }) else { return nil }
+        let destination = direction == .up ? source - 1 : source + 1
+        guard groups.indices.contains(destination) else { return nil }
+        return (source, destination)
+    }
+
+    public mutating func editAccount(id: UUID, username: String, label: String, notes: String, group: String,
+                                     description: String? = nil, customFields: [AccountField]? = nil,
+                                     preferredPlaceID: String? = nil) throws {
+        guard let account = accounts.first(where: { $0.id == id }) else { throw InputError.missingProfile }
+        let preferred = preferredPlaceID.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+        try save(Account(id: id, username: username, label: label, notes: notes, group: group,
+                         description: description ?? account.description ?? "",
+                         customFields: customFields ?? account.customFields ?? [],
+                         preferredPlaceID: preferred == "" ? nil : preferred ?? account.preferredPlaceID,
+                         lastUsed: account.lastUsed, recentPlaceIDs: account.recentPlaceIDs))
+    }
+
+    public mutating func recordProfileHandoff(_ accountID: UUID, placeID: String, at date: Date = Date()) throws {
+        guard let account = accounts.first(where: { $0.id == accountID }) else { throw InputError.missingProfile }
+        let placeID = try ExperienceDestination(input: placeID).placeID
+        let history = (account.recentPlaceIDs ?? []).filter { $0 != placeID }
+        try save(Account(id: account.id, username: account.username, label: account.label,
+                         notes: account.notes ?? "", group: account.group ?? "",
+                         description: account.description ?? "", customFields: account.customFields ?? [],
+                         preferredPlaceID: account.preferredPlaceID, lastUsed: date,
+                         recentPlaceIDs: [placeID] + history.prefix(9)))
     }
 
     public mutating func recordHandoff(_ placeID: String) {
@@ -177,6 +295,22 @@ public struct Organizer: Codable, Equatable {
         accounts.swapAt(source, destination)
     }
 
+    public mutating func moveAccount(_ id: UUID, before target: UUID) {
+        guard id != target, let source = accounts.firstIndex(where: { $0.id == id }),
+              let destination = accounts.firstIndex(where: { $0.id == target }),
+              accounts[source].group == accounts[destination].group else { return }
+        let group = accounts[source].group
+        let indices = accounts.indices.filter { accounts[$0].group == group }
+        guard let sourceOffset = indices.firstIndex(of: source),
+              let destinationOffset = indices.firstIndex(of: destination) else { return }
+        var ordered = indices.map { accounts[$0] }
+        let account = ordered.remove(at: sourceOffset)
+        ordered.insert(account, at: sourceOffset < destinationOffset ? destinationOffset - 1 : destinationOffset)
+        for (index, entry) in zip(indices, ordered) {
+            accounts[index] = entry
+        }
+    }
+
     private func moveIndices(for id: UUID, _ direction: AccountMove) -> (Int, Int)? {
         guard let source = accounts.firstIndex(where: { $0.id == id }) else { return nil }
         let group = accounts[source].group
@@ -193,5 +327,17 @@ public struct Organizer: Codable, Equatable {
     public mutating func removeExperience(_ id: String) {
         experiences.removeAll { $0.id == id }
         recentHandoffs?.removeAll { $0 == id }
+    }
+}
+
+private extension Account {
+    func validated() throws -> Account {
+        try reassigned(to: group ?? "")
+    }
+
+    func reassigned(to group: String) throws -> Account {
+        try Account(id: id, username: username, label: label, notes: notes ?? "", group: group,
+                    description: description ?? "", customFields: customFields ?? [],
+                    preferredPlaceID: preferredPlaceID, lastUsed: lastUsed, recentPlaceIDs: recentPlaceIDs)
     }
 }

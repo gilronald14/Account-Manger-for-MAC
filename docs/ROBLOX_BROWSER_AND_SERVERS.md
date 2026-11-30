@@ -1,0 +1,18 @@
+# Roblox browser and public servers
+
+Reviewed November 30, 2026. This feature keeps account sign-in in the default browser. REA opens Roblox sign-in, the account switcher entry page, account settings, Quick Login and account security help, and experience charts. Public username search opens a Roblox search page for the explicitly selected local profile. The search action should be hidden when username masking is enabled. [Account Switching](https://en.help.roblox.com/hc/en-us/articles/21037888001044-Account-Switching) · [Quick Login](https://en.help.roblox.com/hc/en-us/articles/360056582012-Quick-Login) · [Keep Your Account Safe](https://en.help.roblox.com/hc/en-us/articles/203313380-Keep-Your-Account-Safe) · [Roblox Charts](https://www.roblox.com/charts)
+
+## Public server listing
+
+The Roblox Creator Hub documents the `games.roblox.com` public server listing with an unauthenticated option. REA submits a read-only HTTPS request for ten entries by numeric place ID. An anonymous web request on the review date returned ten public server records for a public test experience and provided a next-page cursor. Only the response shape and aggregate counts were inspected. REA's decoder retains server Job ID, player count, maximum players and the page cursors. Player identity fields, tokens and other data are discarded. An ephemeral network session rejects redirects and avoids cookie handling, credential storage and cache persistence. [Roblox Games API reference](https://create.roblox.com/docs/cloud/reference/domains/games)
+
+Public server sorting, filtering, least-populated selection and shuffle are scoped to the displayed page. Selecting or copying a Job ID does not join the server. Use the server choices on the official experience page. Requests are manual, bounded and cancellable when the sheet closes. The UI offers a retry after failure and tells the user to wait after rate limiting.
+
+## Verification and remaining gates
+
+- Model tests exercise official destinations, request host and canonical place handling, cursor encoding, no cookie handling, aggregate decoding, duplicate rejection and empty results.
+- The documented API was independently checked without authentication. Hosted CI should avoid live network dependencies. Validate the actual app integration by opening a public experience, browsing multiple pages, filtering full servers, selecting a visible server, copying its Job ID and handing the experience page to the browser. Repeat with unavailable or rate-limited data if possible.
+- Browser acceptance is a handoff only. Authentication, Player launch, account identity, sharing a server and multiplayer behavior require independent verification. REA does not automate Play or use raw Job IDs to launch.
+- OAuth remains unavailable pending an owner-registered app and approval of a supported callback and scope design. The owner must use Roblox Creator Dashboard with an ID-verified account they control, register the app, configure minimum scopes and the agreed redirect, and complete program review when publishing. Do not provide a client secret to REA. Registration grants no authority to create Player sessions. [Roblox OAuth overview](https://create.roblox.com/docs/cloud/auth/oauth2-overview) · [Registration](https://create.roblox.com/docs/cloud/auth/oauth2-registration)
+- REA uses whichever browser and browser profile handle the system HTTPS request. Profile-specific automated browser selection and direct Player account verification remain unavailable.
+- Concurrent independently authenticated Player windows remain unavailable pending an official supported flow. Public server discovery does not alter that status. [Multi Roblox feasibility](MULTI_ROBLOX_FEASIBILITY.md)

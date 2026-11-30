@@ -33,6 +33,9 @@ private struct OrganizerView: View {
     @State private var confirmRemoval = false
     @State private var error: String?
     @State private var handoff = ""
+    @State private var publicDestinationLabel: String?
+    @State private var showAccountControl = false
+    @State private var serverExperience: Experience?
     @State private var showImport = false
     @State private var showBackupImport = false
     @State private var showBackupExport = false
@@ -62,6 +65,16 @@ private struct OrganizerView: View {
         }
         .frame(minWidth: 650, minHeight: 420)
         .task { if organizer == nil { load() } }
+        .sheet(item: $serverExperience) { experience in
+            PublicServerBrowserView(placeID: experience.placeID)
+        }
+        .sheet(isPresented: $showAccountControl) {
+            AccountControlView(
+                profileLabel: singleSelectedAccount.map { hideUsernames ? "Selected profile" : title($0) },
+                destinationLabel: publicDestinationLabel,
+                handoffStatus: handoff.isEmpty ? nil : handoff
+            )
+        }
         .fileImporter(isPresented: $showBackupImport, allowedContentTypes: [.json]) { result in
             do {
                 let data = try BackupDocument.read(result.get())
@@ -84,12 +97,24 @@ private struct OrganizerView: View {
                 try persist { data in
                     switch editor.kind {
                     case .account:
-                        try data.save(Account(id: editor.accountID ?? UUID(), username: editor.first,
-                                              label: editor.second, notes: editor.notes, group: editor.group))
+                        let fields = try editor.metadata.validatedFields()
+                        let placeID = editor.metadata.preferredPlaceID
+                        if let id = editor.accountID {
+                            try data.editAccount(id: id, username: editor.first, label: editor.second,
+                                                 notes: editor.notes, group: editor.group,
+                                                 description: editor.metadata.description, customFields: fields,
+                                                 preferredPlaceID: placeID)
+                        } else {
+                            try data.save(Account(username: editor.first, label: editor.second,
+                                                  notes: editor.notes, group: editor.group,
+                                                  description: editor.metadata.description, customFields: fields,
+                                                  preferredPlaceID: placeID.isEmpty ? nil : placeID))
+                        }
                     case .experience:
                         try data.add(Experience(placeID: editor.first, name: editor.second))
                     case .group:
-                        try data.renameGroup(editor.group, to: editor.first)
+                        if editor.group.isEmpty { try data.createGroup(editor.first) }
+                        else { try data.renameGroup(editor.group, to: editor.first) }
                     }
                 }
             }
@@ -127,6 +152,7 @@ private struct OrganizerView: View {
             VStack(alignment: .leading, spacing: 14) {
                 Text("Open Private Server Invitation").font(.headline)
                 SecureField("Paste a Roblox invitation link", text: $invitation)
+                    .accessibilityIdentifier("private-invitation")
                     .onChange(of: invitation) { _ in invalidInvitation = false }
                 if invalidInvitation {
                     Text("Enter an official Roblox private server invitation.")
@@ -177,7 +203,16 @@ private struct OrganizerView: View {
             title($0).localizedStandardCompare(title($1)) == .orderedAscending
         }
         let groups = Dictionary(grouping: displayedAccounts) { $0.group ?? "" }
-        let editing = accounts.first { selected.contains($0.id) }
+        let namedGroups = organizer.groups.filter {
+            search.isEmpty || groups[$0.name] != nil || $0.name.localizedCaseInsensitiveContains(search)
+        }
+        let groupStates = Dictionary(uniqueKeysWithValues: namedGroups.map { ($0.name, $0) })
+        let groupNames = (groups[""] == nil ? [] : [""]) + namedGroups.map(\.name)
+        let visibleIDs = accounts.filter { account in
+            guard search.isEmpty, let group = account.group else { return true }
+            return groupStates[group]?.isCollapsed != true
+        }.map(\.id)
+        let editing = accounts.first { selected.contains($0.id) && visibleIDs.contains($0.id) }
         let moveID = manualAccountOrder && search.isEmpty && selected.count == 1 ? editing?.id : nil
         return VStack(alignment: .leading, spacing: 12) {
             HStack {
@@ -185,6 +220,7 @@ private struct OrganizerView: View {
                 Spacer()
                 Menu("Order") {
                     Toggle("Manual Profile Order", isOn: $manualAccountOrder)
+                    Button("Add Group") { editor = Editor(.group) }
                     Divider()
                     Button("Move Selected Profile Up") {
                         if let moveID { change { $0.moveAccount(moveID, .up) } }
@@ -203,28 +239,47 @@ private struct OrganizerView: View {
                 .fixedSize()
             }
             TextField("Search profiles", text: $search)
+                .accessibilityIdentifier("profile-search")
                 .textFieldStyle(.roundedBorder)
             List(selection: $selected) {
-                ForEach(groups.keys.sorted { $0.localizedStandardCompare($1) == .orderedAscending }, id: \.self) { group in
+                ForEach(groupNames, id: \.self) { group in
                     Section {
-                        ForEach(groups[group] ?? []) { account in
+                        ForEach(search.isEmpty && groupStates[group]?.isCollapsed == true ? [] : (groups[group] ?? [])) { account in
                             VStack(alignment: .leading) {
                                 Text(title(account))
                                 if !hideUsernames, !account.label.isEmpty {
                                     Text("@\(account.username)").foregroundStyle(.secondary)
                                 }
-                                if let notes = account.notes, showProfileNotes, !compactProfiles, !hideUsernames {
+                                if let notes = account.description ?? account.notes, showProfileNotes, !compactProfiles, !hideUsernames {
                                     Text(notes).foregroundStyle(.secondary).lineLimit(2)
                                 }
                             }
                             .font(.system(size: CGFloat(min(max(profileTextSize, 11), 20))))
                             .padding(.vertical, compactProfiles ? 0 : 3)
+                            .draggable(account.id.uuidString)
+                            .dropDestination(for: String.self) { items, _ in
+                                guard manualAccountOrder, search.isEmpty, items.count == 1,
+                                      let value = items.first, let source = UUID(uuidString: value),
+                                      source != account.id,
+                                      organizer.accounts.contains(where: { $0.id == source && $0.group == account.group })
+                                else { return false }
+                                change { $0.moveAccount(source, before: account.id) }
+                                return true
+                            }
                             .tag(account.id)
                         }
                     } header: {
                         Text(group.isEmpty ? "Ungrouped" : group)
                             .contextMenu {
                                 if !group.isEmpty {
+                                    let collapsed = groupStates[group]?.isCollapsed == true
+                                    Button(collapsed ? "Expand Group" : "Collapse Group") {
+                                        change { try $0.setGroupCollapsed(group, to: !collapsed) }
+                                    }
+                                    Button("Move Group Up") { change { $0.moveGroup(group, .up) } }
+                                        .disabled(!organizer.canMoveGroup(group, .up))
+                                    Button("Move Group Down") { change { $0.moveGroup(group, .down) } }
+                                        .disabled(!organizer.canMoveGroup(group, .down))
                                     Button("Rename Group") { editor = Editor(groupName: group) }
                                     Button("Remove Group", role: .destructive) { groupToRemove = group }
                                 }
@@ -233,7 +288,8 @@ private struct OrganizerView: View {
                 }
             }
             .listStyle(.inset)
-            .onChange(of: accounts.map(\.id)) { visibleIDs in
+            .accessibilityIdentifier("profile-list")
+            .onChange(of: visibleIDs) { visibleIDs in
                 selected.formIntersection(visibleIDs)
             }
             HStack {
@@ -249,6 +305,7 @@ private struct OrganizerView: View {
                     .disabled(selected.isEmpty)
                 Spacer()
                 Toggle("Hide Usernames", isOn: $hideUsernames)
+                    .accessibilityIdentifier("hide-usernames")
             }
         }
         .padding(16)
@@ -258,14 +315,12 @@ private struct OrganizerView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Experiences").font(.title2.bold())
             HStack {
-                Link("Sign in on Roblox", destination: URL(string: "https://www.roblox.com/login")!)
-                Link("Switch Account", destination: URL(string: "https://www.roblox.com/home")!)
-                Menu("Account Help") {
-                    Link("Roblox Settings", destination: URL(string: "https://www.roblox.com/my/account")!)
-                    Link("Quick Login", destination: URL(string: "https://en.help.roblox.com/hc/en-us/articles/360056582012-Quick-Login")!)
-                    Link("Keep Your Account Safe", destination: URL(string: "https://en.help.roblox.com/hc/en-us/articles/203313380-Keep-Your-Account-Safe")!)
-                }
-                .fixedSize()
+                RobloxBrowserMenu(
+                    selectedAccount: hideUsernames ? nil : singleSelectedAccount,
+                    reportHandoff: { handoff = $0 }
+                )
+                .accessibilityIdentifier("roblox-browser-menu")
+                Button("Account Control") { showAccountControl = true }
             }
             Text("Use the gear menu on Roblox to switch accounts. Confirm the active account before selecting Play.")
                 .foregroundStyle(.secondary)
@@ -275,16 +330,17 @@ private struct OrganizerView: View {
                     Text(experience.name)
                     Spacer()
                     if let url = experience.url {
-                        Button("Open on Roblox") {
-                            openURL(url) { accepted in
-                                handoff = accepted ? "Experience link handed to your browser." : "Could not open your browser."
-                                if accepted { change { $0.recordHandoff(experience.id) } }
-                            }
+                        Button("Open on Roblox") { openExperience(url, experience: experience) }
+                    }
+                    Menu {
+                        Button("Browse Public Servers") { serverExperience = experience }
+                        Button("Remove Favorite", role: .destructive) {
+                            change { $0.removeExperience(experience.id) }
                         }
+                    } label: {
+                        Label("Experience Actions", systemImage: "ellipsis.circle").labelStyle(.iconOnly)
                     }
-                    Button("Remove", role: .destructive) {
-                        change { $0.removeExperience(experience.id) }
-                    }
+                    .menuStyle(.borderlessButton)
                 }
                 .buttonStyle(.borderless)
             }
@@ -301,6 +357,26 @@ private struct OrganizerView: View {
         .padding(16)
     }
 
+    private var singleSelectedAccount: Account? {
+        guard selected.count == 1 else { return nil }
+        return organizer?.accounts.first { selected.contains($0.id) }
+    }
+
+    private func openExperience(_ url: URL, experience: Experience) {
+        let profileID = singleSelectedAccount?.id
+        openURL(url) { accepted in
+            handoff = accepted ? "Experience link handed to your browser." : "Could not open your browser."
+            guard accepted else { return }
+            publicDestinationLabel = experience.name
+            change { data in
+                data.recordHandoff(experience.id)
+                if let profileID, data.accounts.contains(where: { $0.id == profileID }) {
+                    try data.recordProfileHandoff(profileID, placeID: experience.id)
+                }
+            }
+        }
+    }
+
     private func exportBackup() {
         do {
             guard let organizer else { return }
@@ -312,6 +388,7 @@ private struct OrganizerView: View {
     private func openInvitation() {
         do {
             let destination = try PrivateServerInvitation(input: invitation)
+            publicDestinationLabel = nil
             invitation = ""
             showInvitation = false
             openURL(destination.url) { accepted in
@@ -354,6 +431,7 @@ private struct Editor: Identifiable {
     var second = ""
     var notes = ""
     var group = ""
+    var metadata = ProfileMetadataDraft()
 
     init(_ kind: Kind) { self.kind = kind }
 
@@ -370,6 +448,7 @@ private struct Editor: Identifiable {
         second = account.label
         notes = account.notes ?? ""
         group = account.group ?? ""
+        metadata = ProfileMetadataDraft(account: account)
     }
 }
 
@@ -386,7 +465,7 @@ private struct EntryForm: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text(entry.kind == .group ? "Rename Group" : entry.kind == .account ? "Profile" : "Experience").font(.headline)
+            Text(entry.kind == .group ? (entry.group.isEmpty ? "Add Group" : "Rename Group") : entry.kind == .account ? "Profile" : "Experience").font(.headline)
             TextField(entry.kind == .group ? "Group name" : entry.kind == .account ? "Roblox username" : "Place ID or Roblox experience URL", text: $entry.first)
             if entry.kind != .group {
                 TextField(entry.kind == .account ? "Alias (optional)" : "Experience name", text: $entry.second)
@@ -394,6 +473,7 @@ private struct EntryForm: View {
             if entry.kind == .account {
                 TextField("Group (optional)", text: $entry.group)
                 TextField("Notes (optional)", text: $entry.notes, axis: .vertical)
+                ProfileMetadataFields(draft: $entry.metadata)
             }
             if let error { Text(error).foregroundStyle(.red) }
             HStack {
