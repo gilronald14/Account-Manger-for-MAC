@@ -684,7 +684,7 @@
         "Tests/REACoreTests/ProfileDetailsTests.swift"
       ],
       "evidence": "GitHub Actions run 46324688832",
-      "remaining": "Model only. Empty groups and custom order remain pending."
+      "remaining": "Empty groups, custom ordering, metadata and backup coverage are model-tested; profile editor GUI validation and physical checks pending."
     },
     {
       "id": "REQ-ACC-003",
@@ -4257,6 +4257,369 @@
       "compliance": "Applies to the supported scope. Hosted source evidence and physical M1 acceptance are separate.",
       "remaining": "NOT RUN. Prepare final owner acceptance only after all applicable independent release-candidate gates close.",
       "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-ACC-004",
+      "section": "10",
+      "description": "Launch configuration right panel with Place ID, Job ID, private server link input, server selection, save launch configuration, and Join Server control",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [
+        "Sources/REACore/ExperienceDestination.swift",
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "Destination validation is model-tested; the launch configuration panel UI and GUI validation pending."
+    },
+    {
+      "id": "REQ-ACC-005",
+      "section": "10",
+      "description": "Account table stays responsive with at least 100 locally stored profiles",
+      "status": "IMPLEMENTED",
+      "dependencies": [],
+      "references": [
+        "Sources/REACore/Organizer.swift"
+      ],
+      "tests": [
+        "Tests/REACoreTests/OrganizerPerformanceTests.swift"
+      ],
+      "evidence": "",
+      "remaining": "Model benchmark passed; physical GUI responsiveness check on M1 pending."
+    },
+    {
+      "id": "REQ-ACC-006",
+      "section": "11",
+      "description": "Complete profile data model: UUID, display name, timestamps, avatar reference, authorization status, saved Place ID and Job ID, favorites, recent games, optional custom non-secret fields",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [
+        "Sources/REACore/Organizer.swift",
+        "Sources/REA/ProfileMetadataFields.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "Custom fields and avatar references pending; no authentication secrets in profile storage."
+    },
+    {
+      "id": "REQ-ACC-007",
+      "section": "11",
+      "description": "Recover corrupted local metadata without data loss, keeping profile removal strictly local so a Roblox account is never deleted",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [
+        "Sources/REACore/OrganizerBackup.swift",
+        "Tests/REACoreTests/OrganizerBackupTests.swift",
+        "Sources/REACore/Organizer.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "Backup merge is model-tested; corrupted-store recovery path and GUI validation pending."
+    },
+    {
+      "id": "REQ-AUTH-005",
+      "section": "12",
+      "description": "All four legacy add-account options (Manual Login, User:Pass, Cookie(s), Custom URL + JS) accounted in the feature parity matrix with compliant replacements",
+      "status": "IMPLEMENTED",
+      "dependencies": [],
+      "references": [
+        "docs/FEATURE_PARITY_MATRIX.md",
+        "docs/ROBLOX_COMPLIANCE.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "Matrix rows current; revisit when the add-account menu UI is implemented."
+    },
+    {
+      "id": "REQ-AUTH-006",
+      "section": "12",
+      "description": "Official sign-in mechanisms only: username and password on Roblox-controlled pages, passkey, two-step verification, email verification, Quick Login, and user-completed CAPTCHA",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [
+        "Sources/REA/REAApp.swift",
+        "docs/ROBLOX_COMPLIANCE.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "Browser handoff exists; remaining official mechanisms and GUI validation pending."
+    },
+    {
+      "id": "REQ-AUTH-007",
+      "section": "13",
+      "description": "Explicit authorization states separating local profile, OAuth identity, browser session, and verified Player session",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [
+        "Sources/REACore/PlayerObservation.swift",
+        "Sources/REA/REAApp.swift",
+        "docs/ROBLOX_COMPLIANCE.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "State model design pending; observation layer reports unknown identity honestly today."
+    },
+    {
+      "id": "REQ-AUTH-008",
+      "section": "13",
+      "description": "Guide users through official account switching and never claim a verified Player login without supported verification",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [
+        "docs/ROBLOX_COMPLIANCE.md",
+        "docs/FEATURE_PARITY_MATRIX.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "Guidance copy and UI wiring pending."
+    },
+    {
+      "id": "REQ-GAME-004",
+      "section": "14",
+      "description": "Guided launch workflow: verify profile selection, validate the destination, check authorization, open the official launch flow, and record recent-game usage",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [
+        "Sources/REACore/ExperienceDestination.swift",
+        "Sources/REACore/Organizer.swift",
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "Destination validation and handoff recording model-tested; full workflow and GUI pending."
+    },
+    {
+      "id": "REQ-GAME-005",
+      "section": "14",
+      "description": "Honest launch-result reporting that distinguishes opening a web page, opening Roblox Player, and a verified game join, with friendly messages for the enumerated launch errors",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [
+        "Sources/REACore/ExperienceDestination.swift",
+        "docs/ROBLOX_COMPLIANCE.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "Error catalog mapping and result reporting pending."
+    },
+    {
+      "id": "REQ-MULTI-002",
+      "section": "15",
+      "description": "Multi Roblox capability status (Supported, Experimental, Unavailable, Disabled by policy) defaulting to disabled with a sequential account-switching fallback",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [
+        "docs/MULTI_ROBLOX_FEASIBILITY.md",
+        "docs/ROBLOX_COMPLIANCE.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "Feasibility documented; capability status UI and policy default pending."
+    },
+    {
+      "id": "REQ-UTIL-001",
+      "section": "16",
+      "description": "Public server browser showing Job ID, current and maximum player counts, available slots, pagination, fewest/most sorting, Copy Job ID, and refresh",
+      "status": "IMPLEMENTED",
+      "dependencies": [],
+      "references": [
+        "Sources/REACore/PublicRobloxServers.swift",
+        "Sources/REA/PublicServerBrowserView.swift"
+      ],
+      "tests": [
+        "Tests/REACoreTests/RobloxBrowserAndServerTests.swift"
+      ],
+      "evidence": "",
+      "remaining": "Ping, FPS, region, filtering, and join handoff pending; only officially provided fields displayed."
+    },
+    {
+      "id": "REQ-UTIL-002",
+      "section": "16",
+      "description": "Favorites manager: add, remove, rename, reorder, and search local favorite games with saved Place ID and persistent storage",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [
+        "Sources/REACore/Organizer.swift",
+        "Tests/REACoreTests/OrganizerTests.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "Add, remove, and serialization model-tested; rename, reorder, and search UI pending."
+    },
+    {
+      "id": "REQ-ACC-UTIL-001",
+      "section": "18",
+      "description": "Account Utilities panel handing off to official profile, account settings, security, privacy, and blocked-users pages while the user completes sensitive actions",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [
+        "Sources/REA/REAApp.swift",
+        "docs/ROBLOX_COMPLIANCE.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "Panel and handoff links pending; no silent credential, privacy, or security changes."
+    },
+    {
+      "id": "REQ-WATCH-001",
+      "section": "20",
+      "description": "Lightweight Roblox process watcher over supported macOS observation APIs reporting running state, launch, exit, process identity, memory pressure, and thermal state",
+      "status": "IMPLEMENTED",
+      "dependencies": [],
+      "references": [
+        "Sources/REA/PlayerMonitor.swift",
+        "Sources/REACore/PlayerObservation.swift"
+      ],
+      "tests": [
+        "Tests/REACoreTests/PlayerObservationTests.swift"
+      ],
+      "evidence": "",
+      "remaining": "Crash attribution and duplicate-launch warning pending; no protected memory inspection."
+    },
+    {
+      "id": "REQ-SET-001",
+      "section": "21",
+      "description": "General settings with appearance, profile text size, compact mode, recent-game limit, sort and hide-username toggles, and reset preferences with confirmation",
+      "status": "IMPLEMENTED",
+      "dependencies": [],
+      "references": [
+        "Sources/REA/PreferencesView.swift",
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "Update checks, run at login, launch delay, notifications, region format, and aging alert pending."
+    },
+    {
+      "id": "REQ-SET-002",
+      "section": "21",
+      "description": "Replace restricted Auto Refresh Cookies with authorized token refresh and reauthorization prompts, and gate Keychain or local-data deletion behind explicit confirmation",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [
+        "Sources/REA/KeychainStore.swift",
+        "docs/SECURITY_REVIEW.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "Recovery flow and confirmation dialogs pending; security protections never auto-disabled."
+    },
+    {
+      "id": "REQ-DEV-001",
+      "section": "22",
+      "description": "Developer diagnostics view with build architecture, app and macOS versions, and JSON diagnostic report export",
+      "status": "IMPLEMENTED",
+      "dependencies": [],
+      "references": [
+        "Sources/REA/DiagnosticsView.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "Redacted verbose logging, API status, feature availability, cache management, and local API guardrails pending."
+    },
+    {
+      "id": "REQ-MISC-001",
+      "section": "23",
+      "description": "Miscellaneous settings: account presence where officially supported, presence refresh interval, image loading toggle, avatar and thumbnail cache clearing, force update check, and reset appearance",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [
+        "Sources/REA/PreferencesView.swift",
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "Presence and cache controls pending; FPS guidance must use official graphics settings only."
+    },
+    {
+      "id": "REQ-THEME-002",
+      "section": "24",
+      "description": "Functional theme editor: background, foreground, accent, selection, and border colors, font size, compact mode, optional headers and avatars, reset, save, export, and import",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [
+        "Sources/REA/PreferencesView.swift",
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "Accent, text size, and compact mode implemented; full editor, export/import, and live application pending."
+    },
+    {
+      "id": "REQ-BACKUP-002",
+      "section": "26",
+      "description": "Documented CSV or JSON import template for upstream AccountData metadata migration without DPAPI bypass, with secret-free exports",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [
+        "docs/UPSTREAM_AUDIT.md",
+        "Sources/REACore/OrganizerBackup.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "Import template and migration guide pending; never request decrypted credential databases."
+    },
+    {
+      "id": "REQ-NET-001",
+      "section": "28",
+      "description": "Centralized networking layer handling offline operation, timeouts, DNS and TLS failures, invalid responses, HTTP 401/403/404/429/5xx, Retry-After, and bounded exponential backoff",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [
+        "Sources/REACore/PublicRobloxServers.swift",
+        "docs/THREAT_MODEL.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "Error taxonomy and backoff policy pending; local profile features stay usable offline."
+    },
+    {
+      "id": "REQ-TEST-001",
+      "section": "30",
+      "description": "Swift unit test suite covering organizer CRUD, destination validation, backup, ordering, observation, private invitations, and server parsing with mock data",
+      "status": "IMPLEMENTED",
+      "dependencies": [],
+      "references": [
+        "docs/TEST_PLAN.md"
+      ],
+      "tests": [
+        "Tests/REACoreTests/OrganizerTests.swift",
+        "Tests/REACoreTests/ExperienceDestinationTests.swift",
+        "Tests/REACoreTests/OrganizerBackupTests.swift",
+        "Tests/REACoreTests/PlayerObservationTests.swift"
+      ],
+      "evidence": "",
+      "remaining": "Security, GUI, and integration suites pending; no real credentials in CI."
+    },
+    {
+      "id": "REQ-TEST-002",
+      "section": "30",
+      "description": "Physical M1 validation checklist: native ARM64, installation, first launch, persistence, launch workflow, restart, sleep and wake, network disconnect, resource and thermal behavior, uninstall and reinstall",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [
+        "docs/RELEASE_CANDIDATE_GATES.md",
+        "docs/PERFORMANCE_REPORT.md",
+        "docs/TEST_PLAN.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "Awaiting physical hardware validation; labeled as awaiting user validation until run."
+    },
+    {
+      "id": "REQ-PERF-002",
+      "section": "31",
+      "description": "Milestone gate: build, run relevant tests, inspect compiler warnings, review dependencies and security implications, update parity matrix and checkpoint before committing",
+      "status": "PLANNED",
+      "dependencies": [],
+      "references": [
+        "docs/RELEASE_CANDIDATE_GATES.md",
+        "docs/REGRESSION_MATRIX.md",
+        "docs/FEATURE_PARITY_MATRIX.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "remaining": "Gate checklist operational; failed build or regression must block the milestone."
     }
   ]
 }

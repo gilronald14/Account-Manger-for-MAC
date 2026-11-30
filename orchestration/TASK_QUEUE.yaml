@@ -373,7 +373,8 @@
       "acceptance": "Complete remaining atomic requirements and audit evidence.",
       "tests": "Hosted model and packaging checks, with hardware evidence recorded separately.",
       "evidence": [
-        "Registry validates 271 records and enumerates the 25 RC gates, plus a separate physical gate."
+        "Registry validates 271 records and enumerates the 25 RC gates, plus a separate physical gate.",
+        "Registry expanded to 296 records with 25 atomic feature records and a REQ-ACC-002 refresh; RC02 remains partial and REQ-SEC-41.3 decomposition continues."
       ],
       "blockers": [],
       "updated": "2026-11-30"

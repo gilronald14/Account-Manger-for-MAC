@@ -5,7 +5,7 @@ Physical Mac acceptance is tracked separately from hosted results. These gates a
 | Gate | Current state | Evidence or missing work |
 | --- | --- | --- |
 | RC01 · Upstream inventory | Audited | UPSTREAM_AUDIT.md and FEATURE_PARITY_MATRIX.md |
-| RC02 · Atomic requirements | Open | 271 records include the V3 RC gates. Full historical atomic decomposition remains open. |
+| RC02 · Atomic requirements | Partial | 296 records include the V3 RC gates and atomic feature records for workspace, utilities, observation, settings, backup, networking and testing scope. Full historical atomic decomposition continues. |
 | RC03–RC10 · Supported product subsystems | Integration in progress | Account workspace, official browser, public servers, read-only process observation, settings and hardened storage are integrated. Some original utilities and end-to-end checks remain open. |
 | RC11 · Independent security | Partial | V3_SECURITY_REVIEW.md records source review and mitigations. Exact login Keychain, stale-save and real Player checks remain open. |
 | RC12 · Roblox regulation | Reviewed with limitation | ROBLOX_COMPLIANCE.md and MULTI_ROBLOX_FEASIBILITY.md. Concurrent production play remains unavailable. |
