@@ -1,0 +1,333 @@
+-- Hosted GUI interaction coverage for REA workspace flows.
+-- Drives the packaged app through System Events accessibility.
+-- Every flow reports a named failure so CI logs identify the broken step.
+
+on matchingElement(processRef, identifier, labelText)
+	tell application "System Events"
+		repeat with windowRef in windows of processRef
+			set elements to entire contents of windowRef
+			repeat with elementRef in elements
+				try
+					if value of attribute "AXIdentifier" of elementRef is identifier then return contents of elementRef
+				end try
+				try
+					if value of attribute "AXTitle" of elementRef is labelText then return contents of elementRef
+				end try
+				try
+					if value of attribute "AXDescription" of elementRef is labelText then return contents of elementRef
+				end try
+			end repeat
+		end repeat
+	end tell
+	return missing value
+end matchingElement
+
+on waitForElement(processRef, identifier, labelText, tries)
+	repeat tries times
+		set found to my matchingElement(processRef, identifier, labelText)
+		if found is not missing value then return found
+		delay 0.3
+	end repeat
+	return missing value
+end waitForElement
+
+on containsText(processRef, needle)
+	tell application "System Events"
+		repeat with windowRef in windows of processRef
+			set elements to entire contents of windowRef
+			repeat with elementRef in elements
+				try
+					if value of attribute "AXValue" of elementRef contains needle then return true
+				end try
+				try
+					if value of attribute "AXTitle" of elementRef contains needle then return true
+				end try
+			end repeat
+		end repeat
+	end tell
+	return false
+end containsText
+
+on waitUntilText(processRef, needle, tries)
+	repeat tries times
+		if my containsText(processRef, needle) then return true
+		delay 0.3
+	end repeat
+	return false
+end waitUntilText
+
+on waitUntilAbsent(processRef, needle, tries)
+	repeat tries times
+		if not my containsText(processRef, needle) then return true
+		delay 0.3
+	end repeat
+	return false
+end waitUntilAbsent
+
+on elementAbsent(processRef, identifier, tries)
+	repeat tries times
+		if my matchingElement(processRef, identifier, "") is missing value then return true
+		delay 0.3
+	end repeat
+	return false
+end elementAbsent
+
+on findDialogButton(processRef, buttonLabel)
+	tell application "System Events"
+		repeat with windowRef in windows of processRef
+			set elements to entire contents of windowRef
+			repeat with elementRef in elements
+				try
+					if (role of elementRef is "AXButton") and (value of attribute "AXTitle" of elementRef is buttonLabel) then return contents of elementRef
+				end try
+				try
+					if (role of elementRef is "AXButton") and (title of elementRef is buttonLabel) then return contents of elementRef
+				end try
+			end repeat
+		end repeat
+	end tell
+	return missing value
+end findDialogButton
+
+on waitForDialogButton(processRef, buttonLabel, tries)
+	repeat tries times
+		set found to my findDialogButton(processRef, buttonLabel)
+		if found is not missing value then return found
+		delay 0.3
+	end repeat
+	return missing value
+end waitForDialogButton
+
+on pressDialogButton(processRef, buttonLabel, tries)
+	set found to my waitForDialogButton(processRef, buttonLabel, tries)
+	if found is missing value then error "button " & buttonLabel & " was unavailable"
+	tell application "System Events" to perform action "AXPress" of found
+end pressDialogButton
+
+on closeButtonOf(windowRef)
+	tell application "System Events"
+		repeat with b in buttons of windowRef
+			try
+				if subrole of b is "AXCloseButton" then return contents of b
+			end try
+		end repeat
+	end tell
+	return missing value
+end closeButtonOf
+
+on windowHasIdentifier(processRef, windowRef, identifier)
+	tell application "System Events"
+		set elements to entire contents of windowRef
+		repeat with elementRef in elements
+			try
+				if value of attribute "AXIdentifier" of elementRef is identifier then return true
+			end try
+		end repeat
+	end tell
+	return false
+end windowHasIdentifier
+
+on windowCountDropsTo(processRef, targetCount, tries)
+	repeat tries times
+		tell application "System Events"
+			try
+				if (count of windows of processRef) is targetCount then return true
+			end try
+		end tell
+		delay 0.3
+	end repeat
+	return false
+end windowCountDropsTo
+
+on findTextElement(processRef, needle)
+	tell application "System Events"
+		repeat with windowRef in windows of processRef
+			set elements to entire contents of windowRef
+			repeat with elementRef in elements
+				try
+					if (role of elementRef is "AXStaticText") and (value of attribute "AXValue" of elementRef is needle) then return contents of elementRef
+				end try
+			end repeat
+		end repeat
+	end tell
+	return missing value
+end findTextElement
+
+on pressMenuItem(processRef, menuIdentifier, menuLabel, itemLabel)
+	set menuButton to my waitForElement(processRef, menuIdentifier, menuLabel, 10)
+	if menuButton is missing value then error "menu " & menuIdentifier & " was unavailable"
+	tell application "System Events"
+		perform action "AXPress" of menuButton
+		delay 0.4
+		set targetItem to missing value
+		repeat 10 times
+			try
+				set targetItem to menu item itemLabel of menu 1 of menuButton
+				exit repeat
+			end try
+			delay 0.3
+		end repeat
+		if targetItem is missing value then error "menu item " & itemLabel & " was not found in " & menuIdentifier
+		perform action "AXPress" of targetItem
+	end tell
+end pressMenuItem
+
+on setFieldValue(processRef, identifier, fieldValue, tries)
+	set fieldRef to my waitForElement(processRef, identifier, "", tries)
+	if fieldRef is missing value then error "field " & identifier & " was unavailable"
+	tell application "System Events" to set value of attribute "AXValue" of fieldRef to fieldValue
+end setFieldValue
+
+on pressIdentifier(processRef, identifier, buttonLabel, tries)
+	set controlRef to my waitForElement(processRef, identifier, buttonLabel, tries)
+	if controlRef is missing value then error "control " & identifier & " was unavailable"
+	tell application "System Events" to perform action "AXPress" of controlRef
+end pressIdentifier
+
+on run argv
+	set appPID to item 1 of argv as integer
+	tell application "System Events" to set testProcess to first application process whose unix id is appPID
+
+	-- Flow 1: create a local profile through the Add Profile menu and its sheet.
+	my pressMenuItem(testProcess, "add-profile-menu", "Add Profile", "Create Local Profile")
+	my setFieldValue(testProcess, "entry-first-field", "gui-smoke-profile", 12)
+	my setFieldValue(testProcess, "entry-second-field", "GUI Smoke Alias", 12)
+	my pressIdentifier(testProcess, "entry-save-button", "Save", 12)
+	if not (my waitUntilText(testProcess, "gui-smoke-profile", 16)) then error "flow=profile-create: created profile did not appear in the workspace"
+	if not (my elementAbsent(testProcess, "entry-first-field", 10)) then error "flow=profile-create: profile sheet did not close"
+
+	-- Flow 2: create a second profile assigned to a new group.
+	my pressMenuItem(testProcess, "add-profile-menu", "Add Profile", "Create Local Profile")
+	my setFieldValue(testProcess, "entry-first-field", "gui-smoke-second", 12)
+	my setFieldValue(testProcess, "entry-group-field", "gui-smoke-group", 12)
+	my pressIdentifier(testProcess, "entry-save-button", "Save", 12)
+	if not (my waitUntilText(testProcess, "gui-smoke-group", 16)) then error "flow=group-create: group section header did not appear"
+
+	-- Flow 3: search filtering narrows the list and restores it after clearing.
+	set searchField to my waitForElement(testProcess, "profile-search", "Search profiles", 10)
+	if searchField is missing value then error "flow=search-filter: search field unavailable"
+	tell application "System Events" to set value of attribute "AXValue" of searchField to "gui-smoke-second"
+	if not (my waitUntilAbsent(testProcess, "GUI Smoke Alias", 14)) then error "flow=search-filter: list did not filter to the searched profile"
+	if not (my waitUntilText(testProcess, "gui-smoke-second", 6)) then error "flow=search-filter: searched profile missing after filtering"
+	tell application "System Events" to set value of attribute "AXValue" of searchField to ""
+	if not (my waitUntilText(testProcess, "GUI Smoke Alias", 14)) then error "flow=search-filter: list did not restore after clearing search"
+
+	-- Flow 4: username masking toggles on and back off.
+	set maskToggle to my waitForElement(testProcess, "hide-usernames", "Hide Usernames", 10)
+	if maskToggle is missing value then error "flow=username-masking: toggle unavailable"
+	tell application "System Events"
+		set maskBefore to value of attribute "AXValue" of maskToggle
+		perform action "AXPress" of maskToggle
+	end tell
+	delay 0.5
+	tell application "System Events" to set maskAfter to value of attribute "AXValue" of maskToggle
+	if maskAfter is maskBefore then error "flow=username-masking: toggle value did not change"
+	if not (my waitUntilAbsent(testProcess, "@gui-smoke-profile", 14)) then error "flow=username-masking: username line remained visible while masked"
+	tell application "System Events" to perform action "AXPress" of maskToggle
+	if not (my waitUntilText(testProcess, "@gui-smoke-profile", 14)) then error "flow=username-masking: username line did not return after unmasking"
+
+	-- Flow 5: backup export shows its confirmation dialog and cancels cleanly.
+	my pressMenuItem(testProcess, "backup-menu", "Backup", "Export Organizer Backup")
+	if my waitForDialogButton(testProcess, "Export", 12) is missing value then error "flow=backup-export-dialog: confirmation dialog did not present an Export button"
+	my pressDialogButton(testProcess, "Cancel", 12)
+	if not (my waitUntilAbsent(testProcess, "Export local data?", 14)) then error "flow=backup-export-dialog: dialog did not dismiss after Cancel"
+
+	-- Flow 6: the Settings window opens and closes.
+	tell application "System Events"
+		set frontmost of testProcess to true
+		delay 0.4
+		set beforeCount to count of windows of testProcess
+		set appMenu to menu bar item 1 of menu bar 1 of testProcess
+		perform action "AXPress" of appMenu
+		delay 0.5
+		set settingsItem to missing value
+		repeat with mi in menu items of menu 1 of appMenu
+			try
+				if title of mi begins with "Settings" then
+					set settingsItem to contents of mi
+					exit repeat
+				end if
+			end try
+		end repeat
+		if settingsItem is missing value then error "flow=settings: Settings menu item was not found"
+		perform action "AXPress" of settingsItem
+	end tell
+	set opened to false
+	repeat 14 times
+		delay 0.3
+		tell application "System Events"
+			try
+				if (count of windows of testProcess) > beforeCount then
+					set opened to true
+					exit repeat
+				end if
+			end try
+		end tell
+	end repeat
+	if not opened then error "flow=settings: settings window did not open"
+	set settingsWindow to missing value
+	repeat 10 times
+		tell application "System Events"
+			repeat with w in windows of testProcess
+				if not (my windowHasIdentifier(testProcess, contents of w, "profile-list")) then
+					set settingsWindow to contents of w
+					exit repeat
+				end if
+			end repeat
+		end tell
+		if settingsWindow is not missing value then exit repeat
+		delay 0.3
+	end repeat
+	if settingsWindow is missing value then error "flow=settings: could not identify the settings window"
+	set closeRef to my closeButtonOf(settingsWindow)
+	if closeRef is missing value then error "flow=settings: close button unavailable"
+	tell application "System Events" to perform action "AXPress" of closeRef
+	if not (my windowCountDropsTo(testProcess, beforeCount, 14)) then error "flow=settings: settings window did not close"
+
+	-- Flow 7: the browser menu lists official destinations and closes without launching anything.
+	set robloxMenu to my waitForElement(testProcess, "roblox-browser-menu", "Open Roblox", 10)
+	if robloxMenu is missing value then error "flow=browser-menu: Open Roblox menu unavailable"
+	tell application "System Events"
+		perform action "AXPress" of robloxMenu
+		delay 0.5
+		if not (exists menu item "Sign In" of menu 1 of robloxMenu) then error "flow=browser-menu: Sign In item missing"
+		key code 53
+		delay 0.4
+		if exists menu 1 of robloxMenu then error "flow=browser-menu: menu did not close"
+	end tell
+
+	-- Flow 8: select a profile row and remove it after confirmation.
+	tell application "System Events" to set frontmost of testProcess to true
+	delay 0.4
+	set rowText to my findTextElement(testProcess, "gui-smoke-second")
+	if rowText is missing value then error "flow=profile-removal: row text was not found"
+	tell application "System Events"
+		set rowPosition to position of rowText
+		set rowSize to size of rowText
+	end tell
+	set clickX to (item 1 of rowPosition) + ((item 1 of rowSize) div 2)
+	set clickY to (item 2 of rowPosition) + ((item 2 of rowSize) div 2)
+	set removeButton to my waitForElement(testProcess, "profile-remove-button", "Remove", 10)
+	if removeButton is missing value then error "flow=profile-removal: Remove button unavailable"
+	set rowSelected to false
+	repeat 3 times
+		tell application "System Events" to click at {clickX, clickY}
+		delay 0.6
+		tell application "System Events"
+			try
+				if (value of attribute "AXEnabled" of removeButton) is true then
+					set rowSelected to true
+					exit repeat
+				end if
+			end try
+		end tell
+	end repeat
+	if not rowSelected then error "flow=profile-removal: clicking the row did not select it"
+	tell application "System Events" to perform action "AXPress" of removeButton
+	set confirmButton to my waitForDialogButton(testProcess, "Remove Profiles", 12)
+	if confirmButton is missing value then error "flow=profile-removal: removal confirmation did not appear"
+	tell application "System Events" to perform action "AXPress" of confirmButton
+	if not (my waitUntilAbsent(testProcess, "gui-smoke-second", 16)) then error "flow=profile-removal: profile remained after removal"
+
+	return "Hosted workspace GUI flows passed: profile create, group assign, search filter, username masking, backup dialog, settings, browser menu, removal."
+end run

@@ -128,6 +128,7 @@ private struct OrganizerView: View {
                 TextEditor(text: $usernames)
                     .frame(height: 160)
                     .accessibilityLabel("Roblox usernames")
+                    .accessibilityIdentifier("import-usernames-field")
                 if let importError { Text(importError).foregroundStyle(.red) }
                 HStack {
                     Button("Cancel", role: .cancel) { showImport = false }
@@ -141,6 +142,7 @@ private struct OrganizerView: View {
                         }
                     }
                     .keyboardShortcut(.defaultAction)
+                    .accessibilityIdentifier("import-submit-button")
                     .disabled(usernames.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
             }
@@ -239,12 +241,14 @@ private struct OrganizerView: View {
                     .disabled(moveID.map { !organizer.canMoveAccount($0, .down) } ?? true)
                 }
                 .fixedSize()
+                .accessibilityIdentifier("order-menu")
                 Menu("Backup") {
                     Button("Import Organizer Backup") { showBackupImport = true }
                         .disabled(readingBackup)
                     Button("Export Organizer Backup") { confirmBackupExport = true }
                 }
                 .fixedSize()
+                .accessibilityIdentifier("backup-menu")
             }
             TextField("Search profiles", text: $search)
                 .accessibilityIdentifier("profile-search")
@@ -316,10 +320,13 @@ private struct OrganizerView: View {
                     Link("Sign in on Roblox", destination: URL(string: "https://www.roblox.com/login")!)
                 }
                 .fixedSize()
+                .accessibilityIdentifier("add-profile-menu")
                 Button("Edit") { if let editing { editor = Editor(editing) } }
                     .disabled(selected.count != 1)
+                    .accessibilityIdentifier("profile-edit-button")
                 Button("Remove") { confirmRemoval = true }
                     .disabled(selected.isEmpty)
+                    .accessibilityIdentifier("profile-remove-button")
                 Spacer()
                 Toggle("Hide Usernames", isOn: $hideUsernames)
                     .help("Masks dedicated username fields. Custom aliases and group labels remain visible.")
@@ -375,6 +382,7 @@ private struct OrganizerView: View {
             .listStyle(.inset)
             HStack {
                 Button("Add Experience") { editor = Editor(.experience) }
+                    .accessibilityIdentifier("add-experience-button")
                 Button("Open Private Server Link") { showInvitation = true }
             }
             if !handoff.isEmpty { Text(handoff).foregroundStyle(.secondary) }
@@ -521,21 +529,27 @@ private struct EntryForm: View {
             Text(entry.kind == .group ? (entry.group.isEmpty ? "Add Group" : "Rename Group") : entry.kind == .account ? "Profile" : "Experience").font(.headline)
             if entry.kind == .account && maskUsername {
                 SecureField("Roblox username", text: $entry.first)
+                    .accessibilityIdentifier("entry-first-field")
             } else {
                 TextField(entry.kind == .group ? "Group name" : entry.kind == .account ? "Roblox username" : "Place ID or Roblox experience URL", text: $entry.first)
+                    .accessibilityIdentifier("entry-first-field")
             }
             if entry.kind != .group {
                 TextField(entry.kind == .account ? "Alias (optional)" : "Experience name", text: $entry.second)
+                    .accessibilityIdentifier("entry-second-field")
             }
             if entry.kind == .account {
                 TextField("Group (optional)", text: $entry.group)
+                    .accessibilityIdentifier("entry-group-field")
                 TextField("Notes (optional)", text: $entry.notes, axis: .vertical)
+                    .accessibilityIdentifier("entry-notes-field")
                 ProfileMetadataFields(draft: $entry.metadata)
             }
             if let error { Text(error).foregroundStyle(.red) }
             HStack {
                 Spacer()
                 Button("Cancel", role: .cancel) { dismiss() }.keyboardShortcut(.cancelAction)
+                    .accessibilityIdentifier("entry-cancel-button")
                 Button("Save") {
                     do {
                         try save(entry)
@@ -545,6 +559,7 @@ private struct EntryForm: View {
                     }
                 }
                 .keyboardShortcut(.defaultAction)
+                .accessibilityIdentifier("entry-save-button")
             }
         }
         .padding(24)

@@ -41,6 +41,7 @@ APPLESCRIPT
     test "$window_count" -gt 0
     echo "Hosted GUI probe observed a REA window."
     osascript scripts/check-account-control.applescript "$pid"
+    osascript scripts/check-workspace-flows.applescript "$pid"
 else
     echo "Hosted window observation: NOT RUN (System Events access unavailable)."
 fi
