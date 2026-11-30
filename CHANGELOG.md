@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 internal integration
+
+- Persistent group lifecycle, profile details, preferred public experiences, recent profile handoffs and v2 metadata backups with v1 import support.
+- Official browser shortcuts, paginated public server information and a read-only Player observation panel.
+- Appearance, profile density and text controls, masking in the profile editor and local diagnostics export.
+- Advisory write coordination and stale-save protection. Bounded backup reading rejects nonregular files and symbolic links.
+- Hosted installer mount and payload verification, packaged startup smoke test, real file-system backup coverage and a model benchmark.
+
 ## 0.3.0 development preview
 
 - Added persistent manual profile order within groups.

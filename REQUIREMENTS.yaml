@@ -1,5 +1,5 @@
 {
-  "granularity": "Atomic V2 functional, quality-gate and CI coverage plus V3 RC01–RC25 and physical acceptance. Other master requirements await full decomposition.",
+  "granularity": "V2 functional scope, quality and CI records with V3 release-candidate gates. Full historical atomic decomposition remains open.",
   "required_documents": [
     "AGENTS.md",
     "MASTER_PROMPT.md",
@@ -28,7 +28,12 @@
     "THIRD_PARTY_NOTICES.md",
     "orchestration/CAPABILITIES.md",
     "orchestration/CONTINUATION_PROMPT.md",
-    "orchestration/TASK_QUEUE.yaml"
+    "orchestration/TASK_QUEUE.yaml",
+    "orchestration/DELIVERY_DIRECTIVE_V3.md",
+    "orchestration/SUBSYSTEM_OWNERSHIP.md",
+    "docs/RELEASE_CANDIDATE_GATES.md",
+    "docs/V3_SECURITY_REVIEW.md",
+    "docs/V3_INDEPENDENT_QA.md"
   ],
   "requirements": [
     {

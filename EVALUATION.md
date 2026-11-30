@@ -11,3 +11,7 @@ Stable release approval remains open.
 ## 0.3.0 continuation
 
 The first build passed at c1a2652. Run 46326036865 then exposed three recent-history assertions after stricter decoding. A stateful lazy filter was evaluated more than once. The single-pass correction passed all 19 Swift tests and 3 queue tests in run 46326112858 at c008143. ARM64, ad hoc signing, DMG and ZIP checks passed. The downloaded DMG and ZIP independently matched the manifest. Physical M1, normal user Keychain, actual Roblox handoff and GUI tests remain open.
+
+## V3 internal integration
+
+Run 46329741575 verified the exact app revision 3f35504. All 34 XCTest cases and three orchestration tests passed. The credential pattern scan passed. The packaged ARM64 process started, a native window was observed, and the hosted accessibility test opened and dismissed Account Control. The earlier name-based selector failed on run 46329605602 and was corrected with explicit identifiers. The DMG mounted and contained the exact build. The downloaded DMG and ZIP matched the SHA-256 manifest. These results leave broader GUI, actual login Keychain, live Player and physical M1 validation open. The artifact remains internal and ad hoc signed.

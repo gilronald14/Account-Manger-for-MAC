@@ -175,7 +175,9 @@
       "attempts": 1,
       "acceptance": "Exercise migration, group ordering, metadata, preferred place and backups.",
       "tests": "Hosted model and packaging checks, with hardware evidence recorded separately.",
-      "evidence": [],
+      "evidence": [
+        "bac46dd: group migration and metadata model tests passed. Profile UI interaction matrix remains open."
+      ],
       "blockers": [],
       "updated": "2026-11-30"
     },
@@ -193,7 +195,9 @@
       "attempts": 1,
       "acceptance": "Exercise browser shortcuts and keep browser, local and Player identities separate.",
       "tests": "Hosted model and packaging checks, with hardware evidence recorded separately.",
-      "evidence": [],
+      "evidence": [
+        "bac46dd: official browser destination tests passed. Interactive Roblox sign-in has not been run."
+      ],
       "blockers": [],
       "updated": "2026-11-30"
     },
@@ -211,7 +215,9 @@
       "attempts": 1,
       "acceptance": "Exercise bounded anonymous public queries and supported handoffs.",
       "tests": "Hosted model and packaging checks, with hardware evidence recorded separately.",
-      "evidence": [],
+      "evidence": [
+        "bac46dd: request/decode tests passed and worker confirmed a live anonymous public response. Live join has not been run."
+      ],
       "blockers": [],
       "updated": "2026-11-30"
     },
@@ -249,7 +255,9 @@
       "attempts": 1,
       "acceptance": "Exercise appearance, profile drag and keyboard and sheet navigation.",
       "tests": "Hosted model and packaging checks, with hardware evidence recorded separately.",
-      "evidence": [],
+      "evidence": [
+        "34a67a5: hosted accessibility observed a native REA window. Individual interaction coverage remains open."
+      ],
       "blockers": [],
       "updated": "2026-11-30"
     },
@@ -267,7 +275,9 @@
       "attempts": 1,
       "acceptance": "Verify observation model and distinguish actual Player runtime checks.",
       "tests": "Hosted model and packaging checks, with hardware evidence recorded separately.",
-      "evidence": [],
+      "evidence": [
+        "bac46dd: observation and PID reuse tests passed. Real Player validation remains open."
+      ],
       "blockers": [],
       "updated": "2026-11-30"
     },
@@ -281,11 +291,13 @@
         "REQ-SEC-001"
       ],
       "dependencies": [],
-      "status": "IN_PROGRESS",
+      "status": "REVIEW_REQUIRED",
       "attempts": 1,
       "acceptance": "Protect against stale writes and reject nonregular imports.",
       "tests": "Hosted model and packaging checks, with hardware evidence recorded separately.",
-      "evidence": [],
+      "evidence": [
+        "81576c7: hardened backup reader passed regular-file, oversized-file, symlink and named-pipe tests. Physical Keychain semantics remain open."
+      ],
       "blockers": [],
       "updated": "2026-11-30"
     },
@@ -303,7 +315,9 @@
       "attempts": 1,
       "acceptance": "Record model benchmark and retain physical performance gap.",
       "tests": "Hosted model and packaging checks, with hardware evidence recorded separately.",
-      "evidence": [],
+      "evidence": [
+        "81576c7: 100-profile hosted decode/search averaged approximately 0.001 seconds. Physical M1 measurements remain open."
+      ],
       "blockers": [],
       "updated": "2026-11-30"
     },
@@ -328,7 +342,9 @@
       "attempts": 0,
       "acceptance": "Verify interaction, regressions and exact packaged app startup.",
       "tests": "Hosted model and packaging checks, with hardware evidence recorded separately.",
-      "evidence": [],
+      "evidence": [
+        "Independent QA and security reviews completed for bac46dd. Changes verified in subsequent CI, with broad interaction coverage incomplete."
+      ],
       "blockers": [],
       "updated": "2026-11-30"
     },
@@ -342,11 +358,13 @@
         "REQ-SEC-41.3"
       ],
       "dependencies": [],
-      "status": "PENDING",
-      "attempts": 0,
+      "status": "REVIEW_REQUIRED",
+      "attempts": 1,
       "acceptance": "Complete remaining atomic requirements and audit evidence.",
       "tests": "Hosted model and packaging checks, with hardware evidence recorded separately.",
-      "evidence": [],
+      "evidence": [
+        "Registry validates 271 records and enumerates the 25 RC gates, plus a separate physical gate."
+      ],
       "blockers": [],
       "updated": "2026-11-30"
     },
@@ -367,7 +385,9 @@
       "attempts": 0,
       "acceptance": "Verify applicable RC gates before requesting hardware acceptance.",
       "tests": "Hosted model and packaging checks, with hardware evidence recorded separately.",
-      "evidence": [],
+      "evidence": [
+        "81576c7: signed internal app, mounted installer and packaged startup checks passed."
+      ],
       "blockers": [],
       "updated": "2026-11-30"
     }

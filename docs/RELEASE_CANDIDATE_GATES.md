@@ -5,15 +5,15 @@ Physical Mac acceptance is tracked separately from hosted results. These gates a
 | Gate | Current state | Evidence or missing work |
 | --- | --- | --- |
 | RC01 · Upstream inventory | Audited | UPSTREAM_AUDIT.md and FEATURE_PARITY_MATRIX.md |
-| RC02 · Atomic requirements | Open | V2 functional, CI and quality records exist. Remaining V1 and V3 requirements need precise records. |
-| RC03–RC10 · Supported product subsystems | Integration in progress | Account, browser, process, settings and storage changes are separately owned. Check the task queue and per-subsystem tests. |
-| RC11 · Independent security | Open | Threat model and historical review exist. Current imports, persistence and network scope require review. |
+| RC02 · Atomic requirements | Open | 271 records include the V3 RC gates. Full historical atomic decomposition remains open. |
+| RC03–RC10 · Supported product subsystems | Integration in progress | Account workspace, official browser, public servers, read-only process observation, settings and hardened storage are integrated. Some original utilities and end-to-end checks remain open. |
+| RC11 · Independent security | Partial | V3_SECURITY_REVIEW.md records source review and mitigations. Exact login Keychain, stale-save and real Player checks remain open. |
 | RC12 · Roblox regulation | Reviewed with limitation | ROBLOX_COMPLIANCE.md and MULTI_ROBLOX_FEASIBILITY.md. Concurrent production play remains unavailable. |
-| RC13 · Integrated GUI | Open | Automated visual and accessibility interaction evidence remains incomplete. |
+| RC13 · Integrated GUI | Open | Run 46329741575 observed the main window and opened and dismissed Account Control. Broader interaction and visual evidence remain open. |
 | RC14–RC18 · Unit, integration, regression, hosted macOS and ARM64 | Partial | The checkpoint records the exact last verified commit. GUI and live-play integration are distinct. |
-| RC19 · Performance | Partial | Hosted 100-profile benchmark is added. Actual M1 memory, CPU and thermal measurements remain open. |
-| RC20–RC21 · Package and checksums | CI gate | ARM64, ad hoc signature, mounted DMG payload and SHA-256 checks. |
-| RC22 · User documentation | Open | Update documented workflows after integration. |
+| RC19 · Performance | Partial | Hosted 100-profile model decode/search averaged about 0.001 seconds. Actual M1 memory, CPU and thermal measurements remain open. |
+| RC20–RC21 · Package and checksums | CI gate | Run 46329741575 verified ARM64, ad hoc signature, mounted DMG payload and SHA-256. Downloaded ZIP and DMG hashes matched. |
+| RC22 · User documentation | Partial | USER_GUIDE.md documents current supported workflows. Update installation and troubleshooting at RC sign-off. |
 | RC23 · GitHub synchronization | CI checkpoint | Verify the exact source and commit before acceptance. |
-| RC24 · Independent final audit | Open | Intended after current subsystem integration. |
+| RC24 · Independent final audit | Open | Independent interim audit exists. Final acceptance audit is pending. |
 | RC25 · No remaining known unblocked defects | Open | Review and triage against the integrated revision. |
