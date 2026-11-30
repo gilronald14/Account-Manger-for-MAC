@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.1 acceptance candidate
+
+- Added docs/FINAL_USER_ACCEPTANCE_TEST.md as the single physical MacBook Air M1 acceptance guide.
+- Identified the acceptance build as 0.4.1 (5) on download.
+- Recorded hosted GUI flow evidence and promoted audited V3 subsystem tasks in the orchestration queue.
+- Expanded the atomic requirements registry to 296 records.
+
 ## 0.4.0 internal integration
 
 - Persistent group lifecycle, profile details, preferred public experiences, recent profile handoffs and v2 metadata backups with v1 import support.

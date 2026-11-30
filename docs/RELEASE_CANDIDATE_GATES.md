@@ -13,7 +13,7 @@ Physical Mac acceptance is tracked separately from hosted results. These gates a
 | RC14–RC18 · Unit, integration, regression, hosted macOS and ARM64 | Partial | Run 46356859107 passed 34 XCTest cases, orchestration tests, packaged startup and workspace GUI flows at d8b6f8f. Live-play integration remains distinct. |
 | RC19 · Performance | Partial | Hosted 100-profile model decode/search averaged about 0.001 seconds. Actual M1 memory, CPU and thermal measurements remain open. |
 | RC20–RC21 · Package and checksums | CI gate | Run 46329741575 verified ARM64, ad hoc signature, mounted DMG payload and SHA-256. Downloaded ZIP and DMG hashes matched. |
-| RC22 · User documentation | Partial | USER_GUIDE.md documents current supported workflows. Update installation and troubleshooting at RC sign-off. |
+| RC22 · User documentation | Partial | USER_GUIDE.md documents current supported workflows and FINAL_USER_ACCEPTANCE_TEST.md carries the physical acceptance steps. Final installation and troubleshooting polish happens at sign-off. |
 | RC23 · GitHub synchronization | CI checkpoint | Verify the exact source and commit before acceptance. |
 | RC24 · Independent final audit | Open | Independent interim audit exists. Final acceptance audit is pending. |
-| RC25 · No remaining known unblocked defects | Open | Review and triage against the integrated revision. |
+| RC25 · No remaining known unblocked defects | Open | Known open items are physical M1 validation, notarization credentials, Multi Roblox support and row-selection GUI coverage. Triage is recorded in this table and orchestration/TASK_QUEUE.yaml. |

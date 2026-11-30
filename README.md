@@ -18,6 +18,8 @@ open "dist/REA Account Manager.app"
 
 Read the [Phase 0 audit](docs/phase-0.md) for upstream findings, Roblox policy sources, and implementation decisions. The [verification notes](docs/verification.md) cover the Mac checks.
 
+Before testing on your Mac, read the [final user acceptance test](docs/FINAL_USER_ACCEPTANCE_TEST.md) — it is the complete physical acceptance guide.
+
 Use **Open Private Server Link** with an invitation you are authorized to use. Roblox still checks access in the browser. Multi Roblox is unavailable. The preview supports sequential browser switching.
 
 REA is an independent project and is unaffiliated with Roblox Corporation.
