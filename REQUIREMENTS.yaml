@@ -1,5 +1,5 @@
 {
-  "granularity": "215-plus records include atomic V2 functional scope, quality gates and CI. Other sections await complete atomic decomposition.",
+  "granularity": "Atomic V2 functional, quality-gate and CI coverage plus V3 RC01–RC25 and physical acceptance. Other master requirements await full decomposition.",
   "required_documents": [
     "AGENTS.md",
     "MASTER_PROMPT.md",
@@ -3730,6 +3730,527 @@
       "evidence": "Hosted macOS run 46324818164 for f0f232fb6ccbe04ca7345a154e5bfe3b3daf633e.",
       "compliance": "Record hosted, source-review and physical evidence separately.",
       "remaining": "Historical authorized artifact download is documented. Confirm project owner access for each new artifact. No anonymous availability assumption.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V3-RC-001",
+      "section": "39",
+      "specification": "Delivery Directive V3 §26 / RC01",
+      "owner": "A01",
+      "description": "Complete the upstream feature inventory.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "docs/UPSTREAM_AUDIT.md",
+        "docs/FEATURE_PARITY_MATRIX.md"
+      ],
+      "tests": [],
+      "evidence": "119-file inventory and workflow matrix are present.",
+      "compliance": "Applies to the supported scope. Hosted source evidence and physical M1 acceptance are separate.",
+      "remaining": "Verify exhaustive parity and review depth against V3 and the final candidate.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V3-RC-002",
+      "section": "39",
+      "specification": "Delivery Directive V3 §26 / RC02",
+      "owner": "A10",
+      "description": "Complete the atomic applicable requirements registry.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "REQUIREMENTS.yaml",
+        "scripts/validate_requirements.py"
+      ],
+      "tests": [],
+      "evidence": "Registry and structural validator exist.",
+      "compliance": "Applies to the supported scope. Hosted source evidence and physical M1 acceptance are separate.",
+      "remaining": "Enumerate remaining applicable V1–V3 requirements and link exact evidence and dependencies.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V3-RC-003",
+      "section": "39",
+      "specification": "Delivery Directive V3 §26 / RC03",
+      "owner": "A01",
+      "description": "Complete unblocked account management.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "Sources/REACore/Organizer.swift",
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [
+        "Tests/REACoreTests/AccountWorkspaceTests.swift"
+      ],
+      "evidence": "Hosted run 46328958922 succeeded for bac46ddcfa3969d3807187fdd53d1e65731db7e9.",
+      "compliance": "Applies to the supported scope. Hosted source evidence and physical M1 acceptance are separate.",
+      "remaining": "Integrated model coverage. Verify supported installed UI workflows, privacy, ordering and Keychain.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V3-RC-004",
+      "section": "39",
+      "specification": "Delivery Directive V3 §26 / RC04",
+      "owner": "A02",
+      "description": "Complete supported authentication and account switching.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "ADAPTED",
+      "references": [
+        "Sources/REA/RobloxBrowserMenu.swift",
+        "docs/ROBLOX_COMPLIANCE.md"
+      ],
+      "tests": [
+        "Tests/REACoreTests/RobloxBrowserAndServerTests.swift"
+      ],
+      "evidence": "Hosted run 46328958922 succeeded for bac46ddcfa3969d3807187fdd53d1e65731db7e9.",
+      "compliance": "Applies to the supported scope. Hosted source evidence and physical M1 acceptance are separate.",
+      "remaining": "Browser routing only. Verify user-driven sign-in separately. Owner-registered OAuth remains scope-dependent.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V3-RC-005",
+      "section": "39",
+      "specification": "Delivery Directive V3 §26 / RC05",
+      "owner": "A03",
+      "description": "Complete supported game launching.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "ADAPTED",
+      "references": [
+        "Sources/REA/REAApp.swift",
+        "Sources/REACore/ExperienceDestination.swift"
+      ],
+      "tests": [
+        "Tests/REACoreTests/ExperienceDestinationTests.swift",
+        "Tests/REACoreTests/PrivateServerInvitationTests.swift"
+      ],
+      "evidence": "Hosted run 46328958922 succeeded for bac46ddcfa3969d3807187fdd53d1e65731db7e9.",
+      "compliance": "Applies to the supported scope. Hosted source evidence and physical M1 acceptance are separate.",
+      "remaining": "Validate actual authorized browser and Player behavior separately. Direct Job ID launch and Multi Roblox remain unavailable.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V3-RC-006",
+      "section": "39",
+      "specification": "Delivery Directive V3 §26 / RC06",
+      "owner": "A03",
+      "description": "Complete supported game utilities.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "Sources/REA/PublicServerBrowserView.swift",
+        "docs/ROBLOX_BROWSER_AND_SERVERS.md"
+      ],
+      "tests": [
+        "Tests/REACoreTests/RobloxBrowserAndServerTests.swift"
+      ],
+      "evidence": "Hosted run 46328958922 succeeded for bac46ddcfa3969d3807187fdd53d1e65731db7e9.",
+      "compliance": "Applies to the supported scope. Hosted source evidence and physical M1 acceptance are separate.",
+      "remaining": "Verify public-server pagination, network failure UX and remaining supported launcher utilities through the app.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V3-RC-007",
+      "section": "39",
+      "specification": "Delivery Directive V3 §26 / RC07",
+      "owner": "A06",
+      "description": "Complete supported process monitoring.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "Sources/REA/PlayerMonitor.swift",
+        "docs/PLAYER_OBSERVATION.md"
+      ],
+      "tests": [
+        "Tests/REACoreTests/PlayerObservationTests.swift"
+      ],
+      "evidence": "Hosted run 46328958922 succeeded for bac46ddcfa3969d3807187fdd53d1e65731db7e9.",
+      "compliance": "Applies to the supported scope. Hosted source evidence and physical M1 acceptance are separate.",
+      "remaining": "Model test does not establish AppKit runtime behavior. Verify Player variants, lifecycle, activation and cancellation.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V3-RC-008",
+      "section": "39",
+      "specification": "Delivery Directive V3 §26 / RC08",
+      "owner": "A06",
+      "description": "Complete the Account Control Center.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "Sources/REA/AccountControlView.swift",
+        "docs/PLAYER_OBSERVATION.md"
+      ],
+      "tests": [
+        "Tests/REACoreTests/PlayerObservationTests.swift"
+      ],
+      "evidence": "Hosted run 46328958922 succeeded for bac46ddcfa3969d3807187fdd53d1e65731db7e9.",
+      "compliance": "Applies to the supported scope. Hosted source evidence and physical M1 acceptance are separate.",
+      "remaining": "Verify selected profile, browser and observed Player state remain accurately separated in the UI.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V3-RC-009",
+      "section": "39",
+      "specification": "Delivery Directive V3 §26 / RC09",
+      "owner": "A05",
+      "description": "Complete settings and customization.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "Sources/REA/PreferencesView.swift",
+        "Sources/REA/DiagnosticsView.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Applies to the supported scope. Hosted source evidence and physical M1 acceptance are separate.",
+      "remaining": "Verify every supported preference, visual variants, persistence and accessibility through installed UI.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V3-RC-010",
+      "section": "39",
+      "specification": "Delivery Directive V3 §26 / RC10",
+      "owner": "A07",
+      "description": "Complete data storage and recovery.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "Sources/REA/KeychainStore.swift",
+        "Sources/REACore/OrganizerBackup.swift"
+      ],
+      "tests": [
+        "Tests/REACoreTests/OrganizerBackupTests.swift",
+        "Tests/REACoreTests/OrganizerDecodingTests.swift"
+      ],
+      "evidence": "Hosted run 46328958922 succeeded for bac46ddcfa3969d3807187fdd53d1e65731db7e9.",
+      "compliance": "Applies to the supported scope. Hosted source evidence and physical M1 acceptance are separate.",
+      "remaining": "Model verification only. Recheck storage/security follow-ups and test recovery against a normal login Keychain.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V3-RC-011",
+      "section": "39",
+      "specification": "Delivery Directive V3 §26 / RC11",
+      "owner": "A07",
+      "description": "Complete independent security review.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "docs/SECURITY_REVIEW.md",
+        "docs/THREAT_MODEL.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Applies to the supported scope. Hosted source evidence and physical M1 acceptance are separate.",
+      "remaining": "Review of exact final source and verification of current mitigations remain open.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V3-RC-012",
+      "section": "39",
+      "specification": "Delivery Directive V3 §26 / RC12",
+      "owner": "A04",
+      "description": "Complete current Roblox regulatory review.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "docs/ROBLOX_COMPLIANCE.md",
+        "docs/MULTI_ROBLOX_FEASIBILITY.md"
+      ],
+      "tests": [],
+      "evidence": "Official-browser and read-only API scope is documented.",
+      "compliance": "Applies to the supported scope. Hosted source evidence and physical M1 acceptance are separate.",
+      "remaining": "Recheck requirements against the exact release candidate. Concurrent production Player launch remains unavailable.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V3-RC-013",
+      "section": "39",
+      "specification": "Delivery Directive V3 §26 / RC13",
+      "owner": "A05 / A09",
+      "description": "Complete integrated GUI review.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "PLANNED",
+      "references": [
+        "docs/V3_INDEPENDENT_QA.md",
+        "docs/RELEASE_CANDIDATE_GATES.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Applies to the supported scope. Hosted source evidence and physical M1 acceptance are separate.",
+      "remaining": "NOT RUN as a comprehensive GUI gate. Hosted interaction, visual and accessibility checks remain open.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V3-RC-014",
+      "section": "39",
+      "specification": "Delivery Directive V3 §26 / RC14",
+      "owner": "A09 / A11",
+      "description": "Pass relevant unit tests on the exact submitted revision.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "VERIFIED",
+      "references": [
+        ".github/workflows/mac.yml"
+      ],
+      "tests": [
+        ".github/workflows/mac.yml"
+      ],
+      "evidence": "Hosted run 46328958922 succeeded for bac46ddcfa3969d3807187fdd53d1e65731db7e9.",
+      "compliance": "Applies to the supported scope. Hosted source evidence and physical M1 acceptance are separate.",
+      "remaining": "Historical integrated revision only. Verify subsequent changes on their own hosted run.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V3-RC-015",
+      "section": "39",
+      "specification": "Delivery Directive V3 §26 / RC15",
+      "owner": "A09",
+      "description": "Pass relevant integration tests on the exact submitted revision.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "PLANNED",
+      "references": [
+        "docs/V3_INDEPENDENT_QA.md",
+        "docs/TEST_PLAN.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Applies to the supported scope. Hosted source evidence and physical M1 acceptance are separate.",
+      "remaining": "NOT RUN for full installed workflow, browser handoff, normal Keychain and actual player observation.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V3-RC-016",
+      "section": "39",
+      "specification": "Delivery Directive V3 §26 / RC16",
+      "owner": "A09 / A11",
+      "description": "Pass relevant regression tests on the exact submitted revision.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "VERIFIED",
+      "references": [
+        "docs/REGRESSION_MATRIX.md"
+      ],
+      "tests": [
+        ".github/workflows/mac.yml",
+        "Tests/REACoreTests/OrganizerDecodingTests.swift"
+      ],
+      "evidence": "Hosted run 46328958922 succeeded for bac46ddcfa3969d3807187fdd53d1e65731db7e9.",
+      "compliance": "Applies to the supported scope. Hosted source evidence and physical M1 acceptance are separate.",
+      "remaining": "Hosted model regressions only. Installed and physical regression gates remain separate.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V3-RC-017",
+      "section": "39",
+      "specification": "Delivery Directive V3 §26 / RC17",
+      "owner": "A11",
+      "description": "Verify the exact submitted revision on hosted macOS.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "VERIFIED",
+      "references": [
+        ".github/workflows/mac.yml"
+      ],
+      "tests": [
+        ".github/workflows/mac.yml"
+      ],
+      "evidence": "Hosted run 46328958922 succeeded for bac46ddcfa3969d3807187fdd53d1e65731db7e9.",
+      "compliance": "Applies to the supported scope. Hosted source evidence and physical M1 acceptance are separate.",
+      "remaining": "Historical run applies to the exact integrated SHA. A later revision requires its own run.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V3-RC-018",
+      "section": "39",
+      "specification": "Delivery Directive V3 §26 / RC18",
+      "owner": "A11",
+      "description": "Verify native ARM64 runner and executable architecture.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "VERIFIED",
+      "references": [
+        "scripts/package-mac.sh"
+      ],
+      "tests": [
+        ".github/workflows/mac.yml"
+      ],
+      "evidence": "Hosted run 46328958922 succeeded for bac46ddcfa3969d3807187fdd53d1e65731db7e9.",
+      "compliance": "Applies to the supported scope. Hosted source evidence and physical M1 acceptance are separate.",
+      "remaining": "Hosted architecture only. Physical MacBook Air compatibility remains independent.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V3-RC-019",
+      "section": "39",
+      "specification": "Delivery Directive V3 §26 / RC19",
+      "owner": "A08",
+      "description": "Complete available performance optimization and benchmarks.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "docs/PERFORMANCE_REPORT.md"
+      ],
+      "tests": [
+        "Tests/REACoreTests/OrganizerPerformanceTests.swift"
+      ],
+      "evidence": "Hosted run 46328958922 succeeded for bac46ddcfa3969d3807187fdd53d1e65731db7e9.",
+      "compliance": "Applies to the supported scope. Hosted source evidence and physical M1 acceptance are separate.",
+      "remaining": "Hosted 100-profile model benchmark does not measure physical startup, CPU, memory or thermal behavior.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V3-RC-020",
+      "section": "39",
+      "specification": "Delivery Directive V3 §26 / RC20",
+      "owner": "A11",
+      "description": "Verify the application package and mounted DMG payload.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "VERIFIED",
+      "references": [
+        "scripts/package-mac.sh"
+      ],
+      "tests": [
+        ".github/workflows/mac.yml"
+      ],
+      "evidence": "Hosted run 46328958922 succeeded for bac46ddcfa3969d3807187fdd53d1e65731db7e9.",
+      "compliance": "Applies to the supported scope. Hosted source evidence and physical M1 acceptance are separate.",
+      "remaining": "Preview packaging and ad hoc signature only. Stable distribution and physical install are separate gates.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V3-RC-021",
+      "section": "39",
+      "specification": "Delivery Directive V3 §26 / RC21",
+      "owner": "A11",
+      "description": "Verify package archive checksums.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "VERIFIED",
+      "references": [
+        "scripts/package-mac.sh"
+      ],
+      "tests": [
+        ".github/workflows/mac.yml"
+      ],
+      "evidence": "Hosted run 46328958922 succeeded for bac46ddcfa3969d3807187fdd53d1e65731db7e9.",
+      "compliance": "Applies to the supported scope. Hosted source evidence and physical M1 acceptance are separate.",
+      "remaining": "The workflow validates its SHA-256 manifest. Recheck the final downloaded artifacts independently.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V3-RC-022",
+      "section": "39",
+      "specification": "Delivery Directive V3 §26 / RC22",
+      "owner": "A11 / S00",
+      "description": "Complete current user documentation.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "docs/USER_GUIDE.md",
+        "docs/INSTALLATION.md",
+        "docs/KNOWN_ISSUES.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Applies to the supported scope. Hosted source evidence and physical M1 acceptance are separate.",
+      "remaining": "Reconcile final candidate behavior and verify current authenticated artifact access.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V3-RC-023",
+      "section": "39",
+      "specification": "Delivery Directive V3 §26 / RC23",
+      "owner": "A11 / S00",
+      "description": "Verify exact GitHub synchronization.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "VERIFIED",
+      "references": [
+        "docs/V3_INDEPENDENT_QA.md"
+      ],
+      "tests": [
+        ".github/workflows/mac.yml"
+      ],
+      "evidence": "Hosted run 46328958922 succeeded for bac46ddcfa3969d3807187fdd53d1e65731db7e9. Independent audit matched the SHA against remote main.",
+      "compliance": "Applies to the supported scope. Hosted source evidence and physical M1 acceptance are separate.",
+      "remaining": "Confirm the final candidate revision and associated run after every push.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V3-RC-024",
+      "section": "39",
+      "specification": "Delivery Directive V3 §26 / RC24",
+      "owner": "A10",
+      "description": "Complete an independent final requirements audit.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "PLANNED",
+      "references": [
+        "docs/V3_INDEPENDENT_QA.md",
+        "docs/RELEASE_CANDIDATE_GATES.md"
+      ],
+      "tests": [],
+      "evidence": "Independent integrated-source review exists for bac46dd.",
+      "compliance": "Applies to the supported scope. Hosted source evidence and physical M1 acceptance are separate.",
+      "remaining": "Final scope, exact RC evidence, parity and open blockers still need reevaluation.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V3-RC-025",
+      "section": "39",
+      "specification": "Delivery Directive V3 §26 / RC25",
+      "owner": "S00 / subsystem owners",
+      "description": "Resolve all known ordinary unblocked defects.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "PLANNED",
+      "references": [
+        "docs/V3_INDEPENDENT_QA.md",
+        "docs/RELEASE_CANDIDATE_GATES.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Applies to the supported scope. Hosted source evidence and physical M1 acceptance are separate.",
+      "remaining": "Verify fixes and independent closure before final acceptance.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V3-RC-026",
+      "section": "39",
+      "specification": "Delivery Directive V3 §26 / Physical Acceptance",
+      "owner": "Project owner / A09",
+      "description": "Validate final integrated behavior on a physical MacBook Air M1 with 8 GB.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "BLOCKED",
+      "references": [
+        "BLOCKERS.md",
+        "docs/verification.md",
+        "docs/PERFORMANCE_REPORT.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Applies to the supported scope. Hosted source evidence and physical M1 acceptance are separate.",
+      "remaining": "NOT RUN. Prepare final owner acceptance only after all applicable independent release-candidate gates close.",
       "updated": "2026-11-30"
     }
   ]

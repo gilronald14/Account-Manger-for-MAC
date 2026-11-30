@@ -95,7 +95,7 @@ private struct OrganizerView: View {
             Text("This unencrypted JSON includes usernames, groups, notes, custom fields, and saved experiences.")
         }
         .sheet(item: $editor) { entry in
-            EntryForm(entry: entry) { editor in
+            EntryForm(entry: entry, maskUsername: hideUsernames) { editor in
                 try persist { data in
                     switch editor.kind {
                     case .account:
@@ -322,6 +322,7 @@ private struct OrganizerView: View {
                     .disabled(selected.isEmpty)
                 Spacer()
                 Toggle("Hide Usernames", isOn: $hideUsernames)
+                    .help("Masks dedicated username fields. Custom aliases and group labels remain visible.")
                     .accessibilityIdentifier("hide-usernames")
             }
         }
@@ -505,17 +506,23 @@ private struct EntryForm: View {
     @Environment(\.dismiss) private var dismiss
     @State var entry: Editor
     @State private var error: String?
+    let maskUsername: Bool
     let save: (Editor) throws -> Void
 
-    init(entry: Editor, save: @escaping (Editor) throws -> Void) {
+    init(entry: Editor, maskUsername: Bool, save: @escaping (Editor) throws -> Void) {
         _entry = State(initialValue: entry)
+        self.maskUsername = maskUsername
         self.save = save
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text(entry.kind == .group ? (entry.group.isEmpty ? "Add Group" : "Rename Group") : entry.kind == .account ? "Profile" : "Experience").font(.headline)
-            TextField(entry.kind == .group ? "Group name" : entry.kind == .account ? "Roblox username" : "Place ID or Roblox experience URL", text: $entry.first)
+            if entry.kind == .account && maskUsername {
+                SecureField("Roblox username", text: $entry.first)
+            } else {
+                TextField(entry.kind == .group ? "Group name" : entry.kind == .account ? "Roblox username" : "Place ID or Roblox experience URL", text: $entry.first)
+            }
             if entry.kind != .group {
                 TextField(entry.kind == .account ? "Alias (optional)" : "Experience name", text: $entry.second)
             }

@@ -22,3 +22,24 @@ for attempt in 1 2 3 4 5; do
     fi
 done
 echo "Packaged REA process stayed alive during startup."
+
+if [ "$(osascript -e 'tell application "System Events" to get UI elements enabled' 2>/dev/null || true)" != true ]; then
+    echo "Hosted interactive GUI checks: NOT RUN (Accessibility authorization unavailable)."
+    exit 0
+fi
+
+if window_count="$(osascript - "$pid" 2>/dev/null <<'APPLESCRIPT'
+on run argv
+    set appPID to item 1 of argv as integer
+    tell application "System Events"
+        set testProcess to first application process whose unix id is appPID
+        return count of windows of testProcess
+    end tell
+end run
+APPLESCRIPT
+)"; then
+    test "$window_count" -gt 0
+    echo "Hosted GUI probe observed a REA window."
+else
+    echo "Hosted window observation: NOT RUN (System Events access unavailable)."
+fi
