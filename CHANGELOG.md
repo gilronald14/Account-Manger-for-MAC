@@ -7,6 +7,7 @@
 - Appearance, profile density and text controls, masking in the profile editor and local diagnostics export.
 - Advisory write coordination and stale-save protection. Bounded backup reading rejects nonregular files and symbolic links.
 - Hosted installer mount and payload verification, packaged startup smoke test, real file-system backup coverage and a model benchmark.
+- Hosted workspace GUI flows exercise profile, group, search, masking, backup dialog, settings and browser menu interactions in CI (run 46356859107).
 
 ## 0.3.0 development preview
 

@@ -9,8 +9,8 @@ Physical Mac acceptance is tracked separately from hosted results. These gates a
 | RC03–RC10 · Supported product subsystems | Integration in progress | Account workspace, official browser, public servers, read-only process observation, settings and hardened storage are integrated. Some original utilities and end-to-end checks remain open. |
 | RC11 · Independent security | Partial | V3_SECURITY_REVIEW.md records source review and mitigations. Exact login Keychain, stale-save and real Player checks remain open. |
 | RC12 · Roblox regulation | Reviewed with limitation | ROBLOX_COMPLIANCE.md and MULTI_ROBLOX_FEASIBILITY.md. Concurrent production play remains unavailable. |
-| RC13 · Integrated GUI | Open | Run 46329741575 observed the main window and opened and dismissed Account Control. Broader interaction and visual evidence remain open. |
-| RC14–RC18 · Unit, integration, regression, hosted macOS and ARM64 | Partial | The checkpoint records the exact last verified commit. GUI and live-play integration are distinct. |
+| RC13 · Integrated GUI | Partial | Run 46356859107 observed the main window, opened and dismissed Account Control and exercised profile creation with alias, group-assigned creation, search filtering, username masking, the backup export confirmation, the Settings window and the browser menu. Row-selection-gated editor and removal interactions are NOT RUN on the hosted runner and reserved for physical acceptance. |
+| RC14–RC18 · Unit, integration, regression, hosted macOS and ARM64 | Partial | Run 46356859107 passed 34 XCTest cases, orchestration tests, packaged startup and workspace GUI flows at d8b6f8f. Live-play integration remains distinct. |
 | RC19 · Performance | Partial | Hosted 100-profile model decode/search averaged about 0.001 seconds. Actual M1 memory, CPU and thermal measurements remain open. |
 | RC20–RC21 · Package and checksums | CI gate | Run 46329741575 verified ARM64, ad hoc signature, mounted DMG payload and SHA-256. Downloaded ZIP and DMG hashes matched. |
 | RC22 · User documentation | Partial | USER_GUIDE.md documents current supported workflows. Update installation and troubleshooting at RC sign-off. |

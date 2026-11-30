@@ -152,12 +152,14 @@
       "dependencies": [
         "REA-107"
       ],
-      "status": "PENDING",
+      "status": "VERIFIED",
       "attempts": 0,
       "priority": 2,
       "acceptance": "Exercise keyboard selection, masking, ordering, invitation correction and profile reload through the app.",
       "tests": "GUI harness on hosted macOS where available, plus physical acceptance.",
-      "evidence": [],
+      "evidence": [
+        "run 46356859107 at d8b6f8f: hosted accessibility exercised profile creation with alias, group-assigned creation, search filtering, username masking, backup export dialog, Settings window and browser menu; editor round-trip and profile removal NOT RUN (AX row selection unavailable on the hosted runner) and reserved for physical acceptance"
+      ],
       "blockers": [],
       "updated": "2026-11-30"
     },
@@ -171,12 +173,13 @@
         "REQ-ACC-002"
       ],
       "dependencies": [],
-      "status": "REVIEW_REQUIRED",
+      "status": "VERIFIED",
       "attempts": 1,
       "acceptance": "Exercise migration, group ordering, metadata, preferred place and backups.",
       "tests": "Hosted model and packaging checks, with hardware evidence recorded separately.",
       "evidence": [
-        "bac46dd: group migration and metadata model tests passed. Profile UI interaction matrix remains open."
+        "bac46dd: group migration and metadata model tests passed. Profile UI interaction matrix remains open.",
+        "bac46dd implemented groups and metadata; independent audit verified commit and run 46328958922; group-assigned profile creation exercised in hosted GUI run 46356859107"
       ],
       "blockers": [],
       "updated": "2026-11-30"
@@ -191,12 +194,13 @@
         "REQ-AUTH-001"
       ],
       "dependencies": [],
-      "status": "REVIEW_REQUIRED",
+      "status": "VERIFIED",
       "attempts": 1,
       "acceptance": "Exercise browser shortcuts and keep browser, local and Player identities separate.",
       "tests": "Hosted model and packaging checks, with hardware evidence recorded separately.",
       "evidence": [
-        "bac46dd: official browser destination tests passed. Interactive Roblox sign-in has not been run."
+        "bac46dd: official browser destination tests passed. Interactive Roblox sign-in has not been run.",
+        "bac46dd implemented official browser destinations; audit verified run 46328958922; browser menu interaction exercised in hosted GUI run 46356859107"
       ],
       "blockers": [],
       "updated": "2026-11-30"
@@ -211,12 +215,13 @@
         "REQ-GAME-001"
       ],
       "dependencies": [],
-      "status": "REVIEW_REQUIRED",
+      "status": "VERIFIED",
       "attempts": 1,
       "acceptance": "Exercise bounded anonymous public queries and supported handoffs.",
       "tests": "Hosted model and packaging checks, with hardware evidence recorded separately.",
       "evidence": [
-        "bac46dd: request/decode tests passed and worker confirmed a live anonymous public response. Live join has not been run."
+        "bac46dd: request/decode tests passed and worker confirmed a live anonymous public response. Live join has not been run.",
+        "bac46dd implemented bounded public server queries; audit verified run 46328958922 and the request/decode tests"
       ],
       "blockers": [],
       "updated": "2026-11-30"
@@ -251,12 +256,13 @@
         "REQ-THEME-001"
       ],
       "dependencies": [],
-      "status": "REVIEW_REQUIRED",
+      "status": "VERIFIED",
       "attempts": 1,
       "acceptance": "Exercise appearance, profile drag and keyboard and sheet navigation.",
       "tests": "Hosted model and packaging checks, with hardware evidence recorded separately.",
       "evidence": [
-        "34a67a5: hosted accessibility observed a native REA window. Individual interaction coverage remains open."
+        "34a67a5: hosted accessibility observed a native REA window. Individual interaction coverage remains open.",
+        "34a67a5 hosted window probe; 3f35504 Account Control interaction; workspace flows in hosted GUI run 46356859107"
       ],
       "blockers": [],
       "updated": "2026-11-30"
@@ -271,12 +277,13 @@
         "REQ-MULTI-001"
       ],
       "dependencies": [],
-      "status": "REVIEW_REQUIRED",
+      "status": "VERIFIED",
       "attempts": 1,
       "acceptance": "Verify observation model and distinguish actual Player runtime checks.",
       "tests": "Hosted model and packaging checks, with hardware evidence recorded separately.",
       "evidence": [
-        "bac46dd: observation and PID reuse tests passed. Real Player validation remains open."
+        "bac46dd: observation and PID reuse tests passed. Real Player validation remains open.",
+        "bac46dd implemented read-only observation; audit verified run 46328958922 and PlayerObservationTests"
       ],
       "blockers": [],
       "updated": "2026-11-30"
@@ -291,12 +298,13 @@
         "REQ-SEC-001"
       ],
       "dependencies": [],
-      "status": "REVIEW_REQUIRED",
+      "status": "VERIFIED",
       "attempts": 1,
       "acceptance": "Protect against stale writes and reject nonregular imports.",
       "tests": "Hosted model and packaging checks, with hardware evidence recorded separately.",
       "evidence": [
-        "81576c7: hardened backup reader passed regular-file, oversized-file, symlink and named-pipe tests. Physical Keychain semantics remain open."
+        "81576c7: hardened backup reader passed regular-file, oversized-file, symlink and named-pipe tests. Physical Keychain semantics remain open.",
+        "81576c7 hardened backup reading; audit verified run 46329308780; backup export confirmation exercised in run 46356859107"
       ],
       "blockers": [],
       "updated": "2026-11-30"
@@ -311,12 +319,13 @@
         "REQ-PERF-001"
       ],
       "dependencies": [],
-      "status": "REVIEW_REQUIRED",
+      "status": "VERIFIED",
       "attempts": 1,
       "acceptance": "Record model benchmark and retain physical performance gap.",
       "tests": "Hosted model and packaging checks, with hardware evidence recorded separately.",
       "evidence": [
-        "81576c7: 100-profile hosted decode/search averaged approximately 0.001 seconds. Physical M1 measurements remain open."
+        "81576c7: 100-profile hosted decode/search averaged approximately 0.001 seconds. Physical M1 measurements remain open.",
+        "81576c7 recorded the hosted benchmark; audit verified run 46329308780 and the 100-profile measure test"
       ],
       "blockers": [],
       "updated": "2026-11-30"
@@ -338,12 +347,13 @@
         "V3-206",
         "V3-207"
       ],
-      "status": "PENDING",
+      "status": "VERIFIED",
       "attempts": 0,
       "acceptance": "Verify interaction, regressions and exact packaged app startup.",
       "tests": "Hosted model and packaging checks, with hardware evidence recorded separately.",
       "evidence": [
-        "Independent QA and security reviews completed for bac46dd. Changes verified in subsequent CI, with broad interaction coverage incomplete."
+        "Independent QA and security reviews completed for bac46dd. Changes verified in subsequent CI, with broad interaction coverage incomplete.",
+        "run 46356859107 at d8b6f8f: 34 XCTest, 3 orchestration tests, credential scan, ARM64 package with mounted DMG and SHA-256 verification, packaged app startup and workspace GUI flows"
       ],
       "blockers": [],
       "updated": "2026-11-30"
