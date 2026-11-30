@@ -5,11 +5,13 @@ import REACore
 @main
 struct REAApp: App {
     @AppStorage("appearance") private var appearance = AppAppearance.system
+    @AppStorage("accent") private var accent = AppAccent.system
 
     var body: some Scene {
         Window("REA Account Manager", id: "organizer") {
             OrganizerView()
                 .preferredColorScheme(appearance.colorScheme)
+                .tint(accent.color)
         }
         .defaultSize(width: 850, height: 530)
         Settings { PreferencesView() }
@@ -21,6 +23,9 @@ private struct OrganizerView: View {
     @AppStorage("recentLimit") private var recentLimit = 10
     @AppStorage("hideUsernames") private var hideUsernames = false
     @AppStorage("manualAccountOrder") private var manualAccountOrder = false
+    @AppStorage("compactProfiles") private var compactProfiles = false
+    @AppStorage("profileTextSize") private var profileTextSize = 13
+    @AppStorage("showProfileNotes") private var showProfileNotes = true
     @State private var organizer: Organizer?
     @State private var selected = Set<UUID>()
     @State private var search = ""
@@ -208,10 +213,12 @@ private struct OrganizerView: View {
                                 if !hideUsernames, !account.label.isEmpty {
                                     Text("@\(account.username)").foregroundStyle(.secondary)
                                 }
-                                if let notes = account.notes, !hideUsernames {
+                                if let notes = account.notes, showProfileNotes, !compactProfiles, !hideUsernames {
                                     Text(notes).foregroundStyle(.secondary).lineLimit(2)
                                 }
                             }
+                            .font(.system(size: CGFloat(min(max(profileTextSize, 11), 20))))
+                            .padding(.vertical, compactProfiles ? 0 : 3)
                             .tag(account.id)
                         }
                     } header: {

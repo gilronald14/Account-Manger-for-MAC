@@ -22,3 +22,18 @@ hdiutil verify "dist/REA-Account-Manager-arm64.dmg"
     shasum -a 256 REA-Account-Manager-arm64.zip REA-Account-Manager-arm64.dmg > SHA256SUMS.txt
     shasum -a 256 -c SHA256SUMS.txt
 )
+
+mount="$(mktemp -d)"
+cleanup() {
+    hdiutil detach "$mount" >/dev/null 2>&1 || true
+    rmdir "$mount" 2>/dev/null || true
+}
+trap cleanup EXIT
+hdiutil attach "dist/REA-Account-Manager-arm64.dmg" -readonly -nobrowse -mountpoint "$mount"
+installed="$mount/REA Account Manager.app"
+codesign --verify --strict "$installed"
+cmp "$app/Contents/MacOS/REA" "$installed/Contents/MacOS/REA"
+cmp "$app/Contents/Info.plist" "$installed/Contents/Info.plist"
+hdiutil detach "$mount"
+rmdir "$mount"
+trap - EXIT

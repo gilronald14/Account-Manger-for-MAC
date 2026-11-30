@@ -5,3 +5,5 @@ Read MASTER_PROMPT.md, PROJECT_SPECIFICATION.md, CHECKPOINT.yaml, TASKS.yaml and
 Run the model tests and the Mac ARM64 workflow. Verify the exact pushed commit. Report physical M1 checks only when executed on that hardware.
 
 For V2, read orchestration/CONTINUATION_PROMPT.md and run python scripts/orchestrate.py resume. TASK_QUEUE.yaml is canonical for dependencies and active assignments.
+
+For delivery work, read orchestration/DELIVERY_DIRECTIVE_V3.md and orchestration/SUBSYSTEM_OWNERSHIP.md. Use the release-candidate gates before requesting final acceptance.

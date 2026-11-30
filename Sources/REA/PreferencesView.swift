@@ -16,7 +16,27 @@ enum AppAppearance: String, CaseIterable, Identifiable {
     }
 }
 
+enum AppAccent: String, CaseIterable, Identifiable {
+    case system = "System", blue = "Blue", teal = "Teal", purple = "Purple", orange = "Orange"
+
+    var id: Self { self }
+
+    var color: Color? {
+        switch self {
+        case .system: return nil
+        case .blue: return .blue
+        case .teal: return .teal
+        case .purple: return .purple
+        case .orange: return .orange
+        }
+    }
+}
+
 struct PreferencesView: View {
+    @AppStorage("accent") private var accent = AppAccent.system
+    @AppStorage("compactProfiles") private var compactProfiles = false
+    @AppStorage("profileTextSize") private var profileTextSize = 13
+    @AppStorage("showProfileNotes") private var showProfileNotes = true
     @AppStorage("hideUsernames") private var hideUsernames = false
     @AppStorage("manualAccountOrder") private var manualAccountOrder = false
     @AppStorage("appearance") private var appearance = AppAppearance.system
@@ -43,6 +63,14 @@ struct PreferencesView: View {
                         Text(choice.rawValue).tag(choice)
                     }
                 }
+                Picker("Accent", selection: $accent) {
+                    ForEach(AppAccent.allCases) { choice in
+                        Text(choice.rawValue).tag(choice)
+                    }
+                }
+                Stepper("Profile text size: \(profileTextSize)", value: $profileTextSize, in: 11...20)
+                Toggle("Compact profile rows", isOn: $compactProfiles)
+                Toggle("Show profile notes", isOn: $showProfileNotes)
             }
             .formStyle(.grouped)
             .tabItem { Label("Appearance", systemImage: "paintbrush") }
@@ -61,14 +89,19 @@ struct PreferencesView: View {
                 .tabItem { Label("Diagnostics", systemImage: "waveform.path.ecg") }
         }
         .padding(12)
-        .frame(width: 450, height: 280)
+        .frame(width: 480, height: 350)
         .preferredColorScheme(appearance.colorScheme)
+        .tint(accent.color)
         .confirmationDialog("Reset appearance and organizer preferences?", isPresented: $confirmReset) {
             Button("Reset Preferences", role: .destructive) {
                 hideUsernames = false
                 manualAccountOrder = false
                 appearance = .system
                 recentLimit = 10
+                accent = .system
+                compactProfiles = false
+                profileTextSize = 13
+                showProfileNotes = true
             }
         }
     }
