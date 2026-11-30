@@ -1,37 +1,102 @@
+import CryptoKit
+import Darwin
 import Foundation
 import Security
 import REACore
 
 struct KeychainStore {
+    struct Revision: Equatable {
+        fileprivate let fingerprint: SHA256.Digest?
+
+        fileprivate init(_ data: Data?) {
+            fingerprint = data.map { SHA256.hash(data: $0) }
+        }
+    }
+
+    struct Snapshot {
+        let organizer: Organizer
+        let revision: Revision
+    }
+
+    enum WriteError: LocalizedError {
+        case storeBusy
+        case changed
+
+        var errorDescription: String? {
+            switch self {
+            case .storeBusy: return "Another REA instance is saving. Try again."
+            case .changed: return "The organizer changed in another REA instance. Reload it before saving."
+            }
+        }
+    }
+
     private let query: [String: Any] = [
         kSecClass as String: kSecClassGenericPassword,
         kSecAttrService as String: "com.gilronald14.rea",
         kSecAttrAccount as String: "organizer-v1"
     ]
 
-    func load() throws -> Organizer {
+    func loadSnapshot() throws -> Snapshot {
+        let data = try readData()
+        let organizer = try data.map { try JSONDecoder().decode(Organizer.self, from: $0) } ?? Organizer()
+        return Snapshot(organizer: organizer, revision: Revision(data))
+    }
+
+    func save(_ organizer: Organizer, replacing expected: Revision) throws -> Revision {
+        let data = try JSONEncoder().encode(organizer)
+        return try withWriteLock {
+            let current = try readData()
+            guard Revision(current) == expected else { throw WriteError.changed }
+
+            if current == nil {
+                var item = query
+                item[kSecValueData as String] = data
+                try check(SecItemAdd(item as CFDictionary, nil))
+            } else {
+                let changes = [kSecValueData as String: data]
+                try check(SecItemUpdate(query as CFDictionary, changes as CFDictionary))
+            }
+            return Revision(data)
+        }
+    }
+
+    private func readData() throws -> Data? {
         var request = query
         request[kSecReturnData as String] = true
         var result: CFTypeRef?
         let status = SecItemCopyMatching(request as CFDictionary, &result)
-        if status == errSecItemNotFound { return Organizer() }
+        if status == errSecItemNotFound { return nil }
         try check(status)
         guard let data = result as? Data else { throw CocoaError(.fileReadCorruptFile) }
-        return try JSONDecoder().decode(Organizer.self, from: data)
+        return data
     }
 
-    func save(_ organizer: Organizer) throws {
-        let data = try JSONEncoder().encode(organizer)
-        let changes = [kSecValueData as String: data]
-        // Use the login keychain for local builds without a developer provisioning profile.
-        let status = SecItemUpdate(query as CFDictionary, changes as CFDictionary)
-        if status == errSecItemNotFound {
-            var item = query
-            item[kSecValueData as String] = data
-            try check(SecItemAdd(item as CFDictionary, nil))
-        } else {
-            try check(status)
+    private func withWriteLock<T>(_ operation: () throws -> T) throws -> T {
+        let manager = FileManager.default
+        let support = try manager.url(for: .applicationSupportDirectory, in: .userDomainMask,
+                                      appropriateFor: nil, create: true)
+        let directory = support.appendingPathComponent("com.gilronald14.rea", isDirectory: true)
+        try manager.createDirectory(at: directory, withIntermediateDirectories: true,
+                                    attributes: [.posixPermissions: 0o700])
+        let lockPath = directory.appendingPathComponent("organizer.lock")
+        let descriptor = lockPath.path.withCString {
+            Darwin.open($0, O_CREAT | O_RDWR | O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK, mode_t(0o600))
         }
+        guard descriptor >= 0 else { throw posixError() }
+        defer { _ = Darwin.close(descriptor) }
+        var information = stat()
+        guard fstat(descriptor, &information) == 0 else { throw posixError() }
+        guard (information.st_mode & mode_t(S_IFMT)) == mode_t(S_IFREG),
+              information.st_uid == getuid() else { throw CocoaError(.fileWriteNoPermission) }
+        guard flock(descriptor, LOCK_EX | LOCK_NB) == 0 else {
+            if errno == EWOULDBLOCK { throw WriteError.storeBusy }
+            throw posixError()
+        }
+        return try operation()
+    }
+
+    private func posixError() -> NSError {
+        NSError(domain: NSPOSIXErrorDomain, code: Int(errno))
     }
 
     private func check(_ status: OSStatus) throws {

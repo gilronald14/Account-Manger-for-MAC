@@ -29,6 +29,8 @@ private struct OrganizerView: View {
     @AppStorage("profileTextSize") private var profileTextSize = 13
     @AppStorage("showProfileNotes") private var showProfileNotes = true
     @State private var organizer: Organizer?
+    @State private var storeRevision: KeychainStore.Revision?
+    @State private var requiresReload = false
     @State private var selected = Set<UUID>()
     @State private var search = ""
     @State private var editor: Editor?
@@ -40,6 +42,7 @@ private struct OrganizerView: View {
     @State private var serverExperience: Experience?
     @State private var showImport = false
     @State private var showBackupImport = false
+    @State private var readingBackup = false
     @State private var showBackupExport = false
     @State private var confirmBackupExport = false
     @State private var backupDocument: BackupDocument?
@@ -78,10 +81,7 @@ private struct OrganizerView: View {
             )
         }
         .fileImporter(isPresented: $showBackupImport, allowedContentTypes: [.json]) { result in
-            do {
-                let data = try BackupDocument.read(result.get())
-                try persist { try $0.mergeBackup(data) }
-            } catch { self.error = error.localizedDescription }
+            readBackup(result)
         }
         .fileExporter(isPresented: $showBackupExport, document: backupDocument,
                       contentType: .json, defaultFilename: "REA Organizer Backup") { result in
@@ -92,7 +92,7 @@ private struct OrganizerView: View {
             Button("Cancel", role: .cancel) {}
             Button("Export") { exportBackup() }
         } message: {
-            Text("The JSON file contains profile names, notes, and favorites in readable text.")
+            Text("This unencrypted JSON includes usernames, groups, notes, custom fields, and saved experiences.")
         }
         .sheet(item: $editor) { entry in
             EntryForm(entry: entry) { editor in
@@ -241,6 +241,7 @@ private struct OrganizerView: View {
                 .fixedSize()
                 Menu("Backup") {
                     Button("Import Organizer Backup") { showBackupImport = true }
+                        .disabled(readingBackup)
                     Button("Export Organizer Backup") { confirmBackupExport = true }
                 }
                 .fixedSize()
@@ -375,6 +376,7 @@ private struct OrganizerView: View {
                 Button("Open Private Server Link") { showInvitation = true }
             }
             if !handoff.isEmpty { Text(handoff).foregroundStyle(.secondary) }
+            if requiresReload { Button("Reload Organizer") { load() } }
             LabeledContent("Multi Roblox", value: "Unavailable")
                 .foregroundStyle(.secondary)
                 .help("Concurrent signed-in Player windows require a validated Roblox launch method.")
@@ -399,6 +401,18 @@ private struct OrganizerView: View {
                     try data.recordProfileHandoff(profileID, placeID: experience.id)
                 }
             }
+        }
+    }
+
+    private func readBackup(_ result: Result<URL, Error>) {
+        readingBackup = true
+        Task { @MainActor in
+            defer { readingBackup = false }
+            do {
+                let url = try result.get()
+                let data = try await Task.detached(priority: .userInitiated) { try BackupDocument.read(url) }.value
+                try persist { try $0.mergeBackup(data) }
+            } catch { self.error = error.localizedDescription }
         }
     }
 
@@ -430,7 +444,12 @@ private struct OrganizerView: View {
     }
 
     private func load() {
-        do { organizer = try store.load() }
+        do {
+            let snapshot = try store.loadSnapshot()
+            organizer = snapshot.organizer
+            storeRevision = snapshot.revision
+            requiresReload = false
+        }
         catch { self.error = "Could not load the organizer from Keychain. \(error.localizedDescription)" }
     }
 
@@ -440,9 +459,14 @@ private struct OrganizerView: View {
     }
 
     private func persist(_ update: (inout Organizer) throws -> Void) throws {
-        guard var draft = organizer else { throw CocoaError(.fileReadUnknown) }
+        guard var draft = organizer, let storeRevision else { throw CocoaError(.fileReadUnknown) }
         try update(&draft)
-        try store.save(draft)
+        do {
+            self.storeRevision = try store.save(draft, replacing: storeRevision)
+        } catch KeychainStore.WriteError.changed {
+            requiresReload = true
+            throw KeychainStore.WriteError.changed
+        }
         organizer = draft
     }
 }
