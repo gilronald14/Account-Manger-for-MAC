@@ -74,23 +74,10 @@ on identifierAbsent(processRef, identifier, tries)
 	return false
 end identifierAbsent
 
-on visibleTexts(processRef)
-	set foundTexts to ""
-	tell application "System Events"
-		repeat with windowRef in windows of processRef
-			set elements to entire contents of windowRef
-			repeat with elementRef in elements
-				try
-					if role of elementRef is "AXStaticText" then
-						set textValue to value of attribute "AXValue" of elementRef
-						if textValue is not "" and textValue is not missing value then set foundTexts to foundTexts & " | " & textValue
-					end if
-				end try
-			end repeat
-		end repeat
-	end tell
-	return foundTexts
-end visibleTexts
+on sheetSaveFailed(processRef)
+	if my containsText(processRef, "Organizer Error") then return true
+	return false
+end sheetSaveFailed
 
 on findDialogButton(processRef, buttonLabel)
 	tell application "System Events"
@@ -210,30 +197,32 @@ on run argv
 
 	-- Flow 1: create a local profile through the Add Profile menu and its sheet.
 	my pressMenuItem(testProcess, "add-profile-menu", "Add Profile", "Create Local Profile")
-	my setFieldValue(testProcess, "entry-first-field", "gui-smoke-profile", 12)
+	my setFieldValue(testProcess, "entry-first-field", "guismokeprofile", 12)
 	my setFieldValue(testProcess, "entry-second-field", "GUI Smoke Alias", 12)
 	my pressIdentifier(testProcess, "entry-save-button", "Save", 12)
-	if not (my identifierAbsent(testProcess, "entry-save-button", 16)) then
-		error "flow=profile-create: sheet remained after save; visible texts:" & my visibleTexts(testProcess)
+	if not (my identifierAbsent(testProcess, "entry-save-button", 10)) then
+		if my sheetSaveFailed(testProcess) then error "flow=profile-create: save failed with an Organizer Error (possible hosted Keychain write denial)"
+		error "flow=profile-create: profile sheet did not close after save"
 	end if
-	if not (my waitUntilText(testProcess, "gui-smoke-profile", 16)) then error "flow=profile-create: created profile did not appear in the workspace"
+	if not (my waitUntilText(testProcess, "guismokeprofile", 16)) then error "flow=profile-create: created profile did not appear in the workspace"
 
 	-- Flow 2: create a second profile assigned to a new group.
 	my pressMenuItem(testProcess, "add-profile-menu", "Add Profile", "Create Local Profile")
-	my setFieldValue(testProcess, "entry-first-field", "gui-smoke-second", 12)
-	my setFieldValue(testProcess, "entry-group-field", "gui-smoke-group", 12)
+	my setFieldValue(testProcess, "entry-first-field", "guismokesecond", 12)
+	my setFieldValue(testProcess, "entry-group-field", "guismokegroup", 12)
 	my pressIdentifier(testProcess, "entry-save-button", "Save", 12)
-	if not (my identifierAbsent(testProcess, "entry-save-button", 16)) then
-		error "flow=group-create: sheet remained after save; visible texts:" & my visibleTexts(testProcess)
+	if not (my identifierAbsent(testProcess, "entry-save-button", 10)) then
+		if my sheetSaveFailed(testProcess) then error "flow=group-create: save failed with an Organizer Error (possible hosted Keychain write denial)"
+		error "flow=group-create: profile sheet did not close after save"
 	end if
-	if not (my waitUntilText(testProcess, "gui-smoke-group", 16)) then error "flow=group-create: group section header did not appear"
+	if not (my waitUntilText(testProcess, "guismokegroup", 16)) then error "flow=group-create: group section header did not appear"
 
 	-- Flow 3: search filtering narrows the list and restores it after clearing.
 	set searchField to my waitForElement(testProcess, "profile-search", "Search profiles", 10)
 	if searchField is missing value then error "flow=search-filter: search field unavailable"
-	tell application "System Events" to set value of attribute "AXValue" of searchField to "gui-smoke-second"
+	tell application "System Events" to set value of attribute "AXValue" of searchField to "guismokesecond"
 	if not (my waitUntilAbsent(testProcess, "GUI Smoke Alias", 14)) then error "flow=search-filter: list did not filter to the searched profile"
-	if not (my waitUntilText(testProcess, "gui-smoke-second", 6)) then error "flow=search-filter: searched profile missing after filtering"
+	if not (my waitUntilText(testProcess, "guismokesecond", 6)) then error "flow=search-filter: searched profile missing after filtering"
 	tell application "System Events" to set value of attribute "AXValue" of searchField to ""
 	if not (my waitUntilText(testProcess, "GUI Smoke Alias", 14)) then error "flow=search-filter: list did not restore after clearing search"
 
@@ -247,9 +236,9 @@ on run argv
 	delay 0.5
 	tell application "System Events" to set maskAfter to value of attribute "AXValue" of maskToggle
 	if maskAfter is maskBefore then error "flow=username-masking: toggle value did not change"
-	if not (my waitUntilAbsent(testProcess, "@gui-smoke-profile", 14)) then error "flow=username-masking: username line remained visible while masked"
+	if not (my waitUntilAbsent(testProcess, "@guismokeprofile", 14)) then error "flow=username-masking: username line remained visible while masked"
 	tell application "System Events" to perform action "AXPress" of maskToggle
-	if not (my waitUntilText(testProcess, "@gui-smoke-profile", 14)) then error "flow=username-masking: username line did not return after unmasking"
+	if not (my waitUntilText(testProcess, "@guismokeprofile", 14)) then error "flow=username-masking: username line did not return after unmasking"
 
 	-- Flow 5: backup export shows its confirmation dialog and cancels cleanly.
 	my pressMenuItem(testProcess, "backup-menu", "Backup", "Export Organizer Backup")
@@ -324,7 +313,7 @@ on run argv
 	-- Flow 8: select a profile row and remove it after confirmation.
 	tell application "System Events" to set frontmost of testProcess to true
 	delay 0.4
-	set rowText to my findTextElement(testProcess, "gui-smoke-second")
+	set rowText to my findTextElement(testProcess, "guismokesecond")
 	if rowText is missing value then error "flow=profile-removal: row text was not found"
 	tell application "System Events"
 		set rowPosition to position of rowText
@@ -352,7 +341,7 @@ on run argv
 	set confirmButton to my waitForDialogButton(testProcess, "Remove Profiles", 12)
 	if confirmButton is missing value then error "flow=profile-removal: removal confirmation did not appear"
 	tell application "System Events" to perform action "AXPress" of confirmButton
-	if not (my waitUntilAbsent(testProcess, "gui-smoke-second", 16)) then error "flow=profile-removal: profile remained after removal"
+	if not (my waitUntilAbsent(testProcess, "guismokesecond", 16)) then error "flow=profile-removal: profile remained after removal"
 
 	return "Hosted workspace GUI flows passed: profile create, group assign, search filter, username masking, backup dialog, settings, browser menu, removal."
 end run
