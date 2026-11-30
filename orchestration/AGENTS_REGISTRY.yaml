@@ -6,6 +6,17 @@
     "A05": "Independent QA and release verification",
     "A08": "Official Multi Roblox feasibility",
     "A10": "Requirements and source audit",
-    "A12": "Task harness and recovery"
+    "A12": "Task harness and recovery",
+    "V3-A01": "Account management and metadata",
+    "V3-A02": "Official authentication and browser navigation",
+    "V3-A03": "Experience launch and server utilities",
+    "V3-A04": "Concurrent Player feasibility",
+    "V3-A05": "Native GUI and settings",
+    "V3-A06": "Read-only Player observation",
+    "V3-A07": "Security and data recovery",
+    "V3-A08": "Application performance",
+    "V3-A09": "Independent quality assurance",
+    "V3-A10": "Requirements and feature parity",
+    "V3-A11": "Packaging and release"
   }
 }

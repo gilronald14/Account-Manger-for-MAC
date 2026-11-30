@@ -19,8 +19,11 @@ struct AccountControlView: View {
             Form {
                 Section("Selected profile") {
                     LabeledContent("Profile", value: profileLabel ?? "None selected")
-                    LabeledContent("Saved experience", value: destinationLabel ?? "None selected")
                     LabeledContent("Roblox session", value: "Check in Roblox")
+                }
+
+                Section("Last browser action") {
+                    LabeledContent("Experience", value: destinationLabel ?? "None reported")
                     LabeledContent("Browser handoff", value: handoffStatus ?? "No handoff reported")
                 }
 
@@ -100,12 +103,7 @@ struct AccountControlView: View {
         }
         .onAppear { monitor.startSystemObservation() }
         .onDisappear { monitor.stopSystemObservation() }
-        .onReceive(NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.didLaunchApplicationNotification)) { _ in
-            Task { await monitor.refresh() }
-        }
-        .onReceive(NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.didTerminateApplicationNotification)) { _ in
-            Task { await monitor.refresh() }
-        }
+
     }
 
     private var playerStatus: String {

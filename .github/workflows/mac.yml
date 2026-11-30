@@ -22,6 +22,8 @@ jobs:
         run: swift test
       - name: Build and verify Apple Silicon app
         run: bash scripts/package-mac.sh
+      - name: Smoke test packaged app startup
+        run: bash scripts/check-app-startup.sh
       - uses: actions/upload-artifact@v4
         with:
           name: REA-Account-Manager-arm64

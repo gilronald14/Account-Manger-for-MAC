@@ -38,6 +38,7 @@ struct PreferencesView: View {
     @AppStorage("profileTextSize") private var profileTextSize = 13
     @AppStorage("showProfileNotes") private var showProfileNotes = true
     @AppStorage("hideUsernames") private var hideUsernames = false
+    @AppStorage("sortByRecentHandoff") private var sortByRecentHandoff = false
     @AppStorage("manualAccountOrder") private var manualAccountOrder = false
     @AppStorage("appearance") private var appearance = AppAppearance.system
     @AppStorage("recentLimit") private var recentLimit = 10
@@ -96,6 +97,7 @@ struct PreferencesView: View {
             Button("Reset Preferences", role: .destructive) {
                 hideUsernames = false
                 manualAccountOrder = false
+                sortByRecentHandoff = false
                 appearance = .system
                 recentLimit = 10
                 accent = .system

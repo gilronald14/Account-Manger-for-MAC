@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 import UniformTypeIdentifiers
 import REACore
@@ -23,6 +24,7 @@ private struct OrganizerView: View {
     @AppStorage("recentLimit") private var recentLimit = 10
     @AppStorage("hideUsernames") private var hideUsernames = false
     @AppStorage("manualAccountOrder") private var manualAccountOrder = false
+    @AppStorage("sortByRecentHandoff") private var sortByRecentHandoff = false
     @AppStorage("compactProfiles") private var compactProfiles = false
     @AppStorage("profileTextSize") private var profileTextSize = 13
     @AppStorage("showProfileNotes") private var showProfileNotes = true
@@ -199,8 +201,11 @@ private struct OrganizerView: View {
                 (!hideUsernames && account.username.localizedCaseInsensitiveContains(search)) ||
                 (account.group?.localizedCaseInsensitiveContains(search) ?? false)
         }
-        let displayedAccounts = manualAccountOrder ? accounts : accounts.sorted {
-            title($0).localizedStandardCompare(title($1)) == .orderedAscending
+        let displayedAccounts = manualAccountOrder ? accounts : accounts.sorted { first, second in
+            if sortByRecentHandoff, first.lastUsed != second.lastUsed {
+                return (first.lastUsed ?? .distantPast) > (second.lastUsed ?? .distantPast)
+            }
+            return title(first).localizedStandardCompare(title(second)) == .orderedAscending
         }
         let groups = Dictionary(grouping: displayedAccounts) { $0.group ?? "" }
         let namedGroups = organizer.groups.filter {
@@ -220,6 +225,8 @@ private struct OrganizerView: View {
                 Spacer()
                 Menu("Order") {
                     Toggle("Manual Profile Order", isOn: $manualAccountOrder)
+                    Toggle("Sort by Last Browser Handoff", isOn: $sortByRecentHandoff)
+                        .disabled(manualAccountOrder)
                     Button("Add Group") { editor = Editor(.group) }
                     Divider()
                     Button("Move Selected Profile Up") {
@@ -265,6 +272,15 @@ private struct OrganizerView: View {
                                 else { return false }
                                 change { $0.moveAccount(source, before: account.id) }
                                 return true
+                            }
+                            .contextMenu {
+                                Button("Edit Profile") { editor = Editor(account) }
+                                if !hideUsernames {
+                                    Button("Copy Username") {
+                                        NSPasteboard.general.clearContents()
+                                        NSPasteboard.general.setString(account.username, forType: .string)
+                                    }
+                                }
                             }
                             .tag(account.id)
                         }
@@ -317,10 +333,19 @@ private struct OrganizerView: View {
             HStack {
                 RobloxBrowserMenu(
                     selectedAccount: hideUsernames ? nil : singleSelectedAccount,
-                    reportHandoff: { handoff = $0 }
+                    reportHandoff: { message in
+                        publicDestinationLabel = nil
+                        handoff = message
+                    }
                 )
                 .accessibilityIdentifier("roblox-browser-menu")
                 Button("Account Control") { showAccountControl = true }
+                if let placeID = singleSelectedAccount?.preferredPlaceID,
+                   let experience = try? Experience(placeID: placeID, name: "Preferred experience"),
+                   let url = experience.url {
+                    Button("Open Preferred") { openExperience(url, experience: experience) }
+                        .help("Open the preferred experience for this local profile in the browser.")
+                }
             }
             Text("Use the gear menu on Roblox to switch accounts. Confirm the active account before selecting Play.")
                 .foregroundStyle(.secondary)
@@ -366,8 +391,8 @@ private struct OrganizerView: View {
         let profileID = singleSelectedAccount?.id
         openURL(url) { accepted in
             handoff = accepted ? "Experience link handed to your browser." : "Could not open your browser."
+            publicDestinationLabel = accepted ? experience.name : nil
             guard accepted else { return }
-            publicDestinationLabel = experience.name
             change { data in
                 data.recordHandoff(experience.id)
                 if let profileID, data.accounts.contains(where: { $0.id == profileID }) {

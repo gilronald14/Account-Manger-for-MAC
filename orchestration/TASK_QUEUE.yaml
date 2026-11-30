@@ -160,6 +160,216 @@
       "evidence": [],
       "blockers": [],
       "updated": "2026-11-30"
+    },
+    {
+      "id": "V3-201",
+      "title": "Account workspace, group lifecycle and metadata",
+      "description": "Exercise migration, group ordering, metadata, preferred place and backups.",
+      "priority": 1,
+      "agent": "V3-A01",
+      "requirements": [
+        "REQ-ACC-002"
+      ],
+      "dependencies": [],
+      "status": "REVIEW_REQUIRED",
+      "attempts": 1,
+      "acceptance": "Exercise migration, group ordering, metadata, preferred place and backups.",
+      "tests": "Hosted model and packaging checks, with hardware evidence recorded separately.",
+      "evidence": [],
+      "blockers": [],
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "V3-202",
+      "title": "Official authentication and sequential account switching",
+      "description": "Exercise browser shortcuts and keep browser, local and Player identities separate.",
+      "priority": 1,
+      "agent": "V3-A02",
+      "requirements": [
+        "REQ-AUTH-001"
+      ],
+      "dependencies": [],
+      "status": "REVIEW_REQUIRED",
+      "attempts": 1,
+      "acceptance": "Exercise browser shortcuts and keep browser, local and Player identities separate.",
+      "tests": "Hosted model and packaging checks, with hardware evidence recorded separately.",
+      "evidence": [],
+      "blockers": [],
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "V3-203",
+      "title": "Experience navigation and public server utilities",
+      "description": "Exercise bounded anonymous public queries and supported handoffs.",
+      "priority": 1,
+      "agent": "V3-A03",
+      "requirements": [
+        "REQ-GAME-001"
+      ],
+      "dependencies": [],
+      "status": "REVIEW_REQUIRED",
+      "attempts": 1,
+      "acceptance": "Exercise bounded anonymous public queries and supported handoffs.",
+      "tests": "Hosted model and packaging checks, with hardware evidence recorded separately.",
+      "evidence": [],
+      "blockers": [],
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "V3-204",
+      "title": "Concurrent signed-in Player feasibility",
+      "description": "Require documented and permitted concurrent Player launch.",
+      "priority": 1,
+      "agent": "V3-A04",
+      "requirements": [
+        "REQ-MULTI-001"
+      ],
+      "dependencies": [],
+      "status": "BLOCKED",
+      "attempts": 0,
+      "acceptance": "Require documented and permitted concurrent Player launch.",
+      "tests": "Hosted model and packaging checks, with hardware evidence recorded separately.",
+      "evidence": [],
+      "blockers": [
+        "No documented approved mechanism for concurrent independent Players."
+      ],
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "V3-205",
+      "title": "Native workspace and settings",
+      "description": "Exercise appearance, profile drag and keyboard and sheet navigation.",
+      "priority": 1,
+      "agent": "V3-A05",
+      "requirements": [
+        "REQ-THEME-001"
+      ],
+      "dependencies": [],
+      "status": "REVIEW_REQUIRED",
+      "attempts": 1,
+      "acceptance": "Exercise appearance, profile drag and keyboard and sheet navigation.",
+      "tests": "Hosted model and packaging checks, with hardware evidence recorded separately.",
+      "evidence": [],
+      "blockers": [],
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "V3-206",
+      "title": "Passive Player observation and Account Control",
+      "description": "Verify observation model and distinguish actual Player runtime checks.",
+      "priority": 1,
+      "agent": "V3-A06",
+      "requirements": [
+        "REQ-MULTI-001"
+      ],
+      "dependencies": [],
+      "status": "REVIEW_REQUIRED",
+      "attempts": 1,
+      "acceptance": "Verify observation model and distinguish actual Player runtime checks.",
+      "tests": "Hosted model and packaging checks, with hardware evidence recorded separately.",
+      "evidence": [],
+      "blockers": [],
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "V3-207",
+      "title": "Store integrity and bounded backup recovery",
+      "description": "Protect against stale writes and reject nonregular imports.",
+      "priority": 1,
+      "agent": "V3-A07",
+      "requirements": [
+        "REQ-SEC-001"
+      ],
+      "dependencies": [],
+      "status": "IN_PROGRESS",
+      "attempts": 1,
+      "acceptance": "Protect against stale writes and reject nonregular imports.",
+      "tests": "Hosted model and packaging checks, with hardware evidence recorded separately.",
+      "evidence": [],
+      "blockers": [],
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "V3-208",
+      "title": "Hosted and physical application performance",
+      "description": "Record model benchmark and retain physical performance gap.",
+      "priority": 1,
+      "agent": "V3-A08",
+      "requirements": [
+        "REQ-PERF-001"
+      ],
+      "dependencies": [],
+      "status": "REVIEW_REQUIRED",
+      "attempts": 1,
+      "acceptance": "Record model benchmark and retain physical performance gap.",
+      "tests": "Hosted model and packaging checks, with hardware evidence recorded separately.",
+      "evidence": [],
+      "blockers": [],
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "V3-209",
+      "title": "Integrated quality and security gates",
+      "description": "Verify interaction, regressions and exact packaged app startup.",
+      "priority": 1,
+      "agent": "V3-A09",
+      "requirements": [
+        "REQ-MAC-001"
+      ],
+      "dependencies": [
+        "V3-201",
+        "V3-202",
+        "V3-203",
+        "V3-205",
+        "V3-206",
+        "V3-207"
+      ],
+      "status": "PENDING",
+      "attempts": 0,
+      "acceptance": "Verify interaction, regressions and exact packaged app startup.",
+      "tests": "Hosted model and packaging checks, with hardware evidence recorded separately.",
+      "evidence": [],
+      "blockers": [],
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "V3-210",
+      "title": "Atomic requirements and final parity audit",
+      "description": "Complete remaining atomic requirements and audit evidence.",
+      "priority": 1,
+      "agent": "V3-A10",
+      "requirements": [
+        "REQ-SEC-41.3"
+      ],
+      "dependencies": [],
+      "status": "PENDING",
+      "attempts": 0,
+      "acceptance": "Complete remaining atomic requirements and audit evidence.",
+      "tests": "Hosted model and packaging checks, with hardware evidence recorded separately.",
+      "evidence": [],
+      "blockers": [],
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "V3-211",
+      "title": "Verified release candidate packaging",
+      "description": "Verify applicable RC gates before requesting hardware acceptance.",
+      "priority": 1,
+      "agent": "V3-A11",
+      "requirements": [
+        "REQ-MAC-002"
+      ],
+      "dependencies": [
+        "V3-209",
+        "V3-210"
+      ],
+      "status": "PENDING",
+      "attempts": 0,
+      "acceptance": "Verify applicable RC gates before requesting hardware acceptance.",
+      "tests": "Hosted model and packaging checks, with hardware evidence recorded separately.",
+      "evidence": [],
+      "blockers": [],
+      "updated": "2026-11-30"
     }
   ]
 }

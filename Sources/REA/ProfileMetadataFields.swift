@@ -1,3 +1,4 @@
+import Foundation
 import REACore
 import SwiftUI
 
@@ -11,11 +12,15 @@ struct ProfileMetadataDraft {
     var description: String
     var preferredPlaceID: String
     var fields: [Field]
+    let lastHandoff: Date?
+    let recentPlaceIDs: [String]
 
     init(account: Account? = nil) {
         description = account?.description ?? ""
         preferredPlaceID = account?.preferredPlaceID ?? ""
         fields = (account?.customFields ?? []).map { Field(name: $0.name, value: $0.value) }
+        lastHandoff = account?.lastUsed
+        recentPlaceIDs = account?.recentPlaceIDs ?? []
     }
 
     func validatedFields() throws -> [AccountField] {
@@ -48,6 +53,17 @@ struct ProfileMetadataFields: View {
                 Button("Add Custom Field") { draft.fields.append(.init()) }
                     .disabled(draft.fields.count >= 10)
                     .help("Keep passwords and other credentials out of profile details.")
+                if let date = draft.lastHandoff {
+                    LabeledContent("Last browser handoff") {
+                        Text(date.formatted(date: .abbreviated, time: .shortened))
+                    }
+                }
+                if !draft.recentPlaceIDs.isEmpty {
+                    LabeledContent("Recent place IDs") {
+                        Text(draft.recentPlaceIDs.joined(separator: ", "))
+                            .textSelection(.enabled)
+                    }
+                }
             }
             .padding(.top, 6)
         }
