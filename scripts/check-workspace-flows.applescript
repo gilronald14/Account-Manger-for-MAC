@@ -196,19 +196,33 @@ on setFieldValue(processRef, identifier, fieldValue, tries)
 	set fieldRef to my waitForElement(processRef, identifier, "", tries)
 	if fieldRef is missing value then error "field " & identifier & " was unavailable"
 	tell application "System Events"
+		set frontmost of processRef to true
+		delay 0.3
 		set focused of fieldRef to true
 		delay 0.3
 		keystroke "a" using command down
 		delay 0.2
 		keystroke fieldValue
 		delay 0.3
+		try
+			set value of attribute "AXValue" of fieldRef to fieldValue
+		end try
+		delay 0.2
 	end tell
+	try
+		set readBack to value of attribute "AXValue" of fieldRef
+	on error
+		set readBack to "?"
+	end try
+	if readBack is not fieldValue then error "field " & identifier & " holds <" & readBack & "> instead of <" & fieldValue & ">"
 end setFieldValue
 
 on clearField(processRef, identifier, tries)
 	set fieldRef to my waitForElement(processRef, identifier, "", tries)
 	if fieldRef is missing value then error "field " & identifier & " was unavailable"
 	tell application "System Events"
+		set frontmost of processRef to true
+		delay 0.3
 		set focused of fieldRef to true
 		delay 0.3
 		keystroke "a" using command down
@@ -227,6 +241,8 @@ end pressIdentifier
 on run argv
 	set appPID to item 1 of argv as integer
 	tell application "System Events" to set testProcess to first application process whose unix id is appPID
+	tell application "System Events" to set frontmost of testProcess to true
+	delay 0.6
 
 	-- Flow 1: create a local profile through the Add Profile menu and its sheet.
 	my pressMenuItem(testProcess, "add-profile-menu", "Add Profile", "Create Local Profile")
