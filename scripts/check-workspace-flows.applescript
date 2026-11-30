@@ -173,6 +173,61 @@ on findTextElement(processRef, needle)
 	return missing value
 end findTextElement
 
+on selectProfileRow(processRef, needle)
+	set textRef to my findTextElement(processRef, needle)
+	if textRef is missing value then return false
+	tell application "System Events"
+		set rowElement to contents of textRef
+		set rowRole to ""
+		repeat 10 times
+			try
+				set rowRole to role of rowElement
+			end try
+			if rowRole is "AXRow" then exit repeat
+			set parentOk to true
+			try
+				set rowElement to parent of rowElement
+			on error
+				set parentOk to false
+			end try
+			if not parentOk then exit repeat
+		end repeat
+		if rowRole is not "AXRow" then
+			try
+				perform action "AXPress" of textRef
+				return true
+			end try
+			return false
+		end if
+		set containerRef to rowElement
+		set containerRole to ""
+		repeat 10 times
+			try
+				set containerRole to role of containerRef
+			end try
+			if containerRole is "AXOutline" or containerRole is "AXTable" then exit repeat
+			set parentOk to true
+			try
+				set containerRef to parent of containerRef
+			on error
+				set parentOk to false
+			end try
+			if not parentOk then exit repeat
+		end repeat
+		if containerRole is "AXOutline" or containerRole is "AXTable" then
+			try
+				set value of attribute "AXSelectedRows" of containerRef to {rowElement}
+				return true
+			end try
+		end if
+		try
+			perform action "AXPress" of rowElement
+			return true
+		end try
+	end tell
+	return false
+end selectProfileRow
+
 on pressMenuItem(processRef, menuIdentifier, menuLabel, itemLabel)
 	set menuButton to my waitForElement(processRef, menuIdentifier, menuLabel, 10)
 	if menuButton is missing value then error "menu " & menuIdentifier & " was unavailable"
@@ -262,22 +317,12 @@ on run argv
 		error "flow=group-create: sheet remained after save; visible texts:" & my visibleTexts(testProcess)
 	end if
 	if not (my waitUntilText(testProcess, "guismokesecond", 24)) then error "flow=group-create: grouped profile row did not appear"
-	tell application "System Events" to set frontmost of testProcess to true
-	delay 0.4
-	set rowText to my findTextElement(testProcess, "guismokesecond")
-	if rowText is missing value then error "flow=group-create: row text was not found for editor verification"
-	tell application "System Events"
-		set rowPosition to position of rowText
-		set rowSize to size of rowText
-	end tell
-	set clickX to (item 1 of rowPosition) + ((item 1 of rowSize) div 2)
-	set clickY to (item 2 of rowPosition) + ((item 2 of rowSize) div 2)
 	set editButton to my waitForElement(testProcess, "profile-edit-button", "Edit", 10)
 	if editButton is missing value then error "flow=group-create: Edit button unavailable"
+	if not (my selectProfileRow(testProcess, "guismokesecond")) then error "flow=group-create: could not select the grouped profile row"
 	set editorReady to false
-	repeat 3 times
-		tell application "System Events" to click at {clickX, clickY}
-		delay 0.6
+	repeat 8 times
+		delay 0.4
 		tell application "System Events"
 			try
 				if (value of attribute "AXEnabled" of editButton) is true then
@@ -287,7 +332,7 @@ on run argv
 			end try
 		end tell
 	end repeat
-	if not editorReady then error "flow=group-create: clicking the row did not select it for editing"
+	if not editorReady then error "flow=group-create: selecting the row did not enable editing"
 	tell application "System Events" to perform action "AXPress" of editButton
 	set groupField to my waitForElement(testProcess, "entry-group-field", "", 12)
 	if groupField is missing value then error "flow=group-create: editor group field unavailable"
@@ -395,22 +440,12 @@ on run argv
 	end tell
 
 	-- Flow 8: select a profile row and remove it after confirmation.
-	tell application "System Events" to set frontmost of testProcess to true
-	delay 0.4
-	set rowText to my findTextElement(testProcess, "guismokesecond")
-	if rowText is missing value then error "flow=profile-removal: row text was not found"
-	tell application "System Events"
-		set rowPosition to position of rowText
-		set rowSize to size of rowText
-	end tell
-	set clickX to (item 1 of rowPosition) + ((item 1 of rowSize) div 2)
-	set clickY to (item 2 of rowPosition) + ((item 2 of rowSize) div 2)
 	set removeButton to my waitForElement(testProcess, "profile-remove-button", "Remove", 10)
 	if removeButton is missing value then error "flow=profile-removal: Remove button unavailable"
+	if not (my selectProfileRow(testProcess, "guismokesecond")) then error "flow=profile-removal: could not select the profile row"
 	set rowSelected to false
-	repeat 3 times
-		tell application "System Events" to click at {clickX, clickY}
-		delay 0.6
+	repeat 8 times
+		delay 0.4
 		tell application "System Events"
 			try
 				if (value of attribute "AXEnabled" of removeButton) is true then
@@ -420,7 +455,7 @@ on run argv
 			end try
 		end tell
 	end repeat
-	if not rowSelected then error "flow=profile-removal: clicking the row did not select it"
+	if not rowSelected then error "flow=profile-removal: selecting the row did not enable removal"
 	tell application "System Events" to perform action "AXPress" of removeButton
 	set confirmButton to my waitForDialogButton(testProcess, "Remove Profiles", 12)
 	if confirmButton is missing value then error "flow=profile-removal: removal confirmation did not appear"
