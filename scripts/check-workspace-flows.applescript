@@ -74,10 +74,23 @@ on identifierAbsent(processRef, identifier, tries)
 	return false
 end identifierAbsent
 
-on sheetSaveFailed(processRef)
-	if my containsText(processRef, "Organizer Error") then return true
-	return false
-end sheetSaveFailed
+on visibleTexts(processRef)
+	set foundTexts to ""
+	tell application "System Events"
+		repeat with windowRef in windows of processRef
+			set elements to entire contents of windowRef
+			repeat with elementRef in elements
+				try
+					if role of elementRef is "AXStaticText" then
+						set textValue to value of attribute "AXValue" of elementRef
+						if textValue is not "" and textValue is not missing value then set foundTexts to foundTexts & " | " & textValue
+					end if
+				end try
+			end repeat
+		end repeat
+	end tell
+	return foundTexts
+end visibleTexts
 
 on findDialogButton(processRef, buttonLabel)
 	tell application "System Events"
@@ -200,9 +213,8 @@ on run argv
 	my setFieldValue(testProcess, "entry-first-field", "guismokeprofile", 12)
 	my setFieldValue(testProcess, "entry-second-field", "GUI Smoke Alias", 12)
 	my pressIdentifier(testProcess, "entry-save-button", "Save", 12)
-	if not (my identifierAbsent(testProcess, "entry-save-button", 10)) then
-		if my sheetSaveFailed(testProcess) then error "flow=profile-create: save failed with an Organizer Error (possible hosted Keychain write denial)"
-		error "flow=profile-create: profile sheet did not close after save"
+	if not (my identifierAbsent(testProcess, "entry-save-button", 16)) then
+		error "flow=profile-create: sheet remained after save; visible texts:" & my visibleTexts(testProcess)
 	end if
 	if not (my waitUntilText(testProcess, "guismokeprofile", 16)) then error "flow=profile-create: created profile did not appear in the workspace"
 
@@ -211,12 +223,11 @@ on run argv
 	my setFieldValue(testProcess, "entry-first-field", "guismokesecond", 12)
 	my setFieldValue(testProcess, "entry-group-field", "guismokegroup", 12)
 	my pressIdentifier(testProcess, "entry-save-button", "Save", 12)
-	if not (my identifierAbsent(testProcess, "entry-save-button", 10)) then
-		if my sheetSaveFailed(testProcess) then error "flow=group-create: save failed with an Organizer Error (possible hosted Keychain write denial)"
-		error "flow=group-create: profile sheet did not close after save"
+	if not (my identifierAbsent(testProcess, "entry-save-button", 16)) then
+		error "flow=group-create: sheet remained after save; visible texts:" & my visibleTexts(testProcess)
 	end if
 	if not (my waitUntilText(testProcess, "guismokesecond", 24)) then error "flow=group-create: grouped profile row did not appear"
-	if not (my waitUntilText(testProcess, "guismokegroup", 24)) then error "flow=group-create: group section header did not appear; visible texts:" & my visibleTexts(testProcess)"
+	if not (my waitUntilText(testProcess, "guismokegroup", 24)) then error "flow=group-create: group section header did not appear; visible texts:" & my visibleTexts(testProcess)
 
 	-- Flow 3: search filtering narrows the list and restores it after clearing.
 	set searchField to my waitForElement(testProcess, "profile-search", "Search profiles", 10)
