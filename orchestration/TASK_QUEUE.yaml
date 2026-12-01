@@ -304,10 +304,11 @@
       "tests": "Hosted model and packaging checks, with hardware evidence recorded separately.",
       "evidence": [
         "81576c7: hardened backup reader passed regular-file, oversized-file, symlink and named-pipe tests. Physical Keychain semantics remain open.",
-        "81576c7 hardened backup reading; audit verified run 46329308780; backup export confirmation exercised in run 46356859107"
+        "81576c7 hardened backup reading; audit verified run 46329308780; backup export confirmation exercised in run 46356859107",
+        "V8 hosted Keychain recovery and stale-save test passed in 46598337564; native backup preserving merge passed in 46598337581."
       ],
       "blockers": [],
-      "updated": "2026-11-30"
+      "updated": "2026-12-01"
     },
     {
       "id": "V3-208",
@@ -417,7 +418,8 @@
       "acceptance": "Record duplicate rejection and favorite validation; add stable accessible row selection.",
       "tests": "Verify exact revision and document actual evidence.",
       "evidence": [
-        "46550727122: duplicate rejection and favorite validation/create passed. Row selection remains open; 46550995952 experiment reverted."
+        "46550727122: duplicate rejection and favorite validation/create passed. Row selection remains open; 46550995952 experiment reverted.",
+        "Hosted native selection, alias edit/removal and Settings restart checks passed before V8. Isolated native backup recovery passed in 46598337581. Description edit run 46599106260 queued."
       ],
       "blockers": [],
       "updated": "2026-12-01"
