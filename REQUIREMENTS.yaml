@@ -1093,8 +1093,8 @@
       "priority": "normal",
       "dependencies": [],
       "status": "VERIFIED",
-      "references": [],
-      "tests": [],
+      "references": ["Sources/REA/REAApp.swift"],
+      "tests": [".github/workflows/backup-picker.yml"],
       "evidence": "Exact f9533a3d71107baa83f0e8e28a5580f0c7bf7720: hosted macOS run 46656152825 passed native backup merge/export/remove/reimport, saved description reopen, account/group ordering across restart and Settings masking/reset across restarts preserving organizer data. Full ARM64 run 46656152755 passed 36 XCTest and 3 orchestration tests.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
       "remaining": "Hosted evidence only; physical M1, complete accessibility and live Player acceptance remain separate.",
@@ -2929,8 +2929,8 @@
       "priority": "normal",
       "dependencies": [],
       "status": "VERIFIED",
-      "references": [],
-      "tests": [],
+      "references": ["Sources/REA/REAApp.swift"],
+      "tests": [".github/workflows/backup-picker.yml"],
       "evidence": "Exact f9533a3d71107baa83f0e8e28a5580f0c7bf7720: hosted macOS run 46656152825 passed native backup merge/export/remove/reimport, saved description reopen, account/group ordering across restart and Settings masking/reset across restarts preserving organizer data. Full ARM64 run 46656152755 passed 36 XCTest and 3 orchestration tests.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
       "remaining": "Hosted evidence only; physical M1, complete accessibility and live Player acceptance remain separate.",
@@ -4898,7 +4898,7 @@
       "references": [
         "Sources/REA/ProfileMetadataFields.swift"
       ],
-      "tests": [],
+      "tests": [".github/workflows/backup-picker.yml"],
       "evidence": "Exact f9533a3d71107baa83f0e8e28a5580f0c7bf7720: hosted macOS run 46656152825 passed native backup merge/export/remove/reimport, saved description reopen, account/group ordering across restart and Settings masking/reset across restarts preserving organizer data. Full ARM64 run 46656152755 passed 36 XCTest and 3 orchestration tests.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
       "remaining": "Hosted evidence only; physical M1, complete accessibility and live Player acceptance remain separate.",
@@ -5101,7 +5101,7 @@
       "references": [
         "Sources/REA/PreferencesView.swift"
       ],
-      "tests": [],
+      "tests": [".github/workflows/backup-picker.yml"],
       "evidence": "Exact f9533a3d71107baa83f0e8e28a5580f0c7bf7720: hosted macOS run 46656152825 passed native backup merge/export/remove/reimport, saved description reopen, account/group ordering across restart and Settings masking/reset across restarts preserving organizer data. Full ARM64 run 46656152755 passed 36 XCTest and 3 orchestration tests.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
       "remaining": "Hosted evidence only; physical M1, complete accessibility and live Player acceptance remain separate.",
@@ -5141,7 +5141,7 @@
       "references": [
         "Sources/REA/REAApp.swift"
       ],
-      "tests": [],
+      "tests": [".github/workflows/backup-picker.yml"],
       "evidence": "Exact f9533a3d71107baa83f0e8e28a5580f0c7bf7720: hosted macOS run 46656152825 passed native backup merge/export/remove/reimport, saved description reopen, account/group ordering across restart and Settings masking/reset across restarts preserving organizer data. Full ARM64 run 46656152755 passed 36 XCTest and 3 orchestration tests.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
       "remaining": "Hosted evidence only; physical M1, complete accessibility and live Player acceptance remain separate.",
@@ -5161,7 +5161,7 @@
       "references": [
         "Sources/REA/BackupDocument.swift"
       ],
-      "tests": [],
+      "tests": [".github/workflows/backup-picker.yml"],
       "evidence": "Exact f9533a3d71107baa83f0e8e28a5580f0c7bf7720: hosted macOS run 46656152825 passed native backup merge/export/remove/reimport, saved description reopen, account/group ordering across restart and Settings masking/reset across restarts preserving organizer data. Full ARM64 run 46656152755 passed 36 XCTest and 3 orchestration tests.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
       "remaining": "Hosted evidence only; physical M1, complete accessibility and live Player acceptance remain separate.",

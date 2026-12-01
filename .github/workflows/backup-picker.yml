@@ -1,6 +1,11 @@
 name: Backup picker diagnostic
 on:
   workflow_dispatch:
+    inputs:
+      suite:
+        type: choice
+        options: [appearance, recovery]
+        default: appearance
   push:
     paths:
       - .github/workflows/backup-picker.yml
@@ -12,13 +17,15 @@ permissions:
 jobs:
   diagnose:
     runs-on: macos-15
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - name: Build debug executable
         run: swift build
       - name: Exercise isolated backup picker
-        timeout-minutes: 7
+        timeout-minutes: 9
+        env:
+          REA_GUI_SUITE: ${{ inputs.suite || 'appearance' }}
         run: |
           set -euo pipefail
           fixture="$RUNNER_TEMP/rea-recovery.json"
@@ -68,6 +75,47 @@ jobs:
               end tell
           end chooseHostedPath
 
+
+          on choosePopup(processRef, identifier, choice)
+              set popupRef to my waitForElement(processRef, identifier, "", 12)
+              if popupRef is missing value then error "Popup missing: " & identifier
+              tell application "System Events"
+                  perform action "AXPress" of popupRef
+                  delay 0.3
+                  set menuNodes to entire contents of processRef
+                  set choiceRef to missing value
+                  repeat with nodeRef in menuNodes
+                      try
+                          if role of nodeRef is "AXMenuItem" and name of nodeRef is choice then set choiceRef to contents of nodeRef
+                      end try
+                  end repeat
+                  if choiceRef is missing value then error "Popup choice missing: " & choice
+                  perform action "AXPress" of choiceRef
+              end tell
+          end choosePopup
+
+          on verifyPopup(processRef, identifier, expectedValue)
+              set popupRef to my waitForElement(processRef, identifier, "", 12)
+              if popupRef is missing value then error "Popup missing: " & identifier
+              tell application "System Events" to set actualValue to value of attribute "AXValue" of popupRef as text
+              if actualValue is not expectedValue then error identifier & " expected " & expectedValue & " observed " & actualValue
+          end verifyPopup
+
+          on settingsTab(processRef, titleText)
+              tell application "System Events"
+                  set nodes to entire contents of processRef
+                  set tabRef to missing value
+                  repeat with nodeRef in nodes
+                      try
+                          if role of nodeRef is "AXRadioButton" and name of nodeRef is titleText then set tabRef to contents of nodeRef
+                      end try
+                  end repeat
+                  if tabRef is missing value then error "Settings tab unavailable: " & titleText
+                  perform action "AXPress" of tabRef
+                  delay 0.4
+              end tell
+          end settingsTab
+
           on run argv
               set appPID to item 1 of argv as integer
               set fixturePath to item 2 of argv
@@ -75,6 +123,77 @@ jobs:
                   set testProcess to first application process whose unix id is appPID
                   set frontmost of testProcess to true
               end tell
+
+              if (count of argv) > 2 and item 3 of argv starts with "appearance" then
+                  set modeName to item 3 of argv
+                  if modeName is "appearance-set" then
+                      tell application "System Events" to keystroke "n" using command down
+                      my setFieldValue(testProcess, "entry-first-field", "guikeyboard", 12)
+                      my setFieldValue(testProcess, "entry-second-field", "Keyboard Account", 12)
+                      tell application "System Events" to key code 36
+                      if not (my waitUntilText(testProcess, "Keyboard Account", 12)) then error "Keyboard save failed"
+                      tell application "System Events"
+                          keystroke "n" using command down
+                          delay 0.5
+                          key code 53
+                      end tell
+                      if not (my identifierAbsent(testProcess, "entry-save-button", 12)) then error "Keyboard cancellation failed"
+                      tell application "System Events"
+                          keystroke "f" using command down
+                          keystroke "guikeyboard"
+                          key code 36
+                          delay 0.5
+                          key code 125
+                          delay 0.5
+                          keystroke "e" using command down
+                      end tell
+                      if (my waitForElement(testProcess, "entry-first-field", "", 12)) is missing value then error "Keyboard search, selection or editing failed"
+                      tell application "System Events" to key code 53
+                      if not (my identifierAbsent(testProcess, "entry-save-button", 12)) then error "Keyboard edit cancellation failed"
+                      my clearField(testProcess, "profile-search", 12)
+                  end if
+                  tell application "System Events" to keystroke "," using command down
+                  my settingsTab(testProcess, "Appearance")
+                  if modeName is "appearance-set" then
+                      my choosePopup(testProcess, "appearance-picker", "Light")
+                      my verifyPopup(testProcess, "appearance-picker", "Light")
+                      my choosePopup(testProcess, "appearance-picker", "Dark")
+                      my verifyPopup(testProcess, "appearance-picker", "Dark")
+                      my choosePopup(testProcess, "accent-picker", "Teal")
+                      my verifyPopup(testProcess, "accent-picker", "Teal")
+                      my pressIdentifier(testProcess, "compact-profiles", "", 12)
+                      my pressIdentifier(testProcess, "customize-theme", "", 12)
+                      my setFieldValue(testProcess, "theme-name", "Hosted Theme", 12)
+                      tell application "System Events" to key code 36
+                      if not (my identifierAbsent(testProcess, "save-theme", 12)) then error "Theme editor save failed"
+                      do shell script "/usr/sbin/screencapture -x " & quoted form of ((do shell script "/usr/bin/dirname " & quoted form of fixturePath) & "/appearance-dark.png")
+                  else if modeName is "appearance-restart" then
+                      my verifyPopup(testProcess, "appearance-picker", "Dark")
+                      my verifyPopup(testProcess, "accent-picker", "Teal")
+                      set compactRef to my waitForElement(testProcess, "compact-profiles", "", 12)
+                      tell application "System Events" to set compactValue to value of attribute "AXValue" of compactRef as integer
+                      if compactValue is not 1 then error "Compact setting did not persist"
+                      my pressIdentifier(testProcess, "customize-theme", "", 12)
+                      set nameRef to my waitForElement(testProcess, "theme-name", "", 12)
+                      tell application "System Events" to set themeName to value of attribute "AXValue" of nameRef as text
+                      if themeName is not "Hosted Theme" then error "Custom theme did not persist"
+                      tell application "System Events" to key code 53
+                      my settingsTab(testProcess, "General")
+                      my pressIdentifier(testProcess, "settings-reset-preferences", "", 12)
+                      my pressIdentifier(testProcess, "confirm-reset-preferences", "", 12)
+                  else
+                      my verifyPopup(testProcess, "appearance-picker", "System")
+                      my verifyPopup(testProcess, "accent-picker", "System")
+                      set compactRef to my waitForElement(testProcess, "compact-profiles", "", 12)
+                      tell application "System Events" to set compactValue to value of attribute "AXValue" of compactRef as integer
+                      if compactValue is not 0 then error "Compact reset did not persist"
+                      do shell script "/usr/sbin/screencapture -x " & quoted form of ((do shell script "/usr/bin/dirname " & quoted form of fixturePath) & "/appearance-reset.png")
+                  end if
+                  tell application "System Events" to keystroke "w" using command down
+                  if not (my waitUntilText(testProcess, "Keyboard Account", 12)) then error "Appearance test lost the profile"
+                  return modeName & " passed with preserved organizer data."
+              end if
+
               if (count of argv) > 2 and item 3 of argv is "settings-set" then
                   if not (my verifyMaskState(testProcess, 0)) then error "Unexpected initial mask preference"
                   tell application "System Events" to keystroke "," using command down
@@ -326,6 +445,22 @@ jobs:
           app_pid=$!
           trap 'kill "$app_pid" 2>/dev/null || true' EXIT
           sleep 4
+          if [ "$REA_GUI_SUITE" = appearance ]; then
+            osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture" appearance-set
+            kill "$app_pid"
+            wait "$app_pid" 2>/dev/null || true
+            "$binary" >"$RUNNER_TEMP/rea-picker-app.log" 2>&1 &
+            app_pid=$!
+            sleep 4
+            osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture" appearance-restart
+            kill "$app_pid"
+            wait "$app_pid" 2>/dev/null || true
+            "$binary" >"$RUNNER_TEMP/rea-picker-app.log" 2>&1 &
+            app_pid=$!
+            sleep 4
+            osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture" appearance-reset
+            exit 0
+          fi
           osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture"
           kill "$app_pid"
           wait "$app_pid" 2>/dev/null || true
@@ -358,3 +493,10 @@ jobs:
           assert all("lastUsed" not in p and "recentPlaceIDs" not in p for p in profiles.values())
           print("Exported backup contains the expected metadata and excludes handoff history.")
           PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hosted-appearance-evidence
+          path: ${{ runner.temp }}/appearance-*.png
+          if-no-files-found: ignore
+          retention-days: 7

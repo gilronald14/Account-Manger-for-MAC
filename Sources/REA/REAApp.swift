@@ -31,6 +31,7 @@ private struct OrganizerView: View {
     @AppStorage("themeJSON") private var themeJSON = ""
     @AppStorage("showPanelHeaders") private var showPanelHeaders = true
     @FocusState private var searchFocused: Bool
+    @FocusState private var accountsFocused: Bool
     private var customTheme: ThemeConfiguration? { ThemeConfiguration.stored(themeJSON) }
     @State private var organizer: Organizer?
     @State private var storeRevision: KeychainStore.Revision?
@@ -259,6 +260,7 @@ private struct OrganizerView: View {
             HStack {
                 TextField("Search profiles", text: $search)
                     .focused($searchFocused)
+                    .onSubmit { accountsFocused = true }
                     .accessibilityIdentifier("profile-search")
                     .textFieldStyle(.roundedBorder)
                 Button("Find") { searchFocused = true }
@@ -333,6 +335,7 @@ private struct OrganizerView: View {
                     }
                 }
             }
+            .focused($accountsFocused)
             .listStyle(.inset)
             .scrollContentBackground(customTheme == nil ? .visible : .hidden)
             .background(customTheme.map { $0.color($0.background) } ?? Color.clear)

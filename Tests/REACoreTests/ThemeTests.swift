@@ -33,5 +33,9 @@ final class ThemeTests: XCTestCase {
         XCTAssertThrowsError(try theme.encoded())
         XCTAssertThrowsError(try ThemeConfiguration.decode(Data(repeating: 32, count: 16_385)))
         XCTAssertThrowsError(try ThemeConfiguration.decode(Data("{}".utf8)))
+        XCTAssertGreaterThan(ThemeConfiguration.contrast("#767676", "#FFFFFF"), 4.5)
+        XCTAssertLessThan(ThemeConfiguration.contrast("#777777", "#FFFFFF"), 4.5)
+        XCTAssertGreaterThan(ThemeConfiguration.contrast("#949494", "#FFFFFF"), 3)
+        XCTAssertLessThan(ThemeConfiguration.contrast("#959595", "#FFFFFF"), 3)
     }
 }
