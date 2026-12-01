@@ -83,7 +83,7 @@ jobs:
                   tell application "System Events" to key code 36
                   delay 1
                   log "Export dialog before path selection: " & my visibleTexts(testProcess) & "; buttons: " & my buttonTitles(testProcess)
-                  my chooseHostedPath(testProcess, exportFolder, "Save")
+                  my chooseHostedPath(testProcess, exportPath, "Export")
                   set written to false
                   repeat 15 times
                       try
@@ -93,7 +93,7 @@ jobs:
                       end try
                       delay 0.3
                   end repeat
-                  if not written then error "Export file was not written"
+                  if not written then error "Export file was not written; dialog: " & my visibleTexts(testProcess) & "; buttons: " & my buttonTitles(testProcess) & "; temporary files: " & (do shell script "/bin/ls -1 " & quoted form of exportFolder)
                   set editButton to my waitForElement(testProcess, "profile-edit-button", "Edit", 12)
                   if not (my selectProfileRow(testProcess, "GUI Previous Account", editButton)) then error "Restore target selection failed"
                   my pressIdentifier(testProcess, "profile-remove-button", "Remove", 12)
