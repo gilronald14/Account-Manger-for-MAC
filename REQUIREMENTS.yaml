@@ -683,8 +683,8 @@
       "tests": [
         "Tests/REACoreTests/ProfileDetailsTests.swift"
       ],
-      "evidence": "GitHub Actions run 46324688832",
-      "remaining": "Empty groups, custom ordering, metadata and backup coverage are model-tested; profile editor GUI validation and physical checks pending."
+      "evidence": "Exact f9533a3d71107baa83f0e8e28a5580f0c7bf7720: hosted macOS run 46656152825 passed native backup merge/export/remove/reimport, saved description reopen, account/group ordering across restart and Settings masking/reset across restarts preserving organizer data. Full ARM64 run 46656152755 passed 36 XCTest and 3 orchestration tests.",
+      "remaining": "Hosted description and group ordering verified; group rename/removal GUI and physical checks remain separate."
     },
     {
       "id": "REQ-ACC-003",
@@ -840,8 +840,8 @@
       "tests": [
         "Tests/REACoreTests/OrganizerBackupTests.swift"
       ],
-      "evidence": "GitHub Actions run 46324818164",
-      "remaining": "Model only. Physical file picker validation pending."
+      "evidence": "Exact f9533a3d71107baa83f0e8e28a5580f0c7bf7720: hosted macOS run 46656152825 passed native backup merge/export/remove/reimport, saved description reopen, account/group ordering across restart and Settings masking/reset across restarts preserving organizer data. Full ARM64 run 46656152755 passed 36 XCTest and 3 orchestration tests.",
+      "remaining": "Hosted evidence only; physical M1, complete accessibility and live Player acceptance remain separate."
     },
     {
       "id": "REQ-THEME-001",
@@ -975,9 +975,9 @@
       "tests": [
         "Tests/REACoreTests/ProfileDetailsTests.swift"
       ],
-      "evidence": "GitHub Actions run 46324688832",
+      "evidence": "Exact f9533a3d71107baa83f0e8e28a5580f0c7bf7720: hosted macOS run 46656152825 passed native backup merge/export/remove/reimport, saved description reopen, account/group ordering across restart and Settings masking/reset across restarts preserving organizer data. Full ARM64 run 46656152755 passed 36 XCTest and 3 orchestration tests.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Model only. Empty groups and custom order remain pending.",
+      "remaining": "Hosted evidence only; physical M1, complete accessibility and live Player acceptance remain separate.",
       "updated": "2026-11-30"
     },
     {
@@ -1092,12 +1092,12 @@
       "description": "Group reordering.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
+      "status": "VERIFIED",
       "references": [],
       "tests": [],
-      "evidence": "",
+      "evidence": "Exact f9533a3d71107baa83f0e8e28a5580f0c7bf7720: hosted macOS run 46656152825 passed native backup merge/export/remove/reimport, saved description reopen, account/group ordering across restart and Settings masking/reset across restarts preserving organizer data. Full ARM64 run 46656152755 passed 36 XCTest and 3 orchestration tests.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
+      "remaining": "Hosted evidence only; physical M1, complete accessibility and live Player acceptance remain separate.",
       "updated": "2026-11-30"
     },
     {
@@ -2928,12 +2928,12 @@
       "description": "Descriptions.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
+      "status": "VERIFIED",
       "references": [],
       "tests": [],
-      "evidence": "",
+      "evidence": "Exact f9533a3d71107baa83f0e8e28a5580f0c7bf7720: hosted macOS run 46656152825 passed native backup merge/export/remove/reimport, saved description reopen, account/group ordering across restart and Settings masking/reset across restarts preserving organizer data. Full ARM64 run 46656152755 passed 36 XCTest and 3 orchestration tests.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
+      "remaining": "Hosted evidence only; physical M1, complete accessibility and live Player acceptance remain separate.",
       "updated": "2026-11-30"
     },
     {
@@ -2966,9 +2966,9 @@
       "tests": [
         "Tests/REACoreTests/OrganizerBackupTests.swift"
       ],
-      "evidence": "GitHub Actions run 46324818164",
+      "evidence": "Exact f9533a3d71107baa83f0e8e28a5580f0c7bf7720: hosted macOS run 46656152825 passed native backup merge/export/remove/reimport, saved description reopen, account/group ordering across restart and Settings masking/reset across restarts preserving organizer data. Full ARM64 run 46656152755 passed 36 XCTest and 3 orchestration tests.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Model only. Physical file picker validation pending.",
+      "remaining": "Hosted evidence only; physical M1, complete accessibility and live Player acceptance remain separate.",
       "updated": "2026-11-30"
     },
     {
@@ -2986,9 +2986,9 @@
       "tests": [
         "Tests/REACoreTests/OrganizerBackupTests.swift"
       ],
-      "evidence": "GitHub Actions run 46324818164",
+      "evidence": "Exact f9533a3d71107baa83f0e8e28a5580f0c7bf7720: hosted macOS run 46656152825 passed native backup merge/export/remove/reimport, saved description reopen, account/group ordering across restart and Settings masking/reset across restarts preserving organizer data. Full ARM64 run 46656152755 passed 36 XCTest and 3 orchestration tests.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Model only. Physical file picker validation pending.",
+      "remaining": "Hosted evidence only; physical M1, complete accessibility and live Player acceptance remain separate.",
       "updated": "2026-11-30"
     },
     {
@@ -4894,14 +4894,14 @@
       "dependencies": [
         "REQ-V3-RC-013"
       ],
-      "status": "PLANNED",
+      "status": "VERIFIED",
       "references": [
         "Sources/REA/ProfileMetadataFields.swift"
       ],
       "tests": [],
-      "evidence": "",
+      "evidence": "Exact f9533a3d71107baa83f0e8e28a5580f0c7bf7720: hosted macOS run 46656152825 passed native backup merge/export/remove/reimport, saved description reopen, account/group ordering across restart and Settings masking/reset across restarts preserving organizer data. Full ARM64 run 46656152755 passed 36 XCTest and 3 orchestration tests.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
-      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "remaining": "Hosted evidence only; physical M1, complete accessibility and live Player acceptance remain separate.",
       "updated": "2026-11-30"
     },
     {
@@ -5097,14 +5097,14 @@
       "dependencies": [
         "REQ-V3-RC-013"
       ],
-      "status": "PLANNED",
+      "status": "VERIFIED",
       "references": [
         "Sources/REA/PreferencesView.swift"
       ],
       "tests": [],
-      "evidence": "",
+      "evidence": "Exact f9533a3d71107baa83f0e8e28a5580f0c7bf7720: hosted macOS run 46656152825 passed native backup merge/export/remove/reimport, saved description reopen, account/group ordering across restart and Settings masking/reset across restarts preserving organizer data. Full ARM64 run 46656152755 passed 36 XCTest and 3 orchestration tests.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
-      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "remaining": "Hosted evidence only; physical M1, complete accessibility and live Player acceptance remain separate.",
       "updated": "2026-11-30"
     },
     {
@@ -5137,14 +5137,14 @@
       "dependencies": [
         "REQ-V3-RC-013"
       ],
-      "status": "PLANNED",
+      "status": "VERIFIED",
       "references": [
         "Sources/REA/REAApp.swift"
       ],
       "tests": [],
-      "evidence": "",
+      "evidence": "Exact f9533a3d71107baa83f0e8e28a5580f0c7bf7720: hosted macOS run 46656152825 passed native backup merge/export/remove/reimport, saved description reopen, account/group ordering across restart and Settings masking/reset across restarts preserving organizer data. Full ARM64 run 46656152755 passed 36 XCTest and 3 orchestration tests.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
-      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "remaining": "Hosted evidence only; physical M1, complete accessibility and live Player acceptance remain separate.",
       "updated": "2026-11-30"
     },
     {
@@ -5157,14 +5157,14 @@
       "dependencies": [
         "REQ-V3-RC-013"
       ],
-      "status": "PLANNED",
+      "status": "VERIFIED",
       "references": [
         "Sources/REA/BackupDocument.swift"
       ],
       "tests": [],
-      "evidence": "",
+      "evidence": "Exact f9533a3d71107baa83f0e8e28a5580f0c7bf7720: hosted macOS run 46656152825 passed native backup merge/export/remove/reimport, saved description reopen, account/group ordering across restart and Settings masking/reset across restarts preserving organizer data. Full ARM64 run 46656152755 passed 36 XCTest and 3 orchestration tests.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
-      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "remaining": "Hosted evidence only; physical M1, complete accessibility and live Player acceptance remain separate.",
       "updated": "2026-11-30"
     },
     {
