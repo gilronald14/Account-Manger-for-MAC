@@ -199,6 +199,18 @@ jobs:
                           set moveItem to menu item "Move Group Up" of menu 1 of groupHeader
                       end try
                   end if
+                  if moveItem is missing value then
+                      set popupNodes to entire contents of testProcess
+                      repeat with popupNode in popupNodes
+                          try
+                              if role of popupNode is "AXMenuItem" then
+                                  set itemTitle to name of popupNode as text
+                                  log "Group popup item: " & itemTitle
+                                  if itemTitle is "Move Group Up" then set moveItem to contents of popupNode
+                              end if
+                          end try
+                      end repeat
+                  end if
                   if moveItem is missing value then error "Group order menu item unavailable"
                   perform action "AXPress" of moveItem
               end tell
