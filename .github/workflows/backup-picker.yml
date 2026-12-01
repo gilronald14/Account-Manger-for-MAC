@@ -237,8 +237,16 @@ jobs:
               set beforeOrder to my visibleTexts(testProcess)
               if (offset of "GUI Previous Account" in beforeOrder) > (offset of "GUI Recovered Account" in beforeOrder) then error "Unexpected initial manual order"
               my pressMenuItem(testProcess, "order-menu", "Order", "Move Selected Profile Up")
-              set afterOrder to my visibleTexts(testProcess)
-              if (offset of "GUI Recovered Account" in afterOrder) > (offset of "GUI Previous Account" in afterOrder) then error "Manual move did not reorder selected profile"
+              set accountMoved to false
+              repeat 12 times
+                  set afterOrder to my visibleTexts(testProcess)
+                  if (offset of "GUI Recovered Account" in afterOrder) > 0 and (offset of "GUI Recovered Account" in afterOrder) < (offset of "GUI Previous Account" in afterOrder) then
+                      set accountMoved to true
+                      exit repeat
+                  end if
+                  delay 0.3
+              end repeat
+              if not accountMoved then error "Manual move did not reorder selected profile"
               log "Workspace before group actions: " & my visibleTexts(testProcess)
               if (my waitForElement(testProcess, "group-header-GUI First Group", "GUI First Group", 12)) is missing value then error "First group button missing"
               set groupHeader to my waitForElement(testProcess, "group-header-GUI Second Group", "GUI Second Group", 12)
@@ -269,7 +277,15 @@ jobs:
                   if moveItem is missing value then error "Group order menu item unavailable"
                   perform action "AXPress" of moveItem
               end tell
-              if not (my groupOrderIsCorrect(testProcess)) then error "Group move did not change the order"
+              set groupMoved to false
+              repeat 12 times
+                  if my groupOrderIsCorrect(testProcess) then
+                      set groupMoved to true
+                      exit repeat
+                  end if
+                  delay 0.3
+              end repeat
+              if not groupMoved then error "Group move did not change the order"
               return "Native backup recovery, persisted description, manual account reorder and group reorder passed."
           end run
           '''
