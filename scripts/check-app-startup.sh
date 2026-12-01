@@ -54,7 +54,21 @@ APPLESCRIPT
     test "$window_count" -gt 0
     echo "Hosted GUI probe observed a REA window."
     osascript scripts/check-account-control.applescript "$pid"
-    osascript scripts/check-workspace-flows.applescript "$pid"
+    if [ "${GITHUB_ACTIONS:-}" = true ]; then
+        osascript scripts/check-workspace-flows.applescript "$pid"
+        kill -TERM "$pid"
+        wait "$pid" 2>/dev/null || true
+        "$binary" >"$log" 2>&1 &
+        pid=$!
+        for attempt in 1 2 3 4 5; do
+            sleep 1
+            if ! kill -0 "$pid" 2>/dev/null; then
+                tail -n 20 "$log"
+                exit 1
+            fi
+        done
+        osascript scripts/check-workspace-flows.applescript "$pid" persistence
+    fi
 else
     echo "Hosted window observation: NOT RUN (System Events access unavailable)."
 fi
