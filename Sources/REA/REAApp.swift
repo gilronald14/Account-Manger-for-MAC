@@ -100,6 +100,13 @@ private struct OrganizerView: View {
     @State private var showInvitation = false
     private let store = KeychainStore()
 
+    private var workspaceCommandsAvailable: Bool {
+        organizer != nil && !requiresReload && editor == nil && error == nil &&
+        !showImport && !showInvitation && !showAccountControl && serverExperience == nil &&
+        !showBackupImport && !showBackupExport && !readingBackup &&
+        !confirmRemoval && !confirmBackupExport && groupToRemove == nil
+    }
+
     var body: some View {
         Group {
             if let organizer {
@@ -114,7 +121,7 @@ private struct OrganizerView: View {
             }
         }
         .frame(minWidth: 650, minHeight: 420)
-        .focusedSceneValue(\.organizerActions, editor == nil && !showImport && !showInvitation
+        .focusedSceneValue(\.organizerActions, workspaceCommandsAvailable
             ? OrganizerActions(
                 add: { editor = Editor(.account) },
                 find: { searchFocused = true },
