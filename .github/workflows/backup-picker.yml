@@ -51,22 +51,10 @@ jobs:
                   log "Path dialog text: " & my visibleTexts(testProcess)
 
                   delay 1
-                  repeat with windowRef in windows of testProcess
-                      repeat with elementRef in (entire contents of windowRef)
-                          try
-                              set fieldRole to role of elementRef
-                              if fieldRole is "AXTextField" or fieldRole is "AXComboBox" then
-                                  log "Picker field role: " & fieldRole
-                                  set focused of elementRef to true
-                                  keystroke "a" using command down
-                                  set the clipboard to fixturePath
-                                  keystroke "v" using command down
-                                  delay 0.3
-                                  log "Picker field entered: " & (value of attribute "AXValue" of elementRef as text)
-                              end if
-                          end try
-                      end repeat
-                  end repeat
+                  keystroke "a" using command down
+                  set the clipboard to fixturePath
+                  keystroke "v" using command down
+                  delay 0.7
                   key code 36
                   delay 1
               end tell
