@@ -18,6 +18,15 @@ struct KeychainStore {
         let revision: Revision
     }
 
+    struct UnreadableSnapshot: LocalizedError {
+        fileprivate let originalData: Data
+        fileprivate var revision: Revision { Revision(originalData) }
+
+        var errorDescription: String? {
+            "Saved organizer data could not be read. It has not been changed. Retry Keychain or restore a validated organizer backup."
+        }
+    }
+
     enum WriteError: LocalizedError {
         case storeBusy
         case changed
@@ -42,8 +51,13 @@ struct KeychainStore {
 
     func loadSnapshot() throws -> Snapshot {
         let data = try readData()
-        let organizer = try data.map { try JSONDecoder().decode(Organizer.self, from: $0) } ?? Organizer()
-        return Snapshot(organizer: organizer, revision: Revision(data))
+        guard let data else { return Snapshot(organizer: Organizer(), revision: Revision(nil)) }
+        do {
+            let organizer = try JSONDecoder().decode(Organizer.self, from: data)
+            return Snapshot(organizer: organizer, revision: Revision(data))
+        } catch {
+            throw UnreadableSnapshot(originalData: data)
+        }
     }
 
     func save(_ organizer: Organizer, replacing expected: Revision) throws -> Revision {
@@ -61,6 +75,24 @@ struct KeychainStore {
                 try check(SecItemUpdate(query as CFDictionary, changes as CFDictionary))
             }
             return Revision(data)
+        }
+    }
+
+
+    func recover(_ organizer: Organizer, replacing unreadable: UnreadableSnapshot) throws -> Revision {
+        let replacement = try JSONEncoder().encode(organizer)
+        return try withWriteLock {
+            guard Revision(try readData()) == unreadable.revision else { throw WriteError.changed }
+
+            var archive = query
+            archive[kSecAttrAccount as String] = "organizer-recovery-" + UUID().uuidString
+            archive[kSecAttrComment as String] = "Unreadable REA organizer preserved before backup recovery."
+            archive[kSecValueData as String] = unreadable.originalData
+            try check(SecItemAdd(archive as CFDictionary, nil))
+
+            let changes = [kSecValueData as String: replacement]
+            try check(SecItemUpdate(query as CFDictionary, changes as CFDictionary))
+            return Revision(replacement)
         }
     }
 

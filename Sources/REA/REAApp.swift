@@ -21,6 +21,11 @@ struct REAApp: App {
 }
 
 
+private struct RecoveryPlan {
+    let organizer: Organizer
+    let unreadable: KeychainStore.UnreadableSnapshot
+}
+
 private struct OrganizerActions {
     let add: () -> Void
     let find: () -> Void
@@ -88,6 +93,8 @@ private struct OrganizerView: View {
     @State private var showImport = false
     @State private var showBackupImport = false
     @State private var readingBackup = false
+    @State private var unreadableSnapshot: KeychainStore.UnreadableSnapshot?
+    @State private var recoveryPlan: RecoveryPlan?
     @State private var showBackupExport = false
     @State private var confirmBackupExport = false
     @State private var backupDocument: BackupDocument?
@@ -118,7 +125,17 @@ private struct OrganizerView: View {
                         .frame(minWidth: 310, idealWidth: 390)
                 }
             } else {
-                Button("Retry Keychain") { load() }
+                VStack(spacing: 12) {
+                    Text("Organizer unavailable").font(.headline)
+                    Button("Retry Keychain") { load() }
+                    if unreadableSnapshot != nil {
+                        Text("Restore a backup while preserving the unreadable data in Keychain.")
+                        Button("Restore Organizer Backup…") { showBackupImport = true }
+                            .disabled(readingBackup)
+                            .accessibilityIdentifier("restore-unreadable-organizer")
+                    }
+                }
+                .padding(20)
             }
         }
         .frame(minWidth: 650, minHeight: 420)
@@ -249,10 +266,21 @@ private struct OrganizerView: View {
                 change { try $0.removeGroup(group) }
             }
         }
+        .confirmationDialog("Restore this organizer backup?", isPresented: Binding(
+            get: { recoveryPlan != nil }, set: { if !$0 { recoveryPlan = nil } }
+        ), presenting: recoveryPlan) { plan in
+            Button("Preserve and Restore", role: .destructive) { recover(plan) }
+                .accessibilityIdentifier("confirm-organizer-recovery")
+            Button("Cancel", role: .cancel) { recoveryPlan = nil }
+        } message: { plan in
+            Text("Restore \(plan.organizer.accounts.count) profiles and \(plan.organizer.experiences.count) experiences. A protected copy of the unreadable data will remain in your login Keychain.")
+        }
         .alert("Organizer Error", isPresented: Binding(
             get: { error != nil }, set: { if !$0 { error = nil } }
         )) {
             Button("OK") { error = nil }
+                .keyboardShortcut(.defaultAction)
+                .accessibilityIdentifier("organizer-error-ok")
         } message: {
             Text(error ?? "")
         }
@@ -537,14 +565,39 @@ private struct OrganizerView: View {
     }
 
     private func readBackup(_ result: Result<URL, Error>) {
+        if case let .failure(failure) = result {
+            let error = failure as NSError
+            if error.domain == NSCocoaErrorDomain && error.code == NSUserCancelledError { return }
+        }
+        let unreadable = unreadableSnapshot
         readingBackup = true
         Task { @MainActor in
             defer { readingBackup = false }
             do {
                 let url = try result.get()
                 let data = try await Task.detached(priority: .userInitiated) { try BackupDocument.read(url) }.value
-                try persist { try $0.mergeBackup(data) }
+                if let unreadable {
+                    var restored = Organizer()
+                    try restored.mergeBackup(data)
+                    recoveryPlan = RecoveryPlan(organizer: restored, unreadable: unreadable)
+                } else {
+                    try persist { try $0.mergeBackup(data) }
+                }
             } catch { self.error = error.localizedDescription }
+        }
+    }
+
+    private func recover(_ plan: RecoveryPlan) {
+        do {
+            let revision = try store.recover(plan.organizer, replacing: plan.unreadable)
+            organizer = plan.organizer
+            storeRevision = revision
+            unreadableSnapshot = nil
+            recoveryPlan = nil
+            requiresReload = false
+        } catch {
+            recoveryPlan = nil
+            self.error = error.localizedDescription
         }
     }
 
@@ -576,11 +629,17 @@ private struct OrganizerView: View {
     }
 
     private func load() {
+        unreadableSnapshot = nil
+        recoveryPlan = nil
         do {
             let snapshot = try store.loadSnapshot()
             organizer = snapshot.organizer
             storeRevision = snapshot.revision
             requiresReload = false
+        }
+        catch let unreadable as KeychainStore.UnreadableSnapshot {
+            unreadableSnapshot = unreadable
+            self.error = unreadable.localizedDescription
         }
         catch { self.error = "Could not load the organizer from Keychain. \(error.localizedDescription)" }
     }
