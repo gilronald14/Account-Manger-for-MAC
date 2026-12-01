@@ -67,5 +67,6 @@ struct ProfileMetadataFields: View {
             }
             .padding(.top, 6)
         }
+        .accessibilityIdentifier("profile-details")
     }
 }
