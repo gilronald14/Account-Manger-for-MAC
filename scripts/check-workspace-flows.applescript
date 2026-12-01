@@ -424,7 +424,7 @@ on run argv
 		keystroke "fictional-correction"
 	end tell
 	if not (my identifierAbsent(testProcess, "invalid-private-invitation", 12)) then error "flow=invitation-correction: inline error did not clear"
-	set cancelInvitation to my findDialogButton(testProcess, "Cancel")
+	set cancelInvitation to my waitForElement(testProcess, "cancel-private-invitation", "", 12)
 	if cancelInvitation is missing value then error "flow=invitation-correction: cancel unavailable"
 	tell application "System Events" to perform action "AXPress" of cancelInvitation
 	if not (my identifierAbsent(testProcess, "private-invitation", 12)) then error "flow=invitation-correction: sheet did not close"

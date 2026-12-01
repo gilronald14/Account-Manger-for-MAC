@@ -170,6 +170,7 @@ private struct OrganizerView: View {
                 }
                 HStack {
                     Button("Cancel", role: .cancel) { showInvitation = false }
+                        .accessibilityIdentifier("cancel-private-invitation")
                     Spacer()
                     Button("Open on Roblox") { openInvitation() }
                         .accessibilityIdentifier("submit-private-invitation")
