@@ -202,7 +202,6 @@ end findTextElement
 on selectProfileRow(processRef, needle, verifyButton)
 	set textRef to my findTextElement(processRef, needle)
 	if textRef is missing value then return false
-	if my verifyEnabled(verifyButton) then return true
 	tell application "System Events"
 		set rowElement to contents of textRef
 		set rowRole to ""
@@ -219,6 +218,7 @@ on selectProfileRow(processRef, needle, verifyButton)
 			end try
 			if not parentOk then exit repeat
 		end repeat
+		log "Hosted profile selection target ancestor role: " & rowRole
 		set containerRef to missing value
 		if rowRole is "AXRow" then
 			set containerRef to rowElement
@@ -242,20 +242,20 @@ on selectProfileRow(processRef, needle, verifyButton)
 			try
 				set value of attribute "AXSelectedRows" of containerRef to {rowElement}
 			end try
-			if my verifyEnabled(verifyButton) then return true
+			if my targetSelected(rowElement, verifyButton) then return true
 		end if
 		try
 			set value of attribute "AXSelected" of rowElement to true
 		end try
-		if my verifyEnabled(verifyButton) then return true
+		if my targetSelected(rowElement, verifyButton) then return true
 		try
 			perform action "AXPress" of rowElement
 		end try
-		if my verifyEnabled(verifyButton) then return true
+		if my targetSelected(rowElement, verifyButton) then return true
 		try
 			perform action "AXPress" of textRef
 		end try
-		if my verifyEnabled(verifyButton) then return true
+		if my targetSelected(rowElement, verifyButton) then return true
 		if containerRef is not missing value then
 			try
 				set focused of containerRef to true
@@ -265,11 +265,20 @@ on selectProfileRow(processRef, needle, verifyButton)
 			delay 0.5
 			key code 125
 			delay 0.5
-			if my verifyEnabled(verifyButton) then return true
+			if my targetSelected(rowElement, verifyButton) then return true
 		end if
 	end tell
 	return false
 end selectProfileRow
+
+on targetSelected(rowElement, verifyButton)
+	tell application "System Events"
+		try
+			if (value of attribute "AXSelected" of rowElement) is true then return my verifyEnabled(verifyButton)
+		end try
+	end tell
+	return false
+end targetSelected
 
 on verifyEnabled(verifyButton)
 	if verifyButton is missing value then return false
@@ -353,6 +362,11 @@ on run argv
 	tell application "System Events" to set testProcess to first application process whose unix id is appPID
 	tell application "System Events" to set frontmost of testProcess to true
 	delay 0.6
+	if (count of argv) > 1 and item 2 of argv is "persistence" then
+		if not (my waitUntilText(testProcess, "GUI Smoke Alias", 20)) then error "flow=restart: saved profile missing after restart"
+		if not (my waitUntilText(testProcess, "GUI Renamed Favorite", 20)) then error "flow=restart: saved favorite missing after restart"
+		return "Hosted GUI restart restored the saved profile and favorite."
+	end if
 
 	-- Flow 1: create a local profile through the Add Profile menu and its sheet.
 	my pressMenuItem(testProcess, "add-profile-menu", "Add Profile", "Create Local Profile")
