@@ -52,3 +52,9 @@ Run 46603964631 then verified manual account reorder and persistence after resta
 The last full ARM64 verification is run 46649059643 at f047ac7: 36 Swift tests, three orchestration tests, signature, mounted DMG, checksums, and prior workspace/restart flows passed. Artifact 15488963411 is available. The subsequent app changes are confined to the diagnostic workflow. Physical M1 checks and release-candidate approval remain open.
 
 Hermes returned a short V9 diagnostic recommending a distinction between virtualization and header representation. The test showed both empty-group state rows on-screen, so the investigation moved to actual header controls and the accessibility menu tree. No Hermes configuration changes or native Codex workers were needed.
+
+## V9 native export/reimport evidence — 2026-12-01
+
+Run 46655121841 passed at exact revision 1e1d104ccab5dda50d79aecb106ffcdf78fea566. The hosted native GUI imported a backup preserving an existing profile, saved and reopened description metadata, reordered accounts and groups, verified both orders after restart, exported a backup through the macOS file exporter, removed a profile, and restored it from that exported file. A separate JSON assertion verified both usernames, saved description, version 2, and excluded handoff history.
+
+The earlier export failures were test defects: native confirmation is Export, and the macOS file-check executable is /bin/test. No production exporter or decoder change was needed. New Settings toggle, restart and confirmed reset checks are pending in run 46656152825 at f9533a3d71107baa83f0e8e28a5580f0c7bf7720; full ARM64 run 46656152755 validates that same revision. Physical M1 and live Player checks remain NOT RUN. This is not release-candidate acceptance.
