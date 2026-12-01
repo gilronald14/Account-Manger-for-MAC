@@ -29,6 +29,7 @@ private struct OrganizerView: View {
     @AppStorage("profileTextSize") private var profileTextSize = 13
     @AppStorage("showProfileNotes") private var showProfileNotes = true
     @AppStorage("themeJSON") private var themeJSON = ""
+    @AppStorage("accent") private var accent = AppAccent.system
     @AppStorage("showPanelHeaders") private var showPanelHeaders = true
     @FocusState private var searchFocused: Bool
     @FocusState private var accountsFocused: Bool
@@ -204,6 +205,7 @@ private struct OrganizerView: View {
     }
 
     private func accountPanel(_ organizer: Organizer) -> some View {
+        let palette = customTheme
         let accounts = organizer.accounts.filter { account in
             search.isEmpty || title(account).localizedCaseInsensitiveContains(search) ||
                 (!hideUsernames && account.username.localizedCaseInsensitiveContains(search)) ||
@@ -271,18 +273,18 @@ private struct OrganizerView: View {
                 ForEach(groupNames, id: \.self) { group in
                     Section {
                         if search.isEmpty && groupStates[group]?.isCollapsed == true {
-                            Text("Group collapsed").foregroundStyle(.secondary)
+                            Text("Group collapsed").foregroundStyle(palette.map { $0.color($0.foreground) } ?? .secondary)
                         } else if (groups[group] ?? []).isEmpty {
-                            Text("No profiles").foregroundStyle(.secondary)
+                            Text("No profiles").foregroundStyle(palette.map { $0.color($0.foreground) } ?? .secondary)
                         }
                         ForEach(search.isEmpty && groupStates[group]?.isCollapsed == true ? [] : (groups[group] ?? [])) { account in
                             VStack(alignment: .leading) {
-                                Text(title(account)).foregroundStyle(customTheme.map { $0.color($0.foreground) } ?? .primary)
+                                Text(title(account)).foregroundStyle(palette.map { $0.color($0.foreground) } ?? .primary)
                                 if !hideUsernames, !account.label.isEmpty {
-                                    Text("@\(account.username)").foregroundStyle(customTheme.map { $0.color($0.foreground) } ?? .secondary)
+                                    Text("@\(account.username)").foregroundStyle(palette.map { $0.color($0.foreground) } ?? .secondary)
                                 }
                                 if let notes = account.description ?? account.notes, showProfileNotes, !compactProfiles, !hideUsernames {
-                                    Text(notes).foregroundStyle(customTheme.map { $0.color($0.foreground) } ?? .secondary).lineLimit(2)
+                                    Text(notes).foregroundStyle(palette.map { $0.color($0.foreground) } ?? .secondary).lineLimit(2)
                                 }
                             }
                             .font(.system(size: CGFloat(min(max(profileTextSize, 11), 20))))
@@ -306,7 +308,7 @@ private struct OrganizerView: View {
                                     }
                                 }
                             }
-                            .listRowBackground(customTheme.map { theme in
+                            .listRowBackground(palette.map { theme in
                                 theme.color(selected.contains(account.id) ? theme.selection : theme.background)
                             })
                             .tag(account.id)
@@ -316,6 +318,7 @@ private struct OrganizerView: View {
                             editor = Editor(groupName: group)
                         }
                             .buttonStyle(.plain)
+                            .foregroundStyle(palette.map { $0.color($0.foreground) } ?? .secondary)
                             .disabled(group.isEmpty)
                             .accessibilityIdentifier("group-header-\(group)")
                             .contextMenu {
@@ -337,10 +340,10 @@ private struct OrganizerView: View {
             }
             .focused($accountsFocused)
             .listStyle(.inset)
-            .scrollContentBackground(customTheme == nil ? .visible : .hidden)
-            .background(customTheme.map { $0.color($0.background) } ?? Color.clear)
-            .overlay(Rectangle().stroke(customTheme.map { $0.color($0.border) } ?? .clear))
-            .tint(customTheme.map { $0.color($0.accent) })
+            .scrollContentBackground(palette == nil ? .visible : .hidden)
+            .background(palette.map { $0.color($0.background) } ?? Color.clear)
+            .overlay(Rectangle().stroke(palette.map { $0.color($0.border) } ?? .clear))
+            .tint(palette.map { $0.color($0.accent) } ?? accent.color)
             .accessibilityIdentifier("profile-list")
             .onChange(of: visibleIDs) { visibleIDs in
                 selected.formIntersection(visibleIDs)

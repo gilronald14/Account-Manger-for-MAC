@@ -20,6 +20,9 @@ final class ThemeTests: XCTestCase {
         theme.selection = theme.foreground
         XCTAssertThrowsError(try theme.encoded())
         theme = ThemeConfiguration()
+        theme.selection = theme.background
+        XCTAssertThrowsError(try theme.encoded())
+        theme = ThemeConfiguration()
         theme.accent = theme.background
         XCTAssertThrowsError(try theme.encoded())
         theme = ThemeConfiguration()

@@ -6,7 +6,7 @@ public struct ThemeConfiguration: Codable, Equatable, Sendable {
     public var background = "#F5F5F7"
     public var foreground = "#1D1D1F"
     public var accent = "#005BBB"
-    public var selection = "#D7E8FF"
+    public var selection = "#93ACCC"
     public var border = "#707070"
     public var textSize = 13
     public var compact = false
@@ -21,6 +21,7 @@ public struct ThemeConfiguration: Codable, Equatable, Sendable {
               [background, foreground, accent, selection, border].allSatisfy({ Self.rgb($0) != nil }),
               Self.contrast(foreground, background) >= 4.5,
               Self.contrast(foreground, selection) >= 4.5,
+              Self.contrast(selection, background) >= 1.5,
               Self.contrast(accent, background) >= 3,
               Self.contrast(border, background) >= 3 else {
             throw ThemeError.invalid
@@ -65,6 +66,6 @@ public struct ThemeConfiguration: Codable, Equatable, Sendable {
 public enum ThemeError: LocalizedError {
     case invalid
     public var errorDescription: String? {
-        "Use a version 1 theme, a name up to 40 characters, font size 11–20, and opaque colors with readable contrast. Text needs 4.5:1 contrast against both backgrounds; accent and border need 3:1 against the background."
+        "Use a version 1 theme, a name up to 40 characters, font size 11–20, and opaque colors with readable contrast. Text needs 4.5:1 contrast against both backgrounds; selection needs 1.5:1 and accent and border need 3:1 against the background."
     }
 }

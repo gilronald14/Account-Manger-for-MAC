@@ -22,9 +22,7 @@ Known limitations before you begin:
   supported workflow. This is a deliberate compliance decision, not a bug.
 - The build is **ad hoc signed and not notarized**. macOS Gatekeeper will ask for
   confirmation on first launch (section 3 shows the safe way).
-- Profile **editing and removal** through the app's own buttons were not exercised by
-  hosted automation (the hosted runner cannot drive row selection). They use standard
-  AppKit interactions and are expected to work; section 7 and section 16 verify them.
+- Hosted automation verified profile selection, editing, removal, description, account/group ordering, backup recovery, and Settings reset. Physical Mac acceptance below remains separate.
 - The app stores profiles in your **macOS login Keychain**. It never collects passwords,
   Roblox cookies, or session tokens.
 
@@ -38,16 +36,21 @@ Known limitations before you begin:
 ## 2. Verify the package
 
 1. Open Terminal (Applications → Utilities → Terminal).
-2. Drag SHA256SUMS.txt into the Terminal window, then press Return.
-   Expected: both lines end with **OK**.
+2. Type `cd ` (including the space), drag the extracted artifact folder into Terminal,
+   and press Return. Then run `shasum -a 256 -c SHA256SUMS.txt`.
+   Expected: both package lines end with **OK**. Stop if either does not.
 3. Confirm the run page shows the same commit as the artifact you downloaded.
 
 ## 3. Install
 
 1. Open the DMG and drag **REA Account Manager** into Applications, or copy the .app
    from the unzipped folder into Applications.
-2. Open Applications, right-click **REA Account Manager** and choose **Open**, then
-   **Open** again in the dialog. This approves the ad hoc signature once.
+2. Try opening the app. If macOS blocks the unnotarized build, review the exact
+   download and checksum first. If you choose to allow this build, use the app-specific
+   **Open Anyway** option in **System Settings → Privacy & Security**, following
+   [Apple's instructions](https://support.apple.com/en-us/102445). Do not disable
+   Gatekeeper or remove quarantine using Terminal. If the app is reported as harmful
+   or damaged, stop and record the message.
 3. The app should open a window titled REA Account Manager with an Accounts panel on
    the left and an Experiences panel on the right.
 
