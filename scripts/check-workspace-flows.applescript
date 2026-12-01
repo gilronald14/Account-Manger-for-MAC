@@ -543,7 +543,7 @@ on run argv
 	if removeButton is missing value then error "flow=profile-removal: Remove button unavailable"
 	if my selectProfileRow(testProcess, "guismokesecond", removeButton) then
 		tell application "System Events" to perform action "AXPress" of removeButton
-		set confirmButton to my waitForDialogButton(testProcess, "Remove Profiles", 12)
+		set confirmButton to my waitForElement(testProcess, "confirm-remove-profiles", "Remove Profiles", 12)
 		if confirmButton is missing value then error "flow=profile-removal: removal confirmation did not appear"
 		tell application "System Events" to perform action "AXPress" of confirmButton
 		if not (my waitUntilAbsent(testProcess, "guismokesecond", 16)) then error "flow=profile-removal: profile remained after removal"

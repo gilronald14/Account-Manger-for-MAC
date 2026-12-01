@@ -54,7 +54,7 @@ APPLESCRIPT
     test "$window_count" -gt 0
     echo "Hosted GUI probe observed a REA window."
     osascript scripts/check-account-control.applescript "$pid"
-    if [ "${GITHUB_ACTIONS:-}" = true ]; then
+    if [ "${RUNNER_ENVIRONMENT:-}" = github-hosted ]; then
         osascript scripts/check-workspace-flows.applescript "$pid"
         kill -TERM "$pid"
         wait "$pid" 2>/dev/null || true

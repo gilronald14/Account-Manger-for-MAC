@@ -188,14 +188,6 @@ private struct OrganizerView: View {
                 change { try $0.removeGroup(group) }
             }
         }
-        .confirmationDialog("Remove selected local profiles?", isPresented: $confirmRemoval) {
-            Button("Remove Profiles", role: .destructive) {
-                change { data in
-                    for id in selected { data.removeAccount(id) }
-                }
-                if error == nil { selected.removeAll() }
-            }
-        }
         .alert("Organizer Error", isPresented: Binding(
             get: { error != nil }, set: { if !$0 { error = nil } }
         )) {
@@ -338,6 +330,15 @@ private struct OrganizerView: View {
                 Button("Remove") { confirmRemoval = true }
                     .disabled(selected.isEmpty)
                     .accessibilityIdentifier("profile-remove-button")
+                    .confirmationDialog("Remove selected local profiles?", isPresented: $confirmRemoval) {
+                        Button("Remove Profiles", role: .destructive) {
+                            change { data in
+                                for id in selected { data.removeAccount(id) }
+                            }
+                            if error == nil { selected.removeAll() }
+                        }
+                        .accessibilityIdentifier("confirm-remove-profiles")
+                    }
                 Spacer()
                 Toggle("Hide Usernames", isOn: $hideUsernames)
                     .help("Masks dedicated username fields. Custom aliases and group labels remain visible.")
