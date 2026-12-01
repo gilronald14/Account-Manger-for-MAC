@@ -30,11 +30,15 @@ struct KeychainStore {
         }
     }
 
-    private let query: [String: Any] = [
-        kSecClass as String: kSecClassGenericPassword,
-        kSecAttrService as String: "com.gilronald14.rea",
-        kSecAttrAccount as String: "organizer-v1"
-    ]
+    private let query: [String: Any]
+
+    init(service: String = "com.gilronald14.rea") {
+        query = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: service,
+            kSecAttrAccount as String: "organizer-v1"
+        ]
+    }
 
     func loadSnapshot() throws -> Snapshot {
         let data = try readData()
