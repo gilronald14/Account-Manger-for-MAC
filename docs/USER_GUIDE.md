@@ -18,3 +18,9 @@ Use the experience actions menu to rename a favorite without changing its place 
 # Settings and diagnostics
 
 Open Settings for profile masking, display density, text size, appearance, accent, recent history length and diagnostics. **Export Diagnostics** writes a local JSON file containing app version, system version, architecture, installed memory and thermal status.
+
+Open **Settings → Appearance** for System, Light or Dark mode and native accent choices. **Customize Theme…** edits a named profile-row palette, font size, density and panel headings. Saving replaces the current custom palette. Colors must meet the editor's contrast checks before they can be applied. Controls and section headers keep native macOS colors.
+
+**Export Theme…** saves only presentation fields. **Import Theme…** validates a version 1 theme before applying it; an unsupported or unreadable file leaves the current settings in place. **Use Native Colors** clears the custom palette while retaining other preferences. **General → Reset Preferences** requires confirmation and restores display defaults without deleting accounts or experiences.
+
+Use **Command-N** to create a local profile, **Command-F** to focus profile search, and **Return** in search to move focus to the profile list. Select a profile with the arrow keys and use **Command-E** to edit it. **Return** saves a valid editor, **Escape** cancels, and **Command-comma** opens Settings. Workspace commands are disabled while a modal sheet is active.

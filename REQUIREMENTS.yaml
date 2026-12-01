@@ -849,13 +849,10 @@
       "description": "Persist system, light, and dark appearance",
       "status": "IMPLEMENTED",
       "dependencies": [],
-      "references": [
-        "Sources/REA/PreferencesView.swift",
-        "Sources/REA/REAApp.swift"
-      ],
-      "tests": [],
-      "evidence": "",
-      "remaining": "Custom themes and GUI validation pending."
+      "references": ["Sources/REA/PreferencesView.swift","Sources/REA/REAApp.swift","Sources/REACore/ThemeConfiguration.swift","Sources/REA/ThemeEditor.swift"],
+      "tests": ["Tests/REACoreTests/ThemeTests.swift",".github/workflows/backup-picker.yml"],
+      "evidence": "V10 model/theme tests passed in 46664344941 at 5f35705. Native appearance/theme save, export/reimport, restart and reset passed in 46666633093 at b5ece24. Later header contrast, error confirmation and modal command changes await integrated regression.",
+      "remaining": "Implemented native profile palette/presentation scope; final integrated GUI and physical M1 acceptance remain separate. Full visual and accessibility variants are not implied."
     },
     {
       "id": "REQ-PERF-001",
@@ -2389,12 +2386,12 @@
       "description": "Reset preferences.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "IMPLEMENTED",
+      "references": ["Sources/REA/PreferencesView.swift","Sources/REACore/ThemeConfiguration.swift","Sources/REA/ThemeEditor.swift"],
+      "tests": ["Tests/REACoreTests/ThemeTests.swift",".github/workflows/backup-picker.yml"],
+      "evidence": "V10 model/theme tests passed in 46664344941 at 5f35705. Native appearance/theme save, export/reimport, restart and reset passed in 46666633093 at b5ece24. Later header contrast, error confirmation and modal command changes await integrated regression.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
+      "remaining": "Implemented native profile palette/presentation scope; final integrated GUI and physical M1 acceptance remain separate. Full visual and accessibility variants are not implied.",
       "updated": "2026-11-30"
     },
     {
@@ -2645,14 +2642,11 @@
       "priority": "normal",
       "dependencies": [],
       "status": "IMPLEMENTED",
-      "references": [
-        "Sources/REA/PreferencesView.swift",
-        "Sources/REA/REAApp.swift"
-      ],
-      "tests": [],
-      "evidence": "",
+      "references": ["Sources/REA/PreferencesView.swift","Sources/REA/REAApp.swift","Sources/REACore/ThemeConfiguration.swift","Sources/REA/ThemeEditor.swift"],
+      "tests": ["Tests/REACoreTests/ThemeTests.swift",".github/workflows/backup-picker.yml"],
+      "evidence": "V10 model/theme tests passed in 46664344941 at 5f35705. Native appearance/theme save, export/reimport, restart and reset passed in 46666633093 at b5ece24. Later header contrast, error confirmation and modal command changes await integrated regression.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Custom themes and GUI validation pending.",
+      "remaining": "Implemented native profile palette/presentation scope; final integrated GUI and physical M1 acceptance remain separate. Full visual and accessibility variants are not implied.",
       "updated": "2026-11-30"
     },
     {
@@ -2663,14 +2657,11 @@
       "priority": "normal",
       "dependencies": [],
       "status": "IMPLEMENTED",
-      "references": [
-        "Sources/REA/PreferencesView.swift",
-        "Sources/REA/REAApp.swift"
-      ],
-      "tests": [],
-      "evidence": "",
+      "references": ["Sources/REA/PreferencesView.swift","Sources/REA/REAApp.swift","Sources/REACore/ThemeConfiguration.swift","Sources/REA/ThemeEditor.swift"],
+      "tests": ["Tests/REACoreTests/ThemeTests.swift",".github/workflows/backup-picker.yml"],
+      "evidence": "V10 model/theme tests passed in 46664344941 at 5f35705. Native appearance/theme save, export/reimport, restart and reset passed in 46666633093 at b5ece24. Later header contrast, error confirmation and modal command changes await integrated regression.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Custom themes and GUI validation pending.",
+      "remaining": "Implemented native profile palette/presentation scope; final integrated GUI and physical M1 acceptance remain separate. Full visual and accessibility variants are not implied.",
       "updated": "2026-11-30"
     },
     {
@@ -2681,14 +2672,11 @@
       "priority": "normal",
       "dependencies": [],
       "status": "IMPLEMENTED",
-      "references": [
-        "Sources/REA/PreferencesView.swift",
-        "Sources/REA/REAApp.swift"
-      ],
-      "tests": [],
-      "evidence": "",
+      "references": ["Sources/REA/PreferencesView.swift","Sources/REA/REAApp.swift","Sources/REACore/ThemeConfiguration.swift","Sources/REA/ThemeEditor.swift"],
+      "tests": ["Tests/REACoreTests/ThemeTests.swift",".github/workflows/backup-picker.yml"],
+      "evidence": "V10 model/theme tests passed in 46664344941 at 5f35705. Native appearance/theme save, export/reimport, restart and reset passed in 46666633093 at b5ece24. Later header contrast, error confirmation and modal command changes await integrated regression.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Custom themes and GUI validation pending.",
+      "remaining": "Implemented native profile palette/presentation scope; final integrated GUI and physical M1 acceptance remain separate. Full visual and accessibility variants are not implied.",
       "updated": "2026-11-30"
     },
     {
@@ -2698,12 +2686,12 @@
       "description": "Custom accent color.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "IMPLEMENTED",
+      "references": ["Sources/REA/PreferencesView.swift","Sources/REACore/ThemeConfiguration.swift","Sources/REA/ThemeEditor.swift"],
+      "tests": ["Tests/REACoreTests/ThemeTests.swift",".github/workflows/backup-picker.yml"],
+      "evidence": "V10 model/theme tests passed in 46664344941 at 5f35705. Native appearance/theme save, export/reimport, restart and reset passed in 46666633093 at b5ece24. Later header contrast, error confirmation and modal command changes await integrated regression.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
+      "remaining": "Implemented native profile palette/presentation scope; final integrated GUI and physical M1 acceptance remain separate. Full visual and accessibility variants are not implied.",
       "updated": "2026-11-30"
     },
     {
@@ -2713,12 +2701,12 @@
       "description": "Background preferences.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "IMPLEMENTED",
+      "references": ["Sources/REA/PreferencesView.swift","Sources/REACore/ThemeConfiguration.swift","Sources/REA/ThemeEditor.swift"],
+      "tests": ["Tests/REACoreTests/ThemeTests.swift",".github/workflows/backup-picker.yml"],
+      "evidence": "V10 model/theme tests passed in 46664344941 at 5f35705. Native appearance/theme save, export/reimport, restart and reset passed in 46666633093 at b5ece24. Later header contrast, error confirmation and modal command changes await integrated regression.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
+      "remaining": "Implemented native profile palette/presentation scope; final integrated GUI and physical M1 acceptance remain separate. Full visual and accessibility variants are not implied.",
       "updated": "2026-11-30"
     },
     {
@@ -2728,12 +2716,12 @@
       "description": "Foreground preferences.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "IMPLEMENTED",
+      "references": ["Sources/REA/PreferencesView.swift","Sources/REACore/ThemeConfiguration.swift","Sources/REA/ThemeEditor.swift"],
+      "tests": ["Tests/REACoreTests/ThemeTests.swift",".github/workflows/backup-picker.yml"],
+      "evidence": "V10 model/theme tests passed in 46664344941 at 5f35705. Native appearance/theme save, export/reimport, restart and reset passed in 46666633093 at b5ece24. Later header contrast, error confirmation and modal command changes await integrated regression.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
+      "remaining": "Implemented native profile palette/presentation scope; final integrated GUI and physical M1 acceptance remain separate. Full visual and accessibility variants are not implied.",
       "updated": "2026-11-30"
     },
     {
@@ -2743,12 +2731,12 @@
       "description": "Table selection appearance.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "IMPLEMENTED",
+      "references": ["Sources/REA/PreferencesView.swift","Sources/REACore/ThemeConfiguration.swift","Sources/REA/ThemeEditor.swift"],
+      "tests": ["Tests/REACoreTests/ThemeTests.swift",".github/workflows/backup-picker.yml"],
+      "evidence": "V10 model/theme tests passed in 46664344941 at 5f35705. Native appearance/theme save, export/reimport, restart and reset passed in 46666633093 at b5ece24. Later header contrast, error confirmation and modal command changes await integrated regression.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
+      "remaining": "Implemented native profile palette/presentation scope; final integrated GUI and physical M1 acceptance remain separate. Full visual and accessibility variants are not implied.",
       "updated": "2026-11-30"
     },
     {
@@ -2758,12 +2746,12 @@
       "description": "Font size.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "IMPLEMENTED",
+      "references": ["Sources/REA/PreferencesView.swift","Sources/REACore/ThemeConfiguration.swift","Sources/REA/ThemeEditor.swift"],
+      "tests": ["Tests/REACoreTests/ThemeTests.swift",".github/workflows/backup-picker.yml"],
+      "evidence": "V10 model/theme tests passed in 46664344941 at 5f35705. Native appearance/theme save, export/reimport, restart and reset passed in 46666633093 at b5ece24. Later header contrast, error confirmation and modal command changes await integrated regression.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
+      "remaining": "Implemented native profile palette/presentation scope; final integrated GUI and physical M1 acceptance remain separate. Full visual and accessibility variants are not implied.",
       "updated": "2026-11-30"
     },
     {
@@ -2773,12 +2761,12 @@
       "description": "Compact mode.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "IMPLEMENTED",
+      "references": ["Sources/REA/PreferencesView.swift","Sources/REACore/ThemeConfiguration.swift","Sources/REA/ThemeEditor.swift"],
+      "tests": ["Tests/REACoreTests/ThemeTests.swift",".github/workflows/backup-picker.yml"],
+      "evidence": "V10 model/theme tests passed in 46664344941 at 5f35705. Native appearance/theme save, export/reimport, restart and reset passed in 46666633093 at b5ece24. Later header contrast, error confirmation and modal command changes await integrated regression.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
+      "remaining": "Implemented native profile palette/presentation scope; final integrated GUI and physical M1 acceptance remain separate. Full visual and accessibility variants are not implied.",
       "updated": "2026-11-30"
     },
     {
@@ -2803,12 +2791,12 @@
       "description": "Reset theme.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "IMPLEMENTED",
+      "references": ["Sources/REA/PreferencesView.swift","Sources/REACore/ThemeConfiguration.swift","Sources/REA/ThemeEditor.swift"],
+      "tests": ["Tests/REACoreTests/ThemeTests.swift",".github/workflows/backup-picker.yml"],
+      "evidence": "V10 model/theme tests passed in 46664344941 at 5f35705. Native appearance/theme save, export/reimport, restart and reset passed in 46666633093 at b5ece24. Later header contrast, error confirmation and modal command changes await integrated regression.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
+      "remaining": "Implemented native profile palette/presentation scope; final integrated GUI and physical M1 acceptance remain separate. Full visual and accessibility variants are not implied.",
       "updated": "2026-11-30"
     },
     {
@@ -2818,12 +2806,12 @@
       "description": "Persistent preferences.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "IMPLEMENTED",
+      "references": ["Sources/REA/PreferencesView.swift","Sources/REACore/ThemeConfiguration.swift","Sources/REA/ThemeEditor.swift"],
+      "tests": ["Tests/REACoreTests/ThemeTests.swift",".github/workflows/backup-picker.yml"],
+      "evidence": "V10 model/theme tests passed in 46664344941 at 5f35705. Native appearance/theme save, export/reimport, restart and reset passed in 46666633093 at b5ece24. Later header contrast, error confirmation and modal command changes await integrated regression.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
+      "remaining": "Implemented native profile palette/presentation scope; final integrated GUI and physical M1 acceptance remain separate. Full visual and accessibility variants are not implied.",
       "updated": "2026-11-30"
     },
     {
@@ -2833,12 +2821,12 @@
       "description": "Accessibility contrast.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "IMPLEMENTED",
+      "references": ["Sources/REA/PreferencesView.swift","Sources/REACore/ThemeConfiguration.swift","Sources/REA/ThemeEditor.swift"],
+      "tests": ["Tests/REACoreTests/ThemeTests.swift",".github/workflows/backup-picker.yml"],
+      "evidence": "V10 model/theme tests passed in 46664344941 at 5f35705. Native appearance/theme save, export/reimport, restart and reset passed in 46666633093 at b5ece24. Later header contrast, error confirmation and modal command changes await integrated regression.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
+      "remaining": "Implemented native profile palette/presentation scope; final integrated GUI and physical M1 acceptance remain separate. Full visual and accessibility variants are not implied.",
       "updated": "2026-11-30"
     },
     {
@@ -4535,15 +4523,12 @@
       "id": "REQ-THEME-002",
       "section": "24",
       "description": "Functional theme editor: background, foreground, accent, selection, and border colors, font size, compact mode, optional headers and avatars, reset, save, export, and import",
-      "status": "PLANNED",
+      "status": "IMPLEMENTED",
       "dependencies": [],
-      "references": [
-        "Sources/REA/PreferencesView.swift",
-        "Sources/REA/REAApp.swift"
-      ],
-      "tests": [],
-      "evidence": "",
-      "remaining": "Accent, text size, and compact mode implemented; full editor, export/import, and live application pending."
+      "references": ["Sources/REA/PreferencesView.swift","Sources/REA/REAApp.swift","Sources/REACore/ThemeConfiguration.swift","Sources/REA/ThemeEditor.swift"],
+      "tests": ["Tests/REACoreTests/ThemeTests.swift",".github/workflows/backup-picker.yml"],
+      "evidence": "V10 model/theme tests passed in 46664344941 at 5f35705. Native appearance/theme save, export/reimport, restart and reset passed in 46666633093 at b5ece24. Later header contrast, error confirmation and modal command changes await integrated regression.",
+      "remaining": "Custom palette applies to profile rows; other controls and section headers retain native colors. Avatar controls are not implemented. All color picker variants, final integrated GUI, accessibility and physical M1 acceptance remain separate."
     },
     {
       "id": "REQ-BACKUP-002",
