@@ -364,6 +364,26 @@ on run argv
 	end if
 	if not (my waitUntilText(testProcess, "GUI Smoke Alias", 16)) then error "flow=profile-create: created profile with alias did not appear in the workspace"
 
+	-- Duplicates are rejected by the actual editor without replacing the saved alias.
+	my pressMenuItem(testProcess, "add-profile-menu", "Add Profile", "Create Local Profile")
+	my setFieldValue(testProcess, "entry-first-field", "GUISMOKEPROFILE", 12)
+	my pressIdentifier(testProcess, "entry-save-button", "Save", 12)
+	if (my waitForElement(testProcess, "editor-error", "", 16)) is missing value then error "flow=duplicate-profile: expected inline validation"
+	my pressIdentifier(testProcess, "entry-cancel-button", "Cancel", 12)
+	if not (my identifierAbsent(testProcess, "entry-save-button", 16)) then error "flow=duplicate-profile: editor did not close"
+	if not (my waitUntilText(testProcess, "GUI Smoke Alias", 10)) then error "flow=duplicate-profile: existing alias changed"
+
+	-- A malformed destination is rejected before a valid public place is saved.
+	my pressIdentifier(testProcess, "add-experience-button", "Add Experience", 12)
+	my setFieldValue(testProcess, "entry-first-field", "bad-destination", 12)
+	my setFieldValue(testProcess, "entry-second-field", "GUI Smoke Favorite", 12)
+	my pressIdentifier(testProcess, "entry-save-button", "Save", 12)
+	if (my waitForElement(testProcess, "editor-error", "", 16)) is missing value then error "flow=favorite-validation: expected inline validation"
+	my setFieldValue(testProcess, "entry-first-field", "12345", 12)
+	my pressIdentifier(testProcess, "entry-save-button", "Save", 12)
+	if not (my identifierAbsent(testProcess, "entry-save-button", 16)) then error "flow=favorite-create: editor did not close"
+	if not (my waitUntilText(testProcess, "GUI Smoke Favorite", 16)) then error "flow=favorite-create: saved favorite missing"
+
 	-- Flow 2: create a second profile assigned to a new group.
 	my pressMenuItem(testProcess, "add-profile-menu", "Add Profile", "Create Local Profile")
 	my setFieldValue(testProcess, "entry-first-field", "guismokesecond", 12)
@@ -487,5 +507,5 @@ on run argv
 		log "Hosted GUI profile removal: NOT RUN (row selection is not drivable through accessibility on this runner)."
 	end if
 
-	return "Hosted workspace GUI flows passed: profile create, group assign, search filter, username masking, backup dialog, settings, browser menu."
+	return "Hosted workspace GUI flows passed: profile create, duplicate rejection, favorite validation and creation, group assign, search filter, username masking, backup dialog, settings, browser menu."
 end run

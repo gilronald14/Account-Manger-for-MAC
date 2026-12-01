@@ -4620,6 +4620,2268 @@
       "tests": [],
       "evidence": "",
       "remaining": "Gate checklist operational; failed build or regression must block the milestone."
+    },
+    {
+      "id": "REQ-V4-GUI-001",
+      "section": "30",
+      "specification": "Delivery Directive V4 §6",
+      "owner": "A05 / A09",
+      "description": "Application startup.",
+      "priority": "high",
+      "dependencies": [
+        "REQ-V3-RC-013"
+      ],
+      "status": "VERIFIED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [
+        "scripts/check-app-startup.sh",
+        ".github/workflows/mac.yml"
+      ],
+      "evidence": "Hosted run 46329741575 at 3f35504eb72582b241c22b8b653a3ae0938f416d.",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Packaged process and window only. Test on final candidate.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-GUI-002",
+      "section": "30",
+      "specification": "Delivery Directive V4 §6",
+      "owner": "A05 / A09",
+      "description": "Adding a local profile.",
+      "priority": "high",
+      "dependencies": [
+        "REQ-V3-RC-013"
+      ],
+      "status": "PLANNED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-GUI-003",
+      "section": "30",
+      "specification": "Delivery Directive V4 §6",
+      "owner": "A05 / A09",
+      "description": "Editing a local profile.",
+      "priority": "high",
+      "dependencies": [
+        "REQ-V3-RC-013"
+      ],
+      "status": "PLANNED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-GUI-004",
+      "section": "30",
+      "specification": "Delivery Directive V4 §6",
+      "owner": "A05 / A09",
+      "description": "Removing a local profile.",
+      "priority": "high",
+      "dependencies": [
+        "REQ-V3-RC-013"
+      ],
+      "status": "PLANNED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-GUI-005",
+      "section": "30",
+      "specification": "Delivery Directive V4 §6",
+      "owner": "A05 / A09",
+      "description": "Rejecting a duplicate local profile.",
+      "priority": "high",
+      "dependencies": [
+        "REQ-V3-RC-013"
+      ],
+      "status": "PLANNED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-GUI-006",
+      "section": "30",
+      "specification": "Delivery Directive V4 §6",
+      "owner": "A05 / A09",
+      "description": "Creating a group.",
+      "priority": "high",
+      "dependencies": [
+        "REQ-V3-RC-013"
+      ],
+      "status": "PLANNED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-GUI-007",
+      "section": "30",
+      "specification": "Delivery Directive V4 §6",
+      "owner": "A05 / A09",
+      "description": "Renaming a group.",
+      "priority": "high",
+      "dependencies": [
+        "REQ-V3-RC-013"
+      ],
+      "status": "PLANNED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-GUI-008",
+      "section": "30",
+      "specification": "Delivery Directive V4 §6",
+      "owner": "A05 / A09",
+      "description": "Deleting a group and retaining its profiles.",
+      "priority": "high",
+      "dependencies": [
+        "REQ-V3-RC-013"
+      ],
+      "status": "PLANNED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-GUI-009",
+      "section": "30",
+      "specification": "Delivery Directive V4 §6",
+      "owner": "A05 / A09",
+      "description": "Persisting account order.",
+      "priority": "high",
+      "dependencies": [
+        "REQ-V3-RC-013"
+      ],
+      "status": "PLANNED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-GUI-010",
+      "section": "30",
+      "specification": "Delivery Directive V4 §6",
+      "owner": "A05 / A09",
+      "description": "Persisting group order.",
+      "priority": "high",
+      "dependencies": [
+        "REQ-V3-RC-013"
+      ],
+      "status": "PLANNED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-GUI-011",
+      "section": "30",
+      "specification": "Delivery Directive V4 §6",
+      "owner": "A05 / A09",
+      "description": "Searching and filtering profiles.",
+      "priority": "high",
+      "dependencies": [
+        "REQ-V3-RC-013"
+      ],
+      "status": "PLANNED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-GUI-012",
+      "section": "30",
+      "specification": "Delivery Directive V4 §6",
+      "owner": "A05 / A09",
+      "description": "Masking usernames and checking hidden actions.",
+      "priority": "high",
+      "dependencies": [
+        "REQ-V3-RC-013"
+      ],
+      "status": "PLANNED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-GUI-013",
+      "section": "30",
+      "specification": "Delivery Directive V4 §6",
+      "owner": "A05 / A09",
+      "description": "Editing an alias.",
+      "priority": "high",
+      "dependencies": [
+        "REQ-V3-RC-013"
+      ],
+      "status": "PLANNED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-GUI-014",
+      "section": "30",
+      "specification": "Delivery Directive V4 §6",
+      "owner": "A05 / A09",
+      "description": "Editing profile description.",
+      "priority": "high",
+      "dependencies": [
+        "REQ-V3-RC-013"
+      ],
+      "status": "PLANNED",
+      "references": [
+        "Sources/REA/ProfileMetadataFields.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-GUI-015",
+      "section": "30",
+      "specification": "Delivery Directive V4 §6",
+      "owner": "A05 / A09",
+      "description": "Editing and opening a preferred experience.",
+      "priority": "high",
+      "dependencies": [
+        "REQ-V3-RC-013"
+      ],
+      "status": "PLANNED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-GUI-016",
+      "section": "30",
+      "specification": "Delivery Directive V4 §6",
+      "owner": "A05 / A09",
+      "description": "Validating a game configuration.",
+      "priority": "high",
+      "dependencies": [
+        "REQ-V3-RC-013"
+      ],
+      "status": "PLANNED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-GUI-017",
+      "section": "30",
+      "specification": "Delivery Directive V4 §6",
+      "owner": "A05 / A09",
+      "description": "Displaying recent browser handoffs.",
+      "priority": "high",
+      "dependencies": [
+        "REQ-V3-RC-013"
+      ],
+      "status": "PLANNED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-GUI-018",
+      "section": "30",
+      "specification": "Delivery Directive V4 §6",
+      "owner": "A05 / A09",
+      "description": "Adding and removing favorites.",
+      "priority": "high",
+      "dependencies": [
+        "REQ-V3-RC-013"
+      ],
+      "status": "PLANNED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-GUI-019",
+      "section": "30",
+      "specification": "Delivery Directive V4 §6",
+      "owner": "A05 / A09",
+      "description": "Browsing public servers including sorting and pagination.",
+      "priority": "high",
+      "dependencies": [
+        "REQ-V3-RC-013"
+      ],
+      "status": "PLANNED",
+      "references": [
+        "Sources/REA/PublicServerBrowserView.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-GUI-020",
+      "section": "30",
+      "specification": "Delivery Directive V4 §6",
+      "owner": "A05 / A09",
+      "description": "Rejecting and correcting an invalid private server invitation.",
+      "priority": "high",
+      "dependencies": [
+        "REQ-V3-RC-013"
+      ],
+      "status": "PLANNED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-GUI-021",
+      "section": "30",
+      "specification": "Delivery Directive V4 §6",
+      "owner": "A05 / A09",
+      "description": "Handing official Roblox navigation to a browser.",
+      "priority": "high",
+      "dependencies": [
+        "REQ-V3-RC-013"
+      ],
+      "status": "PLANNED",
+      "references": [
+        "Sources/REA/RobloxBrowserMenu.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-GUI-022",
+      "section": "30",
+      "specification": "Delivery Directive V4 §6",
+      "owner": "A05 / A09",
+      "description": "Opening supported Account Utilities routes.",
+      "priority": "high",
+      "dependencies": [
+        "REQ-V3-RC-013"
+      ],
+      "status": "PLANNED",
+      "references": [
+        "Sources/REA/RobloxBrowserMenu.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-GUI-023",
+      "section": "30",
+      "specification": "Delivery Directive V4 §6",
+      "owner": "A05 / A09",
+      "description": "Opening and dismissing Account Control.",
+      "priority": "high",
+      "dependencies": [
+        "REQ-V3-RC-013"
+      ],
+      "status": "VERIFIED",
+      "references": [
+        "Sources/REA/AccountControlView.swift"
+      ],
+      "tests": [
+        "scripts/check-account-control.applescript",
+        ".github/workflows/mac.yml"
+      ],
+      "evidence": "Hosted run 46329741575 at 3f35504eb72582b241c22b8b653a3ae0938f416d.",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Open and dismiss only. Player and profile behaviors remain separate.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-GUI-024",
+      "section": "30",
+      "specification": "Delivery Directive V4 §6",
+      "owner": "A05 / A09",
+      "description": "Navigating Settings and persisting a preference.",
+      "priority": "high",
+      "dependencies": [
+        "REQ-V3-RC-013"
+      ],
+      "status": "PLANNED",
+      "references": [
+        "Sources/REA/PreferencesView.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-GUI-025",
+      "section": "30",
+      "specification": "Delivery Directive V4 §6",
+      "owner": "A05 / A09",
+      "description": "Changing and persisting appearance preferences.",
+      "priority": "high",
+      "dependencies": [
+        "REQ-V3-RC-013"
+      ],
+      "status": "PLANNED",
+      "references": [
+        "Sources/REA/PreferencesView.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-GUI-026",
+      "section": "30",
+      "specification": "Delivery Directive V4 §6",
+      "owner": "A05 / A09",
+      "description": "Creating a backup in the native file picker.",
+      "priority": "high",
+      "dependencies": [
+        "REQ-V3-RC-013"
+      ],
+      "status": "PLANNED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-GUI-027",
+      "section": "30",
+      "specification": "Delivery Directive V4 §6",
+      "owner": "A05 / A09",
+      "description": "Recovering from a backup in the native file picker.",
+      "priority": "high",
+      "dependencies": [
+        "REQ-V3-RC-013"
+      ],
+      "status": "PLANNED",
+      "references": [
+        "Sources/REA/BackupDocument.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-GUI-028",
+      "section": "30",
+      "specification": "Delivery Directive V4 §6",
+      "owner": "A05 / A09",
+      "description": "Presenting actionable invalid input errors.",
+      "priority": "high",
+      "dependencies": [
+        "REQ-V3-RC-013"
+      ],
+      "status": "PLANNED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-GUI-029",
+      "section": "30",
+      "specification": "Delivery Directive V4 §6",
+      "owner": "A05 / A09",
+      "description": "Restarting and reopening the organizer.",
+      "priority": "high",
+      "dependencies": [
+        "REQ-V3-RC-013"
+      ],
+      "status": "PLANNED",
+      "references": [
+        "scripts/check-app-startup.sh"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-GUI-030",
+      "section": "30",
+      "specification": "Delivery Directive V4 §6",
+      "owner": "A05 / A09",
+      "description": "Restoring persistent data after restart.",
+      "priority": "high",
+      "dependencies": [
+        "REQ-V3-RC-013"
+      ],
+      "status": "PLANNED",
+      "references": [
+        "Sources/REA/KeychainStore.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-GUI-031",
+      "section": "30",
+      "specification": "Delivery Directive V4 §6",
+      "owner": "A05 / A09",
+      "description": "Resizing the native window.",
+      "priority": "high",
+      "dependencies": [
+        "REQ-V3-RC-013"
+      ],
+      "status": "PLANNED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-GUI-032",
+      "section": "30",
+      "specification": "Delivery Directive V4 §6",
+      "owner": "A05 / A09",
+      "description": "Exercising normal keyboard navigation.",
+      "priority": "high",
+      "dependencies": [
+        "REQ-V3-RC-013"
+      ],
+      "status": "PLANNED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-GUI-033",
+      "section": "30",
+      "specification": "Delivery Directive V4 §6",
+      "owner": "A05 / A09",
+      "description": "Exercising accessibility of all supported product views.",
+      "priority": "high",
+      "dependencies": [
+        "REQ-V3-RC-013"
+      ],
+      "status": "PLANNED",
+      "references": [
+        "scripts/check-account-control.applescript"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-GUI-034",
+      "section": "30",
+      "specification": "Delivery Directive V4 §6",
+      "owner": "A05 / A09",
+      "description": "Keeping hosted tests isolated from real account material.",
+      "priority": "high",
+      "dependencies": [
+        "REQ-V3-RC-013"
+      ],
+      "status": "PLANNED",
+      "references": [
+        "scripts/check-app-startup.sh"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-GUI-035",
+      "section": "30",
+      "specification": "Delivery Directive V4 §6",
+      "owner": "A05 / A09",
+      "description": "Capturing representative GUI screenshots when available.",
+      "priority": "high",
+      "dependencies": [
+        "REQ-V3-RC-013"
+      ],
+      "status": "PLANNED",
+      "references": [
+        "scripts/check-app-startup.sh"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-DEL-001",
+      "section": "39",
+      "specification": "Delivery Directive V4 §3",
+      "owner": "A12",
+      "description": "Research supported noninteractive agent invocation and continuation.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "PLANNED",
+      "references": [
+        "orchestration/CAPABILITIES.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Record official interface and actual local capability before dispatch.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-DEL-002",
+      "section": "39",
+      "specification": "Delivery Directive V4 §3",
+      "owner": "A12",
+      "description": "Read persistent requirements and checkpoints on continuation.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "scripts/orchestrate.py",
+        "CHECKPOINT.yaml"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Validate latest remote state before a supported unattended run.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-DEL-003",
+      "section": "39",
+      "specification": "Delivery Directive V4 §3",
+      "owner": "A12",
+      "description": "Identify unfinished tasks and select an eligible assignment.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "scripts/orchestrate.py",
+        "orchestration/TASK_QUEUE.yaml"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Exercise the controller through invocation and completion.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-DEL-004",
+      "section": "39",
+      "specification": "Delivery Directive V4 §3",
+      "owner": "A12",
+      "description": "Generate a bounded internal prompt with assignment constraints.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "scripts/orchestrate.py",
+        "orchestration/TASK_QUEUE.yaml"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Validate prompt, owner and scope from a real execution.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-DEL-005",
+      "section": "39",
+      "specification": "Delivery Directive V4 §3",
+      "owner": "A12",
+      "description": "Invoke a supported coding agent automatically.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "PLANNED",
+      "references": [
+        "orchestration/CAPABILITIES.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Native dispatch is session-scoped. Verify authorized executable and credentials, or document blocker.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-DEL-006",
+      "section": "39",
+      "specification": "Delivery Directive V4 §3",
+      "owner": "A12",
+      "description": "Collect actual agent results automatically.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "PLANNED",
+      "references": [
+        "orchestration/TASK_QUEUE.yaml"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Persist results and exit status after a real invocation.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-DEL-007",
+      "section": "39",
+      "specification": "Delivery Directive V4 §3",
+      "owner": "A12",
+      "description": "Run validation after an invoked task.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "PLANNED",
+      "references": [
+        "scripts/orchestrate.py",
+        ".github/workflows/mac.yml"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Validate an end-to-end controller run.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-DEL-008",
+      "section": "39",
+      "specification": "Delivery Directive V4 §3",
+      "owner": "A12",
+      "description": "Detect an invocation or validation error.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "PLANNED",
+      "references": [
+        "orchestration/TASK_QUEUE.yaml"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Exercise a controlled failure without mutating unrelated source.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-DEL-009",
+      "section": "39",
+      "specification": "Delivery Directive V4 §3",
+      "owner": "A12",
+      "description": "Generate a correction assignment on failure.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "PLANNED",
+      "references": [
+        "orchestration/TASK_QUEUE.yaml"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Verify bounded correction and preserved task evidence.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-DEL-010",
+      "section": "39",
+      "specification": "Delivery Directive V4 §3",
+      "owner": "A12",
+      "description": "Dispatch the next authorized eligible task.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "PLANNED",
+      "references": [
+        "scripts/orchestrate.py"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Exercise multiple actual invocations and stop conditions.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-DEL-011",
+      "section": "39",
+      "specification": "Delivery Directive V4 §3",
+      "owner": "A12",
+      "description": "Update task status after validation.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "scripts/orchestrate.py",
+        "orchestration/TASK_QUEUE.yaml"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Integrate status changes with actual unattended invocation.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-DEL-012",
+      "section": "39",
+      "specification": "Delivery Directive V4 §3",
+      "owner": "A12",
+      "description": "Save checkpoints around a controller invocation.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "scripts/orchestrate.py",
+        "CHECKPOINT.yaml"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Verify terminal and interrupted recovery paths.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-DEL-013",
+      "section": "39",
+      "specification": "Delivery Directive V4 §3",
+      "owner": "A12 / A11",
+      "description": "Synchronize validated autonomous changes to the authorized repository.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "PLANNED",
+      "references": [
+        "orchestration/TASK_QUEUE.yaml"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No controller-mediated push proof at baseline. Preserve non-force safety and exact CI evidence.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-DEL-014",
+      "section": "39",
+      "specification": "Delivery Directive V4 §3",
+      "owner": "A12",
+      "description": "Exercise the controller through a small controlled task.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "PLANNED",
+      "references": [
+        "orchestration/CAPABILITIES.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Use the actual supported agent interface. A dry-run is insufficient.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-DEL-015",
+      "section": "39",
+      "specification": "Delivery Directive V4 §3",
+      "owner": "A12",
+      "description": "Prevent duplicate or concurrent assignment dispatch.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "PLANNED",
+      "references": [
+        "scripts/orchestrate.py",
+        "orchestration/TASK_QUEUE.yaml"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Verify concurrent controller attempts and recovery.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-DEL-016",
+      "section": "39",
+      "specification": "Delivery Directive V4 §3",
+      "owner": "A12",
+      "description": "Bound attempts, time, resources and spending.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "PLANNED",
+      "references": [
+        "orchestration/CAPABILITIES.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Prove bounds in the implementation without enabling an unapproved service.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-DEL-017",
+      "section": "39",
+      "specification": "Delivery Directive V4 §3",
+      "owner": "A12",
+      "description": "Provide pause and stop controls for subsequent dispatch.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "PLANNED",
+      "references": [
+        "orchestration/TASK_QUEUE.yaml"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Verify interruption and process cleanup.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-DEL-018",
+      "section": "39",
+      "specification": "Delivery Directive V4 §4",
+      "owner": "S00",
+      "description": "Assign complete product backlogs to real subsystem owners.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "orchestration/SUBSYSTEM_OWNERSHIP.md",
+        "orchestration/TASK_QUEUE.yaml"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Keep ownership and corrective handoffs current.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-DEL-019",
+      "section": "39",
+      "specification": "Delivery Directive V4 §5. RC02",
+      "owner": "A10",
+      "description": "Complete atomic requirements evidence and acceptance auditing.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "REQUIREMENTS.yaml",
+        "scripts/validate_requirements.py"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Historical nonfunctional and every acceptance clause still require closure.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-DEL-020",
+      "section": "39",
+      "specification": "Delivery Directive V4 §5. RC11",
+      "owner": "A07",
+      "description": "Execute independent security checks for the current release candidate.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "docs/V3_SECURITY_REVIEW.md",
+        ".github/workflows/mac.yml"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Rerun on final revision and distinguish login Keychain and hosted checks.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-DEL-021",
+      "section": "39",
+      "specification": "Delivery Directive V4 §5. RC12",
+      "owner": "A04",
+      "description": "Keep Multi Roblox blocked absent a validated supported mechanism.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "docs/ROBLOX_COMPLIANCE.md",
+        "docs/MULTI_ROBLOX_FEASIBILITY.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Do not rerun exhausted research without new evidence.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-DEL-022",
+      "section": "39",
+      "specification": "Delivery Directive V4 §5. RC19",
+      "owner": "A08",
+      "description": "Benchmark available hosted performance and record optimizations.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "docs/PERFORMANCE_REPORT.md",
+        "Tests/REACoreTests/OrganizerPerformanceTests.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Broader hosted startup/workload evidence and actual M1 metrics remain open.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-DEL-023",
+      "section": "39",
+      "specification": "Delivery Directive V4 §5. RC20–RC21",
+      "owner": "A11",
+      "description": "Verify architecture, app signature, mounted DMG, ZIP and manifest on the exact candidate.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        ".github/workflows/mac.yml",
+        "scripts/package-mac.sh",
+        "docs/RELEASE_CANDIDATE_GATES.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Cited baseline is an ad hoc internal package. Recheck final candidate.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-DEL-024",
+      "section": "39",
+      "specification": "Delivery Directive V4 §5. RC22",
+      "owner": "A11",
+      "description": "Complete installation, user, troubleshooting, recovery and acceptance documentation.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "docs/USER_GUIDE.md",
+        "docs/INSTALLATION.md",
+        "docs/RECOVERY_GUIDE.md",
+        "docs/verification.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Reconcile every guide and artifact at final sign-off.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-DEL-025",
+      "section": "39",
+      "specification": "Delivery Directive V4 §5. RC23",
+      "owner": "A11",
+      "description": "Tie GitHub source and artifact to the same verified final revision.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        ".github/workflows/mac.yml",
+        "CHECKPOINT.yaml"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Verify via actual push and run metadata, not a historical report.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-DEL-026",
+      "section": "39",
+      "specification": "Delivery Directive V4 §5. RC24",
+      "owner": "A10",
+      "description": "Independently audit the final integrated candidate.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "PLANNED",
+      "references": [
+        "docs/RELEASE_CANDIDATE_GATES.md",
+        "docs/V3_INDEPENDENT_QA.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Release closure requires exact revised source and CI, not the historical audit.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-DEL-027",
+      "section": "39",
+      "specification": "Delivery Directive V4 §5. RC25 / 9",
+      "owner": "S00",
+      "description": "Assign, correct and independently verify each ordinary defect.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "orchestration/TASK_QUEUE.yaml",
+        "docs/V3_INDEPENDENT_QA.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Complete open tasks and exercise final exact candidate.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-DEL-028",
+      "section": "39",
+      "specification": "Delivery Directive V4 §8",
+      "owner": "A04 / S00",
+      "description": "Deliver simultaneous independently signed-in official Player windows on the same Mac desktop.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "BLOCKED",
+      "references": [
+        "docs/MULTI_ROBLOX_FEASIBILITY.md",
+        "BLOCKERS.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No validated supported production mechanism. Sequential launch and process counts do not satisfy acceptance.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-DEL-029",
+      "section": "39",
+      "specification": "Delivery Directive V4 §11",
+      "owner": "A11 / S00",
+      "description": "Publish the first final user-acceptance RC only after independent gates pass.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "PLANNED",
+      "references": [
+        "docs/RELEASE_CANDIDATE_GATES.md",
+        "CHECKPOINT.yaml"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Internal artifacts can remain available without using release-candidate versioning.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-DEL-030",
+      "section": "39",
+      "specification": "Delivery Directive V4 §12",
+      "owner": "A09",
+      "description": "Prepare a consolidated physical M1 acceptance guide with a single handoff.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "docs/verification.md",
+        "docs/PERFORMANCE_REPORT.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Finalize against the exact RC. Do not ask the owner to find ordinary hosted-testable bugs.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-DEL-031",
+      "section": "39",
+      "specification": "Delivery Directive V4 §12",
+      "owner": "A09 / owner",
+      "description": "Perform install, official sign-in, authorized play, usability and performance checks on physical M1.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "BLOCKED",
+      "references": [
+        "BLOCKERS.md",
+        "docs/verification.md",
+        "docs/PERFORMANCE_REPORT.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "NOT RUN. Physical owner interaction and device are required after independent closure.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V4-DEL-032",
+      "section": "39",
+      "specification": "Delivery Directive V4 §13",
+      "owner": "S00",
+      "description": "Checkpoint bounded work and continue eligible tasks until an authorized stopping condition.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "CHECKPOINT.yaml",
+        "orchestration/TASK_QUEUE.yaml"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Persist the next task and execution limitation, without claiming background work.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-001",
+      "section": "10",
+      "specification": "Master Prompt §10",
+      "owner": "A05",
+      "description": "Show separate username, alias and optional description in the profile list.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Verify accessible display and masking on exact GUI.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-002",
+      "section": "10",
+      "specification": "Master Prompt §10",
+      "owner": "A05",
+      "description": "Show verified avatar and authorization where available.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "BLOCKED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No suitable approved identity/authorization integration. Do not infer Player identity.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-003",
+      "section": "10",
+      "specification": "Master Prompt §10",
+      "owner": "A05",
+      "description": "Provide multi-selection with platform keyboard interactions.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Command and Shift interaction require hosted GUI evidence.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-004",
+      "section": "10",
+      "specification": "Master Prompt §10",
+      "owner": "A05",
+      "description": "Offer persistent selection and restore it only for still-visible profiles.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "PLANNED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Selection is view state. Define preferred persistence and test restart/privacy.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-005",
+      "section": "10",
+      "specification": "Master Prompt §10",
+      "owner": "A05",
+      "description": "Provide resizable, optionally hidden account columns.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "PLANNED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Current rows do not implement dedicated resizable columns.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-006",
+      "section": "10",
+      "specification": "Master Prompt §10",
+      "owner": "A05",
+      "description": "Restore native window dimensions across launches.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "PLANNED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Default and minimum sizes are established. Restoration requires installed verification.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-007",
+      "section": "10",
+      "specification": "Master Prompt §10",
+      "owner": "A05",
+      "description": "Make headings, row actions and context menus accessible.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Accessibility labels and AX identifiers are partial. Verify keyboard and VoiceOver.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-008",
+      "section": "11",
+      "specification": "Master Prompt §11",
+      "owner": "A01",
+      "description": "Expose copy username only when privacy mode permits.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Verify pasteboard and absence while masked.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-009",
+      "section": "11",
+      "specification": "Master Prompt §11",
+      "owner": "A01",
+      "description": "Support explicit profile movement between groups.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Editing group is an available path. Test the UI and branch for missing group.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-010",
+      "section": "11",
+      "specification": "Master Prompt §11",
+      "owner": "A01",
+      "description": "Expose group information as non-sensitive local metadata.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "PLANNED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Dedicated group copy/details path is not established.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-011",
+      "section": "11",
+      "specification": "Master Prompt §11",
+      "owner": "A01",
+      "description": "Support public verified Roblox ID and profile URL for selected identity.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "BLOCKED",
+      "references": [
+        "Sources/REA/RobloxBrowserMenu.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Official public search is available. Exact identity retrieval requires suitable supported API.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-012",
+      "section": "11",
+      "specification": "Master Prompt §11",
+      "owner": "A01",
+      "description": "Record profile creation and modification timestamps.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "PLANNED",
+      "references": [
+        "Sources/REACore/Organizer.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Last browser handoff time is independent of create/modify metadata.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-013",
+      "section": "11",
+      "specification": "Master Prompt §11",
+      "owner": "A01",
+      "description": "Keep per-profile recent handoffs separate from favorite history.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "Sources/REACore/Organizer.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Verify counts, migration, selection and clear semantics.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-014",
+      "section": "11",
+      "specification": "Master Prompt §11",
+      "owner": "A01",
+      "description": "Give each profile supported preferred experience metadata and opening action.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Replay A/B preferred destination behavior on the exact candidate.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-015",
+      "section": "11",
+      "specification": "Master Prompt §11",
+      "owner": "A07",
+      "description": "Expose recovery from corrupted local metadata.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "Sources/REA/KeychainStore.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Retry and backup recovery exist. Normal Keychain corruption recovery UX remains open.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-016",
+      "section": "12",
+      "specification": "Master Prompt §12",
+      "owner": "A02",
+      "description": "Leave passkey, email/CAPTCHA and 2SV to official sign-in.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "ADAPTED",
+      "references": [
+        "Sources/REA/RobloxBrowserMenu.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Verify manually with an authorized account, no credentials in logs/CI.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-017",
+      "section": "12",
+      "specification": "Master Prompt §12",
+      "owner": "A02",
+      "description": "Adapt bulk credential import to usernames only.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "ADAPTED",
+      "references": [
+        "Sources/REACore/Organizer.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Verify model rejection and installed user feedback.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-018",
+      "section": "12",
+      "specification": "Master Prompt §12",
+      "owner": "A02",
+      "description": "Replace arbitrary JavaScript with official typed destination navigation.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "ADAPTED",
+      "references": [
+        "Sources/REA/RobloxBrowserMenu.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Verify permitted routes and no arbitrary script execution.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-019",
+      "section": "13",
+      "specification": "Master Prompt §13",
+      "owner": "A02",
+      "description": "Distinguish local profile, OAuth identity, browser session and verified Player session.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "Sources/REA/AccountControlView.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Local and observed state are separate. No approved verified session integration.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-020",
+      "section": "13",
+      "specification": "Master Prompt §13",
+      "owner": "A02",
+      "description": "Validate OAuth state, callback, PKCE and revocation if approved.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "BLOCKED",
+      "references": [
+        "docs/ROBLOX_COMPLIANCE.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Await a suitable owner-registered integration and intended scopes. No Player auth implication.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-021",
+      "section": "13",
+      "specification": "Master Prompt §13",
+      "owner": "A02",
+      "description": "Bind browser profiles only via documented mechanisms.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "BLOCKED",
+      "references": [
+        "Sources/REA/RobloxBrowserMenu.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Current system browser resolves profile. No chosen approved association mechanism.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-022",
+      "section": "14",
+      "specification": "Master Prompt §14",
+      "owner": "A03",
+      "description": "Accept official public place URLs and canonical numeric place IDs.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "Sources/REACore/ExperienceDestination.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Verify installed input correction and handoff.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-023",
+      "section": "14",
+      "specification": "Master Prompt §14",
+      "owner": "A03",
+      "description": "Pass an approved private invitation only to Roblox without persisting its secret.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Model tests cover parsing. Actual browser access remains owner-controlled.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-024",
+      "section": "14",
+      "specification": "Master Prompt §14",
+      "owner": "A03",
+      "description": "Report browser handoff separately from player state.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "Sources/REA/AccountControlView.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Verify success and failure in hosted app and official Player on Mac.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-025",
+      "section": "14",
+      "specification": "Master Prompt §14",
+      "owner": "A03",
+      "description": "Join a specified Job ID only through a supported interface.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "BLOCKED",
+      "references": [
+        "Sources/REA/PublicServerBrowserView.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Public Job ID clipboard is supported. Direct launch is unavailable.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-026",
+      "section": "16",
+      "specification": "Master Prompt §16",
+      "owner": "A03",
+      "description": "Browse and filter public servers without account/session access.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "Sources/REA/PublicServerBrowserView.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Verify pagination, timeouts and UI errors using controlled responses.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-027",
+      "section": "16",
+      "specification": "Master Prompt §16",
+      "owner": "A03",
+      "description": "Sort and shuffle within the loaded public page.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "Sources/REA/PublicServerBrowserView.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Verify full filter, least-populated action and no claim of global selection.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-028",
+      "section": "16",
+      "specification": "Master Prompt §16",
+      "owner": "A03",
+      "description": "Display only approved server latency or region data.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "BLOCKED",
+      "references": [
+        "Sources/REA/PublicServerBrowserView.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No reviewed supported source. Do not infer geography or latency.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-029",
+      "section": "16",
+      "specification": "Master Prompt §16",
+      "owner": "A03",
+      "description": "Provide favorites and bounded recent history as separate views.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Verify nonempty/empty states, removal, persistence and display wording.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-030",
+      "section": "16",
+      "specification": "Master Prompt §16",
+      "owner": "A03",
+      "description": "Support universe and outfit viewing through approved data only.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "BLOCKED",
+      "references": [
+        "docs/ROBLOX_COMPLIANCE.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No reviewed approved integration. Keep legacy account mutation unavailable.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-031",
+      "section": "16",
+      "specification": "Master Prompt §16",
+      "owner": "A03",
+      "description": "Restrict player finder to official public navigation and respected privacy settings.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "ADAPTED",
+      "references": [
+        "Sources/REA/RobloxBrowserMenu.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Public search is not in-game location or tracking.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-032",
+      "section": "17",
+      "specification": "Master Prompt §17",
+      "owner": "A02",
+      "description": "Present official navigation, settings and account switching in browser menu.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "Sources/REA/RobloxBrowserMenu.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Exercise each permitted action. Browser acceptance does not establish sign-in.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-033",
+      "section": "17",
+      "specification": "Master Prompt §17",
+      "owner": "A02",
+      "description": "Require manual official flow for social group actions.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "RESTRICTED",
+      "references": [
+        "docs/ROBLOX_COMPLIANCE.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No bulk group join or account automation.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-034",
+      "section": "18",
+      "specification": "Master Prompt §18",
+      "owner": "A02",
+      "description": "Hand off supported account maintenance to official settings and help.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "ADAPTED",
+      "references": [
+        "Sources/REA/RobloxBrowserMenu.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Verify URL destinations and experience; account mutations stay with Roblox.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-035",
+      "section": "19",
+      "specification": "Master Prompt §19",
+      "owner": "A06",
+      "description": "Provide honest player and system status with foreground activation.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "Sources/REA/AccountControlView.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Verify actual installed Player observation and manual activation.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-036",
+      "section": "19",
+      "specification": "Master Prompt §19",
+      "owner": "A06",
+      "description": "Support user-driven reconnect only through official browser Play.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "ADAPTED",
+      "references": [
+        "Sources/REA/AccountControlView.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "No unattended reconnect or gameplay automation.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-037",
+      "section": "20",
+      "specification": "Master Prompt §20",
+      "owner": "A06",
+      "description": "Observe native process appearance/disappearance without private process inspection.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "Sources/REA/PlayerMonitor.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Verify valid Player variants, unknown identity and observation cancellation.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-038",
+      "section": "20",
+      "specification": "Master Prompt §20",
+      "owner": "A06",
+      "description": "Keep individual Player CPU and memory available through a supported display.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "ADAPTED",
+      "references": [
+        "Sources/REA/AccountControlView.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Activity Monitor guidance is provided. REA does not report live per-process CPU/memory.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-039",
+      "section": "21",
+      "specification": "Master Prompt §21",
+      "owner": "A05",
+      "description": "Persist and reset native organizer preferences.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "Sources/REA/PreferencesView.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Verify reset and same values after restart.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-040",
+      "section": "21",
+      "specification": "Master Prompt §21",
+      "owner": "A05",
+      "description": "Use no automated per-account launch delays where batch launch is unavailable.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "BLOCKED",
+      "references": [
+        "Sources/REA/PreferencesView.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Depends on an approved concurrent launch mechanism.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-041",
+      "section": "21",
+      "specification": "Master Prompt §21",
+      "owner": "A05",
+      "description": "Provide meaningful local account aging information.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "PLANNED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Sort by last handoff exists. Add explicit dates or opt-in signal as applicable.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-042",
+      "section": "21",
+      "specification": "Master Prompt §21",
+      "owner": "A07",
+      "description": "Use controlled browser sign-in rather than cookie refresh and avoid unsafe encryption downgrade.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "RESTRICTED",
+      "references": [
+        "docs/ROBLOX_COMPLIANCE.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Protect stored organizer data in login Keychain.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-043",
+      "section": "22",
+      "specification": "Master Prompt §22",
+      "owner": "A07",
+      "description": "Expose only safe developer diagnostics and no local credential API.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "ADAPTED",
+      "references": [
+        "Sources/REA/DiagnosticsView.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Verify export contains only documented diagnostics and user acts explicitly.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-044",
+      "section": "23",
+      "specification": "Master Prompt §23",
+      "owner": "A05",
+      "description": "Leave FPS and rendering settings to the official application.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "RESTRICTED",
+      "references": [
+        "docs/ROBLOX_COMPLIANCE.md"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Do not write Roblox client settings.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-045",
+      "section": "24",
+      "specification": "Master Prompt §24",
+      "owner": "A05",
+      "description": "Persist original theme appearance and palette preferences.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "Sources/REA/PreferencesView.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Check independent theme choices, accents and high-contrast readability.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-046",
+      "section": "25",
+      "specification": "Master Prompt §25",
+      "owner": "A07",
+      "description": "Preserve local Keychain isolation and stale-write protection.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "Sources/REA/KeychainStore.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Verify concurrent save/reload and access behavior in normal local login sessions.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-047",
+      "section": "26",
+      "specification": "Master Prompt §26",
+      "owner": "A07",
+      "description": "Reject malformed or nonregular import files before applying mutations.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "Sources/REA/BackupDocument.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Foundation file tests exist. Exercise native file-picker in a real GUI.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-048",
+      "section": "26",
+      "specification": "Master Prompt §26",
+      "owner": "A07",
+      "description": "Support versioned backup migration and atomic merge.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "Sources/REACore/OrganizerBackup.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Verify historical payload and metadata preservation with compiled app.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-049",
+      "section": "26",
+      "specification": "Master Prompt §26",
+      "owner": "A07",
+      "description": "Provide explicit security warning and bounded export of plaintext metadata.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "Sources/REA/REAApp.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Exercise export sheet and contents; no sensitive user material in test data.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-050",
+      "section": "27",
+      "specification": "Master Prompt §27",
+      "owner": "A08",
+      "description": "Benchmark hosted 100-profile performance separately from actual M1.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "Tests/REACoreTests/OrganizerPerformanceTests.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Record exact workload, runner and result. Target physical 8 GB benchmarks remain open.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-051",
+      "section": "28",
+      "specification": "Master Prompt §28",
+      "owner": "A03",
+      "description": "Bound requests, cancel on view dismissal and show retryable rate-limit feedback.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "Sources/REACore/PublicRobloxServers.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Add controlled app integration for redirects, errors, cancellation and timeouts.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-052",
+      "section": "29",
+      "specification": "Master Prompt §29",
+      "owner": "A11",
+      "description": "Open project build updates through verified official project releases.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "ADAPTED",
+      "references": [
+        "Sources/REA/PreferencesView.swift"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Link provides manual discovery. Automated update verification and notarization need a separate design.",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "REQ-V1-PROD-053",
+      "section": "34",
+      "specification": "Master Prompt §34",
+      "owner": "A11",
+      "description": "Provide native ARM64 metadata and an original app icon.",
+      "priority": "normal",
+      "dependencies": [],
+      "status": "IMPLEMENTED",
+      "references": [
+        "scripts/Info.plist"
+      ],
+      "tests": [],
+      "evidence": "",
+      "compliance": "Official browser and approved API scope. No credential or client controls.",
+      "remaining": "Architecture and metadata proven on hosted baseline. A verified original bundled icon is not covered by that proof.",
+      "updated": "2026-11-30"
     }
   ]
 }
