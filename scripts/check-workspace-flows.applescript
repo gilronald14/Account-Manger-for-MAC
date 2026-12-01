@@ -538,19 +538,28 @@ on run argv
 		if exists menu 1 of robloxMenu then error "flow=browser-menu: menu did not close"
 	end tell
 
+	-- Save an alias edit on the selected row before removing the same profile.
+	set editButton to my waitForElement(testProcess, "profile-edit-button", "Edit", 10)
+	if not (my selectProfileRow(testProcess, "guismokesecond", editButton)) then error "flow=profile-edit: could not select the target row"
+	my pressIdentifier(testProcess, "profile-edit-button", "Edit", 10)
+	my setFieldValue(testProcess, "entry-second-field", "GUI Edited Profile", 12)
+	my pressIdentifier(testProcess, "entry-save-button", "Save", 12)
+	if not (my identifierAbsent(testProcess, "entry-save-button", 16)) then error "flow=profile-edit: editor did not close"
+	if not (my waitUntilText(testProcess, "GUI Edited Profile", 16)) then error "flow=profile-edit: edited alias did not appear"
+
 	-- Flow 8: select a profile row and remove it after confirmation.
 	set removeButton to my waitForElement(testProcess, "profile-remove-button", "Remove", 10)
 	if removeButton is missing value then error "flow=profile-removal: Remove button unavailable"
-	if my selectProfileRow(testProcess, "guismokesecond", removeButton) then
+	if my selectProfileRow(testProcess, "GUI Edited Profile", removeButton) then
 		tell application "System Events" to perform action "AXPress" of removeButton
 		set confirmButton to my waitForElement(testProcess, "confirm-remove-profiles", "Remove Profiles", 12)
 		if confirmButton is missing value then error "flow=profile-removal: removal confirmation did not appear"
 		tell application "System Events" to perform action "AXPress" of confirmButton
-		if not (my waitUntilAbsent(testProcess, "guismokesecond", 16)) then error "flow=profile-removal: profile remained after removal"
+		if not (my waitUntilAbsent(testProcess, "GUI Edited Profile", 16)) then error "flow=profile-removal: profile remained after removal"
 		if not (my waitUntilText(testProcess, "GUI Smoke Alias", 10)) then error "flow=profile-removal: the wrong profile was removed"
 	else
 		log "Hosted GUI profile removal: NOT RUN (row selection is not drivable through accessibility on this runner)."
 	end if
 
-	return "Hosted workspace GUI flows passed: profile create, duplicate rejection, favorite validation, creation and rename, invitation correction, group assign, search filter, username masking, backup dialog, settings, browser menu."
+	return "Hosted workspace GUI flows passed: profile create and edit, confirmed removal, duplicate rejection, favorite validation, creation and rename, invitation correction, group assign, search filter, username masking, backup dialog, settings, browser menu."
 end run
