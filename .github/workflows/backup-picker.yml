@@ -4,7 +4,7 @@ on:
     inputs:
       suite:
         type: choice
-        options: [appearance, recovery]
+        options: [appearance, recovery, favorites]
         default: appearance
   push:
     paths:
@@ -25,7 +25,7 @@ jobs:
       - name: Exercise isolated backup picker
         timeout-minutes: 9
         env:
-          REA_GUI_SUITE: ${{ inputs.suite || 'appearance' }}
+          REA_GUI_SUITE: ${{ inputs.suite || 'favorites' }}
         run: |
           set -euo pipefail
           fixture="$RUNNER_TEMP/rea-recovery.json"
@@ -126,6 +126,51 @@ jobs:
                   set testProcess to first application process whose unix id is appPID
                   set frontmost of testProcess to true
               end tell
+
+
+              if (count of argv) > 2 and item 3 of argv starts with "favorites" then
+                  if item 3 of argv is "favorites-set" then
+                      repeat with entry in {{"12345", "Favorite Alpha"}, {"12346", "Favorite Beta"}}
+                          my pressIdentifier(testProcess, "add-experience-button", "Add Experience", 12)
+                          my setFieldValue(testProcess, "entry-first-field", item 1 of entry, 12)
+                          my setFieldValue(testProcess, "entry-second-field", item 2 of entry, 12)
+                          my pressIdentifier(testProcess, "entry-save-button", "Save", 12)
+                      end repeat
+                      if not (my waitUntilText(testProcess, "Favorite Beta", 12)) then error "Favorite creation failed"
+                      my pressMenuItem(testProcess, "experience-actions-12346", "Experience Actions", "Rename Favorite")
+                      my setFieldValue(testProcess, "entry-second-field", "Favorite Zeta", 12)
+                      my pressIdentifier(testProcess, "entry-save-button", "Save", 12)
+                      if not (my waitUntilText(testProcess, "Favorite Zeta", 12)) then error "Favorite rename failed"
+                      my setFieldValue(testProcess, "experience-search", "favorite alpha", 12)
+                      if not (my waitUntilText(testProcess, "Favorite Alpha", 12)) then error "Favorite name search failed"
+                      if not (my waitUntilAbsent(testProcess, "Favorite Zeta", 12)) then error "Favorite name search did not filter"
+                      my setFieldValue(testProcess, "experience-search", "12346", 12)
+                      if not (my waitUntilText(testProcess, "Favorite Zeta", 12)) then error "Favorite place ID search failed"
+                      if not (my waitUntilAbsent(testProcess, "Favorite Alpha", 12)) then error "Favorite place ID search did not filter"
+                      my clearField(testProcess, "experience-search", 12)
+                      my pressMenuItem(testProcess, "experience-actions-12346", "Experience Actions", "Move Favorite Up")
+                  end if
+                  if item 3 of argv is "favorites-removed" then
+                      if not (my waitUntilText(testProcess, "Favorite Alpha", 12)) then error "Favorite removal lost another favorite"
+                      if not (my waitUntilAbsent(testProcess, "Favorite Zeta", 12)) then error "Favorite removal did not persist"
+                      return "Favorite removal persisted with the other favorite preserved."
+                  end if
+                  set ordered to false
+                  repeat 12 times
+                      set pageText to my visibleTexts(testProcess)
+                      if (offset of "Favorite Zeta" in pageText) > 0 and (offset of "Favorite Zeta" in pageText) < (offset of "Favorite Alpha" in pageText) then
+                          set ordered to true
+                          exit repeat
+                      end if
+                      delay 0.3
+                  end repeat
+                  if not ordered then error "Favorite order failed: " & my visibleTexts(testProcess)
+                  if item 3 of argv is "favorites-restart" then
+                      my pressMenuItem(testProcess, "experience-actions-12346", "Experience Actions", "Remove Favorite")
+                      if not (my waitUntilAbsent(testProcess, "Favorite Zeta", 12)) then error "Favorite removal failed"
+                  end if
+                  return (item 3 of argv) & " passed."
+              end if
 
               if (count of argv) > 2 and item 3 of argv starts with "appearance" then
                   set modeName to item 3 of argv
@@ -481,6 +526,22 @@ jobs:
           app_pid=$!
           trap 'kill "$app_pid" 2>/dev/null || true' EXIT
           sleep 4
+          if [ "$REA_GUI_SUITE" = favorites ]; then
+            osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture" favorites-set
+            kill "$app_pid"
+            wait "$app_pid" 2>/dev/null || true
+            "$binary" >"$RUNNER_TEMP/rea-picker-app.log" 2>&1 &
+            app_pid=$!
+            sleep 4
+            osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture" favorites-restart
+            kill "$app_pid"
+            wait "$app_pid" 2>/dev/null || true
+            "$binary" >"$RUNNER_TEMP/rea-picker-app.log" 2>&1 &
+            app_pid=$!
+            sleep 4
+            osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture" favorites-removed
+            exit 0
+          fi
           if [ "$REA_GUI_SUITE" = appearance ]; then
             osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture" appearance-set
             kill "$app_pid"

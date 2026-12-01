@@ -324,6 +324,23 @@ public struct Organizer: Codable, Equatable {
         return destination.map { (source, $0) }
     }
 
+
+    public func canMoveExperience(_ id: String, _ direction: AccountMove) -> Bool {
+        experienceMoveIndices(id, direction) != nil
+    }
+
+    public mutating func moveExperience(_ id: String, _ direction: AccountMove) {
+        guard let (source, destination) = experienceMoveIndices(id, direction) else { return }
+        experiences.swapAt(source, destination)
+    }
+
+    private func experienceMoveIndices(_ id: String, _ direction: AccountMove) -> (Int, Int)? {
+        guard let source = experiences.firstIndex(where: { $0.id == id }) else { return nil }
+        let destination = direction == .up ? source - 1 : source + 1
+        guard experiences.indices.contains(destination) else { return nil }
+        return (source, destination)
+    }
+
     public mutating func renameExperience(_ id: String, to name: String) throws {
         guard let index = experiences.firstIndex(where: { $0.id == id }) else { return }
         experiences[index] = try Experience(placeID: id, name: name)

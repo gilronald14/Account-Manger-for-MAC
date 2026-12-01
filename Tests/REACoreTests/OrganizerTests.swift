@@ -3,6 +3,30 @@ import XCTest
 @testable import REACore
 
 final class OrganizerTests: XCTestCase {
+
+    func testFavoriteOrderPersistsWithoutReorderingRecentHandoffs() throws {
+        var organizer = Organizer()
+        for id in ["1", "2", "3"] { try organizer.add(Experience(placeID: id, name: "Favorite " + id)) }
+        organizer.recordHandoff("1")
+        organizer.recordHandoff("2")
+        XCTAssertFalse(organizer.canMoveExperience("1", .up))
+        XCTAssertFalse(organizer.canMoveExperience("3", .down))
+        XCTAssertFalse(organizer.canMoveExperience("missing", .up))
+        organizer.moveExperience("missing", .down)
+        organizer.moveExperience("1", .up)
+        XCTAssertEqual(organizer.experiences.map(\.id), ["1", "2", "3"])
+        organizer.moveExperience("3", .up)
+        organizer.moveExperience("3", .up)
+        XCTAssertEqual(organizer.experiences.map(\.id), ["3", "1", "2"])
+        XCTAssertEqual(organizer.recentExperiences.map(\.id), ["2", "1"])
+        let restored = try JSONDecoder().decode(Organizer.self, from: JSONEncoder().encode(organizer))
+        XCTAssertEqual(restored, organizer)
+        var recovered = Organizer()
+        try recovered.mergeBackup(organizer.backupData())
+        XCTAssertEqual(recovered.experiences, organizer.experiences)
+        XCTAssertTrue(recovered.recentExperiences.isEmpty)
+    }
+
     func testAccountEditingAndDuplicateDetection() throws {
         var organizer = Organizer()
         let first = try Account(username: " Player_1 ", label: " Main ")

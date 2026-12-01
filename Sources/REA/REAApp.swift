@@ -94,6 +94,7 @@ private struct OrganizerView: View {
     @State private var usernames = ""
     @State private var importError: String?
     @State private var showRecent = false
+    @State private var experienceSearch = ""
     @State private var groupToRemove: String?
     @State private var invitation = ""
     @State private var invalidInvitation = false
@@ -441,7 +442,12 @@ private struct OrganizerView: View {
     }
 
     private func experiencePanel(_ organizer: Organizer) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
+        let query = experienceSearch.trimmingCharacters(in: .whitespacesAndNewlines)
+        let candidates = showRecent ? Array(organizer.recentExperiences.prefix(max(1, recentLimit))) : organizer.experiences
+        let displayed = candidates.filter {
+            query.isEmpty || $0.name.localizedCaseInsensitiveContains(query) || $0.placeID.contains(query)
+        }
+        return VStack(alignment: .leading, spacing: 12) {
             if showPanelHeaders { Text("Experiences").font(.title2.bold()) }
             HStack {
                 RobloxBrowserMenu(
@@ -464,7 +470,10 @@ private struct OrganizerView: View {
             Text("Use the gear menu on Roblox to switch accounts. Confirm the active account before selecting Play.")
                 .foregroundStyle(.secondary)
             Toggle("Recently Opened", isOn: $showRecent)
-            List(showRecent ? Array(organizer.recentExperiences.prefix(max(1, recentLimit))) : organizer.experiences) { experience in
+            TextField("Search experiences by name or place ID", text: $experienceSearch)
+                .textFieldStyle(.roundedBorder)
+                .accessibilityIdentifier("experience-search")
+            List(displayed) { experience in
                 HStack {
                     Text(experience.name)
                     Spacer()
@@ -474,6 +483,12 @@ private struct OrganizerView: View {
                     Menu {
                         Button("Browse Public Servers") { serverExperience = experience }
                         Button("Rename Favorite") { editor = Editor(experience) }
+                        if !showRecent {
+                            Button("Move Favorite Up") { change { $0.moveExperience(experience.id, .up) } }
+                                .disabled(!query.isEmpty || !organizer.canMoveExperience(experience.id, .up))
+                            Button("Move Favorite Down") { change { $0.moveExperience(experience.id, .down) } }
+                                .disabled(!query.isEmpty || !organizer.canMoveExperience(experience.id, .down))
+                        }
                         Button("Remove Favorite", role: .destructive) {
                             change { $0.removeExperience(experience.id) }
                         }
@@ -481,6 +496,7 @@ private struct OrganizerView: View {
                         Label("Experience Actions", systemImage: "ellipsis.circle").labelStyle(.iconOnly)
                     }
                     .menuStyle(.borderlessButton)
+                    .accessibilityIdentifier("experience-actions-\(experience.id)")
                 }
                 .buttonStyle(.borderless)
             }
