@@ -163,6 +163,18 @@ jobs:
                       my setFieldValue(testProcess, "theme-name", "Hosted Theme", 12)
                       tell application "System Events" to key code 36
                       if not (my identifierAbsent(testProcess, "save-theme", 12)) then error "Theme editor save failed"
+
+                      if not (my waitUntilText(testProcess, "Profile palette: Hosted Theme", 12)) then error "Saved theme not applied"
+                      set themePath to (do shell script "/usr/bin/dirname " & quoted form of fixturePath) & "/REA Theme.json"
+                      my pressIdentifier(testProcess, "theme-export", "Export Theme…", 12)
+                      my chooseHostedPath(testProcess, themePath, "Export")
+                      my pressIdentifier(testProcess, "theme-native", "Use Native Colors", 12)
+                      if not (my waitUntilText(testProcess, "Profile palette: Native", 12)) then error "Native palette not restored"
+                      my pressIdentifier(testProcess, "theme-import", "Import Theme…", 12)
+                      my chooseHostedPath(testProcess, themePath, "Open")
+                      if not (my waitUntilText(testProcess, "Profile palette: Hosted Theme", 12)) then error "Exported theme did not reimport"
+                      log "Native theme export and reimport applied the named palette."
+
                       do shell script "/usr/sbin/screencapture -x " & quoted form of ((do shell script "/usr/bin/dirname " & quoted form of fixturePath) & "/appearance-dark.png")
                   else if modeName is "appearance-restart" then
                       my verifyPopup(testProcess, "appearance-picker", "Dark")
@@ -456,6 +468,16 @@ jobs:
             app_pid=$!
             sleep 4
             osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture" appearance-reset
+            python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          theme = json.loads(Path(os.environ["RUNNER_TEMP"], "REA Theme.json").read_text())
+          assert set(theme) == {"version", "name", "background", "foreground", "accent", "selection",
+                                "border", "textSize", "compact", "showHeaders"}
+          assert theme["name"] == "Hosted Theme" and theme["version"] == 1
+          assert theme["compact"] is True
+          print("Exported theme has only the allowed presentation fields.")
+          PY
             exit 0
           fi
           osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture"

@@ -106,10 +106,13 @@ struct PreferencesView: View {
                 Toggle("Show panel headings", isOn: $showPanelHeaders)
                 HStack {
                     Button("Customize Theme…") { editTheme = true }
+                        .help("Saving replaces the current custom profile palette.")
                         .accessibilityIdentifier("customize-theme")
                     Button("Use Native Colors") { themeJSON = "" }
                         .disabled(themeJSON.isEmpty)
                 }
+                Text("Profile palette: \(ThemeConfiguration.stored(themeJSON)?.name ?? "Native")")
+                    .accessibilityIdentifier("active-theme-name")
                 HStack {
                     Button("Import Theme…") { importTheme = true }.disabled(readingTheme)
                     Button("Export Theme…") {
