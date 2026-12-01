@@ -357,6 +357,23 @@ on pressIdentifier(processRef, identifier, buttonLabel, tries)
 	tell application "System Events" to perform action "AXPress" of controlRef
 end pressIdentifier
 
+on expandProfileDetails(processRef)
+	if (my matchingElement(processRef, "profile-description", "")) is not missing value then return
+	tell application "System Events"
+		repeat with windowRef in windows of processRef
+			repeat with elementRef in (entire contents of windowRef)
+				try
+					if role of elementRef is "AXDisclosureTriangle" then
+						perform action "AXPress" of elementRef
+						return
+					end if
+				end try
+			end repeat
+		end repeat
+	end tell
+	error "flow=description-edit: profile details disclosure unavailable"
+end expandProfileDetails
+
 on verifyMaskState(processRef, expectedValue)
 	set toggleRef to my waitForElement(processRef, "hide-usernames", "Hide Usernames", 12)
 	if toggleRef is missing value then return false
@@ -583,9 +600,19 @@ on run argv
 	if not (my selectProfileRow(testProcess, "guismokesecond", editButton)) then error "flow=profile-edit: could not select the target row"
 	my pressIdentifier(testProcess, "profile-edit-button", "Edit", 10)
 	my setFieldValue(testProcess, "entry-second-field", "GUI Edited Profile", 12)
+	my expandProfileDetails(testProcess)
+	my setFieldValue(testProcess, "profile-description", "GUI saved description", 12)
 	my pressIdentifier(testProcess, "entry-save-button", "Save", 12)
 	if not (my identifierAbsent(testProcess, "entry-save-button", 16)) then error "flow=profile-edit: editor did not close"
 	if not (my waitUntilText(testProcess, "GUI Edited Profile", 16)) then error "flow=profile-edit: edited alias did not appear"
+
+	-- Reopen the profile and read the actual persisted description.
+	my pressIdentifier(testProcess, "profile-edit-button", "Edit", 10)
+	my expandProfileDetails(testProcess)
+	set descriptionField to my waitForElement(testProcess, "profile-description", "", 12)
+	tell application "System Events" to set storedDescription to value of attribute "AXValue" of descriptionField
+	if storedDescription is not "GUI saved description" then error "flow=description-edit: description did not persist"
+	my pressIdentifier(testProcess, "entry-cancel-button", "Cancel", 12)
 
 	-- Flow 8: select a profile row and remove it after confirmation.
 	set removeButton to my waitForElement(testProcess, "profile-remove-button", "Remove", 10)
