@@ -374,6 +374,7 @@ on run argv
 		if not (my verifyMaskState(testProcess, 1)) then error "flow=restart: username masking preference did not persist"
 		my pressIdentifier(testProcess, "hide-usernames", "Hide Usernames", 12)
 		if not (my verifyMaskState(testProcess, 0)) then error "flow=restart: username masking preference did not reset"
+		if not (my waitUntilText(testProcess, "GUI Recovered Account", 12)) then error "flow=restart: recovered profile missing"
 		return "Hosted GUI restart restored the saved profile, favorite, and username masking preference."
 	end if
 
@@ -495,6 +496,22 @@ on run argv
 	delay 0.4
 	tell application "System Events" to key code 53
 	if not (my waitUntilAbsent(testProcess, "Export local data?", 14)) then error "flow=backup-export-dialog: dialog did not dismiss after cancel"
+
+	-- Import a hosted-only backup and verify recovery is a merge.
+	set fixturePath to item 2 of argv
+	my pressMenuItem(testProcess, "backup-menu", "Backup", "Import Organizer Backup")
+	delay 0.7
+	tell application "System Events"
+		keystroke "g" using {command down, shift down}
+		delay 0.5
+		keystroke fixturePath
+		key code 36
+		delay 0.6
+		key code 36
+	end tell
+	if not (my waitUntilText(testProcess, "GUI Recovered Account", 20)) then error "flow=backup-import: recovered profile missing"
+	if not (my waitUntilText(testProcess, "GUI Recovered Favorite", 12)) then error "flow=backup-import: recovered favorite missing"
+	if not (my waitUntilText(testProcess, "GUI Smoke Alias", 12)) then error "flow=backup-import: existing profile missing"
 
 	-- Flow 6: the Settings window opens and closes.
 	tell application "System Events"
