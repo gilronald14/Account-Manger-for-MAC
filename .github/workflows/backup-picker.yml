@@ -18,7 +18,7 @@ jobs:
       - name: Build debug executable
         run: swift build
       - name: Exercise isolated backup picker
-        timeout-minutes: 3
+        timeout-minutes: 4
         run: |
           set -euo pipefail
           fixture="$RUNNER_TEMP/rea-recovery.json"
@@ -79,7 +79,37 @@ jobs:
               if not (my waitUntilText(testProcess, "GUI Recovered Account", 15)) then error "Recovered fixture missing"
               if not (my waitUntilText(testProcess, "GUI Recovered Favorite", 12)) then error "Recovered favorite missing"
               if not (my waitUntilText(testProcess, "GUI Previous Account", 12)) then error "Import removed previous data"
-              return "Backup merge recovered through the native file picker and preserved prior data."
+              set editButton to my waitForElement(testProcess, "profile-edit-button", "Edit", 10)
+              if not (my selectProfileRow(testProcess, "GUI Recovered Account", editButton)) then error "Recovered row could not be selected"
+              my pressIdentifier(testProcess, "profile-edit-button", "Edit", 10)
+              tell application "System Events"
+                  repeat with windowRef in windows of testProcess
+                      repeat with elementRef in (entire contents of windowRef)
+                          try
+                              if role of elementRef is "AXDisclosureTriangle" then perform action "AXPress" of elementRef
+                          end try
+                      end repeat
+                  end repeat
+              end tell
+              my setFieldValue(testProcess, "profile-description", "Hosted persisted description", 12)
+              my pressIdentifier(testProcess, "entry-save-button", "Save", 12)
+              if not (my identifierAbsent(testProcess, "entry-save-button", 15)) then error "Description editor did not close"
+              my pressIdentifier(testProcess, "profile-edit-button", "Edit", 10)
+              tell application "System Events"
+                  repeat with windowRef in windows of testProcess
+                      repeat with elementRef in (entire contents of windowRef)
+                          try
+                              if role of elementRef is "AXDisclosureTriangle" then perform action "AXPress" of elementRef
+                          end try
+                      end repeat
+                  end repeat
+              end tell
+              set descriptionField to my waitForElement(testProcess, "profile-description", "", 12)
+              if descriptionField is missing value then error "Description field unavailable after reload"
+              tell application "System Events" to set savedDescription to value of attribute "AXValue" of descriptionField
+              if savedDescription is not "Hosted persisted description" then error "Description edit did not persist"
+              my pressIdentifier(testProcess, "entry-cancel-button", "Cancel", 12)
+              return "Native backup merge preserved prior data and the recovered profile description was edited and reopened."
           end run
           '''
           Path(os.environ["RUNNER_TEMP"], "picker.applescript").write_text(helpers + body)
