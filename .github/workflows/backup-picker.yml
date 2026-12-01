@@ -155,6 +155,14 @@ jobs:
                       if not (my identifierAbsent(testProcess, "entry-save-button", 12)) then error "Keyboard edit cancellation failed"
                       my clearField(testProcess, "profile-search", 12)
                       log "Keyboard create/save/cancel/search/selection/edit passed."
+
+                      my pressIdentifier(testProcess, "account-control", "Account Control", 12)
+                      if (my waitForElement(testProcess, "account-control-done", "Done", 12)) is missing value then error "Account Control sheet missing"
+                      tell application "System Events" to keystroke "n" using command down
+                      if not (my identifierAbsent(testProcess, "entry-save-button", 6)) then error "New Profile command opened behind a modal sheet"
+                      my pressIdentifier(testProcess, "account-control-done", "Done", 12)
+                      log "Workspace keyboard command stayed disabled during a modal sheet."
+
                   end if
                   tell application "System Events" to keystroke "," using command down
                   my settingsTab(testProcess, "Appearance")
