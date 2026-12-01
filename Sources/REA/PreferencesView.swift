@@ -109,6 +109,7 @@ struct PreferencesView: View {
                         .help("Saving replaces the current custom profile palette.")
                         .accessibilityIdentifier("customize-theme")
                     Button("Use Native Colors") { themeJSON = "" }
+                        .accessibilityIdentifier("theme-native")
                         .disabled(themeJSON.isEmpty)
                 }
                 Text("Profile palette: \(ThemeConfiguration.stored(themeJSON)?.name ?? "Native")")
