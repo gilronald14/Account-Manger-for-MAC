@@ -392,6 +392,7 @@ on run argv
 		my pressIdentifier(testProcess, "hide-usernames", "Hide Usernames", 12)
 		if not (my verifyMaskState(testProcess, 0)) then error "flow=restart: username masking preference did not reset"
 		if not (my waitUntilText(testProcess, "GUI Recovered Account", 12)) then error "flow=restart: recovered profile missing"
+		if not (my waitUntilText(testProcess, "GUI Recovered Favorite", 12)) then error "flow=restart: recovered favorite missing"
 		return "Hosted GUI restart restored the saved profile, favorite, and username masking preference."
 	end if
 
