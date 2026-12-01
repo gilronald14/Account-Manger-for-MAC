@@ -401,6 +401,64 @@
       ],
       "blockers": [],
       "updated": "2026-11-30"
+    },
+    {
+      "id": "V4-401",
+      "title": "Verify expanded hosted workspace automation",
+      "description": "Record duplicate rejection and favorite validation; add stable accessible row selection.",
+      "priority": 1,
+      "agent": "V3-A09",
+      "requirements": [
+        "REQ-ACC-003"
+      ],
+      "dependencies": [],
+      "status": "REVIEW_REQUIRED",
+      "attempts": 1,
+      "acceptance": "Record duplicate rejection and favorite validation; add stable accessible row selection.",
+      "tests": "Verify exact revision and document actual evidence.",
+      "evidence": [
+        "46550727122: duplicate rejection and favorite validation/create passed. Row selection remains open; 46550995952 experiment reverted."
+      ],
+      "blockers": [],
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "V4-402",
+      "title": "Validate supported live continuation dispatch",
+      "description": "Run an authorized, bounded live Codex CLI probe, then verify queue locking, timeout and cancellation.",
+      "priority": 1,
+      "agent": "A12",
+      "requirements": [
+        "REQ-SEC-41.3"
+      ],
+      "dependencies": [],
+      "status": "BLOCKED",
+      "attempts": 1,
+      "acceptance": "Run an authorized, bounded live Codex CLI probe, then verify queue locking, timeout and cancellation.",
+      "tests": "Verify exact revision and document actual evidence.",
+      "evidence": [],
+      "blockers": [
+        "The assigned agent stopped at the account usage limit. Live fallback capacity was not verified."
+      ],
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "V4-403",
+      "title": "Complete independent release gate audit",
+      "description": "Audit against the exact final integrated artifact and verify or retain all open gates.",
+      "priority": 1,
+      "agent": "V3-A10",
+      "requirements": [
+        "REQ-SEC-41.3"
+      ],
+      "dependencies": [],
+      "status": "PENDING",
+      "attempts": 1,
+      "acceptance": "Audit against the exact final integrated artifact and verify or retain all open gates.",
+      "tests": "Verify exact revision and document actual evidence.",
+      "evidence": [],
+      "blockers": [],
+      "updated": "2026-12-01"
     }
   ]
 }

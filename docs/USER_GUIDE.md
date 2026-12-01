@@ -11,7 +11,7 @@ Use **Add Profile** for a local profile or a username-only import. **Edit** open
 
 Use **Open Roblox** to sign in, switch accounts, visit settings, or browse experiences in the system browser. Confirm the active account before selecting Play. Choose **Open Preferred** for the selected profile's saved public experience or open a favorite.
 
-The experience actions menu opens public server information for that place. Sorting and filtering apply to the displayed page. Copy a public Job ID for reference, or open the official experience page to choose a server on Roblox. **Open Private Server Link** hands a validated invitation to Roblox, where eligibility is checked.
+Use the experience actions menu to rename a favorite without changing its place ID or history, or open public server information for that place. Sorting and filtering apply to the displayed page. Copy a public Job ID for reference, or open the official experience page to choose a server on Roblox. **Open Private Server Link** hands a validated invitation to Roblox, where eligibility is checked.
 
 **Account Control** shows the selected local profile, last browser action, and OS-visible verified Player processes separately. It can request activation of a verified Player window and displays thermal status and memory-pressure signals. Multi Roblox remains unavailable.
 

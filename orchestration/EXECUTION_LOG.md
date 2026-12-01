@@ -9,3 +9,5 @@
 2026-11-30. Added hosted workspace GUI flow coverage: profile creation, group assignment, search filtering, username masking, the backup export confirmation dialog, the Settings window, the browser menu and profile removal are driven through accessibility identifiers in CI. Awaiting hosted verification.
 
 2026-11-30. Hosted workspace GUI flows passed in run 46356859107 after field-entry, row-selection and dialog corrections. The supervisor promoted the audited V3 subsystems and the integrated quality gates. Row-selection-gated editor and removal interactions remain reserved for physical acceptance.
+
+2026-12-01. V4 workers delegated and then hit the account usage limit. Reconciled the concurrent upstream workspace suite and acceptance guide without force-pushing. Favorite rename, duplicate rejection and favorite validation tested at 5ccd2cd. Reverted unsuccessful row-selection experiment; preserved complete run and artifact evidence.
