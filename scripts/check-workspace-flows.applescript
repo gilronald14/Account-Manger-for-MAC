@@ -357,6 +357,12 @@ on pressIdentifier(processRef, identifier, buttonLabel, tries)
 	tell application "System Events" to perform action "AXPress" of controlRef
 end pressIdentifier
 
+on verifyMaskState(processRef, expectedValue)
+	set toggleRef to my waitForElement(processRef, "hide-usernames", "Hide Usernames", 12)
+	if toggleRef is missing value then return false
+	tell application "System Events" to return ((value of attribute "AXValue" of toggleRef) as integer) is expectedValue
+end verifyMaskState
+
 on run argv
 	set appPID to item 1 of argv as integer
 	tell application "System Events" to set testProcess to first application process whose unix id is appPID
@@ -365,7 +371,10 @@ on run argv
 	if (count of argv) > 1 and item 2 of argv is "persistence" then
 		if not (my waitUntilText(testProcess, "GUI Smoke Alias", 20)) then error "flow=restart: saved profile missing after restart"
 		if not (my waitUntilText(testProcess, "GUI Renamed Favorite", 20)) then error "flow=restart: saved favorite missing after restart"
-		return "Hosted GUI restart restored the saved profile and favorite."
+		if not (my verifyMaskState(testProcess, 1)) then error "flow=restart: username masking preference did not persist"
+		my pressIdentifier(testProcess, "hide-usernames", "Hide Usernames", 12)
+		if not (my verifyMaskState(testProcess, 0)) then error "flow=restart: username masking preference did not reset"
+		return "Hosted GUI restart restored the saved profile, favorite, and username masking preference."
 	end if
 
 	-- Flow 1: create a local profile through the Add Profile menu and its sheet.
@@ -558,8 +567,13 @@ on run argv
 		if not (my waitUntilAbsent(testProcess, "GUI Edited Profile", 16)) then error "flow=profile-removal: profile remained after removal"
 		if not (my waitUntilText(testProcess, "GUI Smoke Alias", 10)) then error "flow=profile-removal: the wrong profile was removed"
 	else
-		log "Hosted GUI profile removal: NOT RUN (row selection is not drivable through accessibility on this runner)."
+		error "flow=profile-removal: could not verify target row selection"
 	end if
+
+	-- Leave a known preference enabled for the separate restart process.
+	if not (my verifyMaskState(testProcess, 0)) then error "flow=settings-persistence: unexpected initial masking value"
+	my pressIdentifier(testProcess, "hide-usernames", "Hide Usernames", 12)
+	if not (my verifyMaskState(testProcess, 1)) then error "flow=settings-persistence: masking did not turn on"
 
 	return "Hosted workspace GUI flows passed: profile create and edit, confirmed removal, duplicate rejection, favorite validation, creation and rename, invitation correction, group assign, search filter, username masking, backup dialog, settings, browser menu."
 end run
