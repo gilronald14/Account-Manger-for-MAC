@@ -4,6 +4,7 @@ cd "$(dirname "$0")/.."
 
 binary="$PWD/dist/REA Account Manager.app/Contents/MacOS/REA"
 log="$(mktemp)"
+backup_dir=""
 
 # The organizer persists to the login Keychain. Verify the session keychain accepts
 # generic-password writes before starting the GUI flows.
@@ -25,6 +26,10 @@ cleanup() {
     fi
     wait "$pid" 2>/dev/null || true
     rm -f "$log"
+    if [ -n "$backup_dir" ]; then
+        rm -f "$backup_dir/recovery.json"
+        rmdir "$backup_dir"
+    fi
 }
 trap cleanup EXIT
 for attempt in 1 2 3 4 5; do
@@ -55,7 +60,11 @@ APPLESCRIPT
     echo "Hosted GUI probe observed a REA window."
     osascript scripts/check-account-control.applescript "$pid"
     if [ "${RUNNER_ENVIRONMENT:-}" = github-hosted ]; then
-        osascript scripts/check-workspace-flows.applescript "$pid"
+        backup_dir="$(mktemp -d)"
+        cat > "$backup_dir/recovery.json" <<'REA_BACKUP'
+{"version":2,"profiles":[{"id":"AB09E882-A039-43DF-8AAC-B215ABAB7410","username":"guirecovered","label":"GUI Recovered Account"}],"favorites":[{"placeID":"12346","name":"GUI Recovered Favorite"}],"groups":[]}
+REA_BACKUP
+        osascript scripts/check-workspace-flows.applescript "$pid" "$backup_dir/recovery.json"
         kill -TERM "$pid"
         wait "$pid" 2>/dev/null || true
         "$binary" >"$log" 2>&1 &
@@ -67,7 +76,11 @@ APPLESCRIPT
                 exit 1
             fi
         done
-        osascript scripts/check-workspace-flows.applescript "$pid" persistence
+        backup_dir="$(mktemp -d)"
+        cat > "$backup_dir/recovery.json" <<'REA_BACKUP'
+{"version":2,"profiles":[{"id":"AB09E882-A039-43DF-8AAC-B215ABAB7410","username":"guirecovered","label":"GUI Recovered Account"}],"favorites":[{"placeID":"12346","name":"GUI Recovered Favorite"}],"groups":[]}
+REA_BACKUP
+        osascript scripts/check-workspace-flows.applescript "$pid" "$backup_dir/recovery.json" persistence
     fi
 else
     echo "Hosted window observation: NOT RUN (System Events access unavailable)."

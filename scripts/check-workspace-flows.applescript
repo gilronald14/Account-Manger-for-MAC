@@ -374,6 +374,7 @@ on run argv
 		if not (my verifyMaskState(testProcess, 1)) then error "flow=restart: username masking preference did not persist"
 		my pressIdentifier(testProcess, "hide-usernames", "Hide Usernames", 12)
 		if not (my verifyMaskState(testProcess, 0)) then error "flow=restart: username masking preference did not reset"
+		if not (my waitUntilText(testProcess, "GUI Recovered Account", 12)) then error "flow=restart: recovered profile missing"
 		return "Hosted GUI restart restored the saved profile, favorite, and username masking preference."
 	end if
 
@@ -496,6 +497,36 @@ on run argv
 	tell application "System Events" to key code 53
 	if not (my waitUntilAbsent(testProcess, "Export local data?", 14)) then error "flow=backup-export-dialog: dialog did not dismiss after cancel"
 
+	-- Recover a hosted fixture through the same native file picker as a user.
+	my pressMenuItem(testProcess, "backup-menu", "Backup", "Import Organizer Backup")
+	delay 0.7
+	tell application "System Events"
+		set frontmost of testProcess to true
+		repeat with windowRef in windows of testProcess
+			try
+				if (count of sheets of windowRef) > 0 then click sheet 1 of windowRef
+			end try
+		end repeat
+		delay 0.5
+		keystroke "g" using {command down, shift down}
+		delay 0.8
+		keystroke "a" using command down
+		set the clipboard to item 2 of argv
+		keystroke "v" using command down
+		delay 0.7
+		key code 36
+		delay 1
+	end tell
+	set openButton to my waitForDialogButton(testProcess, "Open", 12)
+	if openButton is missing value then error "flow=backup-recovery: picker Open button missing"
+	tell application "System Events"
+		if not enabled of openButton then error "flow=backup-recovery: fixture was not selected"
+		perform action "AXPress" of openButton
+	end tell
+	if not (my waitUntilText(testProcess, "GUI Recovered Account", 20)) then error "flow=backup-recovery: imported profile missing"
+	if not (my waitUntilText(testProcess, "GUI Recovered Favorite", 12)) then error "flow=backup-recovery: imported favorite missing"
+	if not (my waitUntilText(testProcess, "GUI Smoke Alias", 12)) then error "flow=backup-recovery: previous profile missing"
+
 	-- Flow 6: the Settings window opens and closes.
 	tell application "System Events"
 		set frontmost of testProcess to true
@@ -575,5 +606,5 @@ on run argv
 	my pressIdentifier(testProcess, "hide-usernames", "Hide Usernames", 12)
 	if not (my verifyMaskState(testProcess, 1)) then error "flow=settings-persistence: masking did not turn on"
 
-	return "Hosted workspace GUI flows passed: profile create and edit, confirmed removal, duplicate rejection, favorite validation, creation and rename, invitation correction, group assign, search filter, username masking, backup dialog, settings, browser menu."
+	return "Hosted workspace GUI flows passed: profile create and edit, confirmed removal, duplicate rejection, favorite validation, creation and rename, invitation correction, group assign, search filter, username masking, backup dialog and recovery, settings, browser menu."
 end run
