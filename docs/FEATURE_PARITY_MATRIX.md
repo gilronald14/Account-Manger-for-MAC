@@ -6,13 +6,13 @@ The reference is upstream Windows 3.7.2. Status applies to the REA implementatio
 | --- | --- | --- | --- | --- |
 | Add, edit, remove and detect duplicate local accounts | AccountManager, Account | VERIFIED | Organizer.swift and OrganizerTests.swift | Baseline account editing, validation and duplicate model test passed. GUI regression remains separate. |
 | Account alias | AccountManager, Account | VERIFIED | Organizer.swift account label | Baseline model test passed. |
-| Description and arbitrary non-secret fields | AccountFields, Field, AccountManager | IMPLEMENTED | Local notes in Organizer.swift and REAApp.swift. Custom fields pending. | Edit a field, reload, and verify unchanged unrelated profiles. |
+| Description and arbitrary non-secret fields | AccountFields, Field, AccountManager | IMPLEMENTED | ProfileMetadataFields.swift and Organizer.swift support local description and custom fields. | Native description save/reopen passed in hosted run 46656152825; arbitrary-field GUI coverage remains open. |
 | Account drag sorting | AccountManager | ADAPTED | Order menu moves one profile within its group and persists the result. Drag-and-drop remains open. | Hosted model tests cover boundaries and reload. Target Mac UI test is pending. |
-| Account grouping and group sorting | AccountManager | IMPLEMENTED | Editable profile group names and alphabetical sections. Group rename and removal preserve members. Empty groups and custom ordering remain pending. | Create, reorder and remove groups while retaining profiles. |
+| Account grouping and group sorting | AccountManager | IMPLEMENTED | Explicit empty groups, saved ordering, collapse, rename and removal; native headers remain visible for empty groups. | Native group reordering and restart passed in run 46656152825. Rename/removal and full keyboard coverage remain separate. |
 | Sort by last used | AccountManager | PLANNED | Record user-initiated handoff | Sort and verify underlying times survive reload. |
 | Profile grid, avatars and privacy masking | AccountRenderer, AvatarControl, AccountManager | ADAPTED | REAApp.swift native local profile list, username masking implemented and avatars pending | Check keyboard navigation, appropriate text masking and VoiceOver. |
 | Concurrent Roblox windows and batch same-server launch | AccountManager, Account, RobloxWatcher | BLOCKED | A documented or explicitly approved production Player mechanism is required | Two distinct real accounts in separate windows on one desktop join one permitted server, with verified behavior on M1. Not run. |
-| Account encryption | AccountManager, Cryptography | IMPLEMENTED | KeychainStore.swift stores local organizer data | Codable round trip passed. Verify actual Keychain persistence, access denial and app updates on Mac. |
+| Account encryption | AccountManager, Cryptography | IMPLEMENTED | KeychainStore.swift stores local organizer data with revision checks. | Hosted Keychain recovery/reload and stale-save rejection pass in the 36-test suite; physical login Keychain and update access remain open. |
 | Password-encrypted backups | Cryptography, AccountManager | PLANNED | Consider protected non-secret metadata export | Tampered or incorrect-password backup is rejected and current state survives. |
 | Manual Login | AccountBrowser, AccountManager | ADAPTED | REAApp.swift opens official sign-in | Verify handoff with actual browser; sign-in and identity remain with Roblox. Not run on physical M1. |
 | Save and copy passwords | AccountBrowser, Account | RESTRICTED | Browser or OS password manager handles login | Inspect implementation and package for credential capture or storage. |
@@ -37,7 +37,7 @@ The reference is upstream Windows 3.7.2. Status applies to the REA implementatio
 | Find players with follows disabled | ServerList, GamePlayer | RESTRICTED | Official public profile navigation only | Verify privacy restrictions cannot be circumvented. |
 | Universe viewer | ServerList, ProductInfo | BLOCKED | Evaluate approved API or official experience pages | Verify data from an approved source and handle denied requests. |
 | Outfit viewer and wear outfits | AccountManager, Account | BLOCKED | Evaluate official public viewing and user-controlled actions | Verify documented read behavior and prevent unauthorized account changes. |
-| Themes | ThemeEditor, SettingsForm | PLANNED | Native appearance and original colors | Verify persistence and contrast in both appearances. |
+| Themes | ThemeEditor, SettingsForm | IMPLEMENTED | PreferencesView.swift offers native System/Light/Dark appearance, accents and profile presentation controls. | Source implementation reviewed; visual variants, contrast and individual appearance persistence remain open. |
 | Developer Mode | SettingsForm, AccountManager | PLANNED | Non-secret diagnostics and policy-reviewed features | Verify no hidden path enables restricted behavior. |
 | Local web API | WebServer, RAMAccount.lua | RESTRICTED | No legacy credential or launch service | Verify no HTTP listener or account secret route. |
 | Account Control and Nexus | AccountControl, Nexus.lua, ControlledAccount | RESTRICTED | In-game controls restricted. Informational UI planned independently | Verify no game execution or automated actions. |
@@ -52,6 +52,6 @@ The reference is upstream Windows 3.7.2. Status applies to the REA implementatio
 | Remember client window size and position | Account, RobloxWatcher | NOT APPLICABLE | REA arranges only its own native window | Verify REA restores its own window independently of Player. |
 | Old join, direct launch and custom process arguments | Account, ArgumentsForm | RESTRICTED | Official website Play controls launch | Verify no private launch credential acquisition or unsupported argument execution. |
 | App updates, recovery and missing assets | Updater, MissingAssets, MissingAssetControl | PLANNED | GitHub CI builds and versioned distribution | Verify artifact architecture, integrity and authentic download. |
-| General and miscellaneous settings | SettingsForm, IniFile | PLANNED | Native preference persistence | Verify each available preference, restart behavior and defaults. |
+| General and miscellaneous settings | SettingsForm, IniFile | IMPLEMENTED | Native persisted preferences and confirmed reset. | Run 46656152825 verifies Settings username toggle, restart, confirmed reset and another restart without losing accounts or experiences; other controls remain open. |
 
-The table covers upstream functional workflows independently of implementation parity. The verified rows cover model behavior only. The complete end-to-end acceptance gate on physical M1 hardware remains open.
+The table covers upstream functional workflows independently of implementation parity. Evidence in each row distinguishes model behavior from hosted native GUI checks. The complete end-to-end acceptance gate on physical M1 hardware remains open.
