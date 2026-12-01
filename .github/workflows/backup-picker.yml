@@ -22,7 +22,7 @@ jobs:
         run: |
           set -euo pipefail
           fixture="$RUNNER_TEMP/rea-recovery.json"
-          printf '%s\n' '{"version":2,"profiles":[{"id":"AB09E882-A039-43DF-8AAC-B215ABAB7410","username":"guirecovered","label":"GUI Recovered Account"}],"favorites":[{"placeID":"12346","name":"GUI Recovered Favorite"}],"groups":[]}' > "$fixture"
+          printf '%s\n' '{"version":2,"profiles":[{"id":"AB09E882-A039-43DF-8AAC-B215ABAB7410","username":"guirecovered","label":"GUI Recovered Account"}],"favorites":[{"placeID":"12346","name":"GUI Recovered Favorite"}],"groups":[{"name":"GUI First Group","isCollapsed":false},{"name":"GUI Second Group","isCollapsed":false}]}' > "$fixture"
           export REA_PICKER_FIXTURE="$fixture"
           python3 - <<'PY'
           import os
@@ -42,7 +42,9 @@ jobs:
                   if (offset of "GUI Recovered Account" in pageText) is 0 then error "Recovered account missing after ordering restart"
                   if (offset of "GUI Previous Account" in pageText) is 0 then error "Previous account missing after ordering restart"
                   if (offset of "GUI Recovered Account" in pageText) > (offset of "GUI Previous Account" in pageText) then error "Manual account order did not persist"
-                  return "Manual account order survived application restart."
+                  if (offset of "GUI First Group" in pageText) is 0 or (offset of "GUI Second Group" in pageText) is 0 then error "Saved groups missing after restart"
+                  if (offset of "GUI Second Group" in pageText) > (offset of "GUI First Group" in pageText) then error "Group order did not persist"
+                  return "Manual account and group order survived application restart."
               end if
               my pressMenuItem(testProcess, "add-profile-menu", "Add Profile", "Create Local Profile")
               my setFieldValue(testProcess, "entry-first-field", "guipreserved", 12)
@@ -171,7 +173,28 @@ jobs:
               my pressMenuItem(testProcess, "order-menu", "Order", "Move Selected Profile Up")
               set afterOrder to my visibleTexts(testProcess)
               if (offset of "GUI Recovered Account" in afterOrder) > (offset of "GUI Previous Account" in afterOrder) then error "Manual move did not reorder selected profile"
-              return "Native backup recovery, persisted description and manual account reorder passed."
+              if not (my waitUntilText(testProcess, "GUI First Group", 12)) then error "First empty group missing"
+              if not (my waitUntilText(testProcess, "GUI Second Group", 12)) then error "Second empty group missing"
+              set groupHeader to my findTextElement(testProcess, "GUI Second Group")
+              if groupHeader is missing value then error "Group header unavailable"
+              tell application "System Events"
+                  perform action "AXShowMenu" of groupHeader
+                  delay 0.5
+                  set moveItem to missing value
+                  try
+                      set moveItem to menu item "Move Group Up" of menu 1 of testProcess
+                  end try
+                  if moveItem is missing value then
+                      try
+                          set moveItem to menu item "Move Group Up" of menu 1 of groupHeader
+                      end try
+                  end if
+                  if moveItem is missing value then error "Group order menu item unavailable"
+                  perform action "AXPress" of moveItem
+              end tell
+              set groupText to my visibleTexts(testProcess)
+              if (offset of "GUI Second Group" in groupText) > (offset of "GUI First Group" in groupText) then error "Group move did not change the order"
+              return "Native backup recovery, persisted description, manual account reorder and group reorder passed."
           end run
           '''
           Path(os.environ["RUNNER_TEMP"], "picker.applescript").write_text(helpers + body)
