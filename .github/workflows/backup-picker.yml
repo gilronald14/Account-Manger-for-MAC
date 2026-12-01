@@ -87,7 +87,7 @@ jobs:
                   set written to false
                   repeat 15 times
                       try
-                          do shell script "/usr/bin/test -f " & quoted form of exportPath
+                          do shell script "/bin/test -f " & quoted form of exportPath
                           set written to true
                           exit repeat
                       end try
