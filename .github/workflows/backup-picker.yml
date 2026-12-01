@@ -176,7 +176,7 @@ jobs:
               log "Workspace before group actions: " & my visibleTexts(testProcess)
               if not (my waitUntilText(testProcess, "GUI First Group", 12)) then error "First empty group missing; visible text: " & my visibleTexts(testProcess)
               if not (my waitUntilText(testProcess, "GUI Second Group", 12)) then error "Second empty group missing"
-              set groupHeader to my findTextElement(testProcess, "GUI Second Group")
+              set groupHeader to my waitForElement(testProcess, "group-header", "GUI Second Group", 12)
               if groupHeader is missing value then error "Group header unavailable"
               tell application "System Events"
                   perform action "AXShowMenu" of groupHeader

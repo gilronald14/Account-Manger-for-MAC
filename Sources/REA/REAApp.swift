@@ -296,7 +296,11 @@ private struct OrganizerView: View {
                             .tag(account.id)
                         }
                     } header: {
-                        Text(group.isEmpty ? "Ungrouped" : group)
+                        Button(group.isEmpty ? "Ungrouped" : group) {
+                            editor = Editor(groupName: group)
+                        }
+                            .buttonStyle(.plain)
+                            .disabled(group.isEmpty)
                             .contextMenu {
                                 if !group.isEmpty {
                                     let collapsed = groupStates[group]?.isCollapsed == true
