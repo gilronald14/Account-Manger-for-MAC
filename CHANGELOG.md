@@ -1,9 +1,18 @@
 # Changelog
 
-## 0.4.1 acceptance candidate
+## V10 engineering continuation
+
+- Added contrast-validated local profile palettes and native theme import/export.
+- Added active palette feedback and optional panel headings.
+- Registered native Command-N/F/E workspace actions and search-to-list focus.
+- Isolated hosted Keychain probes and added labeled packaged CPU/memory sampling.
+- Corrected requirement references and acceptance-guide checksum instructions.
+- Release-candidate status remains open; physical M1 and live Player tests are not run.
+
+## 0.4.1 development preview — acceptance open
 
 - Added docs/FINAL_USER_ACCEPTANCE_TEST.md as the single physical MacBook Air M1 acceptance guide.
-- Identified the acceptance build as 0.4.1 (5) on download.
+- Identified the development build as 0.4.1 (5) on download.
 - Recorded hosted GUI flow evidence and promoted audited V3 subsystem tasks in the orchestration queue.
 - Expanded the atomic requirements registry to 296 records.
 
