@@ -1,13 +1,14 @@
-milestone: 0.4.1-v8-hosted-backup-recovery
+milestone: 0.4.1-v9-description-and-ordering
 branch: main
-previous_verified_commit: 0a3638361751acb423125259f6090cd737405c4c
-previous_verified_run: 46598337564
-verified_artifact: 15462807175
-backup_gui_run: 46598337581
+previous_verified_commit: f047ac708540f707b4f8112d5e2d3a6838c0557e
+previous_verified_run: 46649059643
+verified_artifact: 15488963411
+description_gui_run: 46603404704
+account_order_gui_run: 46603964631
 automated_tests: 36 XCTest and 3 orchestration tests passed
-hosted_gui: native backup import preserved existing profile and recovered a profile and favorite; prior workspace and restart checks passed
+hosted_gui: native backup preserving merge, saved description reopen, and account order restart verified; group order test pending
 arm64_package: ad hoc signed app; mounted DMG payload, ZIP and SHA-256 verified in hosted CI
 updated: 2026-12-01
 physical_m1: NOT RUN
 blockers: BLOCKERS.md
-next_task: Monitor queued description edit run 46599106260, inspect its named disclosure role if needed, then verify ordering and backup export/reimport before final audit.
+next_task: Monitor group order run 46650134239; then verify actual backup export/reimport and perform final functional/security audit against the integrated artifact.

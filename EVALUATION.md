@@ -43,3 +43,12 @@ Run 46598337581 at 0a36383 then confirmed a preserving merge: an original synthe
 The V8 Hermes diagnosis request used the verified GLM override but returned no deliverable within its bounded attempt. A shorter independent Hermes review returned a useful persistence check. The current suite already retains previous records across restart, and the combined experimental check also reasserted the imported favorite. The combined lengthy GUI experiment was canceled after stalling; the passing workspace suite was restored and recovery is covered by the isolated job. The follow-up description edit test remains queued in run 46599106260 with no assigned macOS runner.
 
 Remaining independently executable checks include description persistence, account/group ordering, actual backup export/reimport, broader accessibility and final integrated audit. Release candidate approval remains open.
+## V8/V9 description and ordering recovery
+
+Run 46603404704 verified backup merge and a description edit that was saved and reopened. The disclosure issue was identified from actual AX values: assigning a parent identifier to DisclosureGroup propagated that identifier to its text fields. The experimental parent identifier was removed and the test uses the native disclosure action and original field identifiers.
+
+Run 46603964631 then verified manual account reorder and persistence after restarting the app. Group ordering uncovered separate accessibility gaps. Empty/collapsed groups now retain a state row, and named headers have a native rename button with their existing context menu. The group interaction test now locates stable controls and resolves context-menu items through the process AX tree. Its last failure was an AppleScript coordinate coercion; the correction is queued as run 46650134239.
+
+The last full ARM64 verification is run 46649059643 at f047ac7: 36 Swift tests, three orchestration tests, signature, mounted DMG, checksums, and prior workspace/restart flows passed. Artifact 15488963411 is available. The subsequent app changes are confined to the diagnostic workflow. Physical M1 checks and release-candidate approval remain open.
+
+Hermes returned a short V9 diagnostic recommending a distinction between virtualization and header representation. The test showed both empty-group state rows on-screen, so the investigation moved to actual header controls and the accessibility menu tree. No Hermes configuration changes or native Codex workers were needed.
