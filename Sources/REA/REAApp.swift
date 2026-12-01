@@ -319,8 +319,10 @@ private struct OrganizerView: View {
                     Section {
                         if search.isEmpty && groupStates[group]?.isCollapsed == true {
                             Text("Group collapsed").foregroundStyle(palette.map { $0.color($0.foreground) } ?? .secondary)
+                                .listRowBackground(palette.map { $0.color($0.background) })
                         } else if (groups[group] ?? []).isEmpty {
                             Text("No profiles").foregroundStyle(palette.map { $0.color($0.foreground) } ?? .secondary)
+                                .listRowBackground(palette.map { $0.color($0.background) })
                         }
                         ForEach(search.isEmpty && groupStates[group]?.isCollapsed == true ? [] : (groups[group] ?? [])) { account in
                             VStack(alignment: .leading) {
@@ -361,13 +363,13 @@ private struct OrganizerView: View {
                     } header: {
                         if group.isEmpty {
                             Text("Ungrouped")
-                                .foregroundStyle(palette.map { $0.color($0.foreground) } ?? .secondary)
+                                .foregroundStyle(.secondary)
                         } else {
                         Button(group) {
                             editor = Editor(groupName: group)
                         }
                             .buttonStyle(.plain)
-                            .foregroundStyle(palette.map { $0.color($0.foreground) } ?? .secondary)
+                            .foregroundStyle(.secondary)
                             .accessibilityIdentifier("group-header-\(group)")
                             .contextMenu {
                                 if !group.isEmpty {
