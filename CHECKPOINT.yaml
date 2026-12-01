@@ -1,12 +1,12 @@
-milestone: 0.4.1-v4-workspace-verification
+milestone: 0.4.1-v6-hosted-workspace-verification
 branch: main
-previous_verified_commit: 5ccd2cdbc10878e95222776f0407481924bbe7cf
-previous_verified_run: 46550727122
-verified_artifact: 15440703258
+previous_verified_commit: 80c9c3450aa2af30db1723ecea6cfafba378c004
+previous_verified_run: 46554916565
+verified_artifact: 15442703893
 automated_tests: 35 XCTest and 3 orchestration tests passed
-hosted_gui: account and group creation, duplicate rejection, favorite validation and creation, search, masking, backup dialog, Settings, browser menu and Account Control; profile row selection not run
-arm64_package: ad hoc signed app; mounted DMG payload, ZIP and independently verified SHA-256
+hosted_gui: profile and group creation, duplicate rejection, native row selection, profile editor round-trip, confirmed removal, private invitation correction, favorite rename, search, masking, Settings, backup dialog, browser menu, Account Control, and restart persistence
+arm64_package: ad hoc signed app; mounted DMG payload, ZIP and SHA-256 verified in hosted CI
 updated: 2026-12-01
 physical_m1: NOT RUN
 blockers: BLOCKERS.md
-next_task: Develop reliable hosted row selection and exercise editing, removal, ordering, private-invitation correction and backup recovery. Validate bounded Codex continuation when agent capacity returns.
+next_task: Exercise saved profile edits, ordering, full backup export and recovery, and Settings persistence on hosted macOS. Close remaining release gates before requesting physical acceptance.
