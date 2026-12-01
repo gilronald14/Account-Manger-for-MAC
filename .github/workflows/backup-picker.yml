@@ -18,7 +18,7 @@ jobs:
       - name: Build debug executable
         run: swift build
       - name: Exercise isolated backup picker
-        timeout-minutes: 4
+        timeout-minutes: 5
         run: |
           set -euo pipefail
           fixture="$RUNNER_TEMP/rea-recovery.json"
@@ -33,6 +33,13 @@ jobs:
           on run argv
               set appPID to item 1 of argv as integer
               set fixturePath to item 2 of argv
+              if (count of argv) > 2 then
+                  set pageText to my visibleTexts(testProcess)
+                  if (offset of "GUI Recovered Account" in pageText) is 0 then error "Recovered account missing after ordering restart"
+                  if (offset of "GUI Previous Account" in pageText) is 0 then error "Previous account missing after ordering restart"
+                  if (offset of "GUI Recovered Account" in pageText) > (offset of "GUI Previous Account" in pageText) then error "Manual account order did not persist"
+                  return "Manual account order survived application restart."
+              end if
               tell application "System Events"
                   set testProcess to first application process whose unix id is appPID
                   set frontmost of testProcess to true
@@ -157,7 +164,14 @@ jobs:
               tell application "System Events" to set savedDescription to value of attribute "AXValue" of descriptionField
               if savedDescription is not "Hosted persisted description" then error "Description edit did not persist"
               my pressIdentifier(testProcess, "entry-cancel-button", "Cancel", 12)
-              return "Native backup merge preserved prior data and the recovered profile description was edited and reopened."
+              if not (my identifierAbsent(testProcess, "entry-save-button", 12)) then error "Description sheet did not dismiss"
+              my pressMenuItem(testProcess, "order-menu", "Order", "Manual Profile Order")
+              set beforeOrder to my visibleTexts(testProcess)
+              if (offset of "GUI Previous Account" in beforeOrder) > (offset of "GUI Recovered Account" in beforeOrder) then error "Unexpected initial manual order"
+              my pressMenuItem(testProcess, "order-menu", "Order", "Move Selected Profile Up")
+              set afterOrder to my visibleTexts(testProcess)
+              if (offset of "GUI Recovered Account" in afterOrder) > (offset of "GUI Previous Account" in afterOrder) then error "Manual move did not reorder selected profile"
+              return "Native backup recovery, persisted description and manual account reorder passed."
           end run
           '''
           Path(os.environ["RUNNER_TEMP"], "picker.applescript").write_text(helpers + body)
@@ -173,3 +187,9 @@ jobs:
           trap 'kill "$app_pid" 2>/dev/null || true' EXIT
           sleep 4
           osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture"
+          kill "$app_pid"
+          wait "$app_pid" 2>/dev/null || true
+          "$binary" >"$RUNNER_TEMP/rea-picker-app.log" 2>&1 &
+          app_pid=$!
+          sleep 4
+          osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture" ordering-restart
