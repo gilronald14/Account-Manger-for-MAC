@@ -38,7 +38,18 @@ jobs:
               delay 1
               tell application "System Events"
                   set frontmost of testProcess to true
-                  keystroke "/" 
+                  repeat with windowRef in windows of testProcess
+                      try
+                          if (count of sheets of windowRef) > 0 then
+                              click sheet 1 of windowRef
+                          end if
+                      end try
+                  end repeat
+                  delay 0.5
+                  keystroke "g" using {command down, shift down}
+                  delay 0.8
+                  log "Path dialog text: " & my visibleTexts(testProcess)
+
                   delay 1
                   repeat with windowRef in windows of testProcess
                       repeat with elementRef in (entire contents of windowRef)
