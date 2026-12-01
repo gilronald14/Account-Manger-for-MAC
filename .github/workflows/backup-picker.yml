@@ -173,7 +173,8 @@ jobs:
               my pressMenuItem(testProcess, "order-menu", "Order", "Move Selected Profile Up")
               set afterOrder to my visibleTexts(testProcess)
               if (offset of "GUI Recovered Account" in afterOrder) > (offset of "GUI Previous Account" in afterOrder) then error "Manual move did not reorder selected profile"
-              if not (my waitUntilText(testProcess, "GUI First Group", 12)) then error "First empty group missing"
+              log "Workspace before group actions: " & my visibleTexts(testProcess)
+              if not (my waitUntilText(testProcess, "GUI First Group", 12)) then error "First empty group missing; visible text: " & my visibleTexts(testProcess)
               if not (my waitUntilText(testProcess, "GUI Second Group", 12)) then error "Second empty group missing"
               set groupHeader to my findTextElement(testProcess, "GUI Second Group")
               if groupHeader is missing value then error "Group header unavailable"
