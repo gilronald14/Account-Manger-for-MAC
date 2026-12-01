@@ -75,6 +75,29 @@ jobs:
                   set testProcess to first application process whose unix id is appPID
                   set frontmost of testProcess to true
               end tell
+              if (count of argv) > 2 and item 3 of argv is "settings-set" then
+                  if not (my verifyMaskState(testProcess, 0)) then error "Unexpected initial mask preference"
+                  tell application "System Events" to keystroke "," using command down
+                  my pressIdentifier(testProcess, "settings-hide-usernames", "Hide usernames", 12)
+                  tell application "System Events" to keystroke "w" using command down
+                  if not (my verifyMaskState(testProcess, 1)) then error "Settings toggle did not update the workspace"
+                  return "Settings username toggle updated the workspace."
+              end if
+              if (count of argv) > 2 and item 3 of argv is "settings-reset" then
+                  if not (my verifyMaskState(testProcess, 1)) then error "Settings change did not survive restart"
+                  tell application "System Events" to keystroke "," using command down
+                  my pressIdentifier(testProcess, "settings-reset-preferences", "Reset Preferences", 12)
+                  my pressIdentifier(testProcess, "confirm-reset-preferences", "Reset Preferences", 12)
+                  tell application "System Events" to keystroke "w" using command down
+                  if not (my verifyMaskState(testProcess, 0)) then error "Reset did not update the workspace"
+                  return "Settings change persisted and reset restored the default."
+              end if
+              if (count of argv) > 2 and item 3 of argv is "settings-restart" then
+                  if not (my verifyMaskState(testProcess, 0)) then error "Reset preference did not survive restart"
+                  if not (my waitUntilText(testProcess, "GUI Previous Account", 12)) then error "Preference reset removed an account"
+                  if not (my waitUntilText(testProcess, "GUI Recovered Favorite", 12)) then error "Preference reset removed an experience"
+                  return "Preference reset survived restart and preserved organizer data."
+              end if
               if (count of argv) > 2 and item 3 of argv is "export" then
                   set exportFolder to do shell script "/usr/bin/dirname " & quoted form of fixturePath
                   set exportPath to exportFolder & "/REA Organizer Backup.json"
@@ -311,6 +334,19 @@ jobs:
           sleep 4
           osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture" ordering-restart
           osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture" export
+          osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture" settings-set
+          kill "$app_pid"
+          wait "$app_pid" 2>/dev/null || true
+          "$binary" >"$RUNNER_TEMP/rea-picker-app.log" 2>&1 &
+          app_pid=$!
+          sleep 4
+          osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture" settings-reset
+          kill "$app_pid"
+          wait "$app_pid" 2>/dev/null || true
+          "$binary" >"$RUNNER_TEMP/rea-picker-app.log" 2>&1 &
+          app_pid=$!
+          sleep 4
+          osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture" settings-restart
           python3 - <<'PY'
           import json, os
           from pathlib import Path

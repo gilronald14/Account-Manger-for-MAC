@@ -48,12 +48,14 @@ struct PreferencesView: View {
         TabView {
             Form {
                 Toggle("Hide usernames", isOn: $hideUsernames)
+                    .accessibilityIdentifier("settings-hide-usernames")
                 Stepper("Recently opened limit: \(recentLimit)", value: $recentLimit, in: 1...10)
                 LabeledContent("Multi Roblox", value: "Unavailable")
                 Link("Browse REA Builds", destination: URL(string:
                     "https://github.com/gilronald14/Account-Manger-for-MAC/actions/workflows/mac.yml"
                 )!)
                 Button("Reset Preferences") { confirmReset = true }
+                    .accessibilityIdentifier("settings-reset-preferences")
             }
             .formStyle(.grouped)
             .tabItem { Label("General", systemImage: "gearshape") }
@@ -105,6 +107,7 @@ struct PreferencesView: View {
                 profileTextSize = 13
                 showProfileNotes = true
             }
+            .accessibilityIdentifier("confirm-reset-preferences")
         }
     }
 }
