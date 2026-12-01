@@ -60,7 +60,8 @@ jobs:
                   delay 1
               end tell
               set confirmButton to my waitForDialogButton(processRef, buttonLabel, 12)
-              if confirmButton is missing value then error "File dialog confirmation missing: " & buttonLabel
+              if confirmButton is missing value and buttonLabel is "Save" then set confirmButton to my waitForDialogButton(processRef, "Export", 10)
+              if confirmButton is missing value then error "File dialog confirmation missing: " & buttonLabel & "; visible text: " & my visibleTexts(processRef) & "; buttons: " & my buttonTitles(processRef)
               tell application "System Events"
                   if not enabled of confirmButton then error "File dialog confirmation disabled: " & buttonLabel
                   perform action "AXPress" of confirmButton
@@ -81,6 +82,7 @@ jobs:
                   if not (my waitUntilText(testProcess, "Export local data?", 12)) then error "Export confirmation missing"
                   tell application "System Events" to key code 36
                   delay 1
+                  log "Export dialog before path selection: " & my visibleTexts(testProcess) & "; buttons: " & my buttonTitles(testProcess)
                   my chooseHostedPath(testProcess, exportFolder, "Save")
                   set written to false
                   repeat 15 times
