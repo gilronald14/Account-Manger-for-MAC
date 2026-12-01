@@ -15,7 +15,46 @@ struct REAApp: App {
                 .tint(accent.color)
         }
         .defaultSize(width: 850, height: 530)
+        .commands { OrganizerCommands() }
         Settings { PreferencesView() }
+    }
+}
+
+
+private struct OrganizerActions {
+    let add: () -> Void
+    let find: () -> Void
+    let edit: () -> Void
+    let canEdit: Bool
+}
+
+private struct OrganizerActionsKey: FocusedValueKey {
+    typealias Value = OrganizerActions
+}
+
+private extension FocusedValues {
+    var organizerActions: OrganizerActions? {
+        get { self[OrganizerActionsKey.self] }
+        set { self[OrganizerActionsKey.self] = newValue }
+    }
+}
+
+private struct OrganizerCommands: Commands {
+    @FocusedValue(\.organizerActions) private var actions
+    var body: some Commands {
+        CommandGroup(replacing: .newItem) {
+            Button("New Local Profile") { actions?.add() }
+                .keyboardShortcut("n", modifiers: .command)
+                .disabled(actions == nil)
+        }
+        CommandGroup(after: .textEditing) {
+            Button("Find Profiles") { actions?.find() }
+                .keyboardShortcut("f", modifiers: .command)
+                .disabled(actions == nil)
+            Button("Edit Profile") { actions?.edit() }
+                .keyboardShortcut("e", modifiers: .command)
+                .disabled(actions?.canEdit != true)
+        }
     }
 }
 
@@ -75,6 +114,13 @@ private struct OrganizerView: View {
             }
         }
         .frame(minWidth: 650, minHeight: 420)
+        .focusedSceneValue(\.organizerActions, editor == nil && !showImport && !showInvitation
+            ? OrganizerActions(
+                add: { editor = Editor(.account) },
+                find: { searchFocused = true },
+                edit: { if let account = singleSelectedAccount { editor = Editor(account) } },
+                canEdit: singleSelectedAccount != nil
+            ) : nil)
         .task { if organizer == nil { load() } }
         .sheet(item: $serverExperience) { experience in
             PublicServerBrowserView(placeID: experience.placeID)
@@ -266,7 +312,6 @@ private struct OrganizerView: View {
                     .accessibilityIdentifier("profile-search")
                     .textFieldStyle(.roundedBorder)
                 Button("Find") { searchFocused = true }
-                    .keyboardShortcut("f", modifiers: .command)
                     .help("Focus profile search (Command-F).")
             }
             List(selection: $selected) {
@@ -342,7 +387,8 @@ private struct OrganizerView: View {
             .listStyle(.inset)
             .scrollContentBackground(palette == nil ? .visible : .hidden)
             .background(palette.map { $0.color($0.background) } ?? Color.clear)
-            .overlay(Rectangle().stroke(palette.map { $0.color($0.border) } ?? .clear))
+            .overlay(Rectangle().stroke(palette.map { $0.color($0.border) } ?? .clear)
+                .allowsHitTesting(false).accessibilityHidden(true))
             .tint(palette.map { $0.color($0.accent) } ?? accent.color)
             .accessibilityIdentifier("profile-list")
             .onChange(of: visibleIDs) { visibleIDs in
@@ -351,7 +397,6 @@ private struct OrganizerView: View {
             HStack {
                 Menu("Add Profile") {
                     Button("Create Local Profile") { editor = Editor(.account) }
-                        .keyboardShortcut("n", modifiers: .command)
                         .accessibilityIdentifier("create-local-profile")
                     Button("Import Usernames") { showImport = true }
                     Link("Sign in on Roblox", destination: URL(string: "https://www.roblox.com/login")!)
@@ -361,7 +406,6 @@ private struct OrganizerView: View {
                 Button("Edit") { if let editing { editor = Editor(editing) } }
                     .disabled(selected.count != 1)
                     .accessibilityIdentifier("profile-edit-button")
-                    .keyboardShortcut("e", modifiers: .command)
                 Button("Remove") { confirmRemoval = true }
                     .disabled(selected.isEmpty)
                     .accessibilityIdentifier("profile-remove-button")
