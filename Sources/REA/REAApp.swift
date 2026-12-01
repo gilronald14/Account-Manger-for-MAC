@@ -267,9 +267,6 @@ private struct OrganizerView: View {
                         ForEach(search.isEmpty && groupStates[group]?.isCollapsed == true ? [] : (groups[group] ?? [])) { account in
                             VStack(alignment: .leading) {
                                 Text(title(account))
-                                    .accessibilityAction {
-                                        selected = [account.id]
-                                    }
                                 if !hideUsernames, !account.label.isEmpty {
                                     Text("@\(account.username)").foregroundStyle(.secondary)
                                 }
