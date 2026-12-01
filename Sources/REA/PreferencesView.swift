@@ -1,4 +1,5 @@
 import SwiftUI
+import REACore
 
 enum AppAppearance: String, CaseIterable, Identifiable {
     case system = "System"
@@ -42,7 +43,31 @@ struct PreferencesView: View {
     @AppStorage("manualAccountOrder") private var manualAccountOrder = false
     @AppStorage("appearance") private var appearance = AppAppearance.system
     @AppStorage("recentLimit") private var recentLimit = 10
+    @AppStorage("themeJSON") private var themeJSON = ""
+    @AppStorage("showPanelHeaders") private var showPanelHeaders = true
     @State private var confirmReset = false
+    @State private var editTheme = false
+    @State private var importTheme = false
+    @State private var exportTheme = false
+    @State private var themeDocument: BackupDocument?
+    @State private var themeError: String?
+    @State private var readingTheme = false
+
+    private var currentTheme: ThemeConfiguration {
+        var value = ThemeConfiguration.stored(themeJSON) ?? ThemeConfiguration()
+        value.textSize = profileTextSize
+        value.compact = compactProfiles
+        value.showHeaders = showPanelHeaders
+        return value
+    }
+
+    private func applyTheme(_ theme: ThemeConfiguration) throws {
+        let data = try theme.encoded()
+        themeJSON = String(decoding: data, as: UTF8.self)
+        profileTextSize = theme.textSize
+        compactProfiles = theme.compact
+        showPanelHeaders = theme.showHeaders
+    }
 
     var body: some View {
         TabView {
@@ -66,14 +91,32 @@ struct PreferencesView: View {
                         Text(choice.rawValue).tag(choice)
                     }
                 }
+                .accessibilityIdentifier("appearance-picker")
                 Picker("Accent", selection: $accent) {
                     ForEach(AppAccent.allCases) { choice in
                         Text(choice.rawValue).tag(choice)
                     }
                 }
+                .accessibilityIdentifier("accent-picker")
                 Stepper("Profile text size: \(profileTextSize)", value: $profileTextSize, in: 11...20)
                 Toggle("Compact profile rows", isOn: $compactProfiles)
+                    .accessibilityIdentifier("compact-profiles")
                 Toggle("Show profile notes", isOn: $showProfileNotes)
+                    .accessibilityIdentifier("show-profile-notes")
+                Toggle("Show panel headings", isOn: $showPanelHeaders)
+                HStack {
+                    Button("Customize Theme…") { editTheme = true }
+                        .accessibilityIdentifier("customize-theme")
+                    Button("Use Native Colors") { themeJSON = "" }
+                        .disabled(themeJSON.isEmpty)
+                }
+                HStack {
+                    Button("Import Theme…") { importTheme = true }.disabled(readingTheme)
+                    Button("Export Theme…") {
+                        do { themeDocument = BackupDocument(data: try currentTheme.encoded()); exportTheme = true }
+                        catch { themeError = error.localizedDescription }
+                    }
+                }
             }
             .formStyle(.grouped)
             .tabItem { Label("Appearance", systemImage: "paintbrush") }
@@ -92,15 +135,41 @@ struct PreferencesView: View {
                 .tabItem { Label("Diagnostics", systemImage: "waveform.path.ecg") }
         }
         .padding(12)
-        .frame(width: 480, height: 350)
+        .frame(width: 520, height: 480)
         .preferredColorScheme(appearance.colorScheme)
         .tint(accent.color)
+        .sheet(isPresented: $editTheme) {
+            ThemeEditor(draft: currentTheme, save: applyTheme)
+        }
+        .fileImporter(isPresented: $importTheme, allowedContentTypes: [.json]) { result in
+            guard case let .success(url) = result else { return }
+            readingTheme = true
+            Task {
+                defer { readingTheme = false }
+                do {
+                    let data = try await Task.detached(priority: .userInitiated) {
+                        try BackupDocument.read(url)
+                    }.value
+                    try applyTheme(ThemeConfiguration.decode(data))
+                } catch { themeError = "Could not import this theme. " + error.localizedDescription }
+            }
+        }
+        .fileExporter(isPresented: $exportTheme, document: themeDocument,
+                      contentType: .json, defaultFilename: "REA Theme") { result in
+            themeDocument = nil
+            if case let .failure(error) = result { themeError = error.localizedDescription }
+        }
+        .alert("Theme", isPresented: Binding(
+            get: { themeError != nil }, set: { if !$0 { themeError = nil } }
+        )) { Button("OK") { themeError = nil } } message: { Text(themeError ?? "") }
         .confirmationDialog("Reset appearance and organizer preferences?", isPresented: $confirmReset) {
             Button("Reset Preferences", role: .destructive) {
                 hideUsernames = false
                 manualAccountOrder = false
                 sortByRecentHandoff = false
                 appearance = .system
+                themeJSON = ""
+                showPanelHeaders = true
                 recentLimit = 10
                 accent = .system
                 compactProfiles = false

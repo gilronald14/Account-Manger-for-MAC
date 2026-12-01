@@ -28,6 +28,10 @@ private struct OrganizerView: View {
     @AppStorage("compactProfiles") private var compactProfiles = false
     @AppStorage("profileTextSize") private var profileTextSize = 13
     @AppStorage("showProfileNotes") private var showProfileNotes = true
+    @AppStorage("themeJSON") private var themeJSON = ""
+    @AppStorage("showPanelHeaders") private var showPanelHeaders = true
+    @FocusState private var searchFocused: Bool
+    private var customTheme: ThemeConfiguration? { ThemeConfiguration.stored(themeJSON) }
     @State private var organizer: Organizer?
     @State private var storeRevision: KeychainStore.Revision?
     @State private var requiresReload = false
@@ -136,7 +140,7 @@ private struct OrganizerView: View {
                     .accessibilityIdentifier("import-usernames-field")
                 if let importError { Text(importError).foregroundStyle(.red) }
                 HStack {
-                    Button("Cancel", role: .cancel) { showImport = false }
+                    Button("Cancel", role: .cancel) { showImport = false }.keyboardShortcut(.cancelAction)
                     Spacer()
                     Button("Import") {
                         do {
@@ -171,6 +175,7 @@ private struct OrganizerView: View {
                 HStack {
                     Button("Cancel", role: .cancel) { showInvitation = false }
                         .accessibilityIdentifier("cancel-private-invitation")
+                        .keyboardShortcut(.cancelAction)
                     Spacer()
                     Button("Open on Roblox") { openInvitation() }
                         .accessibilityIdentifier("submit-private-invitation")
@@ -223,7 +228,7 @@ private struct OrganizerView: View {
         let moveID = manualAccountOrder && search.isEmpty && selected.count == 1 ? editing?.id : nil
         return VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("Accounts").font(.title2.bold())
+                if showPanelHeaders { Text("Accounts").font(.title2.bold()) }
                 Spacer()
                 Menu("Order") {
                     Toggle("Manual Profile Order", isOn: $manualAccountOrder)
@@ -251,9 +256,15 @@ private struct OrganizerView: View {
                 .fixedSize()
                 .accessibilityIdentifier("backup-menu")
             }
-            TextField("Search profiles", text: $search)
-                .accessibilityIdentifier("profile-search")
-                .textFieldStyle(.roundedBorder)
+            HStack {
+                TextField("Search profiles", text: $search)
+                    .focused($searchFocused)
+                    .accessibilityIdentifier("profile-search")
+                    .textFieldStyle(.roundedBorder)
+                Button("Find") { searchFocused = true }
+                    .keyboardShortcut("f", modifiers: .command)
+                    .help("Focus profile search (Command-F).")
+            }
             List(selection: $selected) {
                 ForEach(groupNames, id: \.self) { group in
                     Section {
@@ -264,12 +275,12 @@ private struct OrganizerView: View {
                         }
                         ForEach(search.isEmpty && groupStates[group]?.isCollapsed == true ? [] : (groups[group] ?? [])) { account in
                             VStack(alignment: .leading) {
-                                Text(title(account))
+                                Text(title(account)).foregroundStyle(customTheme.map { $0.color($0.foreground) } ?? .primary)
                                 if !hideUsernames, !account.label.isEmpty {
-                                    Text("@\(account.username)").foregroundStyle(.secondary)
+                                    Text("@\(account.username)").foregroundStyle(customTheme.map { $0.color($0.foreground) } ?? .secondary)
                                 }
                                 if let notes = account.description ?? account.notes, showProfileNotes, !compactProfiles, !hideUsernames {
-                                    Text(notes).foregroundStyle(.secondary).lineLimit(2)
+                                    Text(notes).foregroundStyle(customTheme.map { $0.color($0.foreground) } ?? .secondary).lineLimit(2)
                                 }
                             }
                             .font(.system(size: CGFloat(min(max(profileTextSize, 11), 20))))
@@ -293,6 +304,9 @@ private struct OrganizerView: View {
                                     }
                                 }
                             }
+                            .listRowBackground(customTheme.map { theme in
+                                theme.color(selected.contains(account.id) ? theme.selection : theme.background)
+                            })
                             .tag(account.id)
                         }
                     } header: {
@@ -320,6 +334,10 @@ private struct OrganizerView: View {
                 }
             }
             .listStyle(.inset)
+            .scrollContentBackground(customTheme == nil ? .visible : .hidden)
+            .background(customTheme.map { $0.color($0.background) } ?? Color.clear)
+            .overlay(Rectangle().stroke(customTheme.map { $0.color($0.border) } ?? .clear))
+            .tint(customTheme.map { $0.color($0.accent) })
             .accessibilityIdentifier("profile-list")
             .onChange(of: visibleIDs) { visibleIDs in
                 selected.formIntersection(visibleIDs)
@@ -337,6 +355,7 @@ private struct OrganizerView: View {
                 Button("Edit") { if let editing { editor = Editor(editing) } }
                     .disabled(selected.count != 1)
                     .accessibilityIdentifier("profile-edit-button")
+                    .keyboardShortcut("e", modifiers: .command)
                 Button("Remove") { confirmRemoval = true }
                     .disabled(selected.isEmpty)
                     .accessibilityIdentifier("profile-remove-button")
@@ -360,7 +379,7 @@ private struct OrganizerView: View {
 
     private func experiencePanel(_ organizer: Organizer) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Experiences").font(.title2.bold())
+            if showPanelHeaders { Text("Experiences").font(.title2.bold()) }
             HStack {
                 RobloxBrowserMenu(
                     selectedAccount: hideUsernames ? nil : singleSelectedAccount,

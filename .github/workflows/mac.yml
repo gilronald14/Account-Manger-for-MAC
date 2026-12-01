@@ -19,6 +19,7 @@ jobs:
         run: |
           python3 scripts/validate_requirements.py
           python3 scripts/orchestrate.py validate
+          python3 scripts/orchestrate.py resume
           python3 -B -m unittest discover -s scripts -p test_orchestration.py
       - name: Scan tracked text for credential patterns
         run: bash scripts/check-tracked-secrets.sh
