@@ -75,7 +75,12 @@ jobs:
           '''
           Path(os.environ["RUNNER_TEMP"], "picker.applescript").write_text(helpers + body)
           PY
-          binary="$(swift build --show-bin-path)/REA"
+          app="$RUNNER_TEMP/REA Picker.app"
+          mkdir -p "$app/Contents/MacOS"
+          cp "$(swift build --show-bin-path)/REA" "$app/Contents/MacOS/REA"
+          cp scripts/Info.plist "$app/Contents/Info.plist"
+          codesign --force --sign - "$app"
+          binary="$app/Contents/MacOS/REA"
           "$binary" >"$RUNNER_TEMP/rea-picker-app.log" 2>&1 &
           app_pid=$!
           trap 'kill "$app_pid" 2>/dev/null || true' EXIT
