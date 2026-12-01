@@ -12,13 +12,13 @@ permissions:
 jobs:
   diagnose:
     runs-on: macos-15
-    timeout-minutes: 8
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - name: Build debug executable
         run: swift build
       - name: Exercise isolated backup picker
-        timeout-minutes: 5
+        timeout-minutes: 7
         run: |
           set -euo pipefail
           fixture="$RUNNER_TEMP/rea-recovery.json"
@@ -41,6 +41,32 @@ jobs:
               return (item 2 of secondPosition) < (item 2 of firstPosition)
           end groupOrderIsCorrect
 
+          on chooseHostedPath(processRef, targetPath, buttonLabel)
+              tell application "System Events"
+                  set frontmost of processRef to true
+                  repeat with windowRef in windows of processRef
+                      try
+                          if (count of sheets of windowRef) > 0 then click sheet 1 of windowRef
+                      end try
+                  end repeat
+                  delay 0.5
+                  keystroke "g" using {command down, shift down}
+                  delay 0.8
+                  keystroke "a" using command down
+                  set the clipboard to targetPath
+                  keystroke "v" using command down
+                  delay 0.7
+                  key code 36
+                  delay 1
+              end tell
+              set confirmButton to my waitForDialogButton(processRef, buttonLabel, 12)
+              if confirmButton is missing value then error "File dialog confirmation missing: " & buttonLabel
+              tell application "System Events"
+                  if not enabled of confirmButton then error "File dialog confirmation disabled: " & buttonLabel
+                  perform action "AXPress" of confirmButton
+              end tell
+          end chooseHostedPath
+
           on run argv
               set appPID to item 1 of argv as integer
               set fixturePath to item 2 of argv
@@ -48,6 +74,36 @@ jobs:
                   set testProcess to first application process whose unix id is appPID
                   set frontmost of testProcess to true
               end tell
+              if (count of argv) > 2 and item 3 of argv is "export" then
+                  set exportFolder to do shell script "/usr/bin/dirname " & quoted form of fixturePath
+                  set exportPath to exportFolder & "/REA Organizer Backup.json"
+                  my pressMenuItem(testProcess, "backup-menu", "Backup", "Export Organizer Backup")
+                  if not (my waitUntilText(testProcess, "Export local data?", 12)) then error "Export confirmation missing"
+                  tell application "System Events" to key code 36
+                  delay 1
+                  my chooseHostedPath(testProcess, exportFolder, "Save")
+                  set written to false
+                  repeat 15 times
+                      try
+                          do shell script "/usr/bin/test -f " & quoted form of exportPath
+                          set written to true
+                          exit repeat
+                      end try
+                      delay 0.3
+                  end repeat
+                  if not written then error "Export file was not written"
+                  set editButton to my waitForElement(testProcess, "profile-edit-button", "Edit", 12)
+                  if not (my selectProfileRow(testProcess, "GUI Previous Account", editButton)) then error "Restore target selection failed"
+                  my pressIdentifier(testProcess, "profile-remove-button", "Remove", 12)
+                  my pressIdentifier(testProcess, "confirm-remove-profiles", "Remove Profiles", 12)
+                  if not (my waitUntilAbsent(testProcess, "GUI Previous Account", 12)) then error "Restore target remained after removal"
+                  my pressMenuItem(testProcess, "backup-menu", "Backup", "Import Organizer Backup")
+                  delay 0.7
+                  my chooseHostedPath(testProcess, exportPath, "Open")
+                  if not (my waitUntilText(testProcess, "GUI Previous Account", 15)) then error "Exported backup did not restore the removed account"
+                  if not (my waitUntilText(testProcess, "GUI Recovered Account", 12)) then error "Exported backup removed another account"
+                  return "Native backup export and reimport restored the removed profile."
+              end if
               if (count of argv) > 2 then
                   set pageText to my visibleTexts(testProcess)
                   if (offset of "GUI Recovered Account" in pageText) is 0 then error "Recovered account missing after ordering restart"
@@ -236,3 +292,15 @@ jobs:
           app_pid=$!
           sleep 4
           osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture" ordering-restart
+          osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture" export
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          backup = json.loads(Path(os.environ["RUNNER_TEMP"], "REA Organizer Backup.json").read_text())
+          assert backup["version"] == 2
+          profiles = {p["username"]: p for p in backup["profiles"]}
+          assert set(profiles) == {"guirecovered", "guipreserved"}
+          assert profiles["guirecovered"]["description"] == "Hosted persisted description"
+          assert all("lastUsed" not in p and "recentPlaceIDs" not in p for p in profiles.values())
+          print("Exported backup contains the expected metadata and excludes handoff history.")
+          PY
