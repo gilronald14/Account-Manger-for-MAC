@@ -80,6 +80,7 @@ jobs:
               set popupRef to my waitForElement(processRef, identifier, "", 12)
               if popupRef is missing value then error "Popup missing: " & identifier
               tell application "System Events"
+                  log "Popup role: " & (role of popupRef as text)
                   perform action "AXPress" of popupRef
                   delay 0.3
                   set menuNodes to entire contents of processRef
@@ -90,15 +91,21 @@ jobs:
                       end try
                   end repeat
                   if choiceRef is missing value then error "Popup choice missing: " & choice
+                  log "Popup choice: " & (name of choiceRef as text)
                   perform action "AXPress" of choiceRef
               end tell
           end choosePopup
 
           on verifyPopup(processRef, identifier, expectedValue)
-              set popupRef to my waitForElement(processRef, identifier, "", 12)
-              if popupRef is missing value then error "Popup missing: " & identifier
-              tell application "System Events" to set actualValue to value of attribute "AXValue" of popupRef as text
-              if actualValue is not expectedValue then error identifier & " expected " & expectedValue & " observed " & actualValue
+              set actualValue to "unavailable"
+              repeat 12 times
+                  set popupRef to my waitForElement(processRef, identifier, "", 12)
+                  if popupRef is missing value then error "Popup missing: " & identifier
+                  tell application "System Events" to set actualValue to value of attribute "AXValue" of popupRef as text
+                  if actualValue is expectedValue then return
+                  delay 0.3
+              end repeat
+              error identifier & " expected " & expectedValue & " observed " & actualValue
           end verifyPopup
 
           on settingsTab(processRef, titleText)
