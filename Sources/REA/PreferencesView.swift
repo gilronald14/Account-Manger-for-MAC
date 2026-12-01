@@ -168,7 +168,11 @@ struct PreferencesView: View {
         }
         .alert("Theme", isPresented: Binding(
             get: { themeError != nil }, set: { if !$0 { themeError = nil } }
-        )) { Button("OK") { themeError = nil } } message: { Text(themeError ?? "") }
+        )) {
+            Button("OK") { themeError = nil }
+                .keyboardShortcut(.defaultAction)
+                .accessibilityIdentifier("theme-error-ok")
+        } message: { Text(themeError ?? "") }
         .confirmationDialog("Reset appearance and organizer preferences?", isPresented: $confirmReset) {
             Button("Reset Preferences", role: .destructive) {
                 hideUsernames = false
