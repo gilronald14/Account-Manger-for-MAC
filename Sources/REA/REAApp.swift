@@ -113,7 +113,12 @@ private struct OrganizerView: View {
                                                   preferredPlaceID: placeID.isEmpty ? nil : placeID))
                         }
                     case .experience:
-                        try data.add(Experience(placeID: editor.first, name: editor.second))
+                        let experience = try Experience(placeID: editor.first, name: editor.second)
+                        if let savedID = editor.experienceID {
+                            try data.renameExperience(savedID, to: experience.name)
+                        } else {
+                            try data.add(experience)
+                        }
                     case .group:
                         if editor.group.isEmpty { try data.createGroup(editor.first) }
                         else { try data.renameGroup(editor.group, to: editor.first) }
@@ -160,12 +165,14 @@ private struct OrganizerView: View {
                     .onChange(of: invitation) { _ in invalidInvitation = false }
                 if invalidInvitation {
                     Text("Enter an official Roblox private server invitation.")
+                        .accessibilityIdentifier("invalid-private-invitation")
                         .foregroundStyle(.red)
                 }
                 HStack {
                     Button("Cancel", role: .cancel) { showInvitation = false }
                     Spacer()
                     Button("Open on Roblox") { openInvitation() }
+                        .accessibilityIdentifier("submit-private-invitation")
                         .keyboardShortcut(.defaultAction)
                         .disabled(invitation.isEmpty)
                 }
@@ -230,6 +237,7 @@ private struct OrganizerView: View {
                     Toggle("Sort by Last Browser Handoff", isOn: $sortByRecentHandoff)
                         .disabled(manualAccountOrder)
                     Button("Add Group") { editor = Editor(.group) }
+                        .accessibilityIdentifier("add-group")
                     Divider()
                     Button("Move Selected Profile Up") {
                         if let moveID { change { $0.moveAccount(moveID, .up) } }
@@ -316,6 +324,8 @@ private struct OrganizerView: View {
             HStack {
                 Menu("Add Profile") {
                     Button("Create Local Profile") { editor = Editor(.account) }
+                        .keyboardShortcut("n", modifiers: .command)
+                        .accessibilityIdentifier("create-local-profile")
                     Button("Import Usernames") { showImport = true }
                     Link("Sign in on Roblox", destination: URL(string: "https://www.roblox.com/login")!)
                 }
@@ -369,6 +379,7 @@ private struct OrganizerView: View {
                     }
                     Menu {
                         Button("Browse Public Servers") { serverExperience = experience }
+                        Button("Rename Favorite") { editor = Editor(experience) }
                         Button("Remove Favorite", role: .destructive) {
                             change { $0.removeExperience(experience.id) }
                         }
@@ -384,6 +395,7 @@ private struct OrganizerView: View {
                 Button("Add Experience") { editor = Editor(.experience) }
                     .accessibilityIdentifier("add-experience-button")
                 Button("Open Private Server Link") { showInvitation = true }
+                    .accessibilityIdentifier("open-private-invitation")
             }
             if !handoff.isEmpty { Text(handoff).foregroundStyle(.secondary) }
             if requiresReload { Button("Reload Organizer") { load() } }
@@ -486,6 +498,7 @@ private struct Editor: Identifiable {
     let id = UUID()
     let kind: Kind
     var accountID: UUID?
+    var experienceID: String?
     var first = ""
     var second = ""
     var notes = ""
@@ -498,6 +511,13 @@ private struct Editor: Identifiable {
         kind = .group
         first = groupName
         group = groupName
+    }
+
+    init(_ experience: Experience) {
+        kind = .experience
+        experienceID = experience.id
+        first = experience.placeID
+        second = experience.name
     }
 
     init(_ account: Account) {
@@ -533,6 +553,7 @@ private struct EntryForm: View {
             } else {
                 TextField(entry.kind == .group ? "Group name" : entry.kind == .account ? "Roblox username" : "Place ID or Roblox experience URL", text: $entry.first)
                     .accessibilityIdentifier("entry-first-field")
+                    .disabled(entry.experienceID != nil)
             }
             if entry.kind != .group {
                 TextField(entry.kind == .account ? "Alias (optional)" : "Experience name", text: $entry.second)
@@ -545,7 +566,7 @@ private struct EntryForm: View {
                     .accessibilityIdentifier("entry-notes-field")
                 ProfileMetadataFields(draft: $entry.metadata)
             }
-            if let error { Text(error).foregroundStyle(.red) }
+            if let error { Text(error).foregroundStyle(.red).accessibilityIdentifier("editor-error") }
             HStack {
                 Spacer()
                 Button("Cancel", role: .cancel) { dismiss() }.keyboardShortcut(.cancelAction)

@@ -324,6 +324,11 @@ public struct Organizer: Codable, Equatable {
         return destination.map { (source, $0) }
     }
 
+    public mutating func renameExperience(_ id: String, to name: String) throws {
+        guard let index = experiences.firstIndex(where: { $0.id == id }) else { return }
+        experiences[index] = try Experience(placeID: id, name: name)
+    }
+
     public mutating func removeExperience(_ id: String) {
         experiences.removeAll { $0.id == id }
         recentHandoffs?.removeAll { $0 == id }
