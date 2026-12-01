@@ -33,3 +33,13 @@ The existing Hermes CLI is v0.23.1. Its default custom NVIDIA NIM profile uses d
 The hosted backup file-picker experiment failed to expose a recovered profile on run 46557906279. Its retry was canceled after stalling in the hosted GUI step. The two test scripts were restored exactly to the passing revision; no app backup behavior was changed. Next task is to inspect the picker state and selected URL using an isolated hosted test before enabling the backup assertion in the release workflow.
 
 [NVIDIA GLM model reference](https://build.nvidia.com/z-ai/glm-5-3-flash/apireference) · [Deprecated StarCoder2 endpoint](https://build.nvidia.com/bigcode/starcoder2-15b) · [Hermes CLI](https://hermes-agent.nousresearch.com/docs/reference/cli-commands)
+
+## V8 backup recovery
+
+The isolated debug-bundle job passed native backup recovery in run 46596558548. The initial failure was caused by the test leaving the Open sheet unfocused, so Go to Folder did not receive the path and Open remained disabled. Focusing the sheet before navigating selected the actual JSON file. No decoder change was needed.
+
+Run 46598337581 at 0a36383 then confirmed a preserving merge: an original synthetic profile remained after importing a recovered profile and favorite through the native file picker. The full ARM64 run 46598337564 at that exact revision passed 36 Swift tests and three orchestration tests, packaging and existing workspace GUI/restart checks. Test artifact 15462807175 is available. KeychainRecoveryTests uses a uniquely named service, verifies backup recovery and reload, rejects a stale save, and deletes its own item. This is hosted Keychain evidence; normal-user M1 prompts and upgrades remain open.
+
+The V8 Hermes diagnosis request used the verified GLM override but returned no deliverable within its bounded attempt. A shorter independent Hermes review returned a useful persistence check. The current suite already retains previous records across restart, and the combined experimental check also reasserted the imported favorite. The combined lengthy GUI experiment was canceled after stalling; the passing workspace suite was restored and recovery is covered by the isolated job. The follow-up description edit test remains queued in run 46599106260 with no assigned macOS runner.
+
+Remaining independently executable checks include description persistence, account/group ordering, actual backup export/reimport, broader accessibility and final integrated audit. Release candidate approval remains open.
