@@ -359,12 +359,15 @@ private struct OrganizerView: View {
                             .tag(account.id)
                         }
                     } header: {
-                        Button(group.isEmpty ? "Ungrouped" : group) {
+                        if group.isEmpty {
+                            Text("Ungrouped")
+                                .foregroundStyle(palette.map { $0.color($0.foreground) } ?? .secondary)
+                        } else {
+                        Button(group) {
                             editor = Editor(groupName: group)
                         }
                             .buttonStyle(.plain)
                             .foregroundStyle(palette.map { $0.color($0.foreground) } ?? .secondary)
-                            .disabled(group.isEmpty)
                             .accessibilityIdentifier("group-header-\(group)")
                             .contextMenu {
                                 if !group.isEmpty {
@@ -380,6 +383,7 @@ private struct OrganizerView: View {
                                     Button("Remove Group", role: .destructive) { groupToRemove = group }
                                 }
                             }
+                        }
                     }
                 }
             }
