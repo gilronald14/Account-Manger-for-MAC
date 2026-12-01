@@ -30,6 +30,17 @@ jobs:
           source = Path("scripts/check-workspace-flows.applescript").read_text()
           helpers = source[:source.index("on run argv")]
           body = r'''
+          on groupOrderIsCorrect(processRef)
+              set firstHeader to my waitForElement(processRef, "group-header", "GUI First Group", 10)
+              set secondHeader to my waitForElement(processRef, "group-header", "GUI Second Group", 10)
+              if firstHeader is missing value or secondHeader is missing value then error "Group header controls missing"
+              tell application "System Events"
+                  set firstY to item 2 of (position of firstHeader)
+                  set secondY to item 2 of (position of secondHeader)
+              end tell
+              return secondY < firstY
+          end groupOrderIsCorrect
+
           on run argv
               set appPID to item 1 of argv as integer
               set fixturePath to item 2 of argv
@@ -42,8 +53,7 @@ jobs:
                   if (offset of "GUI Recovered Account" in pageText) is 0 then error "Recovered account missing after ordering restart"
                   if (offset of "GUI Previous Account" in pageText) is 0 then error "Previous account missing after ordering restart"
                   if (offset of "GUI Recovered Account" in pageText) > (offset of "GUI Previous Account" in pageText) then error "Manual account order did not persist"
-                  if (offset of "GUI First Group" in pageText) is 0 or (offset of "GUI Second Group" in pageText) is 0 then error "Saved groups missing after restart"
-                  if (offset of "GUI Second Group" in pageText) > (offset of "GUI First Group" in pageText) then error "Group order did not persist"
+                  if not (my groupOrderIsCorrect(testProcess)) then error "Group order did not persist"
                   return "Manual account and group order survived application restart."
               end if
               my pressMenuItem(testProcess, "add-profile-menu", "Add Profile", "Create Local Profile")
@@ -174,8 +184,7 @@ jobs:
               set afterOrder to my visibleTexts(testProcess)
               if (offset of "GUI Recovered Account" in afterOrder) > (offset of "GUI Previous Account" in afterOrder) then error "Manual move did not reorder selected profile"
               log "Workspace before group actions: " & my visibleTexts(testProcess)
-              if not (my waitUntilText(testProcess, "GUI First Group", 12)) then error "First empty group missing; visible text: " & my visibleTexts(testProcess)
-              if not (my waitUntilText(testProcess, "GUI Second Group", 12)) then error "Second empty group missing"
+              if (my waitForElement(testProcess, "group-header", "GUI First Group", 12)) is missing value then error "First group button missing"
               set groupHeader to my waitForElement(testProcess, "group-header", "GUI Second Group", 12)
               if groupHeader is missing value then error "Group header unavailable"
               tell application "System Events"
@@ -193,8 +202,7 @@ jobs:
                   if moveItem is missing value then error "Group order menu item unavailable"
                   perform action "AXPress" of moveItem
               end tell
-              set groupText to my visibleTexts(testProcess)
-              if (offset of "GUI Second Group" in groupText) > (offset of "GUI First Group" in groupText) then error "Group move did not change the order"
+              if not (my groupOrderIsCorrect(testProcess)) then error "Group move did not change the order"
               return "Native backup recovery, persisted description, manual account reorder and group reorder passed."
           end run
           '''
