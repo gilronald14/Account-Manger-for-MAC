@@ -384,6 +384,37 @@ on run argv
 	if not (my identifierAbsent(testProcess, "entry-save-button", 16)) then error "flow=favorite-create: editor did not close"
 	if not (my waitUntilText(testProcess, "GUI Smoke Favorite", 16)) then error "flow=favorite-create: saved favorite missing"
 
+	-- Rename the saved favorite in place.
+	my pressMenuItem(testProcess, "experience-actions", "Experience Actions", "Rename Favorite")
+	my setFieldValue(testProcess, "entry-second-field", "GUI Renamed Favorite", 12)
+	my pressIdentifier(testProcess, "entry-save-button", "Save", 12)
+	if not (my identifierAbsent(testProcess, "entry-save-button", 16)) then error "flow=favorite-rename: editor did not close"
+	if not (my waitUntilText(testProcess, "GUI Renamed Favorite", 16)) then error "flow=favorite-rename: renamed favorite missing"
+	if not (my waitUntilAbsent(testProcess, "GUI Smoke Favorite", 8)) then error "flow=favorite-rename: old name remained"
+
+	-- Enter a fictional invalid invitation, then correct the input and cancel.
+	my pressIdentifier(testProcess, "open-private-invitation", "Open Private Server Link", 12)
+	set invitationField to my waitForElement(testProcess, "private-invitation", "", 12)
+	if invitationField is missing value then error "flow=invitation-validation: field unavailable"
+	tell application "System Events"
+		set focused of invitationField to true
+		delay 0.3
+		keystroke "fictional-invalid-invitation"
+	end tell
+	my pressIdentifier(testProcess, "submit-private-invitation", "Open on Roblox", 12)
+	if (my waitForElement(testProcess, "invalid-private-invitation", "", 12)) is missing value then error "flow=invitation-validation: inline error missing"
+	tell application "System Events"
+		set focused of invitationField to true
+		delay 0.3
+		keystroke "a" using command down
+		keystroke "fictional-correction"
+	end tell
+	if not (my identifierAbsent(testProcess, "invalid-private-invitation", 12)) then error "flow=invitation-correction: inline error did not clear"
+	set cancelInvitation to my findDialogButton(testProcess, "Cancel")
+	if cancelInvitation is missing value then error "flow=invitation-correction: cancel unavailable"
+	tell application "System Events" to perform action "AXPress" of cancelInvitation
+	if not (my identifierAbsent(testProcess, "private-invitation", 12)) then error "flow=invitation-correction: sheet did not close"
+
 	-- Flow 2: create a second profile assigned to a new group.
 	my pressMenuItem(testProcess, "add-profile-menu", "Add Profile", "Create Local Profile")
 	my setFieldValue(testProcess, "entry-first-field", "guismokesecond", 12)
@@ -507,5 +538,5 @@ on run argv
 		log "Hosted GUI profile removal: NOT RUN (row selection is not drivable through accessibility on this runner)."
 	end if
 
-	return "Hosted workspace GUI flows passed: profile create, duplicate rejection, favorite validation and creation, group assign, search filter, username masking, backup dialog, settings, browser menu."
+	return "Hosted workspace GUI flows passed: profile create, duplicate rejection, favorite validation, creation and rename, invitation correction, group assign, search filter, username masking, backup dialog, settings, browser menu."
 end run
