@@ -35,10 +35,10 @@ jobs:
               set secondHeader to my waitForElement(processRef, "group-header-GUI Second Group", "GUI Second Group", 10)
               if firstHeader is missing value or secondHeader is missing value then error "Group header controls missing"
               tell application "System Events"
-                  set firstY to item 2 of (position of firstHeader)
-                  set secondY to item 2 of (position of secondHeader)
+                  set firstPosition to position of firstHeader
+                  set secondPosition to position of secondHeader
               end tell
-              return secondY < firstY
+              return (item 2 of secondPosition) < (item 2 of firstPosition)
           end groupOrderIsCorrect
 
           on run argv
@@ -205,7 +205,6 @@ jobs:
                           try
                               if role of popupNode is "AXMenuItem" then
                                   set itemTitle to name of popupNode as text
-                                  log "Group popup item: " & itemTitle
                                   if itemTitle is "Move Group Up" then set moveItem to contents of popupNode
                               end if
                           end try
