@@ -501,15 +501,25 @@ on run argv
 	set fixturePath to item 2 of argv
 	my pressMenuItem(testProcess, "backup-menu", "Backup", "Import Organizer Backup")
 	delay 0.7
+	set the clipboard to fixturePath
 	tell application "System Events"
+		set frontmost of testProcess to true
 		keystroke "g" using {command down, shift down}
-		delay 0.5
-		keystroke fixturePath
-		key code 36
+		delay 0.8
+		keystroke "v" using command down
 		delay 0.6
 		key code 36
 	end tell
-	if not (my waitUntilText(testProcess, "GUI Recovered Account", 20)) then error "flow=backup-import: recovered profile missing"
+	set openButton to my waitForDialogButton(testProcess, "Open", 10)
+	if openButton is missing value then set openButton to my waitForDialogButton(testProcess, "Import", 10)
+	tell application "System Events"
+		if openButton is not missing value then
+			perform action "AXPress" of openButton
+		else
+			key code 36
+		end if
+	end tell
+	if not (my waitUntilText(testProcess, "GUI Recovered Account", 20)) then error "flow=backup-import: recovered profile missing; visible texts:" & my visibleTexts(testProcess)
 	if not (my waitUntilText(testProcess, "GUI Recovered Favorite", 12)) then error "flow=backup-import: recovered favorite missing"
 	if not (my waitUntilText(testProcess, "GUI Smoke Alias", 12)) then error "flow=backup-import: existing profile missing"
 
