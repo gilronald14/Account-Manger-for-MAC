@@ -212,7 +212,7 @@ on selectProfileRow(processRef, needle, verifyButton)
 			if rowRole is "AXRow" then exit repeat
 			set parentOk to true
 			try
-				set rowElement to parent of rowElement
+				set rowElement to value of attribute "AXParent" of rowElement
 			on error
 				set parentOk to false
 			end try
@@ -230,7 +230,7 @@ on selectProfileRow(processRef, needle, verifyButton)
 				if containerRole is "AXOutline" or containerRole is "AXTable" then exit repeat
 				set parentOk to true
 				try
-					set containerRef to parent of containerRef
+					set containerRef to value of attribute "AXParent" of containerRef
 				on error
 					set parentOk to false
 				end try
