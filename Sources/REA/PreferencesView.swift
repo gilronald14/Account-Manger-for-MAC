@@ -114,11 +114,14 @@ struct PreferencesView: View {
                 Text("Profile palette: \(ThemeConfiguration.stored(themeJSON)?.name ?? "Native")")
                     .accessibilityIdentifier("active-theme-name")
                 HStack {
-                    Button("Import Theme…") { importTheme = true }.disabled(readingTheme)
+                    Button("Import Theme…") { importTheme = true }
+                        .accessibilityIdentifier("theme-import")
+                        .disabled(readingTheme)
                     Button("Export Theme…") {
                         do { themeDocument = BackupDocument(data: try currentTheme.encoded()); exportTheme = true }
                         catch { themeError = error.localizedDescription }
                     }
+                    .accessibilityIdentifier("theme-export")
                 }
             }
             .formStyle(.grouped)
@@ -138,7 +141,7 @@ struct PreferencesView: View {
                 .tabItem { Label("Diagnostics", systemImage: "waveform.path.ecg") }
         }
         .padding(12)
-        .frame(width: 520, height: 480)
+        .frame(width: 520, height: 560)
         .preferredColorScheme(appearance.colorScheme)
         .tint(accent.color)
         .sheet(isPresented: $editTheme) {
