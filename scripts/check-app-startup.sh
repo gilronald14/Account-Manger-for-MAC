@@ -7,16 +7,19 @@ log="$(mktemp)"
 
 # The organizer persists to the login Keychain. Verify the session keychain accepts
 # generic-password writes before starting the GUI flows.
+if [ "${RUNNER_ENVIRONMENT:-}" = github-hosted ]; then
+probe_service="rea-ci-probe-$(uuidgen)"
 probe_err="$(mktemp)"
-if ! security add-generic-password -s rea-ci-probe -a ci -w probe -U 2>"$probe_err"; then
+if ! security add-generic-password -s "$probe_service" -a ci -w probe 2>"$probe_err"; then
     echo "Hosted Keychain write probe failed:"
     cat "$probe_err"
     rm -f "$probe_err"
     exit 1
 fi
 rm -f "$probe_err"
-security delete-generic-password -s rea-ci-probe -a ci >/dev/null 2>&1 || true
+security delete-generic-password -s "$probe_service" -a ci >/dev/null 2>&1 || true
 echo "Hosted Keychain write probe succeeded."
+fi
 "$binary" >"$log" 2>&1 &
 pid=$!
 cleanup() {
@@ -68,6 +71,26 @@ APPLESCRIPT
             fi
         done
         osascript scripts/check-workspace-flows.applescript "$pid" persistence
+
+        REA_PID="$pid" python3 - <<'PY'
+import os, subprocess, time
+def sample():
+    fields = subprocess.check_output(
+        ["ps", "-p", os.environ["REA_PID"], "-o", "rss=", "-o", "time="], text=True
+    ).split()
+    seconds = sum(float(part) * 60 ** index
+                  for index, part in enumerate(reversed(fields[1].split(":"))))
+    return int(fields[0]), seconds
+rss0, cpu0 = sample()
+start = time.monotonic()
+time.sleep(5)
+rss1, cpu1 = sample()
+elapsed = time.monotonic() - start
+print(f"Hosted packaged REA sample: resident KiB={rss1}, "
+      f"CPU over {elapsed:.2f}s={max(0, cpu1-cpu0)/elapsed*100:.2f}%. "
+      "Not physical M1, cold-start, peak-memory or thermal evidence.")
+PY
+
     fi
 else
     echo "Hosted window observation: NOT RUN (System Events access unavailable)."
