@@ -83,7 +83,8 @@ jobs:
               if not (my selectProfileRow(testProcess, "GUI Recovered Account", editButton)) then error "Recovered row could not be selected"
               my pressIdentifier(testProcess, "profile-edit-button", "Edit", 10)
               set detailsControl to my waitForElement(testProcess, "profile-details", "Profile details", 10)
-              if detailsControl is missing value then error "Profile details control unavailable"
+              if detailsControl is missing value then set detailsControl to my findTextElement(testProcess, "Profile details")
+              if detailsControl is missing value then error "Profile details control unavailable; visible text: " & my visibleTexts(testProcess)
               tell application "System Events"
                   log "Details accessibility role: " & (role of detailsControl)
                   click detailsControl
@@ -93,7 +94,8 @@ jobs:
               if not (my identifierAbsent(testProcess, "entry-save-button", 15)) then error "Description editor did not close"
               my pressIdentifier(testProcess, "profile-edit-button", "Edit", 10)
               set detailsControl to my waitForElement(testProcess, "profile-details", "Profile details", 10)
-              if detailsControl is missing value then error "Profile details control unavailable"
+              if detailsControl is missing value then set detailsControl to my findTextElement(testProcess, "Profile details")
+              if detailsControl is missing value then error "Profile details control unavailable; visible text: " & my visibleTexts(testProcess)
               tell application "System Events"
                   log "Details accessibility role: " & (role of detailsControl)
                   click detailsControl
