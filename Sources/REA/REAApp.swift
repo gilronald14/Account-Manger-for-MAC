@@ -257,6 +257,11 @@ private struct OrganizerView: View {
             List(selection: $selected) {
                 ForEach(groupNames, id: \.self) { group in
                     Section {
+                        if search.isEmpty && groupStates[group]?.isCollapsed == true {
+                            Text("Group collapsed").foregroundStyle(.secondary)
+                        } else if (groups[group] ?? []).isEmpty {
+                            Text("No profiles").foregroundStyle(.secondary)
+                        }
                         ForEach(search.isEmpty && groupStates[group]?.isCollapsed == true ? [] : (groups[group] ?? [])) { account in
                             VStack(alignment: .leading) {
                                 Text(title(account))
