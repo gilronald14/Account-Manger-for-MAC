@@ -87,7 +87,9 @@ jobs:
               if detailsControl is missing value then error "Profile details control unavailable; visible text: " & my visibleTexts(testProcess)
               tell application "System Events"
                   log "Details accessibility role: " & (role of detailsControl)
-                  click detailsControl
+                  perform action "AXPress" of detailsControl
+                  delay 0.5
+                  log "Details expanded value: " & (value of attribute "AXValue" of detailsControl as text)
               end tell
               my setFieldValue(testProcess, "profile-description", "Hosted persisted description", 12)
               my pressIdentifier(testProcess, "entry-save-button", "Save", 12)
@@ -98,7 +100,9 @@ jobs:
               if detailsControl is missing value then error "Profile details control unavailable; visible text: " & my visibleTexts(testProcess)
               tell application "System Events"
                   log "Details accessibility role: " & (role of detailsControl)
-                  click detailsControl
+                  perform action "AXPress" of detailsControl
+                  delay 0.5
+                  log "Details expanded value: " & (value of attribute "AXValue" of detailsControl as text)
               end tell
               set descriptionField to my waitForElement(testProcess, "profile-description", "", 12)
               if descriptionField is missing value then error "Description field unavailable after reload"
