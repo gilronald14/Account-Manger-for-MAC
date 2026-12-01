@@ -36,13 +36,17 @@ jobs:
               end tell
               my pressMenuItem(testProcess, "backup-menu", "Backup", "Import Organizer Backup")
               delay 1
+              set fixtureFolder to do shell script "/usr/bin/dirname " & quoted form of fixturePath
               tell application "System Events"
+                  set frontmost of testProcess to true
                   keystroke "g" using {command down, shift down}
                   delay 1
-                  set the clipboard to fixturePath
+                  set the clipboard to fixtureFolder
                   keystroke "v" using command down
                   delay 1
                   key code 36
+                  delay 1
+                  keystroke "rea-recovery.json"
                   delay 1
               end tell
               log "Picker before confirmation: " & my visibleTexts(testProcess)
