@@ -1,6 +1,8 @@
 name: Mac ARM64
 on:
   push:
+    paths-ignore:
+      - .github/workflows/backup-picker.yml
   pull_request:
   workflow_dispatch:
 
