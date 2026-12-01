@@ -90,6 +90,20 @@ jobs:
                   perform action "AXPress" of detailsControl
                   delay 0.5
                   log "Details expanded value: " & (value of attribute "AXValue" of detailsControl as text)
+                  repeat with windowRef in windows of testProcess
+                      repeat with elementRef in (entire contents of windowRef)
+                          try
+                              set elementRole to role of elementRef
+                              if elementRole is "AXTextField" or elementRole is "AXTextArea" then
+                                  set elementID to "none"
+                                  try
+                                      set elementID to value of attribute "AXIdentifier" of elementRef as text
+                                  end try
+                                  log "Editor field role=" & elementRole & " identifier=" & elementID
+                              end if
+                          end try
+                      end repeat
+                  end repeat
               end tell
               my setFieldValue(testProcess, "profile-description", "Hosted persisted description", 12)
               my pressIdentifier(testProcess, "entry-save-button", "Save", 12)
@@ -103,6 +117,20 @@ jobs:
                   perform action "AXPress" of detailsControl
                   delay 0.5
                   log "Details expanded value: " & (value of attribute "AXValue" of detailsControl as text)
+                  repeat with windowRef in windows of testProcess
+                      repeat with elementRef in (entire contents of windowRef)
+                          try
+                              set elementRole to role of elementRef
+                              if elementRole is "AXTextField" or elementRole is "AXTextArea" then
+                                  set elementID to "none"
+                                  try
+                                      set elementID to value of attribute "AXIdentifier" of elementRef as text
+                                  end try
+                                  log "Editor field role=" & elementRole & " identifier=" & elementID
+                              end if
+                          end try
+                      end repeat
+                  end repeat
               end tell
               set descriptionField to my waitForElement(testProcess, "profile-description", "", 12)
               if descriptionField is missing value then error "Description field unavailable after reload"
