@@ -188,9 +188,8 @@ jobs:
                       my pressIdentifier(testProcess, "theme-import", "Import Theme…", 12)
                       my chooseHostedPath(testProcess, invalidPath, "Open")
                       if not (my waitUntilText(testProcess, "Could not import this theme", 12)) then error "Unsupported theme import was not rejected"
-                      set okButton to my waitForDialogButton(testProcess, "OK", 12)
-                      if okButton is missing value then error "Theme error confirmation missing"
-                      tell application "System Events" to perform action "AXPress" of okButton
+                      tell application "System Events" to key code 36
+                      if not (my waitUntilAbsent(testProcess, "Could not import this theme", 12)) then error "Theme error keyboard confirmation failed"
                       if not (my waitUntilText(testProcess, "Profile palette: Hosted Theme", 12)) then error "Invalid import replaced the active palette"
                       log "Unsupported theme import preserved the current palette."
 
