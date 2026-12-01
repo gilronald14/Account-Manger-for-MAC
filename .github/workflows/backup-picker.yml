@@ -36,17 +36,27 @@ jobs:
               end tell
               my pressMenuItem(testProcess, "backup-menu", "Backup", "Import Organizer Backup")
               delay 1
-              set fixtureFolder to do shell script "/usr/bin/dirname " & quoted form of fixturePath
               tell application "System Events"
                   set frontmost of testProcess to true
-                  keystroke "g" using {command down, shift down}
+                  keystroke "/" 
                   delay 1
-                  set the clipboard to fixtureFolder
-                  keystroke "v" using command down
-                  delay 1
+                  repeat with windowRef in windows of testProcess
+                      repeat with elementRef in (entire contents of windowRef)
+                          try
+                              set fieldRole to role of elementRef
+                              if fieldRole is "AXTextField" or fieldRole is "AXComboBox" then
+                                  log "Picker field role: " & fieldRole
+                                  set focused of elementRef to true
+                                  keystroke "a" using command down
+                                  set the clipboard to fixturePath
+                                  keystroke "v" using command down
+                                  delay 0.3
+                                  log "Picker field entered: " & (value of attribute "AXValue" of elementRef as text)
+                              end if
+                          end try
+                      end repeat
+                  end repeat
                   key code 36
-                  delay 1
-                  keystroke "rea-recovery.json"
                   delay 1
               end tell
               log "Picker before confirmation: " & my visibleTexts(testProcess)
