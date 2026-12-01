@@ -1,0 +1,63 @@
+name: Backup picker diagnostic
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/backup-picker.yml
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: macos-15
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build debug executable
+        run: swift build
+      - name: Exercise isolated backup picker
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          fixture="$RUNNER_TEMP/rea-recovery.json"
+          printf '%s\n' '{"version":2,"profiles":[{"id":"AB09E882-A039-43DF-8AAC-B215ABAB7410","username":"guirecovered","label":"GUI Recovered Account"}],"favorites":[],"groups":[]}' > "$fixture"
+          export REA_PICKER_FIXTURE="$fixture"
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          source = Path("scripts/check-workspace-flows.applescript").read_text()
+          helpers = source[:source.index("on run argv")]
+          body = r'''
+          on run argv
+              set appPID to item 1 of argv as integer
+              set fixturePath to item 2 of argv
+              tell application "System Events"
+                  set testProcess to first application process whose unix id is appPID
+                  set frontmost of testProcess to true
+              end tell
+              my pressMenuItem(testProcess, "backup-menu", "Backup", "Import Organizer Backup")
+              delay 1
+              tell application "System Events"
+                  keystroke "g" using {command down, shift down}
+                  delay 1
+                  keystroke fixturePath
+                  delay 1
+                  key code 36
+                  delay 1
+              end tell
+              log "Picker before confirmation: " & my visibleTexts(testProcess)
+              log "Picker buttons: " & my buttonTitles(testProcess)
+              tell application "System Events" to key code 36
+              delay 2
+              log "After confirmation: " & my visibleTexts(testProcess)
+              if not (my waitUntilText(testProcess, "GUI Recovered Account", 15)) then error "Recovered fixture missing"
+              return "Backup recovered through the native file picker."
+          end run
+          '''
+          Path(os.environ["RUNNER_TEMP"], "picker.applescript").write_text(helpers + body)
+          PY
+          binary="$(swift build --show-bin-path)/REA"
+          "$binary" >"$RUNNER_TEMP/rea-picker-app.log" 2>&1 &
+          app_pid=$!
+          trap 'kill "$app_pid" 2>/dev/null || true' EXIT
+          sleep 4
+          osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture"
