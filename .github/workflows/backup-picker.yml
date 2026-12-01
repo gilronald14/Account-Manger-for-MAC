@@ -102,15 +102,10 @@ jobs:
           end verifyPopup
 
           on settingsTab(processRef, titleText)
+              set tabRef to my waitForElement(processRef, "settings-tab-" & titleText, titleText, 12)
+              if tabRef is missing value then error "Settings tab unavailable: " & titleText & "; visible: " & my visibleTexts(processRef) & "; buttons: " & my buttonTitles(processRef)
               tell application "System Events"
-                  set nodes to entire contents of processRef
-                  set tabRef to missing value
-                  repeat with nodeRef in nodes
-                      try
-                          if role of nodeRef is "AXRadioButton" and name of nodeRef is titleText then set tabRef to contents of nodeRef
-                      end try
-                  end repeat
-                  if tabRef is missing value then error "Settings tab unavailable: " & titleText
+                  log "Settings tab role: " & (role of tabRef as text)
                   perform action "AXPress" of tabRef
                   delay 0.4
               end tell
@@ -151,12 +146,14 @@ jobs:
                       tell application "System Events" to key code 53
                       if not (my identifierAbsent(testProcess, "entry-save-button", 12)) then error "Keyboard edit cancellation failed"
                       my clearField(testProcess, "profile-search", 12)
+                      log "Keyboard create/save/cancel/search/selection/edit passed."
                   end if
                   tell application "System Events" to keystroke "," using command down
                   my settingsTab(testProcess, "Appearance")
                   if modeName is "appearance-set" then
                       my choosePopup(testProcess, "appearance-picker", "Light")
                       my verifyPopup(testProcess, "appearance-picker", "Light")
+                      do shell script "/usr/sbin/screencapture -x " & quoted form of ((do shell script "/usr/bin/dirname " & quoted form of fixturePath) & "/appearance-light.png")
                       my choosePopup(testProcess, "appearance-picker", "Dark")
                       my verifyPopup(testProcess, "appearance-picker", "Dark")
                       my choosePopup(testProcess, "accent-picker", "Teal")
