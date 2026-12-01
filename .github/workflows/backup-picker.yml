@@ -91,7 +91,8 @@ jobs:
                   delay 0.5
                   log "Details expanded value: " & (value of attribute "AXValue" of detailsControl as text)
                   repeat with windowRef in windows of testProcess
-                      repeat with elementRef in (entire contents of windowRef)
+                      set editorElements to entire contents of windowRef
+                      repeat with elementRef in editorElements
                           try
                               set elementRole to role of elementRef
                               if elementRole is "AXTextField" or elementRole is "AXTextArea" then
@@ -118,7 +119,8 @@ jobs:
                   delay 0.5
                   log "Details expanded value: " & (value of attribute "AXValue" of detailsControl as text)
                   repeat with windowRef in windows of testProcess
-                      repeat with elementRef in (entire contents of windowRef)
+                      set editorElements to entire contents of windowRef
+                      repeat with elementRef in editorElements
                           try
                               set elementRole to role of elementRef
                               if elementRole is "AXTextField" or elementRole is "AXTextArea" then
