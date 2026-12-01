@@ -31,8 +31,8 @@ jobs:
           helpers = source[:source.index("on run argv")]
           body = r'''
           on groupOrderIsCorrect(processRef)
-              set firstHeader to my waitForElement(processRef, "group-header", "GUI First Group", 10)
-              set secondHeader to my waitForElement(processRef, "group-header", "GUI Second Group", 10)
+              set firstHeader to my waitForElement(processRef, "group-header-GUI First Group", "GUI First Group", 10)
+              set secondHeader to my waitForElement(processRef, "group-header-GUI Second Group", "GUI Second Group", 10)
               if firstHeader is missing value or secondHeader is missing value then error "Group header controls missing"
               tell application "System Events"
                   set firstY to item 2 of (position of firstHeader)
@@ -184,8 +184,8 @@ jobs:
               set afterOrder to my visibleTexts(testProcess)
               if (offset of "GUI Recovered Account" in afterOrder) > (offset of "GUI Previous Account" in afterOrder) then error "Manual move did not reorder selected profile"
               log "Workspace before group actions: " & my visibleTexts(testProcess)
-              if (my waitForElement(testProcess, "group-header", "GUI First Group", 12)) is missing value then error "First group button missing"
-              set groupHeader to my waitForElement(testProcess, "group-header", "GUI Second Group", 12)
+              if (my waitForElement(testProcess, "group-header-GUI First Group", "GUI First Group", 12)) is missing value then error "First group button missing"
+              set groupHeader to my waitForElement(testProcess, "group-header-GUI Second Group", "GUI Second Group", 12)
               if groupHeader is missing value then error "Group header unavailable"
               tell application "System Events"
                   perform action "AXShowMenu" of groupHeader

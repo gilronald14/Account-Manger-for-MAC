@@ -301,6 +301,7 @@ private struct OrganizerView: View {
                         }
                             .buttonStyle(.plain)
                             .disabled(group.isEmpty)
+                            .accessibilityIdentifier("group-header-\(group)")
                             .contextMenu {
                                 if !group.isEmpty {
                                     let collapsed = groupStates[group]?.isCollapsed == true
