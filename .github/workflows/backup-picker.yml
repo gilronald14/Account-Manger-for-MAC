@@ -39,14 +39,20 @@ jobs:
               tell application "System Events"
                   keystroke "g" using {command down, shift down}
                   delay 1
-                  keystroke fixturePath
+                  set the clipboard to fixturePath
+                  keystroke "v" using command down
                   delay 1
                   key code 36
                   delay 1
               end tell
               log "Picker before confirmation: " & my visibleTexts(testProcess)
               log "Picker buttons: " & my buttonTitles(testProcess)
-              tell application "System Events" to key code 36
+              set confirmButton to my waitForDialogButton(testProcess, "Open", 10)
+              if confirmButton is missing value then error "Open button missing"
+              tell application "System Events"
+                  log "Open enabled: " & (enabled of confirmButton as text)
+                  perform action "AXPress" of confirmButton
+              end tell
               delay 2
               log "After confirmation: " & my visibleTexts(testProcess)
               if not (my waitUntilText(testProcess, "GUI Recovered Account", 15)) then error "Recovered fixture missing"
