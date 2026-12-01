@@ -33,6 +33,10 @@ jobs:
           on run argv
               set appPID to item 1 of argv as integer
               set fixturePath to item 2 of argv
+              tell application "System Events"
+                  set testProcess to first application process whose unix id is appPID
+                  set frontmost of testProcess to true
+              end tell
               if (count of argv) > 2 then
                   set pageText to my visibleTexts(testProcess)
                   if (offset of "GUI Recovered Account" in pageText) is 0 then error "Recovered account missing after ordering restart"
@@ -40,10 +44,6 @@ jobs:
                   if (offset of "GUI Recovered Account" in pageText) > (offset of "GUI Previous Account" in pageText) then error "Manual account order did not persist"
                   return "Manual account order survived application restart."
               end if
-              tell application "System Events"
-                  set testProcess to first application process whose unix id is appPID
-                  set frontmost of testProcess to true
-              end tell
               my pressMenuItem(testProcess, "add-profile-menu", "Add Profile", "Create Local Profile")
               my setFieldValue(testProcess, "entry-first-field", "guipreserved", 12)
               my setFieldValue(testProcess, "entry-second-field", "GUI Previous Account", 12)
