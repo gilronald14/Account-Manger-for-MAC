@@ -175,6 +175,7 @@ jobs:
                       set themePath to (do shell script "/usr/bin/dirname " & quoted form of fixturePath) & "/REA Theme.json"
                       my pressIdentifier(testProcess, "theme-export", "Export Theme…", 12)
                       my chooseHostedPath(testProcess, themePath, "Export")
+                      log "After theme export: " & my visibleTexts(testProcess) & "; buttons: " & my buttonTitles(testProcess)
                       my pressIdentifier(testProcess, "theme-native", "Use Native Colors", 12)
                       if not (my waitUntilText(testProcess, "Profile palette: Native", 12)) then error "Native palette not restored"
                       my pressIdentifier(testProcess, "theme-import", "Import Theme…", 12)
