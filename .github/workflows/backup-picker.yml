@@ -31,6 +31,7 @@ jobs:
           fixture="$RUNNER_TEMP/rea-recovery.json"
           printf '%s\n' '{"version":2,"profiles":[{"id":"AB09E882-A039-43DF-8AAC-B215ABAB7410","username":"guirecovered","label":"GUI Recovered Account"}],"favorites":[{"placeID":"12346","name":"GUI Recovered Favorite"}],"groups":[{"name":"GUI First Group","isCollapsed":false},{"name":"GUI Second Group","isCollapsed":false}]}' > "$fixture"
           export REA_PICKER_FIXTURE="$fixture"
+          printf '%s\n' '{"version":999,"name":"Unsupported","background":"#F5F5F7","foreground":"#1D1D1F","accent":"#005BBB","selection":"#93ACCC","border":"#707070","textSize":13,"compact":false,"showHeaders":true}' > "$RUNNER_TEMP/rea-invalid-theme.json"
           python3 - <<'PY'
           import os
           from pathlib import Path
@@ -182,6 +183,17 @@ jobs:
                       my chooseHostedPath(testProcess, themePath, "Open")
                       if not (my waitUntilText(testProcess, "Profile palette: Hosted Theme", 12)) then error "Exported theme did not reimport"
                       log "Native theme export and reimport applied the named palette."
+
+                      set invalidPath to (do shell script "/usr/bin/dirname " & quoted form of fixturePath) & "/rea-invalid-theme.json"
+                      my pressIdentifier(testProcess, "theme-import", "Import Theme…", 12)
+                      my chooseHostedPath(testProcess, invalidPath, "Open")
+                      if not (my waitUntilText(testProcess, "Could not import this theme", 12)) then error "Unsupported theme import was not rejected"
+                      set okButton to my waitForDialogButton(testProcess, "OK", 12)
+                      if okButton is missing value then error "Theme error confirmation missing"
+                      tell application "System Events" to perform action "AXPress" of okButton
+                      if not (my waitUntilText(testProcess, "Profile palette: Hosted Theme", 12)) then error "Invalid import replaced the active palette"
+                      log "Unsupported theme import preserved the current palette."
+
 
                       do shell script "/usr/sbin/screencapture -x " & quoted form of ((do shell script "/usr/bin/dirname " & quoted form of fixturePath) & "/appearance-dark.png")
                   else if modeName is "appearance-restart" then
