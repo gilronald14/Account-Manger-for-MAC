@@ -47,6 +47,9 @@ struct KeychainStore {
             kSecAttrService as String: service ?? Self.defaultService(),
             kSecAttrAccount as String: "organizer-v1"
         ]
+        #if DEBUG
+        if service == nil { _ = Self.seededGUIFixture }
+        #endif
     }
 
     private static func defaultService() -> String {
@@ -63,6 +66,50 @@ struct KeychainStore {
         #endif
         return "com.gilronald14.rea"
     }
+
+
+    #if DEBUG
+    private static let seededGUIFixture: Void = {
+        let environment = ProcessInfo.processInfo.environment
+        guard environment["REA_GUI_SEED_UNREADABLE"] == "1" else { return }
+        guard environment["REA_GUI_KEYCHAIN_SERVICE"] != nil else {
+            preconditionFailure("Hosted fixture requires an isolated service.")
+        }
+        let service = KeychainStore.defaultService()
+        let item: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: service,
+            kSecAttrAccount as String: "organizer-v1",
+            kSecValueData as String: Data("REA_GUI_UNREADABLE".utf8)
+        ]
+        precondition(SecItemAdd(item as CFDictionary, nil) == errSecSuccess,
+                     "Could not create isolated hosted fixture.")
+    }()
+
+    func verifyHostedGUIUnchanged(_ unreadable: UnreadableSnapshot) {
+        let environment = ProcessInfo.processInfo.environment
+        guard environment["RUNNER_ENVIRONMENT"] == "github-hosted",
+              environment["REA_GUI_SEED_UNREADABLE"] == "1",
+              (query[kSecAttrService as String] as? String) == environment["REA_GUI_KEYCHAIN_SERVICE"] else { return }
+        do {
+            let current = try readData()
+            precondition(current == unreadable.originalData,
+                         "Hosted unreadable fixture bytes changed before confirmation.")
+            var inspection = query
+            inspection.removeValue(forKey: kSecAttrAccount as String)
+            inspection[kSecMatchLimit as String] = kSecMatchLimitAll
+            inspection[kSecReturnAttributes as String] = true
+            var result: CFTypeRef?
+            try check(SecItemCopyMatching(inspection as CFDictionary, &result))
+            precondition((result as? [[String: Any]])?.count == 1,
+                         "Hosted unreadable fixture item count changed before confirmation.")
+            print("Hosted unreadable fixture unchanged.")
+            fflush(stdout)
+        } catch {
+            preconditionFailure("Could not audit isolated hosted fixture.")
+        }
+    }
+    #endif
 
     func loadSnapshot() throws -> Snapshot {
         let data = try readData()

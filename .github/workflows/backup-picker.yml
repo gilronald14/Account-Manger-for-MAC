@@ -610,18 +610,17 @@ jobs:
           codesign --force --sign - "$app"
           binary="$app/Contents/MacOS/REA"
           if [ "$REA_GUI_SUITE" = unreadable ]; then
-            # Only this synthetic UUID service is seeded; never update an existing item.
-            security add-generic-password -s "$REA_GUI_KEYCHAIN_SERVICE" -a organizer-v1 -A -w REA_GUI_UNREADABLE
+            export REA_GUI_SEED_UNREADABLE=1
           fi
           "$binary" >"$RUNNER_TEMP/rea-picker-app.log" 2>&1 &
           app_pid=$!
+          unset REA_GUI_SEED_UNREADABLE
           trap 'kill "$app_pid" 2>/dev/null || true' EXIT
           sleep 4
           if [ "$REA_GUI_SUITE" = unreadable ]; then
             osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture" unreadable-cancel
-            original="$(security find-generic-password -s "$REA_GUI_KEYCHAIN_SERVICE" -a organizer-v1 -w)"
-            test "$original" = REA_GUI_UNREADABLE
-            echo "Invalid backup and cancellation preserved synthetic primary bytes."
+            test "$(grep -c 'Hosted unreadable fixture unchanged.' "$RUNNER_TEMP/rea-picker-app.log")" -ge 2
+            echo "Invalid backup and cancellation preserved synthetic primary bytes and item count."
             osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture" unreadable-restore
             kill "$app_pid"
             wait "$app_pid" 2>/dev/null || true

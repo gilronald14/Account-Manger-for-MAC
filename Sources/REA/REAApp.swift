@@ -267,11 +267,11 @@ private struct OrganizerView: View {
             }
         }
         .confirmationDialog("Restore this organizer backup?", isPresented: Binding(
-            get: { recoveryPlan != nil }, set: { if !$0 { recoveryPlan = nil } }
+            get: { recoveryPlan != nil }, set: { if !$0 { cancelRecovery() } }
         ), presenting: recoveryPlan) { plan in
             Button("Preserve and Restore", role: .destructive) { recover(plan) }
                 .accessibilityIdentifier("confirm-organizer-recovery")
-            Button("Cancel", role: .cancel) { recoveryPlan = nil }
+            Button("Cancel", role: .cancel) { cancelRecovery() }
         } message: { plan in
             Text("Restore \(plan.organizer.accounts.count) profiles and \(plan.organizer.experiences.count) experiences. A protected copy of the unreadable data will remain in your login Keychain.")
         }
@@ -583,8 +583,20 @@ private struct OrganizerView: View {
                 } else {
                     try persist { try $0.mergeBackup(data) }
                 }
-            } catch { self.error = error.localizedDescription }
+            } catch {
+                #if DEBUG
+                if let unreadable { store.verifyHostedGUIUnchanged(unreadable) }
+                #endif
+                self.error = error.localizedDescription
+            }
         }
+    }
+
+    private func cancelRecovery() {
+        #if DEBUG
+        if let plan = recoveryPlan { store.verifyHostedGUIUnchanged(plan.unreadable) }
+        #endif
+        recoveryPlan = nil
     }
 
     private func recover(_ plan: RecoveryPlan) {
