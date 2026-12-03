@@ -672,6 +672,7 @@ private struct OrganizerView: View {
     private func persist(_ update: (inout Organizer) throws -> Void) throws {
         guard var draft = organizer, let storeRevision else { throw CocoaError(.fileReadUnknown) }
         try update(&draft)
+        draft.selectAccounts(selected)
         do {
             self.storeRevision = try store.save(draft, replacing: storeRevision)
         } catch KeychainStore.WriteError.changed {

@@ -36,21 +36,26 @@ on lifecycleInput(processRef, identifier, newValue)
 end lifecycleInput
 
 on details(processRef)
-    if (my matchingElement(processRef, "profile-description", "")) is not missing value then return
-    tell application "System Events"
-        repeat with w in windows of processRef
-            repeat with node in entire contents of w
-                try
-                    if role of node is "AXDisclosureTriangle" then
-                        perform action "AXPress" of node
-                        delay 0.4
-                        return
-                    end if
-                end try
+    repeat 12 times
+        if (my matchingElement(processRef, "profile-description", "")) is not missing value then return
+        set disclosureRef to missing value
+        tell application "System Events"
+            repeat with w in windows of processRef
+                repeat with node in entire contents of w
+                    try
+                        if role of node is "AXDisclosureTriangle" then set disclosureRef to contents of node
+                    end try
+                end repeat
             end repeat
-        end repeat
-    end tell
-    error "Profile details disclosure missing"
+            if disclosureRef is not missing value then perform action "AXPress" of disclosureRef
+        end tell
+        if disclosureRef is not missing value then
+            if (my waitForElement(processRef, "profile-description", "", 12)) is not missing value then return
+            error "Profile details did not expand"
+        end if
+        delay 0.3
+    end repeat
+    error "Profile details disclosure missing: " & my visibleTexts(processRef)
 end details
 
 on saveEditor(processRef)
@@ -71,6 +76,8 @@ on editProfile(processRef, titleText)
     set editButton to my waitForElement(processRef, "profile-edit-button", "Edit", 12)
     if not (my selectProfileRow(processRef, titleText, editButton)) then error "Profile selection failed"
     my pressIdentifier(processRef, "profile-edit-button", "Edit", 12)
+    if (my waitForElement(processRef, "entry-first-field", "", 12)) is missing value then error "Profile editor did not open"
+    delay 0.3
 end editProfile
 
 on verifyField(processRef, expectedName, expectedValue)
@@ -87,12 +94,26 @@ on groupAction(processRef, groupName, actionName)
     if header is missing value then error "Group header missing"
     tell application "System Events"
         perform action "AXShowMenu" of header
-        delay 0.4
+        delay 0.5
         set actionRef to missing value
-        repeat with node in entire contents of processRef
+        repeat 12 times
             try
-                if role of node is "AXMenuItem" and name of node is actionName then set actionRef to contents of node
+                set actionRef to menu item actionName of menu 1 of processRef
             end try
+            if actionRef is missing value then
+                try
+                    set actionRef to menu item actionName of menu 1 of header
+                end try
+            end if
+            if actionRef is missing value then
+                repeat with node in entire contents of processRef
+                    try
+                        if role of node is "AXMenuItem" and name of node is actionName then set actionRef to contents of node
+                    end try
+                end repeat
+            end if
+            if actionRef is not missing value then exit repeat
+            delay 0.3
         end repeat
         if actionRef is missing value then error "Group action missing: " & actionName
         perform action "AXPress" of actionRef

@@ -631,7 +631,7 @@ jobs:
           "$binary" >"$RUNNER_TEMP/rea-picker-app.log" 2>&1 &
           app_pid=$!
           unset REA_GUI_SEED_UNREADABLE
-          trap 'kill "$app_pid" 2>/dev/null || true' EXIT
+          trap 'status=$?; if [ "$status" -ne 0 ]; then screencapture -x "$RUNNER_TEMP/lifecycle-failure.png" || true; fi; kill "$app_pid" 2>/dev/null || true' EXIT
           sleep 4
           if [[ "$REA_GUI_SUITE" =~ ^(metadata|groups|selection)$ ]]; then
             for phase in set restart final; do
@@ -741,5 +741,6 @@ jobs:
             ${{ runner.temp }}/appearance-*.png
             ${{ runner.temp }}/favorites-*.png
             ${{ runner.temp }}/unreadable-*.png
+            ${{ runner.temp }}/lifecycle-*.png
           if-no-files-found: ignore
           retention-days: 7
