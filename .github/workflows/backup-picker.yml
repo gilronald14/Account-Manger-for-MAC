@@ -130,14 +130,24 @@ jobs:
               tell application "System Events"
                   set frontmost of processRef to true
                   click fieldRef
+                  delay 0.3
+                  set focused of fieldRef to true
+                  delay 0.3
+                  log "Search role: " & (role of fieldRef as text) & "; focused: " & (focused of fieldRef as text)
                   keystroke "a" using command down
+                  delay 0.2
                   key code 51
+                  delay 0.2
                   set the clipboard to queryText
                   keystroke "v" using command down
                   delay 0.4
                   set actualQuery to value of attribute "AXValue" of fieldRef as text
               end tell
-              if actualQuery is not queryText then error "Search keyboard input mismatch: " & actualQuery
+              if actualQuery is not queryText then
+                  do shell script "/usr/sbin/screencapture -x " & quoted form of ((do shell script "/usr/bin/printenv RUNNER_TEMP") & "/favorites-search-failure.png")
+                  log "Search failure workspace: " & my visibleTexts(processRef)
+                  error "Search keyboard input mismatch: " & actualQuery
+              end if
               log "Native favorite search query: " & actualQuery
           end setSearchQuery
 
@@ -158,10 +168,12 @@ jobs:
                           my setFieldValue(testProcess, "entry-second-field", item 2 of entry, 12)
                           my pressIdentifier(testProcess, "entry-save-button", "Save", 12)
                       end repeat
+                      if not (my identifierAbsent(testProcess, "entry-save-button", 12)) then error "Favorite creation sheet remained open"
                       if not (my waitUntilText(testProcess, "Favorite Beta", 12)) then error "Favorite creation failed"
                       my pressMenuItem(testProcess, "experience-actions-12346", "Experience Actions", "Rename Favorite")
                       my setFieldValue(testProcess, "entry-second-field", "Favorite Zeta", 12)
                       my pressIdentifier(testProcess, "entry-save-button", "Save", 12)
+                      if not (my identifierAbsent(testProcess, "entry-save-button", 12)) then error "Favorite rename sheet remained open"
                       if not (my waitUntilText(testProcess, "Favorite Zeta", 12)) then error "Favorite rename failed"
                       my setSearchQuery(testProcess, "favorite alpha")
                       if not (my waitUntilText(testProcess, "Favorite Alpha", 12)) then error "Favorite name search failed"
@@ -631,6 +643,8 @@ jobs:
         if: always()
         with:
           name: hosted-appearance-evidence
-          path: ${{ runner.temp }}/appearance-*.png
+          path: |
+            ${{ runner.temp }}/appearance-*.png
+            ${{ runner.temp }}/favorites-*.png
           if-no-files-found: ignore
           retention-days: 7
