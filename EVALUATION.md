@@ -97,3 +97,23 @@ A focused registry reconciliation linked14 previously planned GUI records to the
 Full ARM64 run47026373961 also passed at exact documentation revisione94dff61fe38eed618d909ab395a3c2483d4caaa: 416 registry records validated, orchestration resume/validation and3 Python tests passed,48 XCTest passed, packaged GUI/restart and DMG/ZIP/signature/checksum checks passed. Artifact15682695405 remains remote. There were no Swift compiler warnings in this job; Node deprecation notices came from the artifact action.
 
 One independent reviewer checked the14 record promotions against actual passing run SHAs, logs and script assertions and found no unsupported promotion. Three test-wrapper references were added following that review. No independently executed test or final whole-product certification is implied. Subsequent requirements-only revision653c43e has run47026658930 queued without a runner at the last inspection. The app source remains identical to the fully verified runtime revision482150b. This checkpoint commit changes records only and intentionally skips a duplicate full build.
+
+## V12 metadata, groups and persistent selection — December 3, 2026
+
+Selection now persists inside the existing revision-checked Keychain organizer, using profile UUIDs. Decode discards malformed or missing selection without blocking startup; missing IDs and deleted profiles are removed. Visible-list changes clear hidden selections. Selection is excluded from metadata backups and implies no authenticated identity. A focused reviewer identified selection remaining stale after a failed write; subsequent successful saves now reconcile current UI selection into the draft before saving. Failed-write GUI behavior has not been injected or claimed verified.
+
+The initial50-test run47028405486 failed an incorrect new test assumption that backup import preserves original UUIDs. Existing import intentionally regenerates IDs; the assertion now checks usernames, identity separation and selection exclusion. This is a test-contract correction, not an importer change.
+
+V12 custom-field controls have stable accessibility identifiers and an always-visible caution. Editor validation rejects obvious credential field names and recognized Roblox cookie markers without echoing values; it does not classify all secrets or change legacy stored-data decoding. New focused tests cover this guard, invalid/duplicate/bounded fields, atomic failed edits, backup preservation and removal.
+
+New hosted lifecycle suites exercise custom-field CRUD/restart/native backup recovery; empty group creation, rename, moving members, collapse/restart/expand and confirmed/canceled deletion preserving profiles; exact selection restoration, filtering and deletion/restart. First metadata47028872219 and groups47028875195 failed test-control lookup. Editor waits and verified menu lookup paths were reused, with failure screenshots added. No assertion was removed. At fce4fc8, full ARM64 run47029319622 and metadata47029318305, groups47029321557, selection47029324685 are pending. Superseded unexecuted7d jobs were canceled rather than consuming capacity.
+
+The old records-only run47026658930 ended failure with a canceled job containing no steps; it supplies no new test evidence. Existing V11 build remains the verified baseline. Sixteen stale parity rows were reconciled against actual source and executed V11 evidence, retaining live/physical gaps and adapted official flows. No RC designation is made.
+
+### V12.1 recovery
+
+At exact fce4fc8, selection47029324685 and favorites47029319763 passed. Metadata47029318305 and groups47029321557 still failed control lookup. In-memory inspection of their remote screenshots confirmed the collapsed profile disclosure and the open Collapse Group context menu were actually present. New traversal now materializes System Events contents lists before iterating, matching the previously verified helper pattern; no application behavior or assertion was removed.
+
+Full ARM64 run47029319622 stopped at credential scanning, before Swift tests. Inspection found the exact static cookie-warning detection marker in source, with no credential value attached. The marker is now built from two literal fragments; rejection of the constructed marker is explicitly tested. The repository scanner is unchanged, with no source exclusion. New run results remain pending.
+
+The focused independent reviewer confirmed draft selection reconciliation addresses the subsequent-successful-save gap without resurrecting filtered/deleted IDs. Failed-write fault injection remains unexecuted. The reviewer then hit the account usage limit; no extra reviewer or Hermes invocation is attempted.

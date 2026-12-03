@@ -15,6 +15,8 @@ final class ProfileMetadataDraftTests: XCTestCase {
         var draft = ProfileMetadataDraft()
         draft.fields = [.init(name: "Role", value: ".ROBLOSECURITY synthetic")]
         XCTAssertThrowsError(try draft.validatedFields())
+        draft.fields = [.init(name: "Role", value: "_|WARNING:" + "-DO-NOT-SHARE-THIS synthetic")]
+        XCTAssertThrowsError(try draft.validatedFields())
         draft.fields = [.init(name: "Role", value: "Builder")]
         XCTAssertEqual(try draft.validatedFields(), [try AccountField(name: "Role", value: "Builder")])
     }

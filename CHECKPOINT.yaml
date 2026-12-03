@@ -3,7 +3,7 @@ branch: main
 previous_verified_commit: c2cfcab4a6259cadb7be9189a13a909bc12b4445
 previous_verified_run: 47016514662
 verified_artifact: 15682695405
-current_app_commit: 8f29948ec7519b404f84960221d885646989b8bb
+current_app_commit: fce4fc84e4a9b25894ac01ab486d2eddde89eb81
 current_validation_revision: e94dff61fe38eed618d909ab395a3c2483d4caaa
 current_full_arm64_run: 47026373961
 automated_tests: 48 XCTest and 3 orchestration tests passed on ARM64 at 482150b; 48 XCTest also passed on Intel
@@ -33,8 +33,15 @@ extra_date_label_intel_run: 47023754607 failed because osascript lacked OS assis
 source_equivalence: 482150b through 653c43e differ only in documentation and diagnostic assertions, not app source
 extra_date_label_arm_run: 47026187112 passed at 26d6c62; native recovery, legacy Unknown labels, export/reimport and Settings restart verified
 requirements_reconciliation_revision: 653c43e92616c2a87ada48c72abee77f4ed74e11
-requirements_reconciliation_run: 47026658930 queued without runner at last inspection; no test result claimed
+requirements_reconciliation_run: 47026658930 ended failure; job canceled without steps or test execution
 independent_mapping_review: 14 GUI record promotions checked against exact passing logs and assertions; no unsupported promotion found; three wrapper references corrected
 
-v12_selection_run: 47028405486 pending at last inspection
+v12_selection_run: 47028405486 failed50-test suite on incorrect backup-ID equality; corrected test preserves new-ID import contract
 v12_lifecycle: new hosted metadata, group and selection suites awaiting execution; no passing result claimed
+v12_full_arm64_run: 47029319622 failed scanner on literal detection marker; no Swift tests executed
+v12_metadata_run: 47029318305 failed disclosure lookup; screenshot shows editor and collapsed disclosure
+v12_groups_run: 47029321557 failed action lookup; screenshot shows open context menu with Collapse Group
+v12_selection_gui_run: 47029324685 PASSED exact fce4fc8; restart, filtering and deleted selection verified
+v12_prior_gui: 47028872219 failed details lookup; 47028875195 failed context-menu lookup; bounded waits and existing menu paths reused at fce4fc8
+v12_selection_review: reviewer confirmed later-save reconciliation fixes stale selection path; source-only, failed-write injection not executed
+v121_correction: split harmless detection literal preserves credential rejection and unchanged scanner; materialize native AX contents before traversal; new integrated run pending

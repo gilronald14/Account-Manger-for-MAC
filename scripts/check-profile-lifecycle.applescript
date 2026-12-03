@@ -3,7 +3,8 @@ on lifecycleField(processRef, prefixText, ordinal)
     tell application "System Events"
         set matches to {}
         repeat with w in windows of processRef
-            repeat with node in entire contents of w
+            set windowNodes to entire contents of w
+            repeat with node in windowNodes
                 try
                     if (value of attribute "AXIdentifier" of node as text) starts with prefixText then set end of matches to contents of node
                 end try
@@ -41,7 +42,8 @@ on details(processRef)
         set disclosureRef to missing value
         tell application "System Events"
             repeat with w in windows of processRef
-                repeat with node in entire contents of w
+                set windowNodes to entire contents of w
+            repeat with node in windowNodes
                     try
                         if role of node is "AXDisclosureTriangle" then set disclosureRef to contents of node
                     end try
@@ -106,7 +108,8 @@ on groupAction(processRef, groupName, actionName)
                 end try
             end if
             if actionRef is missing value then
-                repeat with node in entire contents of processRef
+                set processNodes to entire contents of processRef
+                repeat with node in processNodes
                     try
                         if role of node is "AXMenuItem" and name of node is actionName then set actionRef to contents of node
                     end try
@@ -219,7 +222,8 @@ on run argv
         set remainingFields to 0
         tell application "System Events"
             repeat with w in windows of p
-                repeat with node in entire contents of w
+                set windowNodes to entire contents of w
+            repeat with node in windowNodes
                     try
                         if (value of attribute "AXIdentifier" of node as text) starts with "custom-field-name-" then set remainingFields to remainingFields + 1
                     end try

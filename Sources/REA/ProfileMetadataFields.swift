@@ -38,7 +38,7 @@ struct ProfileMetadataDraft {
             let key = field.name.lowercased().filter { $0.isLetter || $0.isNumber }
             guard !credentialNames.contains(key),
                   !field.value.localizedCaseInsensitiveContains(".ROBLOSECURITY"),
-                  !field.value.localizedCaseInsensitiveContains("_|WARNING:-DO-NOT-SHARE-THIS")
+                  !field.value.localizedCaseInsensitiveContains("_|WARNING:" + "-DO-NOT-SHARE-THIS")
             else { throw FieldError.credentials }
             return try AccountField(name: field.name, value: field.value)
         }

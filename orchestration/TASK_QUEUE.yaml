@@ -306,7 +306,7 @@
         "81576c7: hardened backup reader passed regular-file, oversized-file, symlink and named-pipe tests. Physical Keychain semantics remain open.",
         "81576c7 hardened backup reading; audit verified run 46329308780; backup export confirmation exercised in run 46356859107",
         "V8 hosted Keychain recovery and stale-save test passed in 46598337564; native backup preserving merge passed in 46598337581.",
-          "V9 exact f9533a3: full ARM64 run 46656152755 and native recovery/Settings run 46656152825 passed. Description reopen, account/group reorder and restart, native backup export/remove/reimport, JSON metadata/history exclusion, Settings toggle and reset persistence with preserved organizer data verified. Appearance/full keyboard and physical checks remain separate.",
+        "V9 exact f9533a3: full ARM64 run 46656152755 and native recovery/Settings run 46656152825 passed. Description reopen, account/group reorder and restart, native backup export/remove/reimport, JSON metadata/history exclusion, Settings toggle and reset persistence with preserved organizer data verified. Appearance/full keyboard and physical checks remain separate.",
         "V11 c2cfcab4: full47016514662 passed42 XCTest +3 orchestration; favorites47016514700, unreadable47016513083, Appearance47017041146 and normal recovery47017044673 passed. Archive-add failure, byte/count preservation on cancel/invalid backup, explicit restore and restart verified; physical checks remain separate.",
         "V11 482150b: full ARM64 run47022812398 passed48 XCTest +3 orchestration; favorites47022428834, recovery47022816003, Appearance47022819244 and unreadable47022822693 passed. Artifact15680776782. Transport and local dates tested; physical M1 and broader RC gates remain open."
       ],
@@ -423,7 +423,7 @@
       "evidence": [
         "46550727122: duplicate rejection and favorite validation/create passed. Row selection remains open; 46550995952 experiment reverted.",
         "Hosted native selection, alias edit/removal and Settings restart checks passed before V8. Isolated native backup recovery passed in 46598337581. Description edit run 46599106260 queued.",
-          "V9 exact f9533a3: full ARM64 run 46656152755 and native recovery/Settings run 46656152825 passed. Description reopen, account/group reorder and restart, native backup export/remove/reimport, JSON metadata/history exclusion, Settings toggle and reset persistence with preserved organizer data verified. Appearance/full keyboard and physical checks remain separate.",
+        "V9 exact f9533a3: full ARM64 run 46656152755 and native recovery/Settings run 46656152825 passed. Description reopen, account/group reorder and restart, native backup export/remove/reimport, JSON metadata/history exclusion, Settings toggle and reset persistence with preserved organizer data verified. Appearance/full keyboard and physical checks remain separate.",
         "V11 c2cfcab4: full47016514662 passed42 XCTest +3 orchestration; favorites47016514700, unreadable47016513083, Appearance47017041146 and normal recovery47017044673 passed. Archive-add failure, byte/count preservation on cancel/invalid backup, explicit restore and restart verified; physical checks remain separate."
       ],
       "blockers": [],
@@ -466,6 +466,49 @@
       "evidence": [],
       "blockers": [],
       "updated": "2026-12-01"
+    },
+    {
+      "id": "V12-501",
+      "title": "Verify protected persistent local profile selection",
+      "description": "Persist existing profile IDs, tolerate invalid saved selection, clear unavailable IDs and verify native restart/filter/delete behavior.",
+      "priority": 1,
+      "agent": "V3-A09",
+      "requirements": [
+        "REQ-V1-PROD-004"
+      ],
+      "dependencies": [],
+      "status": "REVIEW_REQUIRED",
+      "attempts": 1,
+      "acceptance": "Exact selected local profile restored after restart; filtering/deletion clear selection without authentication claims.",
+      "tests": "ProfileSelectionTests and hosted selection lifecycle at exact source; full ARM64 required.",
+      "evidence": [
+        "fce4fc8 selection47029324685 PASSED restart/filter/delete native checks; full47029319622 stopped before Swift tests due literal detection marker. Reviewer confirmed later-save reconciliation, source-only."
+      ],
+      "blockers": [],
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "V12-502",
+      "title": "Verify custom metadata and full group lifecycle",
+      "description": "Native custom-field CRUD/validation/backup/restart and group create/rename/move/collapse/delete preserving profiles.",
+      "priority": 1,
+      "agent": "V3-A09",
+      "requirements": [
+        "REQ-V2-ACC-018",
+        "REQ-V4-GUI-006",
+        "REQ-V4-GUI-007",
+        "REQ-V4-GUI-008"
+      ],
+      "dependencies": [],
+      "status": "REVIEW_REQUIRED",
+      "attempts": 1,
+      "acceptance": "All lifecycle assertions execute and pass without weakening storage or validation.",
+      "tests": "ProfileMetadataDraftTests, existing workspace tests and isolated native metadata/group suites.",
+      "evidence": [
+        "fce4fc8 metadata47029318305 and groups47029321557 failed control lookup; screenshots show required controls present. Snapshot AX-list traversal correction and scanner-safe marker representation pending new verification."
+      ],
+      "blockers": [],
+      "updated": "2026-12-03"
     }
   ]
 }
