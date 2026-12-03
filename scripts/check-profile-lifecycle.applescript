@@ -675,14 +675,18 @@ on run argv
             set headerPosition to position of headerRef
             set headerSize to size of headerRef
             set firstColumn to column 1 of tableRef
-            set beforeWidth to item 1 of (size of firstColumn)
+            set columnSize to size of firstColumn
+            set beforeWidth to item 1 of columnSize
         end tell
         set startX to (item 1 of headerPosition) + (item 1 of headerSize) - 1
         set startY to (item 2 of headerPosition) + ((item 2 of headerSize) / 2)
         set dragScript to "ObjC.import('ApplicationServices'); if (!$.AXIsProcessTrusted()) throw Error('Pointer event permission unavailable'); var x=" & startX & ", y=" & startY & "; function post(t,dx){var e=$.CGEventCreateMouseEvent(null,t,$.CGPointMake(x+dx,y),0);$.CGEventPost(0,e);} post(5,0);delay(0.2);post(1,0);delay(0.2);for(var d=5;d<=30;d+=5){post(6,d);delay(0.08);}post(2,30);delay(0.4);"
         do shell script "/usr/bin/osascript -l JavaScript -e " & quoted form of dragScript
         delay 0.7
-        tell application "System Events" to set actualWidth to item 1 of (size of firstColumn)
+        tell application "System Events"
+            set resizedColumnSize to size of firstColumn
+            set actualWidth to item 1 of resizedColumnSize
+        end tell
         if actualWidth < (beforeWidth + 28) or actualWidth > (beforeWidth + 32) then error "Native header drag did not resize column: " & beforeWidth & " -> " & actualWidth
         log "Native header pointer drag resized Profile column: " & beforeWidth & " -> " & actualWidth
         set widthNote to actualWidth as text

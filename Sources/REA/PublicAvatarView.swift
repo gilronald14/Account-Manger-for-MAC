@@ -30,7 +30,9 @@ struct PublicAvatarView: View {
                 Image(nsImage: image)
                     .resizable().scaledToFit()
                     .frame(width: 48, height: 48)
+                    .accessibilityElement(children: .ignore)
                     .accessibilityLabel("Public avatar for the entered profile ID")
+                    .accessibilityIdentifier("public-avatar-image")
             }
             VStack(alignment: .leading, spacing: 4) {
                 Button(loading ? "Loading Public Avatar…" : "Load Public Avatar") { load() }
