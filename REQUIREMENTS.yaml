@@ -2875,13 +2875,20 @@
       "description": "Column visibility.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "IMPLEMENTED",
+      "references": [
+        "Sources/REA/ProfileColumnTable.swift",
+        "Sources/REA/REAApp.swift",
+        "docs/NATIVE_ACCOUNT_COLUMNS.md"
+      ],
+      "tests": [
+        "Tests/REAAppTests/ProfileColumnPrivacyTests.swift",
+        "scripts/check-profile-lifecycle.applescript"
+      ],
+      "evidence": "Staged74035c9: ARM64 run47072482703 passed63 XCTest and3 orchestration with packaged default-List GUI; focused source review found no concrete selection/privacy blocker. Native columns lifecycle has not yet passed; not integrated into main.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
-      "updated": "2026-11-30"
+      "remaining": "Complete native column lifecycle and actual resize/drag/accessibility evidence before verified status; preserve main List default.",
+      "updated": "2026-12-03"
     },
     {
       "id": "REQ-V2-THEME-011",
@@ -6191,15 +6198,20 @@
       "description": "Provide resizable, optionally hidden account columns.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
+      "status": "IMPLEMENTED",
       "references": [
-        "Sources/REA/REAApp.swift"
+        "Sources/REA/ProfileColumnTable.swift",
+        "Sources/REA/REAApp.swift",
+        "docs/NATIVE_ACCOUNT_COLUMNS.md"
       ],
-      "tests": [],
-      "evidence": "",
+      "tests": [
+        "Tests/REAAppTests/ProfileColumnPrivacyTests.swift",
+        "scripts/check-profile-lifecycle.applescript"
+      ],
+      "evidence": "Staged74035c9: ARM64 run47072482703 passed63 XCTest and3 orchestration with packaged default-List GUI; focused source review found no concrete selection/privacy blocker. Native columns lifecycle has not yet passed; not integrated into main.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
-      "remaining": "Current rows do not implement dedicated resizable columns.",
-      "updated": "2026-11-30"
+      "remaining": "Complete native column lifecycle and actual resize/drag/accessibility evidence before verified status; preserve main List default.",
+      "updated": "2026-12-03"
     },
     {
       "id": "REQ-V1-PROD-006",
