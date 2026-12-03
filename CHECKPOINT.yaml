@@ -107,3 +107,9 @@ public_job_pending_columns: extended native column copy/privacy checks prepared,
 hosted_capacity_failures: main Appearance47080168119, recovery47080172544 and metadata47080182074 ended failure; jobs cancelled with zero steps after runner acquisition failed; GitHub annotations explicitly report macOS ARM64 capacity constraints
 hosted_fallback: optional standard free macos-26 ARM64 input prepared; macos-15 remains default, no larger runners or Windows changes; no fallback result claimed
 hosted_runner_reference: https://docs.github.com/en/actions/reference/runners/github-hosted-runners; public repository verified, standard macos-26 is ARM64 and free
+
+public_job_full_arm64: 47081572888 PASSED at97f4b8c;66 XCTest and3 orchestration, architecture/ad hoc signature/mounted DMG/ZIP/SHA-256 and packaged GUI/restart; artifact15708465293; no Swift compiler warning found
+public_job_hosted_sample: 80240 KiB resident,0.60 percent CPU over5.03 seconds; not M1/peak/cold-start/thermal evidence
+public_job_mac26_results: columns47083823510,Appearance47083828809,normal recovery47083833847 PASSED; actual arm64 architecture recorded; columns include saved Job ID copy and masked absence assertions
+public_job_diagnostics_failure: 47084552756 executed on macos26 ARM64 but stopped before file export; capture shows empty Go to Folder overlay, so no pass claimed; native file-panel readiness/input/enabled-Save waits and bounded file check prepared, no app source weakened
+public_job_mac26_remaining: favorites47084532218 and selection47084542458 PASSED; groups47084537984 and unreadable47084547316 queued at last inspection

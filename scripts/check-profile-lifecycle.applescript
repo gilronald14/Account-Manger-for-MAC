@@ -131,7 +131,31 @@ on createGroup(processRef, groupName)
     if (my waitForElement(processRef, "group-header-" & groupName, "", 12)) is missing value then error "Empty group missing"
 end createGroup
 
+on goToFolderInput(processRef)
+    tell application "System Events"
+        repeat with w in windows of processRef
+            set windowNodes to entire contents of w
+            repeat with node in windowNodes
+                try
+                    set nodeRole to role of node as text
+                    if nodeRole is "AXTextField" or nodeRole is "AXComboBox" then
+                        set markerText to ""
+                        repeat with attributeName in {"AXPlaceholderValue", "AXDescription", "AXIdentifier"}
+                            try
+                                set markerText to markerText & " " & (value of attribute (attributeName as text) of node as text)
+                            end try
+                        end repeat
+                        if markerText contains "folder" then return contents of node
+                    end if
+                end try
+            end repeat
+        end repeat
+    end tell
+    return missing value
+end goToFolderInput
+
 on chooseLifecyclePath(processRef, targetPath, buttonText)
+    if (my waitForDialogButton(processRef, buttonText, 20)) is missing value then error "Native file panel not ready"
     tell application "System Events"
         set frontmost of processRef to true
         repeat with w in windows of processRef
@@ -139,19 +163,30 @@ on chooseLifecyclePath(processRef, targetPath, buttonText)
                 if (count of sheets of w) > 0 then click sheet 1 of w
             end try
         end repeat
-        delay 0.5
         keystroke "g" using {command down, shift down}
-        delay 0.8
-        keystroke "a" using command down
-        set the clipboard to targetPath
-        keystroke "v" using command down
-        delay 0.5
-        key code 36
-        delay 0.8
     end tell
-    set confirmButton to my waitForDialogButton(processRef, buttonText, 12)
-    if confirmButton is missing value then error "File confirmation missing"
-    tell application "System Events" to perform action "AXPress" of confirmButton
+    set folderField to missing value
+    repeat 20 times
+        set folderField to my goToFolderInput(processRef)
+        if folderField is not missing value then exit repeat
+        delay 0.2
+    end repeat
+    if folderField is missing value then error "Go to Folder input did not appear"
+    my nativeValue(processRef, folderField, targetPath)
+    tell application "System Events" to key code 36
+    repeat 20 times
+        if (my goToFolderInput(processRef)) is missing value then
+            set confirmButton to my findDialogButton(processRef, buttonText)
+            if confirmButton is not missing value then
+                if my verifyEnabled(confirmButton) then
+                    tell application "System Events" to perform action "AXPress" of confirmButton
+                    return
+                end if
+            end if
+        end if
+        delay 0.2
+    end repeat
+    error "File confirmation did not become enabled after folder navigation"
 end chooseLifecyclePath
 
 on verifyPublicClipboard(expectedValue)
@@ -591,7 +626,16 @@ on run argv
         my pressIdentifier(p, "export-diagnostics", "Export Diagnostics", 12)
         set reportPath to (do shell script "/usr/bin/dirname " & quoted form of fixturePath) & "/REA Diagnostics.json"
         my chooseLifecyclePath(p, reportPath, "Save")
-        do shell script "/bin/test -f " & quoted form of reportPath
+        set reportExists to false
+        repeat 20 times
+            try
+                do shell script "/bin/test -f " & quoted form of reportPath
+                set reportExists to true
+                exit repeat
+            end try
+            delay 0.2
+        end repeat
+        if not reportExists then error "Diagnostic file was not created after Save"
         return "Native narrow window retained both panels; diagnostic JSON exported through Save panel."
     end if
     if phase is "window-quit" then
