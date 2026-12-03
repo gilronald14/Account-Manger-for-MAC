@@ -4,8 +4,12 @@ on:
     inputs:
       suite:
         type: choice
-        options: [appearance, recovery, favorites, keychain, unreadable]
+        options: [appearance, recovery, favorites, keychain, unreadable, core]
         default: appearance
+      diagnostic_runner:
+        type: choice
+        options: [macos-15, macos-15-intel]
+        default: macos-15
   push:
     paths:
       - .github/workflows/backup-picker.yml
@@ -16,18 +20,25 @@ permissions:
   contents: read
 jobs:
   diagnose:
-    runs-on: macos-15
+    runs-on: ${{ inputs.diagnostic_runner == 'macos-15-intel' && 'macos-15-intel' || 'macos-15' }}
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+      - name: Record diagnostic architecture
+        run: |
+          uname -m
+          swift --version
+      - name: Test models and storage on diagnostic host
+        if: inputs.suite == 'core'
+        run: swift test
       - name: Test isolated Keychain recovery
         if: inputs.suite == 'keychain'
         run: swift test --filter RecoveryTests
       - name: Build debug executable
-        if: inputs.suite != 'keychain'
+        if: inputs.suite != 'keychain' && inputs.suite != 'core'
         run: swift build
       - name: Exercise isolated backup picker
-        if: inputs.suite != 'keychain'
+        if: inputs.suite != 'keychain' && inputs.suite != 'core'
         timeout-minutes: 9
         env:
           REA_GUI_SUITE: ${{ inputs.suite || 'favorites' }}
