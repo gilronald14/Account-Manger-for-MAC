@@ -31,13 +31,17 @@ final class PublicServerTransportTests: XCTestCase {
 
     func testRedirectIsRejectedWithoutContactingNewHost() async throws {
         ServerProtocolFixture.reset()
+        let rejected = expectation(description: "Session delegate explicitly rejects redirect")
         do {
             _ = try await PublicRobloxServers.load(placeID: "123", cursor: "redirect",
-                                                   configuration: configuration())
+                configuration: configuration(), onRedirectRejected: { rejected.fulfill() })
             XCTFail("Expected redirect rejection.")
         } catch let error as PublicRobloxServers.Failure {
             guard case .unavailable = error else { return XCTFail("Unexpected redirect error.") }
+        } catch let error as URLError {
+            XCTAssertEqual(error.code, .unknown)
         }
+        await fulfillment(of: [rejected], timeout: 3)
         XCTAssertEqual(ServerProtocolFixture.hosts, ["games.roblox.com"])
     }
 
@@ -101,7 +105,6 @@ private final class ServerProtocolFixture: URLProtocol {
                                            headerFields: ["Location": destination.absoluteString])!
             client?.urlProtocol(self, wasRedirectedTo: URLRequest(url: destination),
                                 redirectResponse: response)
-            client?.urlProtocolDidFinishLoading(self)
             return
         }
         let response = HTTPURLResponse(url: request.url!, statusCode: scenario == "rate" ? 429 : 200,

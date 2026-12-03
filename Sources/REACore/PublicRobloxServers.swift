@@ -73,14 +73,15 @@ public enum PublicRobloxServers {
     }
 
     static func load(placeID: String, cursor: String? = nil,
-                     configuration: URLSessionConfiguration) async throws -> PublicRobloxServerPage {
+                     configuration: URLSessionConfiguration,
+                     onRedirectRejected: (@Sendable () -> Void)? = nil) async throws -> PublicRobloxServerPage {
         let request = try request(placeID: placeID, cursor: cursor)
         configuration.httpShouldSetCookies = false
         configuration.httpCookieStorage = nil
         configuration.urlCredentialStorage = nil
         configuration.urlCache = nil
         configuration.timeoutIntervalForResource = 20
-        let session = URLSession(configuration: configuration, delegate: RejectRedirects(), delegateQueue: nil)
+        let session = URLSession(configuration: configuration, delegate: RejectRedirects(onReject: onRedirectRejected), delegateQueue: nil)
         defer { session.invalidateAndCancel() }
 
         let (bytes, response) = try await session.bytes(for: request)
@@ -106,6 +107,13 @@ public enum PublicRobloxServers {
 }
 
 private final class RejectRedirects: NSObject, URLSessionTaskDelegate {
+    private let onReject: (@Sendable () -> Void)?
+
+    init(onReject: (@Sendable () -> Void)? = nil) {
+        self.onReject = onReject
+        super.init()
+    }
+
     func urlSession(
         _ session: URLSession,
         task: URLSessionTask,
@@ -114,5 +122,6 @@ private final class RejectRedirects: NSObject, URLSessionTaskDelegate {
         completionHandler: @escaping (URLRequest?) -> Void
     ) {
         completionHandler(nil)
+        onReject?()
     }
 }
