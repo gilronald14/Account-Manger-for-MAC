@@ -1,7 +1,11 @@
 # Recovery
 
-REA saves data to the login Keychain and preserves the prior payload when a save fails. If access is denied, confirm your login Keychain is unlocked, then choose Retry Keychain. If the payload cannot be decoded, preserve the Keychain item and record the error. Deletion permanently discards the organizer and should be used only if you intend to start over.
+REA keeps organizer metadata in your login Keychain. If access is denied, unlock the login Keychain using macOS and choose Retry Keychain. Access errors are not treated as corrupted data. Any system Keychain authorization is handled by macOS; REA has no Keychain-password entry form.
 
-For development recovery, start from CHECKPOINT.yaml, confirm the current Git branch and exact CI result, and check TASKS.yaml and BLOCKERS.md. The previous verified commit is the most recent confirmed checkpoint when that file was updated.
+If stored metadata cannot be decoded, choose **Restore Organizer Backup…** or **Backup → Import Organizer Backup**. REA validates the file before offering a confirmation showing profile and experience counts. Canceling leaves stored data unchanged. **Preserve and Restore** first copies the unreadable bytes into a separate protected Keychain item, then replaces the primary organizer. Archive failure or a changed revision stops replacement. Recovery archives use service `com.gilronald14.rea` with account `organizer-recovery-<UUID>`; keep them private.
 
-Use Backup > Export Organizer Backup to save a JSON copy of profiles and public favorites. Store it privately because it is readable text. Import validates the file and merges new entries while retaining existing entries. Recent history and private invitations are excluded.
+Normal backup import merges validated metadata while retaining existing entries. Export produces readable JSON of local profiles and public favorites; recent handoff history and private invitations are excluded. Store backup files privately.
+
+Hosted tests use unique synthetic services, not a normal user's organizer. Normal-user Keychain authorization and signed-app upgrade behavior remain physical acceptance checks. Do not deliberately corrupt real saved data to test recovery.
+
+For development recovery, read CHECKPOINT.yaml, actual remote HEAD and associated CI results. A checkpoint identifies the latest verified source separately from unverified subsequent work.

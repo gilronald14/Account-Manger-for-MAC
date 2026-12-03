@@ -69,3 +69,17 @@ A real keyboard defect surfaced: shortcuts attached to unopened SwiftUI menus we
 Full ARM64 run 46664344941 passed at 5f3570570e96b884a699db391755d039646712c8: 38 XCTest and 3 orchestration tests, packaging, mounted DMG, checksums and packaged GUI flows. Artifact 15494804576 remains on GitHub and was not downloaded onto Windows. A short packaged-process sample was 77,520 KiB resident and 0.00% CPU over 5.06 seconds. This is hosted evidence, not M1, cold-start, peak or thermal evidence.
 
 V9 requirements previously promoted to VERIFIED lacked required reference/test fields in several records; V10 repaired those fields without weakening validation or changing the 416-record count. Record counts do not establish completed feature counts. The release remains OPEN.
+
+## V11 recovery and regression correction — December 3, 2026
+
+The inherited Keychain failures were test-inspection errors: Apple does not support combining kSecReturnData and kSecMatchLimitAll for generic-password items. Tests now enumerate attributes, then read the specific archive with a single-item query, preserving all byte assertions. See [Apple's search documentation](https://developer.apple.com/documentation/security/searching-for-keychain-items). Three focused tests passed in 47012850450, then four including forced duplicate-archive failure passed in 47013970528.
+
+The favorites failure was an automation target error. The helper previously accepted a duplicate fallback menu label before scanning all exact IDs, so it could rename Alpha while intending Beta. Exact IDs now take priority; the test verifies the editor's Place ID and disappearance of the previous name. Native input drives bindings rather than forcing AXValue. Favorite CRUD/search/order/restart passed in 47016514700.
+
+At exact revision c2cfcab4a6259cadb7be9189a13a909bc12b4445, full ARM64 run 47016514662 passed 42 XCTest and 3 orchestration tests, packaging and packaged GUI. Artifact 15676941523 remains on GitHub. Appearance47017041146, normal recovery47017044673, favorites47016514700 and unreadable-store47016513083 all passed at that same revision.
+
+The unreadable-store suite verified invalid backup and canceled confirmation leave original bytes and item count unchanged, followed by explicitly confirmed restore and restart. A command-line-created fixture triggered a real OS Keychain authorization dialog; no password was entered or requested. Fixtures are now created and audited inside the owning debug app under a validated hosted-only UUID service. Hooks compile out of release builds. Protected original preservation and stale-write checks are unchanged.
+
+A focused independent source reviewer found no confirmed data-loss defect and rechecked archive failure, test scoping and app-owned fixture hooks. This is source review, not independently executed tests or physical Mac validation.
+
+Subsequent revision 885d295312d4e29863c818015732cc4272ee5d27 adds transport tests and immediate cancellation of unfinished per-request sessions. Valid, rate-limited and oversized-response cases passed initially; redirect callback evidence is under verification in run47018666996. No release-candidate readiness is claimed. Local profile creation/modification dates and broader historical requirements remain unfinished.

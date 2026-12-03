@@ -306,10 +306,11 @@
         "81576c7: hardened backup reader passed regular-file, oversized-file, symlink and named-pipe tests. Physical Keychain semantics remain open.",
         "81576c7 hardened backup reading; audit verified run 46329308780; backup export confirmation exercised in run 46356859107",
         "V8 hosted Keychain recovery and stale-save test passed in 46598337564; native backup preserving merge passed in 46598337581.",
-          "V9 exact f9533a3: full ARM64 run 46656152755 and native recovery/Settings run 46656152825 passed. Description reopen, account/group reorder and restart, native backup export/remove/reimport, JSON metadata/history exclusion, Settings toggle and reset persistence with preserved organizer data verified. Appearance/full keyboard and physical checks remain separate."
+          "V9 exact f9533a3: full ARM64 run 46656152755 and native recovery/Settings run 46656152825 passed. Description reopen, account/group reorder and restart, native backup export/remove/reimport, JSON metadata/history exclusion, Settings toggle and reset persistence with preserved organizer data verified. Appearance/full keyboard and physical checks remain separate.",
+        "V11 c2cfcab4: full47016514662 passed42 XCTest +3 orchestration; favorites47016514700, unreadable47016513083, Appearance47017041146 and normal recovery47017044673 passed. Archive-add failure, byte/count preservation on cancel/invalid backup, explicit restore and restart verified; physical checks remain separate."
       ],
       "blockers": [],
-      "updated": "2026-12-01"
+      "updated": "2026-12-03"
     },
     {
       "id": "V3-208",
@@ -421,10 +422,11 @@
       "evidence": [
         "46550727122: duplicate rejection and favorite validation/create passed. Row selection remains open; 46550995952 experiment reverted.",
         "Hosted native selection, alias edit/removal and Settings restart checks passed before V8. Isolated native backup recovery passed in 46598337581. Description edit run 46599106260 queued.",
-          "V9 exact f9533a3: full ARM64 run 46656152755 and native recovery/Settings run 46656152825 passed. Description reopen, account/group reorder and restart, native backup export/remove/reimport, JSON metadata/history exclusion, Settings toggle and reset persistence with preserved organizer data verified. Appearance/full keyboard and physical checks remain separate."
+          "V9 exact f9533a3: full ARM64 run 46656152755 and native recovery/Settings run 46656152825 passed. Description reopen, account/group reorder and restart, native backup export/remove/reimport, JSON metadata/history exclusion, Settings toggle and reset persistence with preserved organizer data verified. Appearance/full keyboard and physical checks remain separate.",
+        "V11 c2cfcab4: full47016514662 passed42 XCTest +3 orchestration; favorites47016514700, unreadable47016513083, Appearance47017041146 and normal recovery47017044673 passed. Archive-add failure, byte/count preservation on cancel/invalid backup, explicit restore and restart verified; physical checks remain separate."
       ],
       "blockers": [],
-      "updated": "2026-12-01"
+      "updated": "2026-12-03"
     },
     {
       "id": "V4-402",

@@ -4293,16 +4293,12 @@
       "id": "REQ-ACC-007",
       "section": "11",
       "description": "Recover corrupted local metadata without data loss, keeping profile removal strictly local so a Roblox account is never deleted",
-      "status": "PLANNED",
+      "status": "VERIFIED",
       "dependencies": [],
-      "references": [
-        "Sources/REACore/OrganizerBackup.swift",
-        "Tests/REACoreTests/OrganizerBackupTests.swift",
-        "Sources/REACore/Organizer.swift"
-      ],
-      "tests": [],
-      "evidence": "",
-      "remaining": "Backup merge is model-tested; corrupted-store recovery path and GUI validation pending."
+      "references": ["Sources/REACore/OrganizerBackup.swift","Tests/REACoreTests/OrganizerBackupTests.swift","Sources/REACore/Organizer.swift","Sources/REA/REAApp.swift","Sources/REA/KeychainStore.swift"],
+      "tests": ["Tests/REAAppTests/UnreadableRecoveryTests.swift",".github/workflows/backup-picker.yml"],
+      "evidence": "At c2cfcab4, hosted GUI run 47016513083 verified invalid backup/cancel with unchanged bytes and item count, explicit restore and restart. Full42-test run 47016514662 includes protected archive bytes, stale rejection and forced archive-add failure.",
+      "remaining": "Hosted verification only. Physical user-session Keychain, complete accessibility and final integrated release acceptance remain separate."
     },
     {
       "id": "REQ-AUTH-005",
@@ -4424,15 +4420,12 @@
       "id": "REQ-UTIL-002",
       "section": "16",
       "description": "Favorites manager: add, remove, rename, reorder, and search local favorite games with saved Place ID and persistent storage",
-      "status": "PLANNED",
+      "status": "VERIFIED",
       "dependencies": [],
-      "references": [
-        "Sources/REACore/Organizer.swift",
-        "Tests/REACoreTests/OrganizerTests.swift"
-      ],
-      "tests": [],
-      "evidence": "",
-      "remaining": "Add, remove, and serialization model-tested; rename, reorder, and search UI pending."
+      "references": ["Sources/REACore/Organizer.swift","Tests/REACoreTests/OrganizerTests.swift","Sources/REA/REAApp.swift"],
+      "tests": ["Tests/REACoreTests/OrganizerTests.swift",".github/workflows/backup-picker.yml"],
+      "evidence": "At c2cfcab4, hosted run 47016514700 verified favorite add/rename, name and Place ID search, empty results, clear, reorder, removal and restart. Full run 47016514662 passed order/reload/backup and independent recent-handoff model assertions.",
+      "remaining": "Hosted verification only. Physical user-session Keychain, complete accessibility and final integrated release acceptance remain separate."
     },
     {
       "id": "REQ-ACC-UTIL-001",
