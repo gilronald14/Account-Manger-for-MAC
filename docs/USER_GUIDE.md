@@ -1,6 +1,6 @@
 # Account workspace
 
-Use **Add Profile** for a local profile or a username-only import. **Edit** opens aliases, descriptions, notes, custom fields, group, and preferred public experience. A profile remains local metadata.
+Use **Add Profile** for a local profile or a username-only import. **Edit** opens aliases, descriptions, notes, custom fields, group, and preferred public experience. A profile remains local metadata. Expanded details show **Local profile created** and **Details last saved**; older imported profiles show **Unknown** until applicable details are saved. These dates describe this organizer, not the age of a Roblox account. Browser handoff history is recorded separately.
 
 - In **Order**, add a group or switch between alphabetical, recent handoff, and manual profile order. Use a group's context menu to rename, collapse, reorder, or remove it. Removing a group keeps its profiles.
 - For manual ordering, clear search and either drag a profile onto a row above it in the same group or use the up and down commands.
@@ -10,6 +10,8 @@ Use **Add Profile** for a local profile or a username-only import. **Edit** open
 # Roblox and experiences
 
 Use **Open Roblox** to sign in, switch accounts, visit settings, or browse experiences in the system browser. Confirm the active account before selecting Play. Choose **Open Preferred** for the selected profile's saved public experience or open a favorite.
+
+Search favorites by name or Place ID; clear search to restore the list. Favorite order is independent of recent browser handoffs and survives restart and backup recovery.
 
 Use the experience actions menu to rename a favorite without changing its place ID or history, or open public server information for that place. Sorting and filtering apply to the displayed page. Copy a public Job ID for reference, or open the official experience page to choose a server on Roblox. **Open Private Server Link** hands a validated invitation to Roblox, where eligibility is checked.
 

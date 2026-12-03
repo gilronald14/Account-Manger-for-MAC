@@ -307,7 +307,8 @@
         "81576c7 hardened backup reading; audit verified run 46329308780; backup export confirmation exercised in run 46356859107",
         "V8 hosted Keychain recovery and stale-save test passed in 46598337564; native backup preserving merge passed in 46598337581.",
           "V9 exact f9533a3: full ARM64 run 46656152755 and native recovery/Settings run 46656152825 passed. Description reopen, account/group reorder and restart, native backup export/remove/reimport, JSON metadata/history exclusion, Settings toggle and reset persistence with preserved organizer data verified. Appearance/full keyboard and physical checks remain separate.",
-        "V11 c2cfcab4: full47016514662 passed42 XCTest +3 orchestration; favorites47016514700, unreadable47016513083, Appearance47017041146 and normal recovery47017044673 passed. Archive-add failure, byte/count preservation on cancel/invalid backup, explicit restore and restart verified; physical checks remain separate."
+        "V11 c2cfcab4: full47016514662 passed42 XCTest +3 orchestration; favorites47016514700, unreadable47016513083, Appearance47017041146 and normal recovery47017044673 passed. Archive-add failure, byte/count preservation on cancel/invalid backup, explicit restore and restart verified; physical checks remain separate.",
+        "V11 482150b: full ARM64 run47022812398 passed48 XCTest +3 orchestration; favorites47022428834, recovery47022816003, Appearance47022819244 and unreadable47022822693 passed. Artifact15680776782. Transport and local dates tested; physical M1 and broader RC gates remain open."
       ],
       "blockers": [],
       "updated": "2026-12-03"
