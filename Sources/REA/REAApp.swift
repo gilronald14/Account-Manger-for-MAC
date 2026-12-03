@@ -270,6 +270,7 @@ private struct OrganizerView: View {
             Button("Remove Group", role: .destructive) {
                 change { try $0.removeGroup(group) }
             }
+            .accessibilityIdentifier("confirm-remove-group")
         }
         .confirmationDialog("Restore this organizer backup?", isPresented: Binding(
             get: { recoveryPlan != nil }, set: { if !$0 { cancelRecovery() } }

@@ -28,7 +28,27 @@ struct ProfileMetadataDraft {
     }
 
     func validatedFields() throws -> [AccountField] {
-        try fields.map { try AccountField(name: $0.name, value: $0.value) }
+        let credentialNames: Set<String> = [
+            "password", "passwd", "passphrase", "cookie", "cookies", "roblosecurity",
+            "token", "accesstoken", "refreshtoken", "authtoken", "authorization",
+            "authenticationticket", "loginticket", "apikey", "secret", "clientsecret",
+            "otp", "totp", "recoverycode", "backupcode"
+        ]
+        return try fields.map { field in
+            let key = field.name.lowercased().filter { $0.isLetter || $0.isNumber }
+            guard !credentialNames.contains(key),
+                  !field.value.localizedCaseInsensitiveContains(".ROBLOSECURITY"),
+                  !field.value.localizedCaseInsensitiveContains("_|WARNING:-DO-NOT-SHARE-THIS")
+            else { throw FieldError.credentials }
+            return try AccountField(name: field.name, value: field.value)
+        }
+    }
+
+    enum FieldError: LocalizedError {
+        case credentials
+        var errorDescription: String? {
+            "Custom fields are for non-sensitive labels. Keep sign-in details in Roblox or your password manager."
+        }
     }
 }
 
@@ -46,16 +66,24 @@ struct ProfileMetadataFields: View {
                 ForEach($draft.fields) { $field in
                     HStack {
                         TextField("Field name", text: $field.name)
+                            .accessibilityLabel("Custom field name")
+                            .accessibilityIdentifier("custom-field-name-\(field.id)")
                         TextField("Value", text: $field.value)
+                            .accessibilityLabel("Custom field value")
+                            .accessibilityIdentifier("custom-field-value-\(field.id)")
                         Button(role: .destructive) {
                             draft.fields.removeAll { $0.id == field.id }
                         } label: {
                             Image(systemName: "minus.circle")
                         }
                         .accessibilityLabel("Remove custom field")
+                        .accessibilityIdentifier("remove-custom-field-\(field.id)")
                     }
                 }
+                Text("Use non-sensitive labels only. Never enter passwords, cookies or sign-in codes.")
+                    .font(.caption).foregroundStyle(.secondary)
                 Button("Add Custom Field") { draft.fields.append(.init()) }
+                    .accessibilityIdentifier("add-custom-field")
                     .disabled(draft.fields.count >= 10)
                     .help("Keep passwords and other credentials out of profile details.")
                 LabeledContent("Local profile created", value: draft.createdAt.map {

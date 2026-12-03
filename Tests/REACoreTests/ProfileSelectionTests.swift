@@ -20,7 +20,8 @@ final class ProfileSelectionTests: XCTestCase {
         var backup = Organizer()
         try backup.mergeBackup(organizer.backupData())
         XCTAssertTrue(backup.selectedAccountIDs.isEmpty)
-        XCTAssertEqual(backup.accounts, organizer.accounts)
+        XCTAssertEqual(backup.accounts.map(\.username), organizer.accounts.map(\.username))
+        XCTAssertTrue(Set(backup.accounts.map(\.id)).isDisjoint(with: organizer.selectedAccountIDs))
     }
 
     func testLegacyMalformedAndMissingSelectionsDoNotPreventLoading() throws {

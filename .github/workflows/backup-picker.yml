@@ -4,7 +4,7 @@ on:
     inputs:
       suite:
         type: choice
-        options: [appearance, recovery, favorites, keychain, unreadable, core]
+        options: [appearance, recovery, favorites, keychain, unreadable, core, metadata, groups, selection]
         default: appearance
       diagnostic_runner:
         type: choice
@@ -615,6 +615,8 @@ jobs:
               return "Native backup recovery, persisted description, manual account reorder and group reorder passed."
           end run
           '''
+          if os.environ["REA_GUI_SUITE"] in {"metadata", "groups", "selection"}:
+              body = Path("scripts/check-profile-lifecycle.applescript").read_text()
           Path(os.environ["RUNNER_TEMP"], "picker.applescript").write_text(helpers + body)
           PY
           app="$RUNNER_TEMP/REA Picker.app"
@@ -631,6 +633,19 @@ jobs:
           unset REA_GUI_SEED_UNREADABLE
           trap 'kill "$app_pid" 2>/dev/null || true' EXIT
           sleep 4
+          if [[ "$REA_GUI_SUITE" =~ ^(metadata|groups|selection)$ ]]; then
+            for phase in set restart final; do
+              osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture" "$REA_GUI_SUITE-$phase"
+              if [ "$phase" != final ]; then
+                kill "$app_pid"
+                wait "$app_pid" 2>/dev/null || true
+                "$binary" >"$RUNNER_TEMP/rea-picker-app.log" 2>&1 &
+                app_pid=$!
+                sleep 4
+              fi
+            done
+            exit 0
+          fi
           if [ "$REA_GUI_SUITE" = unreadable ]; then
             osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture" unreadable-cancel
             test "$(grep -c 'Hosted unreadable fixture unchanged.' "$RUNNER_TEMP/rea-picker-app.log")" -ge 2

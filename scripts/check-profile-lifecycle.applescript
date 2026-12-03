@@ -1,0 +1,292 @@
+-- Combined with the existing shared workspace accessibility helpers by the hosted diagnostic.
+on lifecycleField(processRef, prefixText, ordinal)
+    tell application "System Events"
+        set matches to {}
+        repeat with w in windows of processRef
+            repeat with node in entire contents of w
+                try
+                    if (value of attribute "AXIdentifier" of node as text) starts with prefixText then set end of matches to contents of node
+                end try
+            end repeat
+        end repeat
+    end tell
+    if (count of matches) < ordinal then error "Custom field control missing: " & prefixText
+    return item ordinal of matches
+end lifecycleField
+
+on nativeValue(processRef, node, newValue)
+    tell application "System Events"
+        set frontmost of processRef to true
+        click node
+        set focused of node to true
+        delay 0.2
+        keystroke "a" using command down
+        key code 51
+        set the clipboard to newValue
+        keystroke "v" using command down
+        delay 0.3
+        if (value of attribute "AXValue" of node as text) is not newValue then error "Native input did not update"
+    end tell
+end nativeValue
+
+on lifecycleInput(processRef, identifier, newValue)
+    set node to my waitForElement(processRef, identifier, "", 12)
+    if node is missing value then error "Input missing: " & identifier
+    my nativeValue(processRef, node, newValue)
+end lifecycleInput
+
+on details(processRef)
+    if (my matchingElement(processRef, "profile-description", "")) is not missing value then return
+    tell application "System Events"
+        repeat with w in windows of processRef
+            repeat with node in entire contents of w
+                try
+                    if role of node is "AXDisclosureTriangle" then
+                        perform action "AXPress" of node
+                        delay 0.4
+                        return
+                    end if
+                end try
+            end repeat
+        end repeat
+    end tell
+    error "Profile details disclosure missing"
+end details
+
+on saveEditor(processRef)
+    my pressIdentifier(processRef, "entry-save-button", "Save", 12)
+    if not (my identifierAbsent(processRef, "entry-save-button", 12)) then error "Valid editor did not close: " & my visibleTexts(processRef)
+end saveEditor
+
+on createProfile(processRef, usernameText, labelText, groupText)
+    my pressMenuItem(processRef, "add-profile-menu", "Add Profile", "Create Local Profile")
+    my lifecycleInput(processRef, "entry-first-field", usernameText)
+    my lifecycleInput(processRef, "entry-second-field", labelText)
+    my lifecycleInput(processRef, "entry-group-field", groupText)
+    my saveEditor(processRef)
+    if not (my waitUntilText(processRef, labelText, 12)) then error "Created profile missing"
+end createProfile
+
+on editProfile(processRef, titleText)
+    set editButton to my waitForElement(processRef, "profile-edit-button", "Edit", 12)
+    if not (my selectProfileRow(processRef, titleText, editButton)) then error "Profile selection failed"
+    my pressIdentifier(processRef, "profile-edit-button", "Edit", 12)
+end editProfile
+
+on verifyField(processRef, expectedName, expectedValue)
+    set nameNode to my lifecycleField(processRef, "custom-field-name-", 1)
+    set valueNode to my lifecycleField(processRef, "custom-field-value-", 1)
+    tell application "System Events"
+        if (value of attribute "AXValue" of nameNode as text) is not expectedName then error "Custom field name changed"
+        if (value of attribute "AXValue" of valueNode as text) is not expectedValue then error "Custom field value changed"
+    end tell
+end verifyField
+
+on groupAction(processRef, groupName, actionName)
+    set header to my waitForElement(processRef, "group-header-" & groupName, "", 12)
+    if header is missing value then error "Group header missing"
+    tell application "System Events"
+        perform action "AXShowMenu" of header
+        delay 0.4
+        set actionRef to missing value
+        repeat with node in entire contents of processRef
+            try
+                if role of node is "AXMenuItem" and name of node is actionName then set actionRef to contents of node
+            end try
+        end repeat
+        if actionRef is missing value then error "Group action missing: " & actionName
+        perform action "AXPress" of actionRef
+    end tell
+end groupAction
+
+on createGroup(processRef, groupName)
+    my pressMenuItem(processRef, "order-menu", "Order", "Add Group")
+    my lifecycleInput(processRef, "entry-first-field", groupName)
+    my saveEditor(processRef)
+    if (my waitForElement(processRef, "group-header-" & groupName, "", 12)) is missing value then error "Empty group missing"
+end createGroup
+
+on chooseLifecyclePath(processRef, targetPath, buttonText)
+    tell application "System Events"
+        set frontmost of processRef to true
+        repeat with w in windows of processRef
+            try
+                if (count of sheets of w) > 0 then click sheet 1 of w
+            end try
+        end repeat
+        delay 0.5
+        keystroke "g" using {command down, shift down}
+        delay 0.8
+        keystroke "a" using command down
+        set the clipboard to targetPath
+        keystroke "v" using command down
+        delay 0.5
+        key code 36
+        delay 0.8
+    end tell
+    set confirmButton to my waitForDialogButton(processRef, buttonText, 12)
+    if confirmButton is missing value then error "File confirmation missing"
+    tell application "System Events" to perform action "AXPress" of confirmButton
+end chooseLifecyclePath
+
+on run argv
+    set appPID to item 1 of argv as integer
+    set fixturePath to item 2 of argv
+    set phase to item 3 of argv
+    tell application "System Events"
+        set p to first application process whose unix id is appPID
+        set frontmost of p to true
+    end tell
+    if phase is "metadata-set" then
+        my createProfile(p, "guimetadatav12", "Metadata Profile", "")
+        my editProfile(p, "Metadata Profile")
+        my details(p)
+        my pressIdentifier(p, "add-custom-field", "Add Custom Field", 12)
+        my nativeValue(p, my lifecycleField(p, "custom-field-value-", 1), "Builder")
+        my pressIdentifier(p, "entry-save-button", "Save", 12)
+        if (my waitForElement(p, "editor-error", "", 12)) is missing value then error "Empty field name accepted"
+        my nativeValue(p, my lifecycleField(p, "custom-field-name-", 1), "Password")
+        my pressIdentifier(p, "entry-save-button", "Save", 12)
+        if not (my waitUntilText(p, "Keep sign-in details", 12)) then error "Credential-named field accepted"
+        my nativeValue(p, my lifecycleField(p, "custom-field-name-", 1), "Role")
+        my saveEditor(p)
+        my editProfile(p, "Metadata Profile")
+        my details(p)
+        my verifyField(p, "Role", "Builder")
+        my nativeValue(p, my lifecycleField(p, "custom-field-name-", 1), "Team")
+        my nativeValue(p, my lifecycleField(p, "custom-field-value-", 1), "Blue")
+        my pressIdentifier(p, "add-custom-field", "Add Custom Field", 12)
+        my nativeValue(p, my lifecycleField(p, "custom-field-name-", 2), "team")
+        my nativeValue(p, my lifecycleField(p, "custom-field-value-", 2), "Duplicate")
+        my pressIdentifier(p, "entry-save-button", "Save", 12)
+        if (my waitForElement(p, "editor-error", "", 12)) is missing value then error "Duplicate field name accepted"
+        set removeButton to my lifecycleField(p, "remove-custom-field-", 2)
+        tell application "System Events" to perform action "AXPress" of removeButton
+        my saveEditor(p)
+        return "Custom fields added, edited; empty, duplicate and credential names rejected."
+    end if
+    if phase is "metadata-restart" then
+        my editProfile(p, "Metadata Profile")
+        my details(p)
+        my verifyField(p, "Team", "Blue")
+        my pressIdentifier(p, "entry-cancel-button", "Cancel", 12)
+        if not (my identifierAbsent(p, "entry-save-button", 12)) then error "Editor remained open"
+        set backupPath to (do shell script "/usr/bin/dirname " & quoted form of fixturePath) & "/REA Metadata Backup.json"
+        my pressMenuItem(p, "backup-menu", "Backup", "Export Organizer Backup")
+        if not (my waitUntilText(p, "Export local data?", 12)) then error "Export confirmation missing"
+        tell application "System Events" to key code 36
+        delay 0.6
+        my chooseLifecyclePath(p, backupPath, "Export")
+        delay 0.5
+        my pressIdentifier(p, "profile-remove-button", "Remove", 12)
+        my pressIdentifier(p, "confirm-remove-profiles", "Remove Profiles", 12)
+        if not (my waitUntilAbsent(p, "Metadata Profile", 12)) then error "Profile was not removed"
+        my pressMenuItem(p, "backup-menu", "Backup", "Import Organizer Backup")
+        my chooseLifecyclePath(p, backupPath, "Open")
+        if not (my waitUntilText(p, "Metadata Profile", 12)) then error "Metadata backup did not restore profile"
+        my editProfile(p, "Metadata Profile")
+        my details(p)
+        my verifyField(p, "Team", "Blue")
+        set removeButton to my lifecycleField(p, "remove-custom-field-", 1)
+        tell application "System Events" to perform action "AXPress" of removeButton
+        my saveEditor(p)
+        return "Custom fields survived restart and native backup recovery; removal saved."
+    end if
+    if phase is "metadata-final" then
+        my editProfile(p, "Metadata Profile")
+        my details(p)
+        set remainingFields to 0
+        tell application "System Events"
+            repeat with w in windows of p
+                repeat with node in entire contents of w
+                    try
+                        if (value of attribute "AXIdentifier" of node as text) starts with "custom-field-name-" then set remainingFields to remainingFields + 1
+                    end try
+                end repeat
+            end repeat
+        end tell
+        if remainingFields > 0 then error "Removed field returned after restart"
+        return "Custom field removal survived restart."
+    end if
+    if phase is "groups-set" then
+        my createGroup(p, "Empty Group")
+        my createGroup(p, "Source Group")
+        my createProfile(p, "guigroupv12", "Group Member", "Source Group")
+        my pressIdentifier(p, "group-header-Source Group", "", 12)
+        my lifecycleInput(p, "entry-first-field", "Renamed Group")
+        my saveEditor(p)
+        my editProfile(p, "Group Member")
+        my lifecycleInput(p, "entry-group-field", "Empty Group")
+        my saveEditor(p)
+        my groupAction(p, "Empty Group", "Collapse Group")
+        if not (my waitUntilAbsent(p, "Group Member", 12)) then error "Group did not collapse"
+        return "Empty and occupied groups created, renamed, profile moved and collapsed."
+    end if
+    if phase is "groups-restart" then
+        if not (my waitUntilText(p, "Group collapsed", 12)) then error "Collapse state did not persist"
+        if not (my waitUntilAbsent(p, "Group Member", 12)) then error "Collapsed member visible"
+        if (my waitForElement(p, "group-header-Renamed Group", "", 12)) is missing value then error "Group rename did not persist"
+        my groupAction(p, "Empty Group", "Expand Group")
+        if not (my waitUntilText(p, "Group Member", 12)) then error "Group did not expand"
+        my groupAction(p, "Empty Group", "Remove Group")
+        if not (my waitUntilText(p, "Remove group and keep its profiles?", 12)) then error "Group removal confirmation missing"
+        tell application "System Events" to key code 53
+        if (my waitForElement(p, "group-header-Empty Group", "", 12)) is missing value then error "Canceled removal deleted group"
+        my groupAction(p, "Empty Group", "Remove Group")
+        my pressIdentifier(p, "confirm-remove-group", "Remove Group", 12)
+        if not (my identifierAbsent(p, "group-header-Empty Group", 12)) then error "Confirmed group removal failed"
+        if not (my waitUntilText(p, "Group Member", 12)) then error "Removing group removed member"
+        my editProfile(p, "Group Member")
+        set groupField to my waitForElement(p, "entry-group-field", "", 12)
+        tell application "System Events"
+            if (value of attribute "AXValue" of groupField as text) is not "" then error "Removed group remains on profile"
+        end tell
+        my pressIdentifier(p, "entry-cancel-button", "Cancel", 12)
+        return "Collapse/rename persisted; expand, cancel and confirmed group deletion preserved member."
+    end if
+    if phase is "groups-final" then
+        if not (my identifierAbsent(p, "group-header-Empty Group", 12)) then error "Removed group returned"
+        if not (my waitUntilText(p, "Group Member", 12)) then error "Ungrouped member missing after restart"
+        return "Group deletion and member preservation survived restart."
+    end if
+    if phase is "selection-set" then
+        my createProfile(p, "guiselectfirst", "Selected Profile", "")
+        my createProfile(p, "guiselectother", "Other Profile", "")
+        my editProfile(p, "Selected Profile")
+        my pressIdentifier(p, "entry-cancel-button", "Cancel", 12)
+        if not (my identifierAbsent(p, "entry-save-button", 12)) then error "Editor remained open"
+        return "Selected local profile saved."
+    end if
+    if phase is "selection-restart" then
+        set editButton to my waitForElement(p, "profile-edit-button", "Edit", 12)
+        if not (my verifyEnabled(editButton)) then error "Selection was not restored after restart"
+        my pressIdentifier(p, "profile-edit-button", "Edit", 12)
+        set nameField to my waitForElement(p, "entry-first-field", "", 12)
+        tell application "System Events"
+            if (value of attribute "AXValue" of nameField as text) is not "guiselectfirst" then error "Wrong profile selection restored"
+        end tell
+        my pressIdentifier(p, "entry-cancel-button", "Cancel", 12)
+        if not (my identifierAbsent(p, "entry-save-button", 12)) then error "Editor remained open"
+        my lifecycleInput(p, "profile-search", "Other Profile")
+        if not (my waitUntilAbsent(p, "Selected Profile", 12)) then error "Search did not hide selected profile"
+        delay 0.5
+        if my verifyEnabled(editButton) then error "Filtered selection remained actionable"
+        my lifecycleInput(p, "profile-search", "")
+        if not (my waitUntilText(p, "Selected Profile", 12)) then error "Clearing search lost profile"
+        if my verifyEnabled(editButton) then error "Clearing search resurrected hidden selection"
+        my editProfile(p, "Selected Profile")
+        my pressIdentifier(p, "entry-cancel-button", "Cancel", 12)
+        if not (my identifierAbsent(p, "entry-save-button", 12)) then error "Editor remained open"
+        my pressIdentifier(p, "profile-remove-button", "Remove", 12)
+        my pressIdentifier(p, "confirm-remove-profiles", "Remove Profiles", 12)
+        if not (my waitUntilAbsent(p, "Selected Profile", 12)) then error "Selected profile deletion failed"
+        return "Selection restored exact local profile; filter and deletion cleared it safely."
+    end if
+    if phase is "selection-final" then
+        if not (my waitUntilText(p, "Other Profile", 12)) then error "Unrelated profile missing"
+        set editButton to my waitForElement(p, "profile-edit-button", "Edit", 12)
+        if my verifyEnabled(editButton) then error "Deleted selection returned after restart"
+        return "Deleted selection stayed cleared after restart."
+    end if
+    error "Unknown lifecycle phase"
+end run

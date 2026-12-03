@@ -1,9 +1,9 @@
-milestone: 0.4.1-v11-verified-recovery-transport-and-dates
+milestone: 0.4.2-v12-metadata-groups-and-selection-in-progress
 branch: main
 previous_verified_commit: c2cfcab4a6259cadb7be9189a13a909bc12b4445
 previous_verified_run: 47016514662
 verified_artifact: 15682695405
-current_app_commit: 482150b43788303e939c2be6f23b84a7abfae593
+current_app_commit: 8f29948ec7519b404f84960221d885646989b8bb
 current_validation_revision: e94dff61fe38eed618d909ab395a3c2483d4caaa
 current_full_arm64_run: 47026373961
 automated_tests: 48 XCTest and 3 orchestration tests passed on ARM64 at 482150b; 48 XCTest also passed on Intel
@@ -19,7 +19,7 @@ live_player: NOT RUN
 multi_roblox: BLOCKED
 release_candidate: OPEN
 blockers: BLOCKERS.md
-next_task: Complete remaining supported metadata/group lifecycle GUI coverage, persistent selection and historical requirements reconciliation before final RC audit.
+next_task: Verify selection model and ARM build, run new metadata/groups/selection native lifecycle suites, correct regressions then reconcile parity matrix.
 
 intel_diagnostic_run: 47022430308
 latest_favorites_arm_gui_run: 47022428834
@@ -35,3 +35,6 @@ extra_date_label_arm_run: 47026187112 passed at 26d6c62; native recovery, legacy
 requirements_reconciliation_revision: 653c43e92616c2a87ada48c72abee77f4ed74e11
 requirements_reconciliation_run: 47026658930 queued without runner at last inspection; no test result claimed
 independent_mapping_review: 14 GUI record promotions checked against exact passing logs and assertions; no unsupported promotion found; three wrapper references corrected
+
+v12_selection_run: 47028405486 pending at last inspection
+v12_lifecycle: new hosted metadata, group and selection suites awaiting execution; no passing result claimed
