@@ -185,20 +185,28 @@ on openProfileContext(processRef)
     if textRef is missing value then error "Profile text missing for context menu"
     tell application "System Events"
         set frontmost of processRef to true
-        set textPosition to position of textRef
-        set textSize to size of textRef
-        set clickX to ((item 1 of textPosition) + 10) as integer
-        set clickY to ((item 2 of textPosition) + ((item 2 of textSize) / 2)) as integer
-        key down control
-        try
-            click at {clickX, clickY}
-        on error errorText number errorNumber
-            key up control
-            error errorText number errorNumber
-        end try
-        key up control
-        delay 0.4
+        set candidate to contents of textRef
+        repeat 10 times
+            set contextRole to role of candidate as text
+            set availableActions to {}
+            try
+                set availableActions to name of every action of candidate
+            end try
+            log "Profile context role: " & contextRole & "; actions: " & availableActions
+            if availableActions contains "AXShowMenu" then
+                perform action "AXShowMenu" of candidate
+                delay 0.4
+                return
+            end if
+            if contextRole is "AXRow" then exit repeat
+            try
+                set candidate to value of attribute "AXParent" of candidate
+            on error
+                exit repeat
+            end try
+        end repeat
     end tell
+    error "Profile context menu has no native accessibility action"
 end openProfileContext
 
 on verifyPublicMenu(processRef, expectedPresence)
