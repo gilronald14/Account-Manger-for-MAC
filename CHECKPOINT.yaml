@@ -1,20 +1,20 @@
-milestone: 0.4.1-v10-engineering-audit
+milestone: 0.4.1-v11-regression-correction
 branch: main
-previous_verified_commit: 5f3570570e96b884a699db391755d039646712c8
-previous_verified_run: 46664344941
-verified_artifact: 15494804576
-automated_tests: 38 XCTest and 3 orchestration tests passed
-v9_recovery_settings_run: 46656152825
-current_app_commit: 7110ffdbee17595a15c886528e2187a0e43a43b3
-appearance_gui_run: 46665560561
-current_full_arm64_run: 46665559226
-hosted_gui: V9 recovery and Settings passed; V10 keyboard create/save/cancel/search/selection/edit and Light/Dark/Teal selection passed within later-failing appearance runs; theme file round trip pending
-hosted_resource_sample: 77520 KiB resident; 0.00 percent CPU over 5.06 seconds; hosted packaged app only
-independent_review: focused source review completed and findings source-rechecked; not independent test execution
-updated: 2026-12-01
+previous_verified_commit: a2200d57dda8b271751b23728c9283ce0f8b0b4f
+previous_verified_run: 46668516822
+verified_artifact: 15499357743
+current_app_commit: e27de50a7910758e463ec2cfd7bbcb4d74581924
+current_validation_revision: 0398a6f381a900ac60f86f6ad12faee49b185b0f
+keychain_diagnostic_run: 47012850450
+favorites_gui_run: 47012852489
+current_full_arm64_run: 47012852458
+automated_tests: latest production revision compiled 41 Swift tests with 2 test-inspection failures; corrected query under verification
+hosted_gui: V10 Appearance passed before latest recovery changes; favorites native search correction under verification
+independent_review: V11 unreadable-data recovery source review in progress
+updated: 2026-12-03
 physical_m1: NOT RUN
 live_player: NOT RUN
 multi_roblox: BLOCKED
 release_candidate: OPEN
 blockers: BLOCKERS.md
-next_task: Inspect appearance run 46665560561 and full ARM64 run 46665559226. Resolve remaining GUI failures, rerun recovery on integrated source, then finalize gate/coverage evidence. Do not request final acceptance yet.
+next_task: Inspect the three V11 runs. Preserve all recovery assertions; resolve favorites input/binding evidence; add needed recovery failure-path coverage; then verify Appearance and recovery against one integrated revision.
