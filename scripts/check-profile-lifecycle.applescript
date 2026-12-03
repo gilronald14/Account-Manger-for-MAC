@@ -154,6 +154,57 @@ on chooseLifecyclePath(processRef, targetPath, buttonText)
     tell application "System Events" to perform action "AXPress" of confirmButton
 end chooseLifecyclePath
 
+on verifyPublicClipboard(expectedValue)
+    repeat 12 times
+        if (the clipboard as text) is expectedValue then return
+        delay 0.2
+    end repeat
+    error "Public clipboard value not canonical"
+end verifyPublicClipboard
+
+on lifecycleContextItem(processRef, itemName)
+    repeat 12 times
+        tell application "System Events"
+            try
+                return menu item itemName of menu 1 of processRef
+            end try
+            set contextNodes to entire contents of processRef
+            repeat with node in contextNodes
+                try
+                    if role of node is "AXMenuItem" and name of node is itemName then return contents of node
+                end try
+            end repeat
+        end tell
+        delay 0.2
+    end repeat
+    return missing value
+end lifecycleContextItem
+
+on openProfileContext(processRef)
+    set textRef to my findTextElement(processRef, "Metadata Profile")
+    if textRef is missing value then error "Profile text missing for context menu"
+    tell application "System Events"
+        set frontmost of processRef to true
+        set textPosition to position of textRef
+        set textSize to size of textRef
+        set clickX to ((item 1 of textPosition) + 10) as integer
+        set clickY to ((item 2 of textPosition) + ((item 2 of textSize) / 2)) as integer
+        click at {clickX, clickY} using control down
+        delay 0.4
+    end tell
+end openProfileContext
+
+on verifyPublicMenu(processRef, expectedPresence)
+    set browserMenu to my waitForElement(processRef, "roblox-browser-menu", "Open Roblox", 12)
+    tell application "System Events"
+        perform action "AXPress" of browserMenu
+        delay 0.4
+        set foundProfile to exists menu item "Open Saved Public Profile" of menu 1 of browserMenu
+        key code 53
+    end tell
+    if foundProfile is not expectedPresence then error "Public profile browser route privacy state incorrect"
+end verifyPublicMenu
+
 on run argv
     set appPID to item 1 of argv as integer
     set fixturePath to item 2 of argv
@@ -256,7 +307,35 @@ on run argv
             end repeat
         end tell
         if remainingFields > 0 then error "Removed field returned after restart"
-        return "Custom field removal survived restart."
+        my pressIdentifier(p, "entry-cancel-button", "Cancel", 12)
+        if not (my identifierAbsent(p, "entry-save-button", 12)) then error "Editor remained open"
+        my openProfileContext(p)
+        set copyIDItem to my lifecycleContextItem(p, "Copy Public User ID")
+        if copyIDItem is missing value then error "Public ID copy action missing"
+        tell application "System Events" to perform action "AXPress" of copyIDItem
+        my verifyPublicClipboard("123")
+        my openProfileContext(p)
+        set copyURLItem to my lifecycleContextItem(p, "Copy Public Profile URL")
+        if copyURLItem is missing value then error "Public URL copy action missing"
+        tell application "System Events" to perform action "AXPress" of copyURLItem
+        my verifyPublicClipboard("https://www.roblox.com/users/123/profile")
+        my verifyPublicMenu(p, true)
+        my pressIdentifier(p, "hide-usernames", "Hide Usernames", 12)
+        my openProfileContext(p)
+        if (my lifecycleContextItem(p, "Copy Public User ID")) is not missing value then error "Masked public ID copy action exposed"
+        if (my lifecycleContextItem(p, "Copy Public Profile URL")) is not missing value then error "Masked public URL copy action exposed"
+        tell application "System Events" to key code 53
+        my verifyPublicMenu(p, false)
+        my editProfile(p, "Metadata Profile")
+        my details(p)
+        set maskedField to my waitForElement(p, "profile-public-user-id", "", 12)
+        tell application "System Events"
+            if (value of attribute "AXSubrole" of maskedField as text) is not "AXSecureTextField" then error "Public ID editor not masked"
+        end tell
+        my pressIdentifier(p, "entry-cancel-button", "Cancel", 12)
+        if not (my identifierAbsent(p, "entry-save-button", 12)) then error "Masked editor remained open"
+        my pressIdentifier(p, "hide-usernames", "Hide Usernames", 12)
+        return "Custom field removal survived restart; public ID/URL clipboard and masked editor/menu actions verified."
     end if
     if phase is "groups-set" then
         my createGroup(p, "Empty Group")
