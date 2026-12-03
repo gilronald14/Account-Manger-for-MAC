@@ -71,5 +71,14 @@ v121_additional_checks: normal-quit window-size suite and explicitly dispatched 
 v121_window_run: 47062300866 PASSED at1890555; native700x480 size restored after two normal Command-Q restarts, no replacement implementation
 v121_live_public_avatar_run: 47062304971 PASSED at1890555; one separate read-only public fixture ID1 probe,15250 bytes and150x150 decoded pixels; no sign-in, private action, Player or M1 proof
 
-columns_stage: optional macOS13-native columns; list remains default; new privacy test and native behavior checks pending
-columns_expected_tests: 63 XCTest plus3 orchestration; not yet executed
+columns_stage: isolated branch only; ARM64 package passed, native lifecycle not yet passed; not integrated into main
+columns_expected_tests: 63 XCTest plus3 orchestration passed47072482703 at74035c9; default List package/restart verified
+
+columns_app_revision: 74035c90fa5d477353cc18e96218772bce193469
+columns_full_arm64_run: 47072482703 PASSED;63 XCTest and3 orchestration; artifact15701009884
+columns_bundle_version: 0.4.2 build5; staged only, main bundle remains0.4.0 build4
+columns_hosted_sample: 79584 KiB resident and0.79 percent CPU over5.05 seconds; not M1 or peak/thermal evidence
+columns_failed_native_runs: 47072480559 description visibility;47074106376 username visibility; captures show nested native menus left open/highlighted, no passing lifecycle claim
+columns_test_revision: 315806709c9d60c96a3104687af2d3da37dddcc2; app source unchanged from74035c9
+columns_pending_run: 47074684358; queued at last inspection
+columns_independent_review: no concrete row-selection, privacy or teardown blocker found at74035c9; source-only, native GUI/column dragging not certified

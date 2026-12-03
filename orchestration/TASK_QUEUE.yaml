@@ -550,7 +550,33 @@
       "acceptance": "No automatic or credentialed reads; existing server safeguards retained; preview state clears safely; actual provider availability recorded separately.",
       "tests": "PublicAvatarTests, PublicAvatarImageTests, original transport tests and native control/privacy suite; separate manual public-provider probe.",
       "evidence": [
-        "3848bd0:62 XCTest +3 orchestration passed47059768056; native controls/privacy47058731255 passed; focused review accepted ownerUUID+publicID key. Real provider read pending."
+        "3848bd0:62 XCTest +3 orchestration passed47059768056; native controls/privacy47058731255 passed; focused review accepted ownerUUID+publicID key. Real provider read pending.",
+        "1890555 public-provider smoke47062304971 passed: ID1,15250bytes,150x150 decoded pixels. No auth/Player/M1 or actual in-flight GUI cancellation proof."
+      ],
+      "blockers": [],
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "V12-505",
+      "title": "Native macOS13 account columns",
+      "description": "Optional resizable and hidden account fields with UUID selection, masking, group actions, persisted preferences and native table autosaving; existing List remains default.",
+      "priority": 1,
+      "agent": "V3-A09",
+      "requirements": [
+        "REQ-V1-PROD-005",
+        "REQ-V2-THEME-010"
+      ],
+      "dependencies": [
+        "V12-501",
+        "V12-502"
+      ],
+      "status": "REVIEW_REQUIRED",
+      "attempts": 3,
+      "acceptance": "Full ARM64 and native column lifecycle pass; document actual header resize/drag and accessibility limits separately.",
+      "tests": "ProfileColumnPrivacyTests plus columns native suite and existing packaged workspace/restart checks.",
+      "evidence": [
+        "74035c9 full ARM6447072482703 passed63 XCTest and3 orchestration tests with package/restart GUI; artifact15701009884. Focused source reviewer found no concrete selection/privacy blocker; source-only.",
+        "Native47072480559 stopped at description visibility;47074106376 reached description/edit then stopped at username visibility. Captures show nested menu choices left highlighted/open. Test-only3158067 adds keyboard confirmation;47074684358 queued at last inspection. No native column pass claimed."
       ],
       "blockers": [],
       "updated": "2026-12-03"
