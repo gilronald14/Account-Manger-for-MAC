@@ -4,7 +4,7 @@ on:
     inputs:
       suite:
         type: choice
-        options: [appearance, recovery, favorites]
+        options: [appearance, recovery, favorites, keychain]
         default: appearance
   push:
     paths:
@@ -20,9 +20,14 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+      - name: Test isolated Keychain recovery
+        if: inputs.suite == 'keychain'
+        run: swift test --filter RecoveryTests
       - name: Build debug executable
+        if: inputs.suite != 'keychain'
         run: swift build
       - name: Exercise isolated backup picker
+        if: inputs.suite != 'keychain'
         timeout-minutes: 9
         env:
           REA_GUI_SUITE: ${{ inputs.suite || 'favorites' }}
@@ -119,6 +124,23 @@ jobs:
               end tell
           end settingsTab
 
+          on setSearchQuery(processRef, queryText)
+              set fieldRef to my waitForElement(processRef, "experience-search", "", 12)
+              if fieldRef is missing value then error "Experience search field missing"
+              tell application "System Events"
+                  set frontmost of processRef to true
+                  click fieldRef
+                  keystroke "a" using command down
+                  key code 51
+                  set the clipboard to queryText
+                  keystroke "v" using command down
+                  delay 0.4
+                  set actualQuery to value of attribute "AXValue" of fieldRef as text
+              end tell
+              if actualQuery is not queryText then error "Search keyboard input mismatch: " & actualQuery
+              log "Native favorite search query: " & actualQuery
+          end setSearchQuery
+
           on run argv
               set appPID to item 1 of argv as integer
               set fixturePath to item 2 of argv
@@ -141,13 +163,18 @@ jobs:
                       my setFieldValue(testProcess, "entry-second-field", "Favorite Zeta", 12)
                       my pressIdentifier(testProcess, "entry-save-button", "Save", 12)
                       if not (my waitUntilText(testProcess, "Favorite Zeta", 12)) then error "Favorite rename failed"
-                      my setFieldValue(testProcess, "experience-search", "favorite alpha", 12)
+                      my setSearchQuery(testProcess, "favorite alpha")
                       if not (my waitUntilText(testProcess, "Favorite Alpha", 12)) then error "Favorite name search failed"
                       if not (my waitUntilAbsent(testProcess, "Favorite Zeta", 12)) then error "Favorite name search did not filter"
-                      my setFieldValue(testProcess, "experience-search", "12346", 12)
-                      if not (my waitUntilText(testProcess, "Favorite Zeta", 12)) then error "Favorite place ID search failed"
+                      my setSearchQuery(testProcess, "12346")
+                      if not (my waitUntilText(testProcess, "Favorite Zeta", 12)) then error "Favorite place ID search failed; workspace: " & my visibleTexts(testProcess)
                       if not (my waitUntilAbsent(testProcess, "Favorite Alpha", 12)) then error "Favorite place ID search did not filter"
-                      my clearField(testProcess, "experience-search", 12)
+                      my setSearchQuery(testProcess, "no-such-favorite")
+                      if not (my waitUntilAbsent(testProcess, "Favorite Alpha", 12)) then error "Empty favorite search retained Alpha"
+                      if not (my waitUntilAbsent(testProcess, "Favorite Zeta", 12)) then error "Empty favorite search retained Zeta"
+                      my setSearchQuery(testProcess, "")
+                      if not (my waitUntilText(testProcess, "Favorite Alpha", 12)) then error "Clearing favorite search lost Alpha"
+                      if not (my waitUntilText(testProcess, "Favorite Zeta", 12)) then error "Clearing favorite search lost Zeta"
                       my pressMenuItem(testProcess, "experience-actions-12346", "Experience Actions", "Move Favorite Up")
                   end if
                   if item 3 of argv is "favorites-removed" then

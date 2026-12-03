@@ -24,7 +24,14 @@ final class UnreadableRecoveryTests: XCTestCase {
         let archive = try XCTUnwrap(items.first {
             ($0[kSecAttrAccount as String] as? String)?.hasPrefix("organizer-recovery-") == true
         })
-        XCTAssertEqual(archive[kSecValueData as String] as? Data, raw)
+        let archiveAccount = try XCTUnwrap(archive[kSecAttrAccount as String] as? String)
+        var archiveQuery = query(service)
+        archiveQuery[kSecAttrAccount as String] = archiveAccount
+        archiveQuery[kSecReturnData as String] = true
+        archiveQuery[kSecMatchLimit as String] = kSecMatchLimitOne
+        var original: CFTypeRef?
+        try check(SecItemCopyMatching(archiveQuery as CFDictionary, &original))
+        XCTAssertEqual(original as? Data, raw)
     }
 
     func testStaleRecoveryDoesNotOverwriteOrArchiveAnotherWriter() throws {
@@ -70,8 +77,7 @@ final class UnreadableRecoveryTests: XCTestCase {
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
             kSecMatchLimit as String: kSecMatchLimitAll,
-            kSecReturnAttributes as String: true,
-            kSecReturnData as String: true
+            kSecReturnAttributes as String: true
         ]
         var result: CFTypeRef?
         try check(SecItemCopyMatching(query as CFDictionary, &result))
@@ -79,8 +85,13 @@ final class UnreadableRecoveryTests: XCTestCase {
     }
 
     private func removeFixture(_ service: String) {
-        SecItemDelete([kSecClass as String: kSecClassGenericPassword,
-                       kSecAttrService as String: service] as CFDictionary)
+        guard let items = try? allItems(service) else { return }
+        for item in items {
+            guard let account = item[kSecAttrAccount as String] as? String else { continue }
+            var deletion = query(service)
+            deletion[kSecAttrAccount as String] = account
+            SecItemDelete(deletion as CFDictionary)
+        }
     }
 
     private func check(_ status: OSStatus) throws {
