@@ -252,10 +252,11 @@ on accountColumnCommand(processRef, columnTitle, changeValue, expectedChecked)
         else
             set markText to ""
             try
-                set markText to value of attribute "AXMenuItemMarkChar" of columnItem as text
+                set markValue to value of attribute "AXMenuItemMarkChar" of columnItem
+                if markValue is not missing value then set markText to markValue as text
             end try
-            if ((markText is not "") is not expectedChecked) then error "Column preference did not persist: " & columnTitle
-            key code 53
+            set isChecked to markText is "✓" or markText is "✔"
+            if (isChecked is not expectedChecked) then error "Column preference did not persist: " & columnTitle & " mark=" & markText
             key code 53
         end if
         delay 0.4
