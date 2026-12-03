@@ -246,7 +246,7 @@ on accountColumnCommand(processRef, columnTitle, changeValue, expectedChecked)
         set columnItem to menu item columnTitle of menu 1 of columnsMenu
         if changeValue then
             if not enabled of columnItem then error "Column command disabled: " & columnTitle
-            perform action "AXPress" of columnItem
+            click columnItem
         else
             set markText to ""
             try
