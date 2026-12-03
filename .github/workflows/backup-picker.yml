@@ -211,6 +211,9 @@ jobs:
                       if not (my identifierAbsent(testProcess, "entry-save-button", 12)) then error "Favorite creation sheet remained open"
                       if not (my waitUntilText(testProcess, "Favorite Beta", 12)) then error "Favorite creation failed"
                       my pressMenuItem(testProcess, "experience-actions-12346", "Experience Actions", "Rename Favorite")
+                      set placeField to my waitForElement(testProcess, "entry-first-field", "", 12)
+                      tell application "System Events" to set editingPlaceID to value of attribute "AXValue" of placeField as text
+                      if editingPlaceID is not "12346" then error "Rename selected the wrong favorite: " & editingPlaceID
                       my setNativeField(testProcess, "entry-second-field", "Favorite Zeta")
                       my pressIdentifier(testProcess, "entry-save-button", "Save", 12)
                       if not (my identifierAbsent(testProcess, "entry-save-button", 12)) then error "Favorite rename sheet remained open"

@@ -3,6 +3,7 @@
 -- Every flow reports a named failure so CI logs identify the broken step.
 
 on matchingElement(processRef, identifier, labelText)
+	set fallbackRef to missing value
 	tell application "System Events"
 		repeat with windowRef in windows of processRef
 			set elements to entire contents of windowRef
@@ -10,18 +11,18 @@ on matchingElement(processRef, identifier, labelText)
 				try
 					if value of attribute "AXIdentifier" of elementRef is identifier then return contents of elementRef
 				end try
-				if labelText is not "" then
+				if labelText is not "" and fallbackRef is missing value then
 					try
-						if value of attribute "AXTitle" of elementRef is labelText then return contents of elementRef
+						if value of attribute "AXTitle" of elementRef is labelText then set fallbackRef to contents of elementRef
 					end try
 					try
-						if value of attribute "AXDescription" of elementRef is labelText then return contents of elementRef
+						if value of attribute "AXDescription" of elementRef is labelText then set fallbackRef to contents of elementRef
 					end try
 				end if
 			end repeat
 		end repeat
 	end tell
-	return missing value
+	return fallbackRef
 end matchingElement
 
 on waitForElement(processRef, identifier, labelText, tries)
