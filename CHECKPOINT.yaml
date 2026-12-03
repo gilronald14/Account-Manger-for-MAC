@@ -103,3 +103,7 @@ public_job_app_revision: 97f4b8cbf8e099bea0c6dd4eee1aa83a84ff3481
 public_job_native_metadata: 47081570519 PASSED at97f4b8c; invalid/valid UUID, stale pair rejection, canonical restart/backup/copy/masking/clear; no actual server availability or join proof
 public_job_pending_full_arm64: 47081572888; queued at last inspection
 public_job_pending_columns: extended native column copy/privacy checks prepared, no result claimed
+
+hosted_capacity_failures: main Appearance47080168119, recovery47080172544 and metadata47080182074 ended failure; jobs cancelled with zero steps after runner acquisition failed; GitHub annotations explicitly report macOS ARM64 capacity constraints
+hosted_fallback: optional standard free macos-26 ARM64 input prepared; macos-15 remains default, no larger runners or Windows changes; no fallback result claimed
+hosted_runner_reference: https://docs.github.com/en/actions/reference/runners/github-hosted-runners; public repository verified, standard macos-26 is ARM64 and free
