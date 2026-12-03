@@ -54,6 +54,44 @@ final class UnreadableRecoveryTests: XCTestCase {
         XCTAssertEqual(try allItems(service).count, 1)
     }
 
+
+    func testArchiveFailurePreservesPrimaryAndExistingArchive() throws {
+        let service = "com.gilronald14.rea.test." + UUID().uuidString
+        defer { removeFixture(service) }
+        let store = KeychainStore(service: service)
+        let raw = Data("unreadable primary fixture".utf8)
+        try insert(raw, service: service)
+        let unreadable = try unreadableSnapshot(store)
+        let archiveID = UUID()
+        let archiveAccount = "organizer-recovery-" + archiveID.uuidString
+        let archiveBytes = Data("existing protected archive fixture".utf8)
+        var archive = query(service)
+        archive[kSecAttrAccount as String] = archiveAccount
+        archive[kSecValueData as String] = archiveBytes
+        try check(SecItemAdd(archive as CFDictionary, nil))
+
+        XCTAssertThrowsError(try store.recover(Organizer(), replacing: unreadable, archiveID: archiveID)) { error in
+            XCTAssertEqual((error as NSError).domain, NSOSStatusErrorDomain)
+            XCTAssertEqual((error as NSError).code, Int(errSecDuplicateItem))
+        }
+        XCTAssertEqual(try readItem(service, account: "organizer-v1"), raw)
+        XCTAssertEqual(try readItem(service, account: archiveAccount), archiveBytes)
+        XCTAssertEqual(try allItems(service).count, 2)
+        XCTAssertThrowsError(try store.loadSnapshot()) { error in
+            XCTAssertTrue(error is KeychainStore.UnreadableSnapshot)
+        }
+    }
+
+    private func readItem(_ service: String, account: String) throws -> Data {
+        var request = query(service)
+        request[kSecAttrAccount as String] = account
+        request[kSecReturnData as String] = true
+        request[kSecMatchLimit as String] = kSecMatchLimitOne
+        var result: CFTypeRef?
+        try check(SecItemCopyMatching(request as CFDictionary, &result))
+        return try XCTUnwrap(result as? Data)
+    }
+
     private func query(_ service: String) -> [String: Any] {
         [kSecClass as String: kSecClassGenericPassword,
          kSecAttrService as String: service,

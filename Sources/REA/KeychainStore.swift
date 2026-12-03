@@ -41,12 +41,27 @@ struct KeychainStore {
 
     private let query: [String: Any]
 
-    init(service: String = "com.gilronald14.rea") {
+    init(service: String? = nil) {
         query = [
             kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: service,
+            kSecAttrService as String: service ?? Self.defaultService(),
             kSecAttrAccount as String: "organizer-v1"
         ]
+    }
+
+    private static func defaultService() -> String {
+        #if DEBUG
+        if let requested = ProcessInfo.processInfo.environment["REA_GUI_KEYCHAIN_SERVICE"] {
+            let prefix = "com.gilronald14.rea.gui-test."
+            guard ProcessInfo.processInfo.environment["RUNNER_ENVIRONMENT"] == "github-hosted",
+                  requested.hasPrefix(prefix),
+                  UUID(uuidString: String(requested.dropFirst(prefix.count))) != nil else {
+                preconditionFailure("Invalid hosted GUI test Keychain service.")
+            }
+            return requested
+        }
+        #endif
+        return "com.gilronald14.rea"
     }
 
     func loadSnapshot() throws -> Snapshot {
@@ -79,13 +94,13 @@ struct KeychainStore {
     }
 
 
-    func recover(_ organizer: Organizer, replacing unreadable: UnreadableSnapshot) throws -> Revision {
+    func recover(_ organizer: Organizer, replacing unreadable: UnreadableSnapshot, archiveID: UUID = UUID()) throws -> Revision {
         let replacement = try JSONEncoder().encode(organizer)
         return try withWriteLock {
             guard Revision(try readData()) == unreadable.revision else { throw WriteError.changed }
 
             var archive = query
-            archive[kSecAttrAccount as String] = "organizer-recovery-" + UUID().uuidString
+            archive[kSecAttrAccount as String] = "organizer-recovery-" + archiveID.uuidString
             archive[kSecAttrComment as String] = "Unreadable REA organizer preserved before backup recovery."
             archive[kSecValueData as String] = unreadable.originalData
             try check(SecItemAdd(archive as CFDictionary, nil))

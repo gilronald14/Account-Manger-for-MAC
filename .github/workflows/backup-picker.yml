@@ -4,7 +4,7 @@ on:
     inputs:
       suite:
         type: choice
-        options: [appearance, recovery, favorites, keychain]
+        options: [appearance, recovery, favorites, keychain, unreadable]
         default: appearance
   push:
     paths:
@@ -33,9 +33,13 @@ jobs:
           REA_GUI_SUITE: ${{ inputs.suite || 'favorites' }}
         run: |
           set -euo pipefail
+          test "${RUNNER_ENVIRONMENT:-}" = github-hosted
+          export REA_GUI_KEYCHAIN_SERVICE="com.gilronald14.rea.gui-test.$(uuidgen)"
           fixture="$RUNNER_TEMP/rea-recovery.json"
           printf '%s\n' '{"version":2,"profiles":[{"id":"AB09E882-A039-43DF-8AAC-B215ABAB7410","username":"guirecovered","label":"GUI Recovered Account"}],"favorites":[{"placeID":"12346","name":"GUI Recovered Favorite"}],"groups":[{"name":"GUI First Group","isCollapsed":false},{"name":"GUI Second Group","isCollapsed":false}]}' > "$fixture"
           export REA_PICKER_FIXTURE="$fixture"
+          printf '%s\n' '{"version":999,"profiles":[],"favorites":[]}' > "$RUNNER_TEMP/rea-invalid-recovery.json"
+
           printf '%s\n' '{"version":999,"name":"Unsupported","background":"#F5F5F7","foreground":"#1D1D1F","accent":"#005BBB","selection":"#93ACCC","border":"#707070","textSize":13,"compact":false,"showHeaders":true}' > "$RUNNER_TEMP/rea-invalid-theme.json"
           python3 - <<'PY'
           import os
@@ -163,6 +167,38 @@ jobs:
                   set frontmost of testProcess to true
               end tell
 
+
+
+              if (count of argv) > 2 and item 3 of argv starts with "unreadable" then
+                  set recoveryMode to item 3 of argv
+                  if recoveryMode is "unreadable-restart" then
+                      if not (my waitUntilText(testProcess, "GUI Recovered Account", 12)) then error "Recovered profile did not survive restart"
+                      if not (my waitUntilText(testProcess, "GUI Recovered Favorite", 12)) then error "Recovered favorite did not survive restart"
+                      return "Unreadable-store recovery survived restart."
+                  end if
+                  if recoveryMode is "unreadable-cancel" then
+                      my pressIdentifier(testProcess, "organizer-error-ok", "OK", 12)
+                      my pressIdentifier(testProcess, "restore-unreadable-organizer", "", 12)
+                      set invalidPath to (do shell script "/usr/bin/dirname " & quoted form of fixturePath) & "/rea-invalid-recovery.json"
+                      my chooseHostedPath(testProcess, invalidPath, "Open")
+                      my pressIdentifier(testProcess, "organizer-error-ok", "OK", 12)
+                      if (my waitForElement(testProcess, "restore-unreadable-organizer", "", 12)) is missing value then error "Invalid recovery replaced the unavailable organizer"
+                  end if
+                  my pressIdentifier(testProcess, "restore-unreadable-organizer", "", 12)
+                  my chooseHostedPath(testProcess, fixturePath, "Open")
+                  if not (my waitUntilText(testProcess, "Restore this organizer backup?", 12)) then error "Explicit recovery confirmation missing"
+                  if recoveryMode is "unreadable-cancel" then
+                      tell application "System Events" to key code 53
+                      if not (my identifierAbsent(testProcess, "confirm-organizer-recovery", 12)) then error "Recovery confirmation did not cancel"
+                      if (my waitForElement(testProcess, "restore-unreadable-organizer", "", 12)) is missing value then error "Recovery cancellation changed organizer state"
+                      return "Invalid backup rejected and recovery canceled before replacement."
+                  end if
+                  my pressIdentifier(testProcess, "confirm-organizer-recovery", "Preserve and Restore", 12)
+                  if not (my waitUntilText(testProcess, "GUI Recovered Account", 15)) then error "Confirmed recovery did not restore the profile"
+                  if not (my waitUntilText(testProcess, "GUI Recovered Favorite", 12)) then error "Confirmed recovery did not restore the favorite"
+                  do shell script "/usr/sbin/screencapture -x " & quoted form of ((do shell script "/usr/bin/printenv RUNNER_TEMP") & "/unreadable-recovery.png")
+                  return "Explicitly confirmed recovery restored the validated backup."
+              end if
 
               if (count of argv) > 2 and item 3 of argv starts with "favorites" then
                   if item 3 of argv is "favorites-set" then
@@ -566,10 +602,28 @@ jobs:
           cp scripts/Info.plist "$app/Contents/Info.plist"
           codesign --force --sign - "$app"
           binary="$app/Contents/MacOS/REA"
+          if [ "$REA_GUI_SUITE" = unreadable ]; then
+            # Only this synthetic UUID service is seeded; never update an existing item.
+            security add-generic-password -s "$REA_GUI_KEYCHAIN_SERVICE" -a organizer-v1 -A -w REA_GUI_UNREADABLE
+          fi
           "$binary" >"$RUNNER_TEMP/rea-picker-app.log" 2>&1 &
           app_pid=$!
           trap 'kill "$app_pid" 2>/dev/null || true' EXIT
           sleep 4
+          if [ "$REA_GUI_SUITE" = unreadable ]; then
+            osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture" unreadable-cancel
+            original="$(security find-generic-password -s "$REA_GUI_KEYCHAIN_SERVICE" -a organizer-v1 -w)"
+            test "$original" = REA_GUI_UNREADABLE
+            echo "Invalid backup and cancellation preserved synthetic primary bytes."
+            osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture" unreadable-restore
+            kill "$app_pid"
+            wait "$app_pid" 2>/dev/null || true
+            "$binary" >"$RUNNER_TEMP/rea-picker-app.log" 2>&1 &
+            app_pid=$!
+            sleep 4
+            osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture" unreadable-restart
+            exit 0
+          fi
           if [ "$REA_GUI_SUITE" = favorites ]; then
             osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture" favorites-set
             kill "$app_pid"
@@ -651,5 +705,6 @@ jobs:
           path: |
             ${{ runner.temp }}/appearance-*.png
             ${{ runner.temp }}/favorites-*.png
+            ${{ runner.temp }}/unreadable-*.png
           if-no-files-found: ignore
           retention-days: 7
