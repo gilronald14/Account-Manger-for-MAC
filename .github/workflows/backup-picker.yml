@@ -177,11 +177,15 @@ jobs:
                       return "Unreadable-store recovery survived restart."
                   end if
                   if recoveryMode is "unreadable-cancel" then
-                      my pressIdentifier(testProcess, "organizer-error-ok", "OK", 12)
+                      do shell script "/usr/sbin/screencapture -x " & quoted form of ((do shell script "/usr/bin/printenv RUNNER_TEMP") & "/unreadable-initial.png")
+                      log "Initial unreadable workspace: " & my visibleTexts(testProcess) & "; buttons: " & my buttonTitles(testProcess)
+                      if not (my waitUntilText(testProcess, "Saved organizer data could not be read", 12)) then error "Synthetic unreadable store was not detected"
+                      tell application "System Events" to key code 36
                       my pressIdentifier(testProcess, "restore-unreadable-organizer", "", 12)
                       set invalidPath to (do shell script "/usr/bin/dirname " & quoted form of fixturePath) & "/rea-invalid-recovery.json"
                       my chooseHostedPath(testProcess, invalidPath, "Open")
-                      my pressIdentifier(testProcess, "organizer-error-ok", "OK", 12)
+                      if not (my waitUntilText(testProcess, "Organizer Error", 12)) then error "Invalid recovery backup was not rejected"
+                      tell application "System Events" to key code 36
                       if (my waitForElement(testProcess, "restore-unreadable-organizer", "", 12)) is missing value then error "Invalid recovery replaced the unavailable organizer"
                   end if
                   my pressIdentifier(testProcess, "restore-unreadable-organizer", "", 12)
