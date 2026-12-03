@@ -1,17 +1,17 @@
-milestone: 0.4.2-v12-verified-metadata-groups-selection
-branch: codex/v12-native-account-columns
+milestone: 0.4.2-v12-native-columns-and-public-avatar
+branch: main
 previous_verified_commit: e94dff61fe38eed618d909ab395a3c2483d4caaa
 previous_verified_run: 47026373961
-verified_artifact: 15696698549
-current_app_commit: 3848bd0781ab064bb44dd4f632ba18676ebba4c6
-current_validation_revision: 3848bd0781ab064bb44dd4f632ba18676ebba4c6
-current_full_arm64_run: 47059768056
-automated_tests: 62 XCTest and3 orchestration tests passed at3848bd0; unchanged credential scan and416-record validation passed
+verified_artifact: 15703669694
+current_app_commit: 3b70c07a11694ceaf8b0d4ed413cd3a2c9651e73
+current_validation_revision: 6aa092b5d8ca8c7731f61e6ababe39c424f86c52
+current_full_arm64_run: 47077882212
+automated_tests: 63 XCTest and3 orchestration passed at3b70c07; unchanged credential scan and416-record validation passed
 favorites_gui_run: 47016514700
 unreadable_gui_run: 47016513083
 appearance_gui_run: 47017041146
 normal_recovery_gui_run: 47017044673
-hosted_gui: all seven suites passed at 0afae89; three lifecycle suites plus four existing regressions; packaged GUI/restart also passed
+hosted_gui: native columns47078630171 and live public avatar UI47077884310 passed; seven previous main regressions at3848bd0 passed; new integrated regression execution pending
 independent_review: focused recovery, DEBUG fixtures, dates and transport source reviewed without confirmed defect; not independent execution
 updated: 2026-12-03
 physical_m1: NOT RUN
@@ -19,7 +19,7 @@ live_player: NOT RUN
 multi_roblox: BLOCKED
 release_candidate: OPEN
 blockers: BLOCKERS.md
-next_task: Implement and verify optional native resizable/hidden account columns with persistent selection/privacy on macOS13+, preserving current list/group workflows; continue final scope audit.
+next_task: Verify exact integrated main ARM64 build and seven regression suites, then audit remaining supported metadata/update/accessibility gaps; no premature physical acceptance request.
 
 intel_diagnostic_run: 47022430308
 latest_favorites_arm_gui_run: 47052132120 PASSED at0afae89
@@ -45,7 +45,7 @@ v12_selection_gui_run: 47051668344 PASSED at0afae89
 v12_prior_gui: 47028872219 failed details lookup; 47028875195 failed context-menu lookup; bounded waits and existing menu paths reused at fce4fc8
 v12_selection_review: reviewer confirmed later-save reconciliation fixes stale selection path; source-only, failed-write injection not executed
 v121_correction: split harmless detection literal preserves credential rejection and unchanged scanner; materialize native AX contents before traversal; new integrated run pending
-app_bundle_version: 0.4.0; milestone name is not a package-version claim
+app_bundle_version: 0.4.2 build5; internal engineering build, not release candidate
 v121_verified_artifact: 15693104141; ARM64 app ZIP, DMG and SHA256SUMS; ad hoc, not notarized
 v121_hosted_sample: 77776 KiB resident and0.40 percent CPU over5.04 seconds; not physical M1
 v121_diagnostic_test_revision: 17693f56b493720759890da3b91cd1fdd0faf1e2; app source identical to0afae89
@@ -71,14 +71,22 @@ v121_additional_checks: normal-quit window-size suite and explicitly dispatched 
 v121_window_run: 47062300866 PASSED at1890555; native700x480 size restored after two normal Command-Q restarts, no replacement implementation
 v121_live_public_avatar_run: 47062304971 PASSED at1890555; one separate read-only public fixture ID1 probe,15250 bytes and150x150 decoded pixels; no sign-in, private action, Player or M1 proof
 
-columns_stage: isolated branch only; ARM64 package passed, native lifecycle not yet passed; not integrated into main
-columns_expected_tests: 63 XCTest plus3 orchestration passed47072482703 at74035c9; default List package/restart verified
+columns_stage: tested6aa092b integrated into main without force; List remains default
+columns_expected_tests: 63 XCTest plus3 orchestration passed47077882212 at3b70c07
 
-columns_app_revision: 74035c90fa5d477353cc18e96218772bce193469
-columns_full_arm64_run: 47072482703 PASSED;63 XCTest and3 orchestration; artifact15701009884
-columns_bundle_version: 0.4.2 build5; staged only, main bundle remains0.4.0 build4
-columns_hosted_sample: 79584 KiB resident and0.79 percent CPU over5.05 seconds; not M1 or peak/thermal evidence
+columns_app_revision: 3b70c07a11694ceaf8b0d4ed413cd3a2c9651e73
+columns_full_arm64_run: 47077882212 PASSED;63 XCTest and3 orchestration; artifact15703669694
+columns_bundle_version: 0.4.2 build5
+columns_hosted_sample: 79360 KiB resident and0.20 percent CPU over5.05 seconds; not M1 or peak/thermal evidence
 columns_failed_native_runs: 47072480559 description visibility;47074106376 username visibility; captures show nested native menus left open/highlighted, no passing lifecycle claim
-columns_test_revision: 315806709c9d60c96a3104687af2d3da37dddcc2; app source unchanged from74035c9
-columns_pending_run: 47074684358; queued at last inspection
+columns_test_revision: 6aa092b5d8ca8c7731f61e6ababe39c424f86c52; app source identical to3b70c07
+columns_pending_run: 47078630171 PASSED native core,155-to185 pointer resize, exact restart width, visibility and mode restoration, custom palette Light/Dark captures
 columns_independent_review: no concrete row-selection, privacy or teardown blocker found at74035c9; source-only, native GUI/column dragging not certified
+
+v121_avatar_gui_run: 47077884310 PASSED at3b70c07; explicit public ID1 loading, same-ID local owner reset, loaded-image masking/unmask clearing, two restarts without automatic image loading
+v121_avatar_accessibility: explicit labeled image element and public-avatar-image identifier; positive and negative native checks executed
+columns_visual_review: Light/Dark custom palette captures from15705077378 inspected in memory; readable foreground/selection and native headers; no physical-display or whole VoiceOver claim
+v121_requirement_review: independent reviewer read exact source/assertions/logs and supported three narrow hosted promotions; no tests executed by reviewer
+current_requirement_counts: 416 records;193 PLANNED,109 IMPLEMENTED,79 VERIFIED,13 ADAPTED,18 BLOCKED,4 RESTRICTED; overlapping records, not feature counts
+integration_validation: source already passed focused and full branch checks; exact main CI and seven native regressions will be dispatched after guarded push
+history_note: older v11/v12/v121 fields above are chronological snapshots; current_app_commit/current_full_arm64_run and latest named evidence take precedence

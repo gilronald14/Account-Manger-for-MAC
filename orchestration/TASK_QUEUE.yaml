@@ -545,13 +545,14 @@
       "dependencies": [
         "V12-503"
       ],
-      "status": "REVIEW_REQUIRED",
+      "status": "VERIFIED",
       "attempts": 1,
       "acceptance": "No automatic or credentialed reads; existing server safeguards retained; preview state clears safely; actual provider availability recorded separately.",
       "tests": "PublicAvatarTests, PublicAvatarImageTests, original transport tests and native control/privacy suite; separate manual public-provider probe.",
       "evidence": [
         "3848bd0:62 XCTest +3 orchestration passed47059768056; native controls/privacy47058731255 passed; focused review accepted ownerUUID+publicID key. Real provider read pending.",
-        "1890555 public-provider smoke47062304971 passed: ID1,15250bytes,150x150 decoded pixels. No auth/Player/M1 or actual in-flight GUI cancellation proof."
+        "1890555 public-provider smoke47062304971 passed: ID1,15250bytes,150x150 decoded pixels. No auth/Player/M1 or actual in-flight GUI cancellation proof.",
+        "3b70c07: full63+3 ARM6447077882212 and avatar-ui47077884310 passed; positive image accessibility, explicit real public ID1 loads, same-ID owner reset, masking/unmask and no-auto-image restarts. No deterministic in-flight GUI, all-row avatar, M1 or Player proof."
       ],
       "blockers": [],
       "updated": "2026-12-03"
@@ -570,13 +571,14 @@
         "V12-501",
         "V12-502"
       ],
-      "status": "REVIEW_REQUIRED",
+      "status": "VERIFIED",
       "attempts": 3,
       "acceptance": "Full ARM64 and native column lifecycle pass; document actual header resize/drag and accessibility limits separately.",
       "tests": "ProfileColumnPrivacyTests plus columns native suite and existing packaged workspace/restart checks.",
       "evidence": [
         "74035c9 full ARM6447072482703 passed63 XCTest and3 orchestration tests with package/restart GUI; artifact15701009884. Focused source reviewer found no concrete selection/privacy blocker; source-only.",
-        "Native47072480559 stopped at description visibility;47074106376 reached description/edit then stopped at username visibility. Captures show nested menu choices left highlighted/open. Test-only3158067 adds keyboard confirmation;47074684358 queued at last inspection. No native column pass claimed."
+        "Native47072480559 stopped at description visibility;47074106376 reached description/edit then stopped at username visibility. Captures show nested menu choices left highlighted/open. Test-only3158067 adds keyboard confirmation;47074684358 queued at last inspection. No native column pass claimed.",
+        "6aa092b native columns47078630171 passed actual pointer header drag155->185, exact restart width, visibility/mode persistence, privacy/filter/keyboard/edit/group copy. Light/Dark custom theme captures visually reviewed. Full63+3 at same app source3b70c07 passed47077882212. Column reorder drag/whole VoiceOver/M1 not certified."
       ],
       "blockers": [],
       "updated": "2026-12-03"

@@ -1262,7 +1262,7 @@
       "description": "Optional profile avatars.",
       "priority": "normal",
       "dependencies": [],
-      "status": "IMPLEMENTED",
+      "status": "VERIFIED",
       "references": [
         "Sources/REA/PublicAvatarView.swift",
         "Sources/REACore/PublicAvatar.swift"
@@ -1272,9 +1272,9 @@
         "Tests/REAAppTests/PublicAvatarImageTests.swift",
         "scripts/check-profile-lifecycle.applescript"
       ],
-      "evidence": "3848bd0:62 XCTest +3 orchestration passed47059768056; native optional control/masking passed47058731255. Provider/image tests are synthetic; live provider check pending.",
+      "evidence": "3b70c07 full63+3 ARM6447077882212 and native avatar-ui47077884310 passed explicit public loading, labeled decoded image, same-ID owner reset, loaded masking/unmask and no-auto-image restart checks. Focused independent source/assertion/log review supports this narrow hosted claim.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "One manually loaded selected-profile preview, not an all-row avatar grid. No live-provider image or GUI in-flight cancellation/physical M1 proof yet.",
+      "remaining": "Verified scope is one manually loaded selected-profile public preview. All-row grid, deterministic GUI in-flight cancellation, whole VoiceOver and physical M1 remain unverified; no authentication/ownership proof.",
       "updated": "2026-12-03"
     },
     {
@@ -2875,7 +2875,7 @@
       "description": "Column visibility.",
       "priority": "normal",
       "dependencies": [],
-      "status": "IMPLEMENTED",
+      "status": "VERIFIED",
       "references": [
         "Sources/REA/ProfileColumnTable.swift",
         "Sources/REA/REAApp.swift",
@@ -2885,9 +2885,9 @@
         "Tests/REAAppTests/ProfileColumnPrivacyTests.swift",
         "scripts/check-profile-lifecycle.applescript"
       ],
-      "evidence": "Staged74035c9: ARM64 run47072482703 passed63 XCTest and3 orchestration with packaged default-List GUI; focused source review found no concrete selection/privacy blocker. Native columns lifecycle has not yet passed; not integrated into main.",
+      "evidence": "Same app source3b70c07 full63+3 ARM6447077882212; native columns47078630171 at test-only6aa092b passed real header resize155->185, exact restart width, visible/hidden preferences, masking/filter/keyboard/edit/group copy and List/Table restart transitions. Focused reviewer read source/assertions/logs; Light/Dark captures visually inspected.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Complete native column lifecycle and actual resize/drag/accessibility evidence before verified status; preserve main List default.",
+      "remaining": "Column reorder dragging, whole VoiceOver and physical M1 remain unverified. Existing List remains default; no authentication or Player behavior implied.",
       "updated": "2026-12-03"
     },
     {
@@ -6198,7 +6198,7 @@
       "description": "Provide resizable, optionally hidden account columns.",
       "priority": "normal",
       "dependencies": [],
-      "status": "IMPLEMENTED",
+      "status": "VERIFIED",
       "references": [
         "Sources/REA/ProfileColumnTable.swift",
         "Sources/REA/REAApp.swift",
@@ -6208,9 +6208,9 @@
         "Tests/REAAppTests/ProfileColumnPrivacyTests.swift",
         "scripts/check-profile-lifecycle.applescript"
       ],
-      "evidence": "Staged74035c9: ARM64 run47072482703 passed63 XCTest and3 orchestration with packaged default-List GUI; focused source review found no concrete selection/privacy blocker. Native columns lifecycle has not yet passed; not integrated into main.",
+      "evidence": "Same app source3b70c07 full63+3 ARM6447077882212; native columns47078630171 at test-only6aa092b passed real header resize155->185, exact restart width, visible/hidden preferences, masking/filter/keyboard/edit/group copy and List/Table restart transitions. Focused reviewer read source/assertions/logs; Light/Dark captures visually inspected.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
-      "remaining": "Complete native column lifecycle and actual resize/drag/accessibility evidence before verified status; preserve main List default.",
+      "remaining": "Column reorder dragging, whole VoiceOver and physical M1 remain unverified. Existing List remains default; no authentication or Player behavior implied.",
       "updated": "2026-12-03"
     },
     {
