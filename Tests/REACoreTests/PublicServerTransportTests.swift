@@ -34,7 +34,11 @@ final class PublicServerTransportTests: XCTestCase {
         let rejected = expectation(description: "Session delegate explicitly rejects redirect")
         do {
             _ = try await PublicRobloxServers.load(placeID: "123", cursor: "redirect",
-                configuration: configuration(), onRedirectRejected: { rejected.fulfill() })
+                configuration: configuration(), onRedirectDecision: { decision in
+                    XCTAssertNil(decision)
+                    ServerProtocolFixture.finishRedirect()
+                    rejected.fulfill()
+                })
             XCTFail("Expected redirect rejection.")
         } catch let error as PublicRobloxServers.Failure {
             guard case .unavailable = error else { return XCTFail("Unexpected redirect error.") }
@@ -62,13 +66,23 @@ final class PublicServerTransportTests: XCTestCase {
 private final class ServerProtocolFixture: URLProtocol {
     private static let lock = NSLock()
     private static var requests: [URLRequest] = []
+    private static var redirect: ServerProtocolFixture?
     private static var onStop: (() -> Void)?
 
     static func reset(onStop: (() -> Void)? = nil) {
         lock.lock()
         defer { lock.unlock() }
         requests = []
+        redirect = nil
         self.onStop = onStop
+    }
+
+    static func finishRedirect() {
+        lock.lock()
+        let pending = redirect
+        redirect = nil
+        lock.unlock()
+        if let pending { pending.client?.urlProtocolDidFinishLoading(pending) }
     }
 
     static var hosts: [String] {
@@ -100,6 +114,9 @@ private final class ServerProtocolFixture: URLProtocol {
         Self.requests.append(request)
         Self.lock.unlock()
         if scenario == "redirect" {
+            Self.lock.lock()
+            Self.redirect = self
+            Self.lock.unlock()
             let destination = URL(string: "https://never-contact.invalid/")!
             let response = HTTPURLResponse(url: request.url!, statusCode: 302, httpVersion: nil,
                                            headerFields: ["Location": destination.absoluteString])!
