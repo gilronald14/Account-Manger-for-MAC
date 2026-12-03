@@ -1,20 +1,21 @@
-milestone: 0.4.1-v11-regression-correction
+milestone: 0.4.1-v11-recovery-and-favorites-regression
 branch: main
-previous_verified_commit: a2200d57dda8b271751b23728c9283ce0f8b0b4f
-previous_verified_run: 46668516822
-verified_artifact: 15499357743
-current_app_commit: e27de50a7910758e463ec2cfd7bbcb4d74581924
-current_validation_revision: 0398a6f381a900ac60f86f6ad12faee49b185b0f
-keychain_diagnostic_run: 47012850450
-favorites_gui_run: 47012852489
-current_full_arm64_run: 47012852458
-automated_tests: latest production revision compiled 41 Swift tests with 2 test-inspection failures; corrected query under verification
-hosted_gui: V10 Appearance passed before latest recovery changes; favorites native search correction under verification
-independent_review: V11 unreadable-data recovery source review in progress
+previous_verified_commit: 0398a6f381a900ac60f86f6ad12faee49b185b0f
+previous_verified_run: 47012852458
+verified_artifact: 15675308199
+current_app_commit: a658ec74f0c47dc06188a99ff3675136ed46a01c
+current_validation_revision: bd37cfe4919ff84df693a636c3ba1fdfdd8c5d51
+keychain_diagnostic_run: 47013970528
+unreadable_gui_run: 47013974153
+favorites_gui_run: 47014230951
+current_full_arm64_run: 47014231136
+automated_tests: 41 XCTest and 3 orchestration tests passed at 0398a6f; added archive-failure case pending
+hosted_gui: favorites automation previously targeted a duplicate menu label; exact-ID priority now under verification
+independent_review: no confirmed recovery data-loss defect found; source review only; failure-path GUI and archive-add failure tests added
 updated: 2026-12-03
 physical_m1: NOT RUN
 live_player: NOT RUN
 multi_roblox: BLOCKED
 release_candidate: OPEN
 blockers: BLOCKERS.md
-next_task: Inspect the three V11 runs. Preserve all recovery assertions; resolve favorites input/binding evidence; add needed recovery failure-path coverage; then verify Appearance and recovery against one integrated revision.
+next_task: Monitor four V11 runs, resolve any fixture failures, verify appearance and normal recovery against the integrated revision, and record exact package and source evidence.
