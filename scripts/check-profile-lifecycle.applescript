@@ -181,7 +181,11 @@ on lifecycleContextItem(processRef, itemName)
 end lifecycleContextItem
 
 on openProfileContext(processRef)
-    set textRef to my findTextElement(processRef, "Metadata Profile")
+    my openNamedProfileContext(processRef, "Metadata Profile")
+end openProfileContext
+
+on openNamedProfileContext(processRef, profileTitle)
+    set textRef to my findTextElement(processRef, profileTitle)
     if textRef is missing value then error "Profile text missing for context menu"
     tell application "System Events"
         set frontmost of processRef to true
@@ -198,7 +202,6 @@ on openProfileContext(processRef)
                 delay 0.4
                 return
             end if
-            if contextRole is "AXRow" then exit repeat
             try
                 set candidate to value of attribute "AXParent" of candidate
             on error
@@ -207,7 +210,7 @@ on openProfileContext(processRef)
         end repeat
     end tell
     error "Profile context menu has no native accessibility action"
-end openProfileContext
+end openNamedProfileContext
 
 on verifyPublicMenu(processRef, expectedPresence)
     set browserMenu to my waitForElement(processRef, "roblox-browser-menu", "Open Roblox", 12)
@@ -661,6 +664,8 @@ on run argv
         my details(p)
         my lifecycleInput(p, "profile-description", "Column Details")
         my lifecycleInput(p, "profile-public-user-id", "123")
+        my lifecycleInput(p, "profile-preferred-place", "12345")
+        my lifecycleInput(p, "profile-preferred-job", "01234567-89AB-CDEF-0123-456789ABCDEF")
         my saveEditor(p)
         my accountViewCommand(p, "Account Columns")
         set tableRef to my columnTable(p)
@@ -674,6 +679,11 @@ on run argv
         my lifecycleInput(p, "entry-second-field", "Columns Edited")
         my saveEditor(p)
         if not (my waitUntilText(p, "Columns Edited", 12)) then error "Column edit did not refresh"
+        my openNamedProfileContext(p, "Columns Edited")
+        set columnJobCopy to my lifecycleContextItem(p, "Copy Saved Public Job ID")
+        if columnJobCopy is missing value then error "Native column Job ID copy action missing"
+        tell application "System Events" to perform action "AXPress" of columnJobCopy
+        my verifyPublicClipboard("01234567-89ab-cdef-0123-456789abcdef")
         my accountColumnCommand(p, "Username", true, true)
         my accountColumnCommand(p, "Public User ID", true, true)
         if not (my waitUntilText(p, "guicolumn_first", 12)) then error "Visible username column missing"
@@ -682,6 +692,10 @@ on run argv
         if not (my waitUntilAbsent(p, "guicolumn_second", 12)) then error "Second masked username exposed"
         if not (my waitUntilAbsent(p, "Column Details", 12)) then error "Masked description exposed"
         if not (my waitUntilAbsent(p, "123", 12)) then error "Masked public identity exposed"
+        my openNamedProfileContext(p, "Columns Edited")
+        if (my lifecycleContextItem(p, "Edit Profile")) is missing value then error "Masked native column context menu did not open"
+        if (my lifecycleContextItem(p, "Copy Saved Public Job ID")) is not missing value then error "Masked native column Job ID copy exposed"
+        tell application "System Events" to key code 53
         my lifecycleInput(p, "profile-search", "Columns Beta")
         if not (my waitUntilAbsent(p, "Columns Edited", 12)) then error "Column search did not filter"
         set editButton to my waitForElement(p, "profile-edit-button", "Edit", 12)

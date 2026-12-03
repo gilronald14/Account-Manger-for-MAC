@@ -96,3 +96,10 @@ public_job_expected_tests: 66 XCTest plus3 orchestration; not yet executed
 public_job_next: run full ARM64 and extended native metadata checks; keep main372d21a integration results separate
 
 public_job_correction: reviewer found stale pair on preferred-place edit; reject unchanged retained Job ID on canonical Place change, preserve equivalent Place and explicit clear/new pair; cancelled obsolete queued runs, no result claimed
+
+main_v121_full_arm64: 47080166248 PASSED exact372d21a;63 XCTest and3 orchestration, artifact15705937040
+main_v121_native_results: favorites47080166234, groups47080185934, selection47080190278, unreadable47080177273, diagnostics47080194822 PASSED; appearance47080168119,recovery47080172544,metadata47080182074 queued at last inspection
+public_job_app_revision: 97f4b8cbf8e099bea0c6dd4eee1aa83a84ff3481
+public_job_native_metadata: 47081570519 PASSED at97f4b8c; invalid/valid UUID, stale pair rejection, canonical restart/backup/copy/masking/clear; no actual server availability or join proof
+public_job_pending_full_arm64: 47081572888; queued at last inspection
+public_job_pending_columns: extended native column copy/privacy checks prepared, no result claimed

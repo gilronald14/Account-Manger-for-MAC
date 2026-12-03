@@ -602,7 +602,8 @@
       "tests": "PublicJobReferenceTests, ProfileMetadataDraftTests, extended native metadata suite and full ARM64.",
       "evidence": [
         "Implementation prepared on isolated branch;66 XCTest expected, no passing new-source result claimed.",
-        "Focused review found changing Place ID could retain old Job ID at0bfcda2; queued runs47081205296/5393/4072 cancelled without passing claims. Correction rejects stale retained references atomically; adds changed/equivalent/clear/replacement model cases and native rejection check."
+        "Focused review found changing Place ID could retain old Job ID at0bfcda2; queued runs47081205296/5393/4072 cancelled without passing claims. Correction rejects stale retained references atomically; adds changed/equivalent/clear/replacement model cases and native rejection check.",
+        "97f4b8c native metadata47081570519 PASSED valid/invalid Job ID, changed-place rejection, restart/native backup/copy/masking/explicit-clear. Source reviewer confirmed stale-pair fix. Full66-test ARM6447081572888 queued; native column copy checks prepared, no pass claimed."
       ],
       "blockers": [],
       "updated": "2026-12-03"
