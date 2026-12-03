@@ -1,5 +1,5 @@
 milestone: 0.4.2-v12-native-columns-and-public-avatar
-branch: main
+branch: codex/v12-public-job-reference
 previous_verified_commit: e94dff61fe38eed618d909ab395a3c2483d4caaa
 previous_verified_run: 47026373961
 verified_artifact: 15703669694
@@ -90,3 +90,7 @@ v121_requirement_review: independent reviewer read exact source/assertions/logs 
 current_requirement_counts: 416 records;193 PLANNED,109 IMPLEMENTED,79 VERIFIED,13 ADAPTED,18 BLOCKED,4 RESTRICTED; overlapping records, not feature counts
 integration_validation: source already passed focused and full branch checks; exact main CI and seven native regressions will be dispatched after guarded push
 history_note: older v11/v12/v121 fields above are chronological snapshots; current_app_commit/current_full_arm64_run and latest named evidence take precedence
+
+public_job_stage: isolated optional public UUID reference paired with preferred Place ID; no direct joining, credential or client control
+public_job_expected_tests: 66 XCTest plus3 orchestration; not yet executed
+public_job_next: run full ARM64 and extended native metadata checks; keep main372d21a integration results separate

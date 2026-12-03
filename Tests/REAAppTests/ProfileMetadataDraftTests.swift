@@ -25,7 +25,9 @@ final class ProfileMetadataDraftTests: XCTestCase {
         var organizer = Organizer()
         let account = try Account(username: "Example", label: "", customFields: [
             AccountField(name: "Role", value: "Builder")
-        ])
+        ], preferredPlaceID: "42", preferredJobID: "01234567-89ab-cdef-0123-456789abcdef")
+        XCTAssertEqual(ProfileMetadataDraft(account: account).preferredJobID, account.preferredJobID)
+        XCTAssertEqual(ProfileMetadataDraft().preferredJobID, "")
         try organizer.save(account)
         let before = organizer
         for fields in [

@@ -212,14 +212,16 @@ private struct OrganizerView: View {
                             try data.editAccount(id: id, username: editor.first, label: editor.second,
                                                  notes: editor.notes, group: editor.group,
                                                  description: editor.metadata.description, customFields: fields,
-                                                 preferredPlaceID: placeID, publicUserID: editor.metadata.publicUserID)
+                                                 preferredPlaceID: placeID, publicUserID: editor.metadata.publicUserID,
+                                                 preferredJobID: editor.metadata.preferredJobID)
                         } else {
                             try data.save(Account(username: editor.first, label: editor.second,
                                                   notes: editor.notes, group: editor.group,
                                                   description: editor.metadata.description, customFields: fields,
                                                   preferredPlaceID: placeID.isEmpty ? nil : placeID,
                                                   createdAt: Date(), modifiedAt: Date(),
-                                                  publicUserID: editor.metadata.publicUserID))
+                                                  publicUserID: editor.metadata.publicUserID,
+                                                  preferredJobID: editor.metadata.preferredJobID))
                         }
                     case .experience:
                         let experience = try Experience(placeID: editor.first, name: editor.second)
@@ -440,6 +442,9 @@ private struct OrganizerView: View {
                                         Button("Edit Profile") { editor = Editor(account) }
                                         if !hideUsernames {
                                             Button("Copy Username") { copyPublicValue(account.username) }
+                                            if let jobID = account.preferredJobID {
+                                                Button("Copy Saved Public Job ID") { copyPublicValue(jobID) }
+                                            }
                                             if let id = account.publicUserID,
                                                let profile = try? PublicProfileDestination(input: id) {
                                                 Button("Copy Public User ID") { copyPublicValue(profile.userID) }

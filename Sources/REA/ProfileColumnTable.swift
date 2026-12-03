@@ -202,6 +202,9 @@ struct ProfileColumnTable: NSViewRepresentable {
             add("Edit Profile", tag: 0, account: account, to: menu)
             if !parent.hideUsernames {
                 add("Copy Username", tag: 1, account: account, to: menu)
+                if account.preferredJobID != nil {
+                    add("Copy Saved Public Job ID", tag: 4, account: account, to: menu)
+                }
                 if account.publicUserID != nil {
                     add("Copy Public User ID", tag: 2, account: account, to: menu)
                     add("Copy Public Profile URL", tag: 3, account: account, to: menu)
@@ -224,6 +227,7 @@ struct ProfileColumnTable: NSViewRepresentable {
             guard !parent.hideUsernames else { return }
             switch item.tag {
             case 1: parent.onCopy(account.username)
+            case 4: if let jobID = account.preferredJobID { parent.onCopy(jobID) }
             case 2: if let id = account.publicUserID { parent.onCopy(id) }
             case 3:
                 if let id = account.publicUserID, let profile = try? PublicProfileDestination(input: id) {

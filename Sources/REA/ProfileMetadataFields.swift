@@ -11,6 +11,7 @@ struct ProfileMetadataDraft {
 
     var description: String
     var preferredPlaceID: String
+    var preferredJobID: String
     var publicUserID: String
     var fields: [Field]
     let createdAt: Date?
@@ -21,6 +22,7 @@ struct ProfileMetadataDraft {
     init(account: Account? = nil) {
         description = account?.description ?? ""
         preferredPlaceID = account?.preferredPlaceID ?? ""
+        preferredJobID = account?.preferredJobID ?? ""
         publicUserID = account?.publicUserID ?? ""
         fields = (account?.customFields ?? []).map { Field(name: $0.name, value: $0.value) }
         createdAt = account?.createdAt
@@ -66,6 +68,16 @@ struct ProfileMetadataFields: View {
                     .accessibilityIdentifier("profile-description")
                 TextField("Preferred place ID or experience URL", text: $draft.preferredPlaceID)
                     .accessibilityIdentifier("profile-preferred-place")
+                Group {
+                    if maskIdentity {
+                        SecureField("Public Job ID reference (optional)", text: $draft.preferredJobID)
+                    } else {
+                        TextField("Public Job ID reference (optional)", text: $draft.preferredJobID)
+                    }
+                }
+                .accessibilityIdentifier("profile-preferred-job")
+                Text("Save a public server reference with its preferred Place ID. This does not join that server or identify a signed-in account.")
+                    .font(.caption).foregroundStyle(.secondary)
                 ForEach($draft.fields) { $field in
                     HStack {
                         TextField("Field name", text: $field.name)

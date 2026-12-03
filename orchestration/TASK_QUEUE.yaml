@@ -582,6 +582,29 @@
       ],
       "blockers": [],
       "updated": "2026-12-03"
+    },
+    {
+      "id": "V12-506",
+      "title": "Validated saved public Job ID reference",
+      "description": "Optional canonical public server UUID paired with preferred Place ID; protected local metadata, masked editor/copy actions, edit/group/handoff/backup propagation; no joining or authentication.",
+      "priority": 1,
+      "agent": "V3-A09",
+      "requirements": [
+        "REQ-ACC-006"
+      ],
+      "dependencies": [
+        "V12-503",
+        "V12-505"
+      ],
+      "status": "REVIEW_REQUIRED",
+      "attempts": 1,
+      "acceptance": "Legacy optional fields remain readable; invalid/orphaned references fail atomically; canonical pair survives model/native restart and backup; clear/copy/masking verified separately from real Player behavior.",
+      "tests": "PublicJobReferenceTests, ProfileMetadataDraftTests, extended native metadata suite and full ARM64.",
+      "evidence": [
+        "Implementation prepared on isolated branch;66 XCTest expected, no passing new-source result claimed."
+      ],
+      "blockers": [],
+      "updated": "2026-12-03"
     }
   ]
 }

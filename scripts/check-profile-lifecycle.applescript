@@ -332,6 +332,10 @@ on run argv
         my pressIdentifier(p, "entry-save-button", "Save", 12)
         if not (my waitUntilText(p, "Enter a positive Roblox user ID", 12)) then error "Invalid public profile accepted"
         my lifecycleInput(p, "profile-public-user-id", "https://www.roblox.com/users/00123/profile")
+        my lifecycleInput(p, "profile-preferred-job", "not-a-job")
+        my pressIdentifier(p, "entry-save-button", "Save", 12)
+        if not (my waitUntilText(p, "Enter a public Job ID", 12)) then error "Invalid public Job ID accepted"
+        my lifecycleInput(p, "profile-preferred-job", "01234567-89AB-CDEF-0123-456789ABCDEF")
         my saveEditor(p)
         my editProfile(p, "Metadata Profile")
         my details(p)
@@ -360,6 +364,10 @@ on run argv
         tell application "System Events"
             if (value of attribute "AXValue" of preferredField as text) is not "12345" then error "Preferred place changed across restart or backup recovery"
         end tell
+        set jobField to my waitForElement(p, "profile-preferred-job", "", 12)
+        tell application "System Events"
+            if (value of attribute "AXValue" of jobField as text) is not "01234567-89ab-cdef-0123-456789abcdef" then error "Public Job ID changed across restart or backup recovery"
+        end tell
         my pressIdentifier(p, "entry-cancel-button", "Cancel", 12)
         if not (my identifierAbsent(p, "entry-save-button", 12)) then error "Editor remained open"
         set backupPath to (do shell script "/usr/bin/dirname " & quoted form of fixturePath) & "/REA Metadata Backup.json"
@@ -385,6 +393,10 @@ on run argv
         set preferredField to my waitForElement(p, "profile-preferred-place", "", 12)
         tell application "System Events"
             if (value of attribute "AXValue" of preferredField as text) is not "12345" then error "Preferred place changed across restart or backup recovery"
+        end tell
+        set jobField to my waitForElement(p, "profile-preferred-job", "", 12)
+        tell application "System Events"
+            if (value of attribute "AXValue" of jobField as text) is not "01234567-89ab-cdef-0123-456789abcdef" then error "Public Job ID changed across restart or backup recovery"
         end tell
         set removeButton to my lifecycleField(p, "remove-custom-field-", 1)
         tell application "System Events" to perform action "AXPress" of removeButton
@@ -419,6 +431,11 @@ on run argv
         if copyURLItem is missing value then error "Public URL copy action missing"
         tell application "System Events" to perform action "AXPress" of copyURLItem
         my verifyPublicClipboard("https://www.roblox.com/users/123/profile")
+        my openProfileContext(p)
+        set jobCopyItem to my lifecycleContextItem(p, "Copy Saved Public Job ID")
+        if jobCopyItem is missing value then error "Saved public Job ID copy missing"
+        tell application "System Events" to perform action "AXPress" of jobCopyItem
+        my verifyPublicClipboard("01234567-89ab-cdef-0123-456789abcdef")
         my verifyPublicMenu(p, true)
         my pressIdentifier(p, "hide-usernames", "Hide Usernames", 12)
         if not (my identifierAbsent(p, "load-public-avatar", 12)) then error "Public avatar control exposed while masked"
@@ -436,7 +453,7 @@ on run argv
                 end try
             end repeat
         end tell
-        if contextNames contains "Copy Public User ID" or contextNames contains "Copy Public Profile URL" or contextNames contains "Copy Username" then error "Masked identity copy action exposed"
+        if contextNames contains "Copy Public User ID" or contextNames contains "Copy Public Profile URL" or contextNames contains "Copy Username" or contextNames contains "Copy Saved Public Job ID" then error "Masked identity copy action exposed"
         tell application "System Events" to key code 53
         my verifyPublicMenu(p, false)
         my editProfile(p, "Metadata Profile")
@@ -445,10 +462,28 @@ on run argv
         tell application "System Events"
             if (value of attribute "AXSubrole" of maskedField as text) is not "AXSecureTextField" then error "Public ID editor not masked"
         end tell
+        set maskedJob to my waitForElement(p, "profile-preferred-job", "", 12)
+        tell application "System Events"
+            if (value of attribute "AXSubrole" of maskedJob as text) is not "AXSecureTextField" then error "Saved public Job ID editor not masked"
+        end tell
         my pressIdentifier(p, "entry-cancel-button", "Cancel", 12)
         if not (my identifierAbsent(p, "entry-save-button", 12)) then error "Masked editor remained open"
         my pressIdentifier(p, "hide-usernames", "Hide Usernames", 12)
-        return "Custom field removal survived restart; public ID/URL clipboard and masked editor/menu actions verified."
+        my editProfile(p, "Metadata Profile")
+        my details(p)
+        my lifecycleInput(p, "profile-preferred-job", "")
+        my saveEditor(p)
+        my editProfile(p, "Metadata Profile")
+        my details(p)
+        set clearedJob to my waitForElement(p, "profile-preferred-job", "", 12)
+        set retainedPlace to my waitForElement(p, "profile-preferred-place", "", 12)
+        tell application "System Events"
+            if (value of attribute "AXValue" of clearedJob as text) is not "" then error "Public Job ID did not clear"
+            if (value of attribute "AXValue" of retainedPlace as text) is not "12345" then error "Clearing Job ID removed preferred place"
+        end tell
+        my pressIdentifier(p, "entry-cancel-button", "Cancel", 12)
+        if not (my identifierAbsent(p, "entry-save-button", 12)) then error "Cleared Job ID editor remained open"
+        return "Custom metadata, public ID and Job ID validation/normalization/restart/backup/copy/masking/explicit-clear verified; no server join or sign-in proof."
     end if
     if phase is "groups-set" then
         my createGroup(p, "Empty Group")
