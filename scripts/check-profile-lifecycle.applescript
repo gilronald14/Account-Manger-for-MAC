@@ -313,5 +313,27 @@ on run argv
         if my verifyEnabled(editButton) then error "Deleted selection returned after restart"
         return "Deleted selection stayed cleared after restart."
     end if
+    if phase is "diagnostics-set" then
+        tell application "System Events"
+            set size of window 1 of p to {700, 480}
+            delay 0.5
+            set actualSize to size of window 1 of p
+            if item 1 of actualSize > 710 or item 2 of actualSize > 490 then error "Native window did not resize"
+        end tell
+        if (my waitForElement(p, "profile-list", "", 12)) is missing value then error "Profile list lost after resize"
+        if (my waitForElement(p, "add-experience-button", "Add Experience", 12)) is missing value then error "Experience controls lost after resize"
+        do shell script "/usr/sbin/screencapture -x " & quoted form of ((do shell script "/usr/bin/printenv RUNNER_TEMP") & "/lifecycle-resized.png")
+        tell application "System Events"
+            set size of window 1 of p to {850, 530}
+            keystroke "," using command down
+        end tell
+        my pressIdentifier(p, "settings-tab-Diagnostics", "Diagnostics", 12)
+        if not (my waitUntilText(p, "ARM64", 12)) then error "ARM64 diagnostic architecture missing"
+        my pressIdentifier(p, "export-diagnostics", "Export Diagnostics", 12)
+        set reportPath to (do shell script "/usr/bin/dirname " & quoted form of fixturePath) & "/REA Diagnostics.json"
+        my chooseLifecyclePath(p, reportPath, "Save")
+        do shell script "/bin/test -f " & quoted form of reportPath
+        return "Native narrow window retained both panels; diagnostic JSON exported through Save panel."
+    end if
     error "Unknown lifecycle phase"
 end run

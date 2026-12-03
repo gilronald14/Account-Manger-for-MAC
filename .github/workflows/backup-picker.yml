@@ -4,7 +4,7 @@ on:
     inputs:
       suite:
         type: choice
-        options: [appearance, recovery, favorites, keychain, unreadable, core, metadata, groups, selection]
+        options: [appearance, recovery, favorites, keychain, unreadable, core, metadata, groups, selection, diagnostics]
         default: appearance
       diagnostic_runner:
         type: choice
@@ -615,7 +615,7 @@ jobs:
               return "Native backup recovery, persisted description, manual account reorder and group reorder passed."
           end run
           '''
-          if os.environ["REA_GUI_SUITE"] in {"metadata", "groups", "selection"}:
+          if os.environ["REA_GUI_SUITE"] in {"metadata", "groups", "selection", "diagnostics"}:
               body = Path("scripts/check-profile-lifecycle.applescript").read_text()
           Path(os.environ["RUNNER_TEMP"], "picker.applescript").write_text(helpers + body)
           PY
@@ -633,10 +633,12 @@ jobs:
           unset REA_GUI_SEED_UNREADABLE
           trap 'status=$?; if [ "$status" -ne 0 ]; then screencapture -x "$RUNNER_TEMP/lifecycle-failure.png" || true; fi; kill "$app_pid" 2>/dev/null || true' EXIT
           sleep 4
-          if [[ "$REA_GUI_SUITE" =~ ^(metadata|groups|selection)$ ]]; then
-            for phase in set restart final; do
+          if [[ "$REA_GUI_SUITE" =~ ^(metadata|groups|selection|diagnostics)$ ]]; then
+            lifecycle_phases="set restart final"
+            if [ "$REA_GUI_SUITE" = diagnostics ]; then lifecycle_phases="set"; fi
+            for phase in $lifecycle_phases; do
               osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture" "$REA_GUI_SUITE-$phase"
-              if [ "$phase" != final ]; then
+              if [ "$phase" != final ] && [ "$REA_GUI_SUITE" != diagnostics ]; then
                 kill "$app_pid"
                 wait "$app_pid" 2>/dev/null || true
                 "$binary" >"$RUNNER_TEMP/rea-picker-app.log" 2>&1 &
@@ -644,6 +646,18 @@ jobs:
                 sleep 4
               fi
             done
+            if [ "$REA_GUI_SUITE" = diagnostics ]; then
+              python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          report = json.loads(Path(os.environ["RUNNER_TEMP"], "REA Diagnostics.json").read_text())
+          assert set(report) == {"appVersion", "buildArchitecture", "macOSVersion", "installedMemoryBytes", "thermalState"}
+          assert report["buildArchitecture"] == "ARM64"
+          assert int(report["installedMemoryBytes"]) > 0
+          assert report["thermalState"] in {"Nominal", "Fair", "Serious", "Critical", "Unknown"}
+          print("Diagnostic export contains only the allowlisted system fields; ARM64 and memory validated.")
+          PY
+            fi
             exit 0
           fi
           if [ "$REA_GUI_SUITE" = unreadable ]; then
