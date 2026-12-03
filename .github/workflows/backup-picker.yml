@@ -4,7 +4,7 @@ on:
     inputs:
       suite:
         type: choice
-        options: [appearance, recovery, favorites, keychain, unreadable, core, metadata, groups, selection, diagnostics, window, avatar-live]
+        options: [appearance, recovery, favorites, keychain, unreadable, core, metadata, groups, selection, diagnostics, window, avatar-live, columns]
         default: appearance
       diagnostic_runner:
         type: choice
@@ -35,7 +35,7 @@ jobs:
         if: inputs.suite == 'keychain'
         run: swift test --filter RecoveryTests
       - name: Compile lifecycle automation
-        if: inputs.suite == 'metadata' || inputs.suite == 'groups' || inputs.suite == 'selection' || inputs.suite == 'diagnostics' || inputs.suite == 'window'
+        if: inputs.suite == 'metadata' || inputs.suite == 'groups' || inputs.suite == 'selection' || inputs.suite == 'diagnostics' || inputs.suite == 'window' || inputs.suite == 'columns'
         run: osacompile -o "$RUNNER_TEMP/rea-lifecycle.scpt" scripts/check-profile-lifecycle.applescript
       - name: Read-only public avatar provider smoke
         if: inputs.suite == 'avatar-live'
@@ -75,6 +75,7 @@ jobs:
           fixture="$RUNNER_TEMP/rea-recovery.json"
           printf '%s\n' '{"version":2,"profiles":[{"id":"AB09E882-A039-43DF-8AAC-B215ABAB7410","username":"guirecovered","label":"GUI Recovered Account"}],"favorites":[{"placeID":"12346","name":"GUI Recovered Favorite"}],"groups":[{"name":"GUI First Group","isCollapsed":false},{"name":"GUI Second Group","isCollapsed":false}]}' > "$fixture"
           export REA_PICKER_FIXTURE="$fixture"
+          printf '%s\n' '{"version":1,"name":"Column Theme","background":"#F5F5F7","foreground":"#1D1D1F","accent":"#005BBB","selection":"#93ACCC","border":"#707070","textSize":13,"compact":true,"showHeaders":true}' > "$RUNNER_TEMP/rea-column-theme.json"
           printf '%s\n' '{"version":999,"profiles":[],"favorites":[]}' > "$RUNNER_TEMP/rea-invalid-recovery.json"
 
           printf '%s\n' '{"version":999,"name":"Unsupported","background":"#F5F5F7","foreground":"#1D1D1F","accent":"#005BBB","selection":"#93ACCC","border":"#707070","textSize":13,"compact":false,"showHeaders":true}' > "$RUNNER_TEMP/rea-invalid-theme.json"
@@ -641,7 +642,7 @@ jobs:
               return "Native backup recovery, persisted description, manual account reorder and group reorder passed."
           end run
           '''
-          if os.environ["REA_GUI_SUITE"] in {"metadata", "groups", "selection", "diagnostics", "window"}:
+          if os.environ["REA_GUI_SUITE"] in {"metadata", "groups", "selection", "diagnostics", "window", "columns"}:
               body = Path("scripts/check-profile-lifecycle.applescript").read_text()
           Path(os.environ["RUNNER_TEMP"], "picker.applescript").write_text(helpers + body)
           PY
@@ -659,13 +660,13 @@ jobs:
           unset REA_GUI_SEED_UNREADABLE
           trap 'status=$?; if [ "$status" -ne 0 ]; then screencapture -x "$RUNNER_TEMP/lifecycle-failure.png" || true; fi; kill "$app_pid" 2>/dev/null || true' EXIT
           sleep 4
-          if [[ "$REA_GUI_SUITE" =~ ^(metadata|groups|selection|diagnostics|window)$ ]]; then
+          if [[ "$REA_GUI_SUITE" =~ ^(metadata|groups|selection|diagnostics|window|columns)$ ]]; then
             lifecycle_phases="set restart final"
             if [ "$REA_GUI_SUITE" = diagnostics ]; then lifecycle_phases="set"; fi
             for phase in $lifecycle_phases; do
               osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture" "$REA_GUI_SUITE-$phase"
               if [ "$phase" != final ] && [ "$REA_GUI_SUITE" != diagnostics ]; then
-                if [ "$REA_GUI_SUITE" = window ]; then
+                if [ "$REA_GUI_SUITE" = window ] || [ "$REA_GUI_SUITE" = columns ]; then
                   osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture" window-quit
                   for attempt in {1..20}; do
                     if ! kill -0 "$app_pid" 2>/dev/null; then break; fi

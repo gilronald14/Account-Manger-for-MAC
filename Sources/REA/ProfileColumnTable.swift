@@ -76,6 +76,16 @@ struct ProfileColumnTable: NSViewRepresentable {
         coordinator.parent = self
         coordinator.updating = true
         defer { coordinator.updating = false }
+        if hideUsernames && !previous.hideUsernames {
+            for row in 0..<min(table.numberOfRows, previous.accounts.count) {
+                for (index, column) in table.tableColumns.enumerated() {
+                    if let cell = table.view(atColumn: index, row: row, makeIfNecessary: false) as? NSTableCellView {
+                        cell.textField?.stringValue = profileColumnText(previous.accounts[row],
+                            column: column.identifier.rawValue, hideUsernames: true)
+                    }
+                }
+            }
+        }
         for column in table.tableColumns {
             let id = column.identifier.rawValue
             column.isHidden = id != "alias" && (!visibleColumns.contains(id) ||

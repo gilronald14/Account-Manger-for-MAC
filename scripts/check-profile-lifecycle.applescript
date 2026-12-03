@@ -220,6 +220,87 @@ on verifyPublicMenu(processRef, expectedPresence)
     if foundProfile is not expectedPresence then error "Public profile browser route privacy state incorrect"
 end verifyPublicMenu
 
+on accountViewCommand(processRef, commandTitle)
+    tell application "System Events"
+        set frontmost of processRef to true
+        set viewMenu to menu bar item "View" of menu bar 1 of processRef
+        perform action "AXPress" of viewMenu
+        delay 0.3
+        set commandItem to menu item commandTitle of menu 1 of viewMenu
+        if not (my verifyEnabled(commandItem)) then error "View command disabled: " & commandTitle
+        perform action "AXPress" of commandItem
+        delay 0.4
+    end tell
+end accountViewCommand
+
+on accountColumnCommand(processRef, columnTitle, changeValue, expectedChecked)
+    tell application "System Events"
+        set frontmost of processRef to true
+        set viewMenu to menu bar item "View" of menu bar 1 of processRef
+        perform action "AXPress" of viewMenu
+        delay 0.3
+        set columnsMenu to menu item "Visible Account Columns" of menu 1 of viewMenu
+        if not enabled of columnsMenu then error "Visible columns menu disabled"
+        perform action "AXPress" of columnsMenu
+        delay 0.3
+        set columnItem to menu item columnTitle of menu 1 of columnsMenu
+        if changeValue then
+            if not enabled of columnItem then error "Column command disabled: " & columnTitle
+            perform action "AXPress" of columnItem
+        else
+            set markText to ""
+            try
+                set markText to value of attribute "AXMenuItemMarkChar" of columnItem as text
+            end try
+            if ((markText is not "") is not expectedChecked) then error "Column preference did not persist: " & columnTitle
+            key code 53
+            key code 53
+        end if
+        delay 0.4
+    end tell
+end accountColumnCommand
+
+on columnTable(processRef)
+    repeat 12 times
+        set tableRef to my matchingElement(processRef, "profile-list", "")
+        if tableRef is not missing value then
+            tell application "System Events"
+                if role of tableRef is "AXTable" then return tableRef
+            end tell
+        end if
+        delay 0.3
+    end repeat
+    error "Account column mode did not activate"
+end columnTable
+
+on copyManagedGroup(processRef, groupName)
+    set orderMenu to my waitForElement(processRef, "order-menu", "Order", 12)
+    tell application "System Events"
+        perform action "AXPress" of orderMenu
+        delay 0.3
+        set manageMenu to menu item "Manage Groups" of menu 1 of orderMenu
+        perform action "AXPress" of manageMenu
+        delay 0.3
+        set groupMenu to menu item groupName of menu 1 of manageMenu
+        perform action "AXPress" of groupMenu
+        delay 0.3
+        perform action "AXPress" of menu item "Copy Group Name" of menu 1 of groupMenu
+    end tell
+    my verifyPublicClipboard(groupName)
+end copyManagedGroup
+
+on columnAppearance(processRef, choice)
+    tell application "System Events" to keystroke "," using command down
+    my pressIdentifier(processRef, "settings-tab-Appearance", "Appearance", 12)
+    set popupRef to my waitForElement(processRef, "appearance-picker", "", 12)
+    tell application "System Events" to perform action "AXPress" of popupRef
+    delay 0.3
+    set choiceItem to my lifecycleContextItem(processRef, choice)
+    if choiceItem is missing value then error "Appearance choice missing"
+    tell application "System Events" to perform action "AXPress" of choiceItem
+    delay 0.5
+end columnAppearance
+
 on run argv
     set appPID to item 1 of argv as integer
     set fixturePath to item 2 of argv
@@ -489,6 +570,122 @@ on run argv
         tell application "System Events" to set restoredSize to size of window 1 of p
         if (item 1 of restoredSize) is not 700 or (item 2 of restoredSize) is not 480 then error "Native window size not restored: " & (item 1 of restoredSize) & "x" & (item 2 of restoredSize)
         return "Native window size survived restart."
+    end if
+    if phase is "columns-set" then
+        my createProfile(p, "guicolumn_first", "Columns Alpha", "Column Team")
+        my createProfile(p, "guicolumn_second", "Columns Beta", "")
+        my editProfile(p, "Columns Alpha")
+        my details(p)
+        my lifecycleInput(p, "profile-description", "Column Details")
+        my lifecycleInput(p, "profile-public-user-id", "123")
+        my saveEditor(p)
+        my accountViewCommand(p, "Account Columns")
+        set tableRef to my columnTable(p)
+        if not (my waitUntilText(p, "Columns Alpha", 12)) then error "Column profile missing"
+        if not (my waitUntilText(p, "Columns Beta", 12)) then error "Second column profile missing"
+        my accountColumnCommand(p, "Username", true, false)
+        my accountColumnCommand(p, "Description", true, true)
+        if not (my waitUntilText(p, "Column Details", 12)) then error "Description column missing"
+        do shell script "/usr/sbin/screencapture -x " & quoted form of ((do shell script "/usr/bin/printenv RUNNER_TEMP") & "/lifecycle-columns-visible.png")
+        my editProfile(p, "Columns Alpha")
+        my lifecycleInput(p, "entry-second-field", "Columns Edited")
+        my saveEditor(p)
+        if not (my waitUntilText(p, "Columns Edited", 12)) then error "Column edit did not refresh"
+        my accountColumnCommand(p, "Username", true, true)
+        my accountColumnCommand(p, "Public User ID", true, true)
+        if not (my waitUntilText(p, "guicolumn_first", 12)) then error "Visible username column missing"
+        my pressIdentifier(p, "hide-usernames", "Hide Usernames", 12)
+        if not (my waitUntilAbsent(p, "guicolumn_first", 12)) then error "Masked column username exposed"
+        if not (my waitUntilAbsent(p, "guicolumn_second", 12)) then error "Second masked username exposed"
+        if not (my waitUntilAbsent(p, "Column Details", 12)) then error "Masked description exposed"
+        if not (my waitUntilAbsent(p, "123", 12)) then error "Masked public identity exposed"
+        my lifecycleInput(p, "profile-search", "Columns Beta")
+        if not (my waitUntilAbsent(p, "Columns Edited", 12)) then error "Column search did not filter"
+        set editButton to my waitForElement(p, "profile-edit-button", "Edit", 12)
+        if my verifyEnabled(editButton) then error "Hidden column selection remained actionable"
+        my lifecycleInput(p, "profile-search", "")
+        if not (my waitUntilText(p, "Columns Edited", 12)) then error "Column search clearing lost profile"
+        if my verifyEnabled(editButton) then error "Column filter resurrected selection"
+        tell application "System Events"
+            set frontmost of p to true
+            keystroke "f" using command down
+            delay 0.3
+            key code 36
+            delay 0.4
+            key code 125
+            delay 0.5
+            keystroke "e" using command down
+        end tell
+        set aliasField to my waitForElement(p, "entry-second-field", "", 12)
+        if aliasField is missing value then error "Native table keyboard edit unavailable"
+        tell application "System Events"
+            if (value of attribute "AXValue" of aliasField as text) is not "Columns Beta" then error "Native keyboard selected wrong row"
+        end tell
+        my pressIdentifier(p, "entry-cancel-button", "Cancel", 12)
+        if not (my identifierAbsent(p, "entry-save-button", 12)) then error "Column keyboard editor remained open"
+        my pressIdentifier(p, "hide-usernames", "Hide Usernames", 12)
+        my accountColumnCommand(p, "Username", true, false)
+        my copyManagedGroup(p, "Column Team")
+        set widthNote to "NOT_RUN"
+        tell application "System Events"
+            set resizeAvailable to false
+            try
+                set firstColumn to column 1 of tableRef
+                set resizeAvailable to settable of attribute "AXSize" of firstColumn
+            end try
+            if resizeAvailable then
+                set columnSize to size of firstColumn
+                set targetWidth to ((item 1 of columnSize) + 30) as integer
+                set size of firstColumn to {targetWidth, item 2 of columnSize}
+                delay 0.5
+                set resizedColumn to size of firstColumn
+                if (item 1 of resizedColumn) is not targetWidth then error "Native column resize failed"
+                set widthNote to targetWidth as text
+            end if
+        end tell
+        set widthPath to (do shell script "/usr/bin/dirname " & quoted form of fixturePath) & "/rea-column-width.txt"
+        do shell script "/usr/bin/printf %s " & quoted form of widthNote & " > " & quoted form of widthPath
+        if widthNote is "NOT_RUN" then log "Header drag/width persistence: NOT RUN (AXSize not writable); native resizing/autosaving implemented."
+        return "Native columns create/select/edit/filter, privacy, keyboard and group copy passed."
+    end if
+    if phase is "columns-restart" then
+        set tableRef to my columnTable(p)
+        if not (my waitUntilText(p, "Columns Edited", 12)) then error "Column edit did not survive restart"
+        my accountColumnCommand(p, "Username", false, false)
+        my accountColumnCommand(p, "Description", false, true)
+        my accountColumnCommand(p, "Public User ID", false, true)
+        set widthPath to (do shell script "/usr/bin/dirname " & quoted form of fixturePath) & "/rea-column-width.txt"
+        set expectedWidth to do shell script "/bin/cat " & quoted form of widthPath
+        if expectedWidth is not "NOT_RUN" then
+            tell application "System Events" to set restoredColumn to size of column 1 of tableRef
+            if (item 1 of restoredColumn) is not (expectedWidth as integer) then error "Native column width did not persist"
+        end if
+        my accountViewCommand(p, "Account Columns")
+        if (my waitForElement(p, "group-header-Column Team", "", 12)) is missing value then error "List group workflow missing after columns"
+        return "Column visibility and mode persisted; List View and group headers restored."
+    end if
+    if phase is "columns-final" then
+        if (my waitForElement(p, "group-header-Column Team", "", 12)) is missing value then error "List mode did not survive restart"
+        my accountViewCommand(p, "Account Columns")
+        set tableRef to my columnTable(p)
+        my accountColumnCommand(p, "Username", false, false)
+        my accountColumnCommand(p, "Description", false, true)
+        my editProfile(p, "Columns Edited")
+        my pressIdentifier(p, "entry-cancel-button", "Cancel", 12)
+        if not (my identifierAbsent(p, "entry-save-button", 12)) then error "Column palette target editor remained open"
+        my columnAppearance(p, "Light")
+        my pressIdentifier(p, "theme-import", "Import Theme…", 12)
+        set themePath to (do shell script "/usr/bin/dirname " & quoted form of fixturePath) & "/rea-column-theme.json"
+        my chooseLifecyclePath(p, themePath, "Open")
+        if not (my waitUntilText(p, "Column Theme", 12)) then error "Column theme import failed"
+        tell application "System Events" to keystroke "w" using command down
+        delay 0.5
+        do shell script "/usr/sbin/screencapture -x " & quoted form of ((do shell script "/usr/bin/printenv RUNNER_TEMP") & "/lifecycle-columns-theme-light.png")
+        my columnAppearance(p, "Dark")
+        tell application "System Events" to keystroke "w" using command down
+        delay 0.5
+        do shell script "/usr/sbin/screencapture -x " & quoted form of ((do shell script "/usr/bin/printenv RUNNER_TEMP") & "/lifecycle-columns-theme-dark.png")
+        return "Column preferences survived both modes/restarts; Light/Dark palette screenshots captured."
     end if
     error "Unknown lifecycle phase"
 end run
