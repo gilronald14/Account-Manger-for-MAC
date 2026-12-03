@@ -11,6 +11,7 @@ struct ProfileMetadataDraft {
 
     var description: String
     var preferredPlaceID: String
+    var publicUserID: String
     var fields: [Field]
     let createdAt: Date?
     let modifiedAt: Date?
@@ -20,6 +21,7 @@ struct ProfileMetadataDraft {
     init(account: Account? = nil) {
         description = account?.description ?? ""
         preferredPlaceID = account?.preferredPlaceID ?? ""
+        publicUserID = account?.publicUserID ?? ""
         fields = (account?.customFields ?? []).map { Field(name: $0.name, value: $0.value) }
         createdAt = account?.createdAt
         modifiedAt = account?.modifiedAt
@@ -54,6 +56,7 @@ struct ProfileMetadataDraft {
 
 struct ProfileMetadataFields: View {
     @Binding var draft: ProfileMetadataDraft
+    var maskIdentity = false
 
     var body: some View {
         DisclosureGroup("Profile details") {
@@ -103,6 +106,17 @@ struct ProfileMetadataFields: View {
                             .textSelection(.enabled)
                     }
                 }
+
+                Group {
+                    if maskIdentity {
+                        SecureField("Public Roblox user ID or profile URL (optional)", text: $draft.publicUserID)
+                    } else {
+                        TextField("Public Roblox user ID or profile URL (optional)", text: $draft.publicUserID)
+                    }
+                }
+                .accessibilityIdentifier("profile-public-user-id")
+                Text("User-entered public profile metadata does not verify account ownership or a signed-in session.")
+                    .font(.caption).foregroundStyle(.secondary)
             }
             .padding(.top, 6)
             }

@@ -173,7 +173,7 @@ private struct OrganizerView: View {
             Button("Cancel", role: .cancel) {}
             Button("Export") { exportBackup() }
         } message: {
-            Text("This unencrypted JSON includes usernames, groups, notes, custom fields, local profile dates, and saved experiences.")
+            Text("This unencrypted JSON includes usernames, groups, notes, custom fields, public profile IDs, local profile dates, and saved experiences.")
         }
         .sheet(item: $editor) { entry in
             EntryForm(entry: entry, maskUsername: hideUsernames) { editor in
@@ -186,13 +186,14 @@ private struct OrganizerView: View {
                             try data.editAccount(id: id, username: editor.first, label: editor.second,
                                                  notes: editor.notes, group: editor.group,
                                                  description: editor.metadata.description, customFields: fields,
-                                                 preferredPlaceID: placeID)
+                                                 preferredPlaceID: placeID, publicUserID: editor.metadata.publicUserID)
                         } else {
                             try data.save(Account(username: editor.first, label: editor.second,
                                                   notes: editor.notes, group: editor.group,
                                                   description: editor.metadata.description, customFields: fields,
                                                   preferredPlaceID: placeID.isEmpty ? nil : placeID,
-                                                  createdAt: Date(), modifiedAt: Date()))
+                                                  createdAt: Date(), modifiedAt: Date(),
+                                                  publicUserID: editor.metadata.publicUserID))
                         }
                     case .experience:
                         let experience = try Experience(placeID: editor.first, name: editor.second)
@@ -391,9 +392,11 @@ private struct OrganizerView: View {
                             .contextMenu {
                                 Button("Edit Profile") { editor = Editor(account) }
                                 if !hideUsernames {
-                                    Button("Copy Username") {
-                                        NSPasteboard.general.clearContents()
-                                        NSPasteboard.general.setString(account.username, forType: .string)
+                                    Button("Copy Username") { copyPublicValue(account.username) }
+                                    if let id = account.publicUserID,
+                                       let profile = try? PublicProfileDestination(input: id) {
+                                        Button("Copy Public User ID") { copyPublicValue(profile.userID) }
+                                        Button("Copy Public Profile URL") { copyPublicValue(profile.url.absoluteString) }
                                     }
                                 }
                             }
@@ -642,6 +645,11 @@ private struct OrganizerView: View {
         }
     }
 
+    private func copyPublicValue(_ value: String) {
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(value, forType: .string)
+    }
+
     private func title(_ account: Account) -> String {
         if !account.label.isEmpty { return account.label }
         return hideUsernames ? "Profile" : account.username
@@ -754,7 +762,7 @@ private struct EntryForm: View {
                     .accessibilityIdentifier("entry-group-field")
                 TextField("Notes (optional)", text: $entry.notes, axis: .vertical)
                     .accessibilityIdentifier("entry-notes-field")
-                ProfileMetadataFields(draft: $entry.metadata)
+                ProfileMetadataFields(draft: $entry.metadata, maskIdentity: maskUsername)
             }
             if let error { Text(error).foregroundStyle(.red).accessibilityIdentifier("editor-error") }
             HStack {

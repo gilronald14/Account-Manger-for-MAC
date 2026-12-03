@@ -511,6 +511,26 @@
       ],
       "blockers": [],
       "updated": "2026-12-03"
+    },
+    {
+      "id": "V12-503",
+      "title": "User-entered public profile metadata",
+      "description": "Optional positive public user ID or strict official profile URL, masked editing, safe copy/navigation and metadata persistence; no authenticated identity assertion.",
+      "priority": 1,
+      "agent": "V3-A09",
+      "requirements": [
+        "REQ-ACC-006"
+      ],
+      "dependencies": [],
+      "status": "REVIEW_REQUIRED",
+      "attempts": 1,
+      "acceptance": "Legacy data remains readable; malformed URLs rejected; public ID survives edit/group/handoff/reload/backup and clears explicitly; native UI tested.",
+      "tests": "PublicProfileTests and extended metadata suite, full ARM64 model/storage/GUI regressions.",
+      "evidence": [
+        "Implementation and tests prepared for remote validation; no lookup, ownership verification or avatar fetch is delivered by this task."
+      ],
+      "blockers": [],
+      "updated": "2026-12-03"
     }
   ]
 }

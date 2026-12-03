@@ -19,7 +19,7 @@ live_player: NOT RUN
 multi_roblox: BLOCKED
 release_candidate: OPEN
 blockers: BLOCKERS.md
-next_task: Verify current accessibility-only revision full ARM64 run47053332481, extended preferred-place metadata suite, then continue supported-scope/accessibility audit. No RC designation.
+next_task: Verify new user-entered public profile metadata, strict URL validation and backup/restart preservation; then implement optional supported public avatar display. Existing final-scope audit remains open.
 
 intel_diagnostic_run: 47022430308
 latest_favorites_arm_gui_run: 47052132120 PASSED at0afae89
@@ -54,3 +54,5 @@ v121_latest_arm64_run: 47053332481 queued at last inspection; no test execution 
 v121_diagnostics_run: 47053330231 PASSED atc344977; native resize and Save-panel JSON export validated
 v121_focused_review: no concrete security/data-loss regression; five record promotions supported by exact0af logs; source/log review only, not whole-product certification
 v121_preferred_place_check: extended metadata script checks invalid destination rejection, numeric normalization and restart/backup preservation; pending run
+v121_preferred_metadata_run: 47053639470 PASSED ata42816a; invalid preferred place, normalization, restart and native backup preservation verified
+v121_public_profile_work: positive public user ID or strict official profile URL, copy and browser navigation, masked identity handling and backup propagation; new model/native tests pending

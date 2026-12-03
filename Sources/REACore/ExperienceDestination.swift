@@ -109,3 +109,32 @@ private enum RobloxPage {
         return components
     }
 }
+
+/// User-entered public metadata; does not verify ownership or an authenticated identity.
+public struct PublicProfileDestination: Equatable {
+    public let userID: String
+    public let url: URL
+
+    public init(input: String) throws {
+        let input = input.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard input.utf8.count <= 4096 else { throw InputError.publicProfile }
+        let rawID: String
+        if input.utf8.allSatisfy({ (48...57).contains($0) }) {
+            rawID = input
+        } else {
+            guard let page = RobloxPage.components(input),
+                  page.query == nil, page.fragment == nil else { throw InputError.publicProfile }
+            var path = page.percentEncodedPath.components(separatedBy: "/")
+            if path.last == "" { path.removeLast() }
+            guard path.count == 4, path[0].isEmpty, path[1] == "users",
+                  path[3] == "profile" else { throw InputError.publicProfile }
+            rawID = path[2]
+        }
+        guard !rawID.isEmpty, rawID.utf8.count <= 20, rawID.utf8.allSatisfy({ (48...57).contains($0) }),
+              let number = UInt64(rawID), number > 0,
+              let url = URL(string: "https://www.roblox.com/users/\(number)/profile")
+        else { throw InputError.publicProfile }
+        userID = String(number)
+        self.url = url
+    }
+}

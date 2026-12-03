@@ -18,8 +18,9 @@ end lifecycleField
 on nativeValue(processRef, node, newValue)
     tell application "System Events"
         set frontmost of processRef to true
-        click node
         set focused of node to true
+        delay 0.3
+        click node
         delay 0.2
         keystroke "a" using command down
         key code 51
@@ -177,6 +178,10 @@ on run argv
         my pressIdentifier(p, "entry-save-button", "Save", 12)
         if not (my waitUntilText(p, "Enter a numeric place ID", 12)) then error "Invalid preferred place accepted"
         my lifecycleInput(p, "profile-preferred-place", "00012345")
+        my lifecycleInput(p, "profile-public-user-id", "https://evil.test/users/123/profile")
+        my pressIdentifier(p, "entry-save-button", "Save", 12)
+        if not (my waitUntilText(p, "Enter a positive Roblox user ID", 12)) then error "Invalid public profile accepted"
+        my lifecycleInput(p, "profile-public-user-id", "https://www.roblox.com/users/00123/profile")
         my saveEditor(p)
         my editProfile(p, "Metadata Profile")
         my details(p)
@@ -197,6 +202,10 @@ on run argv
         my editProfile(p, "Metadata Profile")
         my details(p)
         my verifyField(p, "Team", "Blue")
+        set publicIDField to my waitForElement(p, "profile-public-user-id", "", 12)
+        tell application "System Events"
+            if (value of attribute "AXValue" of publicIDField as text) is not "123" then error "Public profile ID changed across restart or recovery"
+        end tell
         set preferredField to my waitForElement(p, "profile-preferred-place", "", 12)
         tell application "System Events"
             if (value of attribute "AXValue" of preferredField as text) is not "12345" then error "Preferred place changed across restart or backup recovery"
@@ -219,6 +228,10 @@ on run argv
         my editProfile(p, "Metadata Profile")
         my details(p)
         my verifyField(p, "Team", "Blue")
+        set publicIDField to my waitForElement(p, "profile-public-user-id", "", 12)
+        tell application "System Events"
+            if (value of attribute "AXValue" of publicIDField as text) is not "123" then error "Public profile ID changed across restart or recovery"
+        end tell
         set preferredField to my waitForElement(p, "profile-preferred-place", "", 12)
         tell application "System Events"
             if (value of attribute "AXValue" of preferredField as text) is not "12345" then error "Preferred place changed across restart or backup recovery"
