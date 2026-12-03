@@ -76,25 +76,17 @@ public enum PublicRobloxServers {
                      configuration: URLSessionConfiguration,
                      onRedirectDecision: (@Sendable (URLRequest?) -> Void)? = nil) async throws -> PublicRobloxServerPage {
         let request = try request(placeID: placeID, cursor: cursor)
-        configuration.httpShouldSetCookies = false
-        configuration.httpCookieStorage = nil
-        configuration.urlCredentialStorage = nil
-        configuration.urlCache = nil
-        configuration.timeoutIntervalForResource = 20
-        let session = URLSession(configuration: configuration, delegate: RejectRedirects(onDecision: onRedirectDecision), delegateQueue: nil)
-        defer { session.invalidateAndCancel() }
-
-        let (bytes, response) = try await session.bytes(for: request)
-        guard let http = response as? HTTPURLResponse else { throw Failure.unavailable }
-        if http.statusCode == 429 { throw Failure.rateLimited }
-        guard http.statusCode == 200 else { throw Failure.unavailable }
-
-        var data = Data()
-        for try await byte in bytes {
-            guard data.count < 262_144 else { throw Failure.invalidPage }
-            data.append(byte)
+        do {
+            let data = try await BoundedPublicRequest.load(request, configuration: configuration,
+                                                           onRedirectDecision: onRedirectDecision)
+            return try decodePage(data)
+        } catch let failure as BoundedPublicRequest.Failure {
+            switch failure {
+            case .unavailable: throw Failure.unavailable
+            case .rateLimited: throw Failure.rateLimited
+            case .oversized: throw Failure.invalidPage
+            }
         }
-        return try decodePage(data)
     }
 
     public static func decodePage(_ data: Data) throws -> PublicRobloxServerPage {
@@ -106,23 +98,3 @@ public enum PublicRobloxServers {
     }
 }
 
-private final class RejectRedirects: NSObject, URLSessionTaskDelegate {
-    private let onDecision: (@Sendable (URLRequest?) -> Void)?
-
-    init(onDecision: (@Sendable (URLRequest?) -> Void)? = nil) {
-        self.onDecision = onDecision
-        super.init()
-    }
-
-    func urlSession(
-        _ session: URLSession,
-        task: URLSessionTask,
-        willPerformHTTPRedirection response: HTTPURLResponse,
-        newRequest request: URLRequest,
-        completionHandler: @escaping (URLRequest?) -> Void
-    ) {
-        let decision: URLRequest? = nil
-        completionHandler(decision)
-        onDecision?(decision)
-    }
-}

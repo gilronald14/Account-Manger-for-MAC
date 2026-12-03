@@ -446,6 +446,9 @@ private struct OrganizerView: View {
             .onChange(of: visibleIDs) { visibleIDs in
                 selected.formIntersection(visibleIDs)
             }
+            if !hideUsernames, selected.count == 1, let publicID = editing?.publicUserID {
+                PublicAvatarView(userID: publicID).id(publicID)
+            }
             HStack {
                 Menu("Add Profile") {
                     Button("Create Local Profile") { editor = Editor(.account) }

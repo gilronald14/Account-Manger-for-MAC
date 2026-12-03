@@ -1,12 +1,12 @@
 milestone: 0.4.2-v12-verified-metadata-groups-selection
-branch: main
+branch: codex/v12-public-avatar-preview
 previous_verified_commit: e94dff61fe38eed618d909ab395a3c2483d4caaa
 previous_verified_run: 47026373961
-verified_artifact: 15693104141
-current_app_commit: 0afae89bab275885defdc36d49a2ea2db7f96f17
-current_validation_revision: 0afae89bab275885defdc36d49a2ea2db7f96f17
-current_full_arm64_run: 47051664421
-automated_tests: 52 XCTest and 3 orchestration tests passed on ARM64 at 0afae89; credential scan and416 records validated
+verified_artifact: 15694823595
+current_app_commit: 4d7e53d1e6683e7beb47cd8ba8aba9677b1ff651
+current_validation_revision: 4d7e53d1e6683e7beb47cd8ba8aba9677b1ff651
+current_full_arm64_run: 47054595609
+automated_tests: 55 XCTest and3 orchestration tests passed at4d7e53d; new avatar tests pending
 favorites_gui_run: 47016514700
 unreadable_gui_run: 47016513083
 appearance_gui_run: 47017041146
@@ -19,7 +19,7 @@ live_player: NOT RUN
 multi_roblox: BLOCKED
 release_candidate: OPEN
 blockers: BLOCKERS.md
-next_task: Verify new user-entered public profile metadata, strict URL validation and backup/restart preservation; then implement optional supported public avatar display. Existing final-scope audit remains open.
+next_task: Verify staged optional avatar provider/image validation and preserved V11 transport tests, native controls/privacy, then integrate without force only after checks pass.
 
 intel_diagnostic_run: 47022430308
 latest_favorites_arm_gui_run: 47052132120 PASSED at0afae89
@@ -56,3 +56,7 @@ v121_focused_review: no concrete security/data-loss regression; five record prom
 v121_preferred_place_check: extended metadata script checks invalid destination rejection, numeric normalization and restart/backup preservation; pending run
 v121_preferred_metadata_run: 47053639470 PASSED ata42816a; invalid preferred place, normalization, restart and native backup preservation verified
 v121_public_profile_work: positive public user ID or strict official profile URL, copy and browser navigation, masked identity handling and backup propagation; new model/native tests pending
+avatar_stage: explicit manual load for one selected user-entered public ID; no automatic requests, no stored images, no identity proof
+avatar_network: extracted existing bounded credential-free no-redirect reader; original server failure mapping and cancellation retained; all existing transport assertions remain
+avatar_expected_tests: 62 XCTest (55 prior plus5 provider and2 image-validation tests), pending actual execution
+main_preserved_at: 56094ee7d2916f30a48986795cc031d39269244a

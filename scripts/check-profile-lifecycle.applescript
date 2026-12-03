@@ -324,6 +324,7 @@ on run argv
         if remainingFields > 0 then error "Removed field returned after restart"
         my pressIdentifier(p, "entry-cancel-button", "Cancel", 12)
         if not (my identifierAbsent(p, "entry-save-button", 12)) then error "Editor remained open"
+        if (my waitForElement(p, "load-public-avatar", "", 12)) is missing value then error "Optional public avatar control missing"
         my openProfileContext(p)
         set copyIDItem to my lifecycleContextItem(p, "Copy Public User ID")
         if copyIDItem is missing value then error "Public ID copy action missing"
@@ -336,6 +337,7 @@ on run argv
         my verifyPublicClipboard("https://www.roblox.com/users/123/profile")
         my verifyPublicMenu(p, true)
         my pressIdentifier(p, "hide-usernames", "Hide Usernames", 12)
+        if not (my identifierAbsent(p, "load-public-avatar", 12)) then error "Public avatar control exposed while masked"
         my openProfileContext(p)
         if (my lifecycleContextItem(p, "Copy Public User ID")) is not missing value then error "Masked public ID copy action exposed"
         if (my lifecycleContextItem(p, "Copy Public Profile URL")) is not missing value then error "Masked public URL copy action exposed"
