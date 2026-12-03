@@ -339,8 +339,20 @@ on run argv
         my pressIdentifier(p, "hide-usernames", "Hide Usernames", 12)
         if not (my identifierAbsent(p, "load-public-avatar", 12)) then error "Public avatar control exposed while masked"
         my openProfileContext(p)
-        if (my lifecycleContextItem(p, "Copy Public User ID")) is not missing value then error "Masked public ID copy action exposed"
-        if (my lifecycleContextItem(p, "Copy Public Profile URL")) is not missing value then error "Masked public URL copy action exposed"
+        set editItem to my lifecycleContextItem(p, "Edit Profile")
+        if editItem is missing value then error "Masked profile context menu did not open"
+        tell application "System Events"
+            set activeMenu to value of attribute "AXParent" of editItem
+            if role of activeMenu is not "AXMenu" then error "Unexpected profile menu parent"
+            set contextChildren to value of attribute "AXChildren" of activeMenu
+            set contextNames to {}
+            repeat with node in contextChildren
+                try
+                    set end of contextNames to name of node as text
+                end try
+            end repeat
+        end tell
+        if contextNames contains "Copy Public User ID" or contextNames contains "Copy Public Profile URL" or contextNames contains "Copy Username" then error "Masked identity copy action exposed"
         tell application "System Events" to key code 53
         my verifyPublicMenu(p, false)
         my editProfile(p, "Metadata Profile")
