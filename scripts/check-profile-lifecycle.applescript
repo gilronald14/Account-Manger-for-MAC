@@ -329,19 +329,7 @@ on run argv
         end tell
         my pressIdentifier(p, "settings-tab-Diagnostics", "Diagnostics", 12)
         if not (my waitUntilText(p, "ARM64", 12)) then error "ARM64 diagnostic architecture missing"
-        set reportButton to missing value
-        tell application "System Events"
-            repeat with w in windows of p
-                set reportNodes to entire contents of w
-                repeat with node in reportNodes
-                    try
-                        if role of node is "AXButton" and name of node is "Export Diagnostics" then set reportButton to contents of node
-                    end try
-                end repeat
-            end repeat
-            if reportButton is not missing value then perform action "AXPress" of reportButton
-        end tell
-        if reportButton is missing value then error "Diagnostic export button missing; native buttons: " & my buttonTitles(p)
+        my pressIdentifier(p, "export-diagnostics", "Export Diagnostics", 12)
         set reportPath to (do shell script "/usr/bin/dirname " & quoted form of fixturePath) & "/REA Diagnostics.json"
         my chooseLifecyclePath(p, reportPath, "Save")
         do shell script "/bin/test -f " & quoted form of reportPath

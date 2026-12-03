@@ -1208,19 +1208,19 @@
       "description": "Custom non-sensitive fields.",
       "priority": "normal",
       "dependencies": [],
-      "status": "IMPLEMENTED",
+      "status": "VERIFIED",
       "references": [
-        "Sources/REACore/Organizer.swift",
         "Sources/REA/REAApp.swift",
+        "Sources/REACore/Organizer.swift",
         "Sources/REA/ProfileMetadataFields.swift"
       ],
       "tests": [
-        "Tests/REAAppTests/ProfileMetadataDraftTests.swift",
-        "scripts/check-profile-lifecycle.applescript"
+        "scripts/check-profile-lifecycle.applescript",
+        "Tests/REAAppTests/ProfileMetadataDraftTests.swift"
       ],
-      "evidence": "V12 fce4fc8 implementation and focused tests pushed; current native lifecycle suites and full ARM64 workflow pending. No passing V12 claim.",
+      "evidence": "0afae89: full ARM64 run47051664421 passed52 XCTest +3 orchestration; metadata47051662479 passed add/edit, invalid/duplicate/credential-name rejection, restart, native backup recovery and removal persistence.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Await actual new model and native lifecycle results, independent review and physical M1 acceptance.",
+      "remaining": "Physical M1/VoiceOver not run. Entry guard detects specified names and markers, not all secrets; legacy stored decoding unchanged.",
       "updated": "2026-12-03"
     },
     {
@@ -4863,15 +4863,19 @@
       "dependencies": [
         "REQ-V3-RC-013"
       ],
-      "status": "PLANNED",
+      "status": "VERIFIED",
       "references": [
-        "Sources/REA/REAApp.swift"
+        "Sources/REA/REAApp.swift",
+        "Sources/REACore/Organizer.swift"
       ],
-      "tests": [],
-      "evidence": "",
+      "tests": [
+        "scripts/check-profile-lifecycle.applescript",
+        "Tests/REACoreTests/AccountWorkspaceTests.swift"
+      ],
+      "evidence": "0afae89: native groups47051665297 passed empty/create/rename/member move, collapse/restart/expand, canceled and confirmed deletion retaining profiles; full52 XCTest +3 orchestration passed47051664421.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
-      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
-      "updated": "2026-11-30"
+      "remaining": "Physical M1 and complete VoiceOver/keyboard variants remain separate.",
+      "updated": "2026-12-03"
     },
     {
       "id": "REQ-V4-GUI-007",
@@ -4883,15 +4887,19 @@
       "dependencies": [
         "REQ-V3-RC-013"
       ],
-      "status": "PLANNED",
+      "status": "VERIFIED",
       "references": [
-        "Sources/REA/REAApp.swift"
+        "Sources/REA/REAApp.swift",
+        "Sources/REACore/Organizer.swift"
       ],
-      "tests": [],
-      "evidence": "",
+      "tests": [
+        "scripts/check-profile-lifecycle.applescript",
+        "Tests/REACoreTests/AccountWorkspaceTests.swift"
+      ],
+      "evidence": "0afae89: native groups47051665297 passed empty/create/rename/member move, collapse/restart/expand, canceled and confirmed deletion retaining profiles; full52 XCTest +3 orchestration passed47051664421.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
-      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
-      "updated": "2026-11-30"
+      "remaining": "Physical M1 and complete VoiceOver/keyboard variants remain separate.",
+      "updated": "2026-12-03"
     },
     {
       "id": "REQ-V4-GUI-008",
@@ -4903,15 +4911,19 @@
       "dependencies": [
         "REQ-V3-RC-013"
       ],
-      "status": "PLANNED",
+      "status": "VERIFIED",
       "references": [
-        "Sources/REA/REAApp.swift"
+        "Sources/REA/REAApp.swift",
+        "Sources/REACore/Organizer.swift"
       ],
-      "tests": [],
-      "evidence": "",
+      "tests": [
+        "scripts/check-profile-lifecycle.applescript",
+        "Tests/REACoreTests/AccountWorkspaceTests.swift"
+      ],
+      "evidence": "0afae89: native groups47051665297 passed empty/create/rename/member move, collapse/restart/expand, canceled and confirmed deletion retaining profiles; full52 XCTest +3 orchestration passed47051664421.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
-      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
-      "updated": "2026-11-30"
+      "remaining": "Physical M1 and complete VoiceOver/keyboard variants remain separate.",
+      "updated": "2026-12-03"
     },
     {
       "id": "REQ-V4-GUI-009",
@@ -6150,18 +6162,18 @@
       "description": "Offer persistent selection and restore it only for still-visible profiles.",
       "priority": "normal",
       "dependencies": [],
-      "status": "IMPLEMENTED",
+      "status": "VERIFIED",
       "references": [
-        "Sources/REACore/Organizer.swift",
-        "Sources/REA/REAApp.swift"
+        "Sources/REA/REAApp.swift",
+        "Sources/REACore/Organizer.swift"
       ],
       "tests": [
-        "Tests/REACoreTests/ProfileSelectionTests.swift",
-        "scripts/check-profile-lifecycle.applescript"
+        "scripts/check-profile-lifecycle.applescript",
+        "Tests/REACoreTests/ProfileSelectionTests.swift"
       ],
-      "evidence": "V12 fce4fc8 implementation and focused tests pushed; current native lifecycle suites and full ARM64 workflow pending. No passing V12 claim.",
+      "evidence": "0afae89: full ARM64 run47051664421 passed52 XCTest +3 orchestration; selection47051668344 passed exact restored identity, filtering and deletion/restart.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
-      "remaining": "Await actual new model and native lifecycle results, independent review and physical M1 acceptance.",
+      "remaining": "Physical M1 and failed-selection-write fault injection not executed. Later-save reconciliation was source reviewed; selection is local metadata only.",
       "updated": "2026-12-03"
     },
     {

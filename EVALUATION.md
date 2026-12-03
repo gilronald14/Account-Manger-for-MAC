@@ -117,3 +117,13 @@ At exact fce4fc8, selection47029324685 and favorites47029319763 passed. Metadata
 Full ARM64 run47029319622 stopped at credential scanning, before Swift tests. Inspection found the exact static cookie-warning detection marker in source, with no credential value attached. The marker is now built from two literal fragments; rejection of the constructed marker is explicitly tested. The repository scanner is unchanged, with no source exclusion. New run results remain pending.
 
 The focused independent reviewer confirmed draft selection reconciliation addresses the subsequent-successful-save gap without resurrecting filtered/deleted IDs. Failed-write fault injection remains unexecuted. The reviewer then hit the account usage limit; no extra reviewer or Hermes invocation is attempted.
+
+### V12.1 verified runtime and expanded native checks
+
+Exact0afae89bab275885defdc36d49a2ea2db7f96f17 passed full ARM64 run47051664421:52 XCTest,3 orchestration tests,416-record validation, unchanged credential scan, ad hoc signature, mounted DMG/ZIP/SHA-256 and packaged workspace/restart GUI. Artifact15693104141 remains remote. The app bundle version is0.4.0; the0.4.2 label is the engineering milestone. Hosted sample77,776 KiB resident and0.40% CPU over5.04 seconds is not physical M1, cold-start, peak-memory or thermal evidence.
+
+Metadata47051662479, groups47051665297 and selection47051668344 all passed on exact0afae89, followed by favorites47052132120, Appearance47052135343, normal recovery47052138360 and unreadable recovery47052142172. Snapshot AX-list traversal solved the earlier control lookups without dropping assertions. Five directly supported requirement records now carry these exact unit/native references (76 verified records, not76 unique features).
+
+The additional diagnostic/layout suite at test-onlybda52d9 failed button lookup despite screenshot-visible Export Diagnostics. Name-based fallback at17693f5 also failed; the native listing contained only Settings toolbar buttons. A native accessibility label/identifier is now added to the export control, consistent with other app controls, and direct identifier lookup restored. Narrow-layout assertions executed before the failure, but no overall diagnostic pass is claimed. The subsequent source revision requires a fresh full ARM64 build and focused diagnostic run; the existing0afae89 baseline remains valid.
+
+A bounded independent reviewer was requested after the usage reset to recheck the scanner correction and five evidence promotions. This does not represent whole-product independent acceptance. Remaining supported feature/accessibility gaps and physical/Player/notarization gates remain open; no RC designation or physical testing request is made.

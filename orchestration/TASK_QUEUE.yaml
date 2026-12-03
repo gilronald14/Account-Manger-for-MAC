@@ -477,12 +477,13 @@
         "REQ-V1-PROD-004"
       ],
       "dependencies": [],
-      "status": "REVIEW_REQUIRED",
+      "status": "VERIFIED",
       "attempts": 1,
       "acceptance": "Exact selected local profile restored after restart; filtering/deletion clear selection without authentication claims.",
       "tests": "ProfileSelectionTests and hosted selection lifecycle at exact source; full ARM64 required.",
       "evidence": [
-        "fce4fc8 selection47029324685 PASSED restart/filter/delete native checks; full47029319622 stopped before Swift tests due literal detection marker. Reviewer confirmed later-save reconciliation, source-only."
+        "fce4fc8 selection47029324685 PASSED restart/filter/delete native checks; full47029319622 stopped before Swift tests due literal detection marker. Reviewer confirmed later-save reconciliation, source-only.",
+        "0afae89: full ARM64 run47051664421 passed52 Swift +3 orchestration tests, package/GUI checks. Native lifecycle 47051668344 passed. Physical and full independent audit remain separate."
       ],
       "blockers": [],
       "updated": "2026-12-03"
@@ -500,12 +501,13 @@
         "REQ-V4-GUI-008"
       ],
       "dependencies": [],
-      "status": "REVIEW_REQUIRED",
+      "status": "VERIFIED",
       "attempts": 1,
       "acceptance": "All lifecycle assertions execute and pass without weakening storage or validation.",
       "tests": "ProfileMetadataDraftTests, existing workspace tests and isolated native metadata/group suites.",
       "evidence": [
-        "fce4fc8 metadata47029318305 and groups47029321557 failed control lookup; screenshots show required controls present. Snapshot AX-list traversal correction and scanner-safe marker representation pending new verification."
+        "fce4fc8 metadata47029318305 and groups47029321557 failed control lookup; screenshots show required controls present. Snapshot AX-list traversal correction and scanner-safe marker representation pending new verification.",
+        "0afae89: full ARM64 run47051664421 passed52 Swift +3 orchestration tests, package/GUI checks. Native lifecycle 47051662479 and47051665297 passed. Physical and full independent audit remain separate."
       ],
       "blockers": [],
       "updated": "2026-12-03"

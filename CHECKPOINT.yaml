@@ -1,17 +1,17 @@
-milestone: 0.4.2-v12-metadata-groups-and-selection-in-progress
+milestone: 0.4.2-v12-verified-metadata-groups-selection
 branch: main
-previous_verified_commit: c2cfcab4a6259cadb7be9189a13a909bc12b4445
-previous_verified_run: 47016514662
-verified_artifact: 15682695405
-current_app_commit: fce4fc84e4a9b25894ac01ab486d2eddde89eb81
-current_validation_revision: e94dff61fe38eed618d909ab395a3c2483d4caaa
-current_full_arm64_run: 47026373961
-automated_tests: 48 XCTest and 3 orchestration tests passed on ARM64 at 482150b; 48 XCTest also passed on Intel
+previous_verified_commit: e94dff61fe38eed618d909ab395a3c2483d4caaa
+previous_verified_run: 47026373961
+verified_artifact: 15693104141
+current_app_commit: 0afae89bab275885defdc36d49a2ea2db7f96f17
+current_validation_revision: 0afae89bab275885defdc36d49a2ea2db7f96f17
+current_full_arm64_run: 47051664421
+automated_tests: 52 XCTest and 3 orchestration tests passed on ARM64 at 0afae89; credential scan and416 records validated
 favorites_gui_run: 47016514700
 unreadable_gui_run: 47016513083
 appearance_gui_run: 47017041146
 normal_recovery_gui_run: 47017044673
-hosted_gui: all four suites passed at 482150b; packaged workspace/restart, theme round trip, favorite search/order and protected recovery verified
+hosted_gui: all seven suites passed at 0afae89; three lifecycle suites plus four existing regressions; packaged GUI/restart also passed
 independent_review: focused recovery, DEBUG fixtures, dates and transport source reviewed without confirmed defect; not independent execution
 updated: 2026-12-03
 physical_m1: NOT RUN
@@ -19,13 +19,13 @@ live_player: NOT RUN
 multi_roblox: BLOCKED
 release_candidate: OPEN
 blockers: BLOCKERS.md
-next_task: Verify selection model and ARM build, run new metadata/groups/selection native lifecycle suites, correct regressions then reconcile parity matrix.
+next_task: Finish diagnostic export/layout check, audit remaining supported features and broader accessibility; final independent audit awaits reviewer capacity. RC remains open.
 
 intel_diagnostic_run: 47022430308
-latest_favorites_arm_gui_run: 47022428834
-latest_normal_recovery_run: 47022816003
-latest_appearance_run: 47022819244
-latest_unreadable_run: 47022822693
+latest_favorites_arm_gui_run: 47052132120 PASSED at0afae89
+latest_normal_recovery_run: 47052138360 PASSED at0afae89
+latest_appearance_run: 47052135343 PASSED at0afae89
+latest_unreadable_run: 47052142172 PASSED at0afae89
 runner_limitation: prior queued ARM job47019753060 ran no tests; GitHub reported hosted ARM capacity constraints
 
 extra_date_label_gui_revision: 26d6c62bea82f1316c43a5573058a63d21326fe2
@@ -38,10 +38,15 @@ independent_mapping_review: 14 GUI record promotions checked against exact passi
 
 v12_selection_run: 47028405486 failed50-test suite on incorrect backup-ID equality; corrected test preserves new-ID import contract
 v12_lifecycle: new hosted metadata, group and selection suites awaiting execution; no passing result claimed
-v12_full_arm64_run: 47029319622 failed scanner on literal detection marker; no Swift tests executed
-v12_metadata_run: 47029318305 failed disclosure lookup; screenshot shows editor and collapsed disclosure
-v12_groups_run: 47029321557 failed action lookup; screenshot shows open context menu with Collapse Group
-v12_selection_gui_run: 47029324685 PASSED exact fce4fc8; restart, filtering and deleted selection verified
+v12_full_arm64_run: 47051664421 PASSED at0afae89
+v12_metadata_run: 47051662479 PASSED at0afae89
+v12_groups_run: 47051665297 PASSED at0afae89
+v12_selection_gui_run: 47051668344 PASSED at0afae89
 v12_prior_gui: 47028872219 failed details lookup; 47028875195 failed context-menu lookup; bounded waits and existing menu paths reused at fce4fc8
 v12_selection_review: reviewer confirmed later-save reconciliation fixes stale selection path; source-only, failed-write injection not executed
 v121_correction: split harmless detection literal preserves credential rejection and unchanged scanner; materialize native AX contents before traversal; new integrated run pending
+app_bundle_version: 0.4.0; milestone name is not a package-version claim
+v121_verified_artifact: 15693104141; ARM64 app ZIP, DMG and SHA256SUMS; ad hoc, not notarized
+v121_hosted_sample: 77776 KiB resident and0.40 percent CPU over5.04 seconds; not physical M1
+v121_diagnostic_test_revision: 17693f56b493720759890da3b91cd1fdd0faf1e2; app source identical to0afae89
+v121_diagnostic_attempts: 47052374288 and47052844473 failed native button lookup; screenshot-visible control gets explicit accessibility label and identifier; new full/focused runs pending

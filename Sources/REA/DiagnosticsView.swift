@@ -15,6 +15,8 @@ struct DiagnosticsView: View {
             LabeledContent("Physical memory", value: physicalMemory)
             LabeledContent("System thermal state", value: thermalDescription)
             Button("Export Diagnostics") { exportDiagnostics() }
+                .accessibilityLabel("Export Diagnostics")
+                .accessibilityIdentifier("export-diagnostics")
             if let exportError {
                 Text(exportError).foregroundStyle(.secondary)
             }
