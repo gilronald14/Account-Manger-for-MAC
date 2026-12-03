@@ -124,8 +124,8 @@ jobs:
               end tell
           end settingsTab
 
-          on setSearchQuery(processRef, queryText)
-              set fieldRef to my waitForElement(processRef, "experience-search", "", 12)
+          on setNativeField(processRef, fieldID, queryText)
+              set fieldRef to my waitForElement(processRef, fieldID, "", 12)
               if fieldRef is missing value then error "Experience search field missing"
               tell application "System Events"
                   set frontmost of processRef to true
@@ -149,6 +149,10 @@ jobs:
                   error "Search keyboard input mismatch: " & actualQuery
               end if
               log "Native favorite search query: " & actualQuery
+          end setNativeField
+
+          on setSearchQuery(processRef, queryText)
+              my setNativeField(processRef, "experience-search", queryText)
           end setSearchQuery
 
           on run argv
@@ -164,17 +168,18 @@ jobs:
                   if item 3 of argv is "favorites-set" then
                       repeat with entry in {{"12345", "Favorite Alpha"}, {"12346", "Favorite Beta"}}
                           my pressIdentifier(testProcess, "add-experience-button", "Add Experience", 12)
-                          my setFieldValue(testProcess, "entry-first-field", item 1 of entry, 12)
-                          my setFieldValue(testProcess, "entry-second-field", item 2 of entry, 12)
+                          my setNativeField(testProcess, "entry-first-field", item 1 of entry)
+                          my setNativeField(testProcess, "entry-second-field", item 2 of entry)
                           my pressIdentifier(testProcess, "entry-save-button", "Save", 12)
                       end repeat
                       if not (my identifierAbsent(testProcess, "entry-save-button", 12)) then error "Favorite creation sheet remained open"
                       if not (my waitUntilText(testProcess, "Favorite Beta", 12)) then error "Favorite creation failed"
                       my pressMenuItem(testProcess, "experience-actions-12346", "Experience Actions", "Rename Favorite")
-                      my setFieldValue(testProcess, "entry-second-field", "Favorite Zeta", 12)
+                      my setNativeField(testProcess, "entry-second-field", "Favorite Zeta")
                       my pressIdentifier(testProcess, "entry-save-button", "Save", 12)
                       if not (my identifierAbsent(testProcess, "entry-save-button", 12)) then error "Favorite rename sheet remained open"
                       if not (my waitUntilText(testProcess, "Favorite Zeta", 12)) then error "Favorite rename failed"
+                      if not (my waitUntilAbsent(testProcess, "Favorite Beta", 12)) then error "Favorite rename retained the old name"
                       my setSearchQuery(testProcess, "favorite alpha")
                       if not (my waitUntilText(testProcess, "Favorite Alpha", 12)) then error "Favorite name search failed"
                       if not (my waitUntilAbsent(testProcess, "Favorite Zeta", 12)) then error "Favorite name search did not filter"
