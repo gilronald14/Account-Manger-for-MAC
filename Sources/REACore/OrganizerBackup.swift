@@ -27,7 +27,8 @@ public extension Organizer {
         let profiles = try accounts.map {
             try Account(id: $0.id, username: $0.username, label: $0.label, notes: $0.notes ?? "",
                         group: $0.group ?? "", description: $0.description ?? "",
-                        customFields: $0.customFields ?? [], preferredPlaceID: $0.preferredPlaceID)
+                        customFields: $0.customFields ?? [], preferredPlaceID: $0.preferredPlaceID,
+                        createdAt: $0.createdAt, modifiedAt: $0.modifiedAt)
         }
         let groupMetadata = groups.map { BackupGroup(name: $0.name, isCollapsed: $0.isCollapsed) }
         let data = try JSONEncoder().encode(BackupPayload(version: 2, profiles: profiles,
@@ -60,7 +61,8 @@ public extension Organizer {
             let entry = try Account(username: profile.username, label: profile.label,
                                     notes: profile.notes ?? "", group: profile.group ?? "",
                                     description: profile.description ?? "", customFields: profile.customFields ?? [],
-                                    preferredPlaceID: profile.preferredPlaceID)
+                                    preferredPlaceID: profile.preferredPlaceID,
+                                    createdAt: profile.createdAt, modifiedAt: profile.modifiedAt)
             if usernames.insert(entry.username.lowercased()).inserted {
                 try draft.save(entry)
             }

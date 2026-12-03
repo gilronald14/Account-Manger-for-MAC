@@ -12,6 +12,8 @@ struct ProfileMetadataDraft {
     var description: String
     var preferredPlaceID: String
     var fields: [Field]
+    let createdAt: Date?
+    let modifiedAt: Date?
     let lastHandoff: Date?
     let recentPlaceIDs: [String]
 
@@ -19,6 +21,8 @@ struct ProfileMetadataDraft {
         description = account?.description ?? ""
         preferredPlaceID = account?.preferredPlaceID ?? ""
         fields = (account?.customFields ?? []).map { Field(name: $0.name, value: $0.value) }
+        createdAt = account?.createdAt
+        modifiedAt = account?.modifiedAt
         lastHandoff = account?.lastUsed
         recentPlaceIDs = account?.recentPlaceIDs ?? []
     }
@@ -33,6 +37,7 @@ struct ProfileMetadataFields: View {
 
     var body: some View {
         DisclosureGroup("Profile details") {
+            ScrollView {
             VStack(alignment: .leading, spacing: 8) {
                 TextField("Description (optional)", text: $draft.description)
                     .accessibilityIdentifier("profile-description")
@@ -53,6 +58,12 @@ struct ProfileMetadataFields: View {
                 Button("Add Custom Field") { draft.fields.append(.init()) }
                     .disabled(draft.fields.count >= 10)
                     .help("Keep passwords and other credentials out of profile details.")
+                LabeledContent("Local profile created", value: draft.createdAt.map {
+                    $0.formatted(date: .abbreviated, time: .shortened)
+                } ?? "Unknown")
+                LabeledContent("Details last saved", value: draft.modifiedAt.map {
+                    $0.formatted(date: .abbreviated, time: .shortened)
+                } ?? "Unknown")
                 if let date = draft.lastHandoff {
                     LabeledContent("Last browser handoff") {
                         Text(date.formatted(date: .abbreviated, time: .shortened))
@@ -66,6 +77,8 @@ struct ProfileMetadataFields: View {
                 }
             }
             .padding(.top, 6)
+            }
+            .frame(maxHeight: 220)
         }
     }
 }

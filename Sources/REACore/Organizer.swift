@@ -38,10 +38,13 @@ public struct Account: Identifiable, Codable, Equatable {
     public let preferredPlaceID: String?
     public let lastUsed: Date?
     public let recentPlaceIDs: [String]?
+    public let createdAt: Date?
+    public let modifiedAt: Date?
 
     public init(id: UUID = UUID(), username: String, label: String, notes: String = "", group: String = "",
                 description: String = "", customFields: [AccountField] = [], preferredPlaceID: String? = nil,
-                lastUsed: Date? = nil, recentPlaceIDs: [String]? = nil) throws {
+                lastUsed: Date? = nil, recentPlaceIDs: [String]? = nil,
+                createdAt: Date? = nil, modifiedAt: Date? = nil) throws {
         let name = username.trimmingCharacters(in: .whitespacesAndNewlines)
         let alias = label.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !name.isEmpty, name.utf8.count <= 20, name.utf8.allSatisfy({
@@ -66,6 +69,11 @@ public struct Account: Identifiable, Codable, Equatable {
         self.description = description.isEmpty ? nil : description
         self.customFields = fields.isEmpty ? nil : fields
         self.preferredPlaceID = preferred == "" ? nil : try preferred.map { try ExperienceDestination(input: $0).placeID }
+        guard [createdAt, modifiedAt].compactMap({ $0 }).allSatisfy({
+            $0.timeIntervalSinceReferenceDate.isFinite && $0 >= Date.distantPast && $0 <= Date.distantFuture
+        }) else { throw InputError.profileDates }
+        self.createdAt = createdAt
+        self.modifiedAt = modifiedAt
         self.lastUsed = lastUsed
         let history = try recentPlaceIDs?.map { try ExperienceDestination(input: $0).placeID }
         var seen = Set<String>()
@@ -92,7 +100,7 @@ public struct Experience: Identifiable, Codable, Equatable {
 }
 
 public enum InputError: LocalizedError {
-    case username, label, placeID, duplicate, profileDetails, profileMetadata, missingGroup, missingProfile
+    case username, label, placeID, duplicate, profileDetails, profileMetadata, profileDates, missingGroup, missingProfile
 
     public var errorDescription: String? {
         switch self {
@@ -102,6 +110,7 @@ public enum InputError: LocalizedError {
         case .profileDetails: return "Use up to 500 characters for notes and 60 for a group name."
         case .duplicate: return "This entry is already saved."
         case .profileMetadata: return "Use up to 250 characters for a description and up to 10 unique fields."
+        case .profileDates: return "Use valid local profile dates."
         case .missingGroup: return "This group no longer exists."
         case .missingProfile: return "This profile no longer exists."
         }
@@ -188,9 +197,10 @@ public struct Organizer: Codable, Equatable {
     @discardableResult
     public mutating func importUsernames(_ input: String) throws -> Int {
         guard input.utf8.count <= 24_000 else { throw InputError.profileDetails }
+        let createdAt = Date()
         let candidates = try input.split(whereSeparator: \.isNewline).compactMap { line -> Account? in
             let username = line.trimmingCharacters(in: .whitespaces)
-            return username.isEmpty ? nil : try Account(username: username, label: "")
+            return username.isEmpty ? nil : try Account(username: username, label: "", createdAt: createdAt, modifiedAt: createdAt)
         }
         var seen = Set(accounts.map { $0.username.lowercased() })
         let additions = candidates.filter { seen.insert($0.username.lowercased()).inserted }
@@ -262,7 +272,8 @@ public struct Organizer: Codable, Equatable {
                          description: description ?? account.description ?? "",
                          customFields: customFields ?? account.customFields ?? [],
                          preferredPlaceID: preferred == "" ? nil : preferred ?? account.preferredPlaceID,
-                         lastUsed: account.lastUsed, recentPlaceIDs: account.recentPlaceIDs))
+                         lastUsed: account.lastUsed, recentPlaceIDs: account.recentPlaceIDs,
+                         createdAt: account.createdAt, modifiedAt: Date()))
     }
 
     public mutating func recordProfileHandoff(_ accountID: UUID, placeID: String, at date: Date = Date()) throws {
@@ -273,7 +284,8 @@ public struct Organizer: Codable, Equatable {
                          notes: account.notes ?? "", group: account.group ?? "",
                          description: account.description ?? "", customFields: account.customFields ?? [],
                          preferredPlaceID: account.preferredPlaceID, lastUsed: date,
-                         recentPlaceIDs: [placeID] + history.prefix(9)))
+                         recentPlaceIDs: [placeID] + history.prefix(9),
+                         createdAt: account.createdAt, modifiedAt: account.modifiedAt))
     }
 
     public mutating func recordHandoff(_ placeID: String) {
@@ -354,12 +366,13 @@ public struct Organizer: Codable, Equatable {
 
 private extension Account {
     func validated() throws -> Account {
-        try reassigned(to: group ?? "")
+        try reassigned(to: group ?? "", modifiedAt: modifiedAt)
     }
 
-    func reassigned(to group: String) throws -> Account {
+    func reassigned(to group: String, modifiedAt: Date? = Date()) throws -> Account {
         try Account(id: id, username: username, label: label, notes: notes ?? "", group: group,
                     description: description ?? "", customFields: customFields ?? [],
-                    preferredPlaceID: preferredPlaceID, lastUsed: lastUsed, recentPlaceIDs: recentPlaceIDs)
+                    preferredPlaceID: preferredPlaceID, lastUsed: lastUsed, recentPlaceIDs: recentPlaceIDs,
+                    createdAt: createdAt, modifiedAt: modifiedAt)
     }
 }

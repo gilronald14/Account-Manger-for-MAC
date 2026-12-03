@@ -169,7 +169,7 @@ private struct OrganizerView: View {
             Button("Cancel", role: .cancel) {}
             Button("Export") { exportBackup() }
         } message: {
-            Text("This unencrypted JSON includes usernames, groups, notes, custom fields, and saved experiences.")
+            Text("This unencrypted JSON includes usernames, groups, notes, custom fields, local profile dates, and saved experiences.")
         }
         .sheet(item: $editor) { entry in
             EntryForm(entry: entry, maskUsername: hideUsernames) { editor in
@@ -187,7 +187,8 @@ private struct OrganizerView: View {
                             try data.save(Account(username: editor.first, label: editor.second,
                                                   notes: editor.notes, group: editor.group,
                                                   description: editor.metadata.description, customFields: fields,
-                                                  preferredPlaceID: placeID.isEmpty ? nil : placeID))
+                                                  preferredPlaceID: placeID.isEmpty ? nil : placeID,
+                                                  createdAt: Date(), modifiedAt: Date()))
                         }
                     case .experience:
                         let experience = try Experience(placeID: editor.first, name: editor.second)
