@@ -184,7 +184,7 @@ on goToFolderInput(processRef)
                                 set markerText to markerText & " " & (value of attribute (attributeName as text) of node as text)
                             end try
                         end repeat
-                        if markerText contains "folder" then return contents of node
+                        if markerText contains "folder" or markerText contains "PathTextField" then return contents of node
                     end if
                 end try
             end repeat
