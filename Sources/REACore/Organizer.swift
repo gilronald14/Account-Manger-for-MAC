@@ -123,6 +123,7 @@ public struct Organizer: Codable, Equatable {
     }
 
     public private(set) var accounts: [Account] = []
+    public private(set) var selectedAccountIDs = Set<UUID>()
     public private(set) var groups: [AccountGroup] = []
     public private(set) var experiences: [Experience] = []
     private var recentHandoffs: [String]?
@@ -135,7 +136,7 @@ public struct Organizer: Codable, Equatable {
     public init() {}
 
     private enum CodingKeys: String, CodingKey {
-        case accounts, experiences, recentHandoffs, groups
+        case accounts, experiences, recentHandoffs, groups, selectedAccountIDs
     }
 
     public init(from decoder: Decoder) throws {
@@ -143,6 +144,8 @@ public struct Organizer: Codable, Equatable {
         let storedAccounts = try payload.decode([Account].self, forKey: .accounts)
         let storedExperiences = try payload.decode([Experience].self, forKey: .experiences)
         accounts = try storedAccounts.map { try $0.validated() }
+        let savedSelection = (try? payload.decode(Set<UUID>.self, forKey: .selectedAccountIDs)) ?? []
+        selectedAccountIDs = savedSelection.intersection(Set(accounts.map(\.id)))
         let storedGroups = try payload.decodeIfPresent([AccountGroup].self, forKey: .groups) ?? []
         groups = try storedGroups.map { try AccountGroup(id: $0.id, name: $0.name, isCollapsed: $0.isCollapsed) }
         var knownGroups = Set(groups.map(\.name))
@@ -294,8 +297,13 @@ public struct Organizer: Codable, Equatable {
         recentHandoffs = [placeID] + previous.prefix(9)
     }
 
+    public mutating func selectAccounts(_ ids: Set<UUID>) {
+        selectedAccountIDs = ids.intersection(Set(accounts.map(\.id)))
+    }
+
     public mutating func removeAccount(_ id: UUID) {
         accounts.removeAll { $0.id == id }
+        selectedAccountIDs.remove(id)
     }
 
     public func canMoveAccount(_ id: UUID, _ direction: AccountMove) -> Bool {

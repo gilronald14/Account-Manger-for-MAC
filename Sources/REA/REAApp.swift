@@ -147,6 +147,10 @@ private struct OrganizerView: View {
                 canEdit: singleSelectedAccount != nil
             ) : nil)
         .task { if organizer == nil { load() } }
+        .onChange(of: selected) { ids in
+            guard let organizer, !requiresReload, organizer.selectedAccountIDs != ids else { return }
+            change { $0.selectAccounts(ids) }
+        }
         .sheet(item: $serverExperience) { experience in
             PublicServerBrowserView(placeID: experience.placeID)
         }
@@ -434,6 +438,7 @@ private struct OrganizerView: View {
                 .allowsHitTesting(false).accessibilityHidden(true))
             .tint(palette.map { $0.color($0.accent) } ?? accent.color)
             .accessibilityIdentifier("profile-list")
+            .onAppear { selected.formIntersection(visibleIDs) }
             .onChange(of: visibleIDs) { visibleIDs in
                 selected.formIntersection(visibleIDs)
             }
@@ -647,6 +652,7 @@ private struct OrganizerView: View {
         do {
             let snapshot = try store.loadSnapshot()
             organizer = snapshot.organizer
+            selected = snapshot.organizer.selectedAccountIDs
             storeRevision = snapshot.revision
             requiresReload = false
         }
