@@ -3,10 +3,10 @@ branch: main
 previous_verified_commit: c2cfcab4a6259cadb7be9189a13a909bc12b4445
 previous_verified_run: 47016514662
 verified_artifact: 15676941523
-current_app_commit: 8fe77d49426ce4af704f005aa8af70f1c6858b12
-current_validation_revision: 8fe77d49426ce4af704f005aa8af70f1c6858b12
-current_full_arm64_run: 47019753060
-automated_tests: 42 XCTest and 3 orchestration tests passed at c2cfcab4; transport expansion under verification
+current_app_commit: 482150b43788303e939c2be6f23b84a7abfae593
+current_validation_revision: 482150b43788303e939c2be6f23b84a7abfae593
+current_full_arm64_run: 47022812398
+automated_tests: 42 XCTest and 3 orchestration tests passed on ARM64 at c2cfcab4; 48 XCTest passed on Intel at 482150b; ARM48 pending
 favorites_gui_run: 47016514700
 unreadable_gui_run: 47016513083
 appearance_gui_run: 47017041146
@@ -19,4 +19,11 @@ live_player: NOT RUN
 multi_roblox: BLOCKED
 release_candidate: OPEN
 blockers: BLOCKERS.md
-next_task: Inspect transport run47019753060; verify redirect decision and mock completion, verify final integrated source, then continue local profile timestamps and remaining supported requirements.
+next_task: Monitor ARM64 run47022812398 and GUI regressions47022816003/47022819244/47022822693. Intel48 passed including transport and dates; finalize source review/evidence and remaining supported gaps.
+
+intel_diagnostic_run: 47022430308
+latest_favorites_arm_gui_run: 47022428834
+latest_normal_recovery_run: 47022816003
+latest_appearance_run: 47022819244
+latest_unreadable_run: 47022822693
+runner_limitation: prior queued ARM job47019753060 ran no tests; GitHub reported hosted ARM capacity constraints
