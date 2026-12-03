@@ -34,6 +34,12 @@ enum AppAccent: String, CaseIterable, Identifiable {
 }
 
 struct PreferencesView: View {
+    @AppStorage("showAccountColumns") private var showAccountColumns = false
+    @AppStorage("columnUsername") private var columnUsername = true
+    @AppStorage("columnGroup") private var columnGroup = true
+    @AppStorage("columnDescription") private var columnDescription = false
+    @AppStorage("columnHandoff") private var columnHandoff = false
+    @AppStorage("columnPublicID") private var columnPublicID = false
     @AppStorage("accent") private var accent = AppAccent.system
     @AppStorage("compactProfiles") private var compactProfiles = false
     @AppStorage("profileTextSize") private var profileTextSize = 13
@@ -74,6 +80,9 @@ struct PreferencesView: View {
             Form {
                 Toggle("Hide usernames", isOn: $hideUsernames)
                     .accessibilityIdentifier("settings-hide-usernames")
+                Toggle("Account columns", isOn: $showAccountColumns)
+                    .accessibilityIdentifier("settings-account-columns")
+                    .help("Resize column headers and choose fields in View → Visible Account Columns.")
                 Stepper("Recently opened limit: \(recentLimit)", value: $recentLimit, in: 1...10)
                 LabeledContent("Multi Roblox", value: "Unavailable")
                 Link("Browse REA Builds", destination: URL(string:
@@ -176,6 +185,12 @@ struct PreferencesView: View {
         .confirmationDialog("Reset appearance and organizer preferences?", isPresented: $confirmReset) {
             Button("Reset Preferences", role: .destructive) {
                 hideUsernames = false
+                showAccountColumns = false
+                columnUsername = true
+                columnGroup = true
+                columnDescription = false
+                columnHandoff = false
+                columnPublicID = false
                 manualAccountOrder = false
                 sortByRecentHandoff = false
                 appearance = .system

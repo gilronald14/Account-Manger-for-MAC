@@ -1,5 +1,5 @@
 milestone: 0.4.2-v12-verified-metadata-groups-selection
-branch: main
+branch: codex/v12-native-account-columns
 previous_verified_commit: e94dff61fe38eed618d909ab395a3c2483d4caaa
 previous_verified_run: 47026373961
 verified_artifact: 15696698549
@@ -19,7 +19,7 @@ live_player: NOT RUN
 multi_roblox: BLOCKED
 release_candidate: OPEN
 blockers: BLOCKERS.md
-next_task: Verify normal-quit window-size restoration and one read-only public avatar provider/decode smoke; finish remaining supported feature and broader accessibility audit. RC remains OPEN.
+next_task: Implement and verify optional native resizable/hidden account columns with persistent selection/privacy on macOS13+, preserving current list/group workflows; continue final scope audit.
 
 intel_diagnostic_run: 47022430308
 latest_favorites_arm_gui_run: 47052132120 PASSED at0afae89
@@ -68,3 +68,8 @@ v121_avatar_native_metadata: 47058731255 PASSED at3848bd0; custom/public metadat
 v121_integrated_regressions: favorites47059766210, Appearance47059769536, normal recovery47059772613, unreadable47059776717, groups47059780895, diagnostics47059787900 PASSED at3848bd0; selection47059784731 queued at last inspection
 v121_independent_avatar_review: ownerUUID+publicID key fixed same-ID owner switch; no further concrete security/data-loss/resource regression; source review only, no independent executed tests or GUI in-flight image proof
 v121_additional_checks: normal-quit window-size suite and explicitly dispatched public-provider read/decode smoke prepared; no result claimed
+v121_window_run: 47062300866 PASSED at1890555; native700x480 size restored after two normal Command-Q restarts, no replacement implementation
+v121_live_public_avatar_run: 47062304971 PASSED at1890555; one separate read-only public fixture ID1 probe,15250 bytes and150x150 decoded pixels; no sign-in, private action, Player or M1 proof
+
+columns_stage: optional macOS13-native columns; list remains default; new privacy test and native behavior checks pending
+columns_expected_tests: 63 XCTest plus3 orchestration; not yet executed

@@ -45,12 +45,31 @@ private extension FocusedValues {
 }
 
 private struct OrganizerCommands: Commands {
+    @AppStorage("hideUsernames") private var hideUsernames = false
+    @AppStorage("showAccountColumns") private var showAccountColumns = false
+    @AppStorage("columnUsername") private var columnUsername = true
+    @AppStorage("columnGroup") private var columnGroup = true
+    @AppStorage("columnDescription") private var columnDescription = false
+    @AppStorage("columnHandoff") private var columnHandoff = false
+    @AppStorage("columnPublicID") private var columnPublicID = false
     @FocusedValue(\.organizerActions) private var actions
     var body: some Commands {
         CommandGroup(replacing: .newItem) {
             Button("New Local Profile") { actions?.add() }
                 .keyboardShortcut("n", modifiers: .command)
                 .disabled(actions == nil)
+        }
+        CommandGroup(after: .sidebar) {
+            Toggle("Account Columns", isOn: $showAccountColumns)
+                .disabled(actions == nil)
+            Menu("Visible Account Columns") {
+                Toggle("Username", isOn: $columnUsername).disabled(hideUsernames)
+                Toggle("Group", isOn: $columnGroup)
+                Toggle("Description", isOn: $columnDescription).disabled(hideUsernames)
+                Toggle("Last Browser Handoff", isOn: $columnHandoff)
+                Toggle("Public User ID", isOn: $columnPublicID).disabled(hideUsernames)
+            }
+            .disabled(actions == nil || !showAccountColumns)
         }
         CommandGroup(after: .textEditing) {
             Button("Find Profiles") { actions?.find() }
@@ -64,6 +83,13 @@ private struct OrganizerCommands: Commands {
 }
 
 private struct OrganizerView: View {
+    @AppStorage("showAccountColumns") private var showAccountColumns = false
+    @AppStorage("columnUsername") private var columnUsername = true
+    @AppStorage("columnGroup") private var columnGroup = true
+    @AppStorage("columnDescription") private var columnDescription = false
+    @AppStorage("columnHandoff") private var columnHandoff = false
+    @AppStorage("columnPublicID") private var columnPublicID = false
+    @State private var tableFocusRequest = 0
     @Environment(\.openURL) private var openURL
     @AppStorage("recentLimit") private var recentLimit = 10
     @AppStorage("hideUsernames") private var hideUsernames = false
@@ -328,6 +354,14 @@ private struct OrganizerView: View {
                         .disabled(manualAccountOrder)
                     Button("Add Group") { editor = Editor(.group) }
                         .accessibilityIdentifier("add-group")
+                    Menu("Manage Groups") {
+                        ForEach(organizer.groups) { group in
+                            Menu(group.name) {
+                                groupActions(group.name, collapsed: group.isCollapsed, organizer: organizer)
+                            }
+                        }
+                    }
+                    .disabled(organizer.groups.isEmpty)
                     Divider()
                     Button("Move Selected Profile Up") {
                         if let moveID { change { $0.moveAccount(moveID, .up) } }
@@ -351,97 +385,101 @@ private struct OrganizerView: View {
             HStack {
                 TextField("Search profiles", text: $search)
                     .focused($searchFocused)
-                    .onSubmit { accountsFocused = true }
+                    .onSubmit {
+                        if showAccountColumns { tableFocusRequest += 1 }
+                        else { accountsFocused = true }
+                    }
                     .accessibilityIdentifier("profile-search")
                     .textFieldStyle(.roundedBorder)
                 Button("Find") { searchFocused = true }
                     .help("Focus profile search (Command-F).")
             }
-            List(selection: $selected) {
-                ForEach(groupNames, id: \.self) { group in
-                    Section {
-                        if search.isEmpty && groupStates[group]?.isCollapsed == true {
-                            Text("Group collapsed").foregroundStyle(palette.map { $0.color($0.foreground) } ?? .secondary)
-                                .listRowBackground(palette.map { $0.color($0.background) })
-                        } else if (groups[group] ?? []).isEmpty {
-                            Text("No profiles").foregroundStyle(palette.map { $0.color($0.foreground) } ?? .secondary)
-                                .listRowBackground(palette.map { $0.color($0.background) })
-                        }
-                        ForEach(search.isEmpty && groupStates[group]?.isCollapsed == true ? [] : (groups[group] ?? [])) { account in
-                            VStack(alignment: .leading) {
-                                Text(title(account)).foregroundStyle(palette.map { $0.color($0.foreground) } ?? .primary)
-                                if !hideUsernames, !account.label.isEmpty {
-                                    Text("@\(account.username)").foregroundStyle(palette.map { $0.color($0.foreground) } ?? .secondary)
+            Group {
+                if showAccountColumns {
+                    ProfileColumnTable(
+                        accounts: groupNames.flatMap { groups[$0] ?? [] }.filter { visibleIDs.contains($0.id) },
+                        selected: $selected, visibleColumns: visibleAccountColumns,
+                        hideUsernames: hideUsernames, textSize: profileTextSize,
+                        compact: compactProfiles, focusRequest: tableFocusRequest, palette: customTheme,
+                        onEdit: { editor = Editor($0) }, onCopy: copyPublicValue
+                    )
+                } else {
+                    List(selection: $selected) {
+                        ForEach(groupNames, id: \.self) { group in
+                            Section {
+                                if search.isEmpty && groupStates[group]?.isCollapsed == true {
+                                    Text("Group collapsed").foregroundStyle(palette.map { $0.color($0.foreground) } ?? .secondary)
+                                        .listRowBackground(palette.map { $0.color($0.background) })
+                                } else if (groups[group] ?? []).isEmpty {
+                                    Text("No profiles").foregroundStyle(palette.map { $0.color($0.foreground) } ?? .secondary)
+                                        .listRowBackground(palette.map { $0.color($0.background) })
                                 }
-                                if let notes = account.description ?? account.notes, showProfileNotes, !compactProfiles, !hideUsernames {
-                                    Text(notes).foregroundStyle(palette.map { $0.color($0.foreground) } ?? .secondary).lineLimit(2)
-                                }
-                            }
-                            .font(.system(size: CGFloat(min(max(profileTextSize, 11), 20))))
-                            .padding(.vertical, compactProfiles ? 0 : 3)
-                            .draggable(account.id.uuidString)
-                            .dropDestination(for: String.self) { items, _ in
-                                guard manualAccountOrder, search.isEmpty, items.count == 1,
-                                      let value = items.first, let source = UUID(uuidString: value),
-                                      source != account.id,
-                                      organizer.accounts.contains(where: { $0.id == source && $0.group == account.group })
-                                else { return false }
-                                change { $0.moveAccount(source, before: account.id) }
-                                return true
-                            }
-                            .contextMenu {
-                                Button("Edit Profile") { editor = Editor(account) }
-                                if !hideUsernames {
-                                    Button("Copy Username") { copyPublicValue(account.username) }
-                                    if let id = account.publicUserID,
-                                       let profile = try? PublicProfileDestination(input: id) {
-                                        Button("Copy Public User ID") { copyPublicValue(profile.userID) }
-                                        Button("Copy Public Profile URL") { copyPublicValue(profile.url.absoluteString) }
+                                ForEach(search.isEmpty && groupStates[group]?.isCollapsed == true ? [] : (groups[group] ?? [])) { account in
+                                    VStack(alignment: .leading) {
+                                        Text(title(account)).foregroundStyle(palette.map { $0.color($0.foreground) } ?? .primary)
+                                        if !hideUsernames, !account.label.isEmpty {
+                                            Text("@\(account.username)").foregroundStyle(palette.map { $0.color($0.foreground) } ?? .secondary)
+                                        }
+                                        if let notes = account.description ?? account.notes, showProfileNotes, !compactProfiles, !hideUsernames {
+                                            Text(notes).foregroundStyle(palette.map { $0.color($0.foreground) } ?? .secondary).lineLimit(2)
+                                        }
                                     }
-                                }
-                            }
-                            .listRowBackground(palette.map { theme in
-                                theme.color(selected.contains(account.id) ? theme.selection : theme.background)
-                            })
-                            .tag(account.id)
-                        }
-                    } header: {
-                        if group.isEmpty {
-                            Text("Ungrouped")
-                                .foregroundStyle(.secondary)
-                        } else {
-                        Button(group) {
-                            editor = Editor(groupName: group)
-                        }
-                            .buttonStyle(.plain)
-                            .foregroundStyle(.secondary)
-                            .accessibilityIdentifier("group-header-\(group)")
-                            .contextMenu {
-                                if !group.isEmpty {
-                                    let collapsed = groupStates[group]?.isCollapsed == true
-                                    Button(collapsed ? "Expand Group" : "Collapse Group") {
-                                        change { try $0.setGroupCollapsed(group, to: !collapsed) }
+                                    .font(.system(size: CGFloat(min(max(profileTextSize, 11), 20))))
+                                    .padding(.vertical, compactProfiles ? 0 : 3)
+                                    .draggable(account.id.uuidString)
+                                    .dropDestination(for: String.self) { items, _ in
+                                        guard manualAccountOrder, search.isEmpty, items.count == 1,
+                                              let value = items.first, let source = UUID(uuidString: value),
+                                              source != account.id,
+                                              organizer.accounts.contains(where: { $0.id == source && $0.group == account.group })
+                                        else { return false }
+                                        change { $0.moveAccount(source, before: account.id) }
+                                        return true
                                     }
-                                    Button("Move Group Up") { change { $0.moveGroup(group, .up) } }
-                                        .disabled(!organizer.canMoveGroup(group, .up))
-                                    Button("Move Group Down") { change { $0.moveGroup(group, .down) } }
-                                        .disabled(!organizer.canMoveGroup(group, .down))
-                                    Button("Rename Group") { editor = Editor(groupName: group) }
-                                    Button("Remove Group", role: .destructive) { groupToRemove = group }
+                                    .contextMenu {
+                                        Button("Edit Profile") { editor = Editor(account) }
+                                        if !hideUsernames {
+                                            Button("Copy Username") { copyPublicValue(account.username) }
+                                            if let id = account.publicUserID,
+                                               let profile = try? PublicProfileDestination(input: id) {
+                                                Button("Copy Public User ID") { copyPublicValue(profile.userID) }
+                                                Button("Copy Public Profile URL") { copyPublicValue(profile.url.absoluteString) }
+                                            }
+                                        }
+                                    }
+                                    .listRowBackground(palette.map { theme in
+                                        theme.color(selected.contains(account.id) ? theme.selection : theme.background)
+                                    })
+                                    .tag(account.id)
+                                }
+                            } header: {
+                                if group.isEmpty {
+                                    Text("Ungrouped")
+                                        .foregroundStyle(.secondary)
+                                } else {
+                                Button(group) {
+                                    editor = Editor(groupName: group)
+                                }
+                                    .buttonStyle(.plain)
+                                    .foregroundStyle(.secondary)
+                                    .accessibilityIdentifier("group-header-\(group)")
+                                    .contextMenu {
+                                        groupActions(group, collapsed: groupStates[group]?.isCollapsed == true, organizer: organizer)
+                                    }
                                 }
                             }
                         }
                     }
+                    .focused($accountsFocused)
+                    .listStyle(.inset)
+                    .scrollContentBackground(palette == nil ? .visible : .hidden)
+                    .background(palette.map { $0.color($0.background) } ?? Color.clear)
+                    .overlay(Rectangle().stroke(palette.map { $0.color($0.border) } ?? .clear)
+                        .allowsHitTesting(false).accessibilityHidden(true))
+                    .tint(palette.map { $0.color($0.accent) } ?? accent.color)
+                    .accessibilityIdentifier("profile-list")
                 }
             }
-            .focused($accountsFocused)
-            .listStyle(.inset)
-            .scrollContentBackground(palette == nil ? .visible : .hidden)
-            .background(palette.map { $0.color($0.background) } ?? Color.clear)
-            .overlay(Rectangle().stroke(palette.map { $0.color($0.border) } ?? .clear)
-                .allowsHitTesting(false).accessibilityHidden(true))
-            .tint(palette.map { $0.color($0.accent) } ?? accent.color)
-            .accessibilityIdentifier("profile-list")
             .onAppear { selected.formIntersection(visibleIDs) }
             .onChange(of: visibleIDs) { visibleIDs in
                 selected.formIntersection(visibleIDs)
@@ -648,14 +686,37 @@ private struct OrganizerView: View {
         }
     }
 
+    private var visibleAccountColumns: Set<String> {
+        var columns: Set<String> = ["alias"]
+        if columnUsername { columns.insert("username") }
+        if columnGroup { columns.insert("group") }
+        if columnDescription { columns.insert("description") }
+        if columnHandoff { columns.insert("handoff") }
+        if columnPublicID { columns.insert("publicID") }
+        return columns
+    }
+
+    @ViewBuilder
+    private func groupActions(_ group: String, collapsed: Bool, organizer: Organizer) -> some View {
+        Button(collapsed ? "Expand Group" : "Collapse Group") {
+            change { try $0.setGroupCollapsed(group, to: !collapsed) }
+        }
+        Button("Move Group Up") { change { $0.moveGroup(group, .up) } }
+            .disabled(!organizer.canMoveGroup(group, .up))
+        Button("Move Group Down") { change { $0.moveGroup(group, .down) } }
+            .disabled(!organizer.canMoveGroup(group, .down))
+        Button("Rename Group") { editor = Editor(groupName: group) }
+        Button("Copy Group Name") { copyPublicValue(group) }
+        Button("Remove Group", role: .destructive) { groupToRemove = group }
+    }
+
     private func copyPublicValue(_ value: String) {
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(value, forType: .string)
     }
 
     private func title(_ account: Account) -> String {
-        if !account.label.isEmpty { return account.label }
-        return hideUsernames ? "Profile" : account.username
+        profileColumnText(account, column: "alias", hideUsernames: hideUsernames)
     }
 
     private func load() {
