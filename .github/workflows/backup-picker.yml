@@ -4,7 +4,7 @@ on:
     inputs:
       suite:
         type: choice
-        options: [appearance, recovery, favorites, keychain, unreadable, core, metadata, groups, selection, diagnostics, window, avatar-live, columns]
+        options: [appearance, recovery, favorites, keychain, unreadable, core, metadata, groups, selection, diagnostics, window, avatar-live, columns, avatar-ui]
         default: appearance
       diagnostic_runner:
         type: choice
@@ -35,7 +35,7 @@ jobs:
         if: inputs.suite == 'keychain'
         run: swift test --filter RecoveryTests
       - name: Compile lifecycle automation
-        if: inputs.suite == 'metadata' || inputs.suite == 'groups' || inputs.suite == 'selection' || inputs.suite == 'diagnostics' || inputs.suite == 'window' || inputs.suite == 'columns'
+        if: inputs.suite == 'metadata' || inputs.suite == 'groups' || inputs.suite == 'selection' || inputs.suite == 'diagnostics' || inputs.suite == 'window' || inputs.suite == 'columns' || inputs.suite == 'avatar-ui'
         run: osacompile -o "$RUNNER_TEMP/rea-lifecycle.scpt" scripts/check-profile-lifecycle.applescript
       - name: Read-only public avatar provider smoke
         if: inputs.suite == 'avatar-live'
@@ -642,7 +642,7 @@ jobs:
               return "Native backup recovery, persisted description, manual account reorder and group reorder passed."
           end run
           '''
-          if os.environ["REA_GUI_SUITE"] in {"metadata", "groups", "selection", "diagnostics", "window", "columns"}:
+          if os.environ["REA_GUI_SUITE"] in {"metadata", "groups", "selection", "diagnostics", "window", "columns", "avatar-ui"}:
               body = Path("scripts/check-profile-lifecycle.applescript").read_text()
           Path(os.environ["RUNNER_TEMP"], "picker.applescript").write_text(helpers + body)
           PY
@@ -660,13 +660,13 @@ jobs:
           unset REA_GUI_SEED_UNREADABLE
           trap 'status=$?; if [ "$status" -ne 0 ]; then screencapture -x "$RUNNER_TEMP/lifecycle-failure.png" || true; fi; kill "$app_pid" 2>/dev/null || true' EXIT
           sleep 4
-          if [[ "$REA_GUI_SUITE" =~ ^(metadata|groups|selection|diagnostics|window|columns)$ ]]; then
+          if [[ "$REA_GUI_SUITE" =~ ^(metadata|groups|selection|diagnostics|window|columns|avatar-ui)$ ]]; then
             lifecycle_phases="set restart final"
             if [ "$REA_GUI_SUITE" = diagnostics ]; then lifecycle_phases="set"; fi
             for phase in $lifecycle_phases; do
               osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture" "$REA_GUI_SUITE-$phase"
               if [ "$phase" != final ] && [ "$REA_GUI_SUITE" != diagnostics ]; then
-                if [ "$REA_GUI_SUITE" = window ] || [ "$REA_GUI_SUITE" = columns ]; then
+                if [ "$REA_GUI_SUITE" = window ] || [ "$REA_GUI_SUITE" = columns ] || [ "$REA_GUI_SUITE" = avatar-ui ]; then
                   osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture" window-quit
                   for attempt in {1..20}; do
                     if ! kill -0 "$app_pid" 2>/dev/null; then break; fi

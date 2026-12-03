@@ -573,6 +573,47 @@ on run argv
         if (item 1 of restoredSize) is not 700 or (item 2 of restoredSize) is not 480 then error "Native window size not restored: " & (item 1 of restoredSize) & "x" & (item 2 of restoredSize)
         return "Native window size survived restart."
     end if
+
+    if phase is "avatar-ui-set" then
+        my createProfile(p, "guiavatar_alpha", "Avatar Alpha", "")
+        my editProfile(p, "Avatar Alpha")
+        my details(p)
+        my lifecycleInput(p, "profile-public-user-id", "1")
+        my saveEditor(p)
+        my createProfile(p, "guiavatar_beta", "Avatar Beta", "")
+        my editProfile(p, "Avatar Beta")
+        my details(p)
+        my lifecycleInput(p, "profile-public-user-id", "1")
+        my saveEditor(p)
+        set editButton to my waitForElement(p, "profile-edit-button", "Edit", 12)
+        if not (my selectProfileRow(p, "Avatar Alpha", editButton)) then error "First avatar owner selection failed"
+        my pressIdentifier(p, "load-public-avatar", "Load Public Avatar", 12)
+        if not (my waitUntilText(p, "Public image; account ownership and sign-in are unverified.", 70)) then error "Public avatar provider did not produce a decoded preview"
+        if (my waitForElement(p, "public-avatar-image", "Public avatar for the entered profile ID", 12)) is missing value then error "Decoded avatar image missing"
+        do shell script "/usr/sbin/screencapture -x " & quoted form of ((do shell script "/usr/bin/printenv RUNNER_TEMP") & "/lifecycle-avatar-loaded.png")
+        if not (my selectProfileRow(p, "Avatar Beta", editButton)) then error "Second same-ID avatar owner selection failed"
+        set loadButton to my waitForElement(p, "load-public-avatar", "Load Public Avatar", 12)
+        if not (my verifyEnabled(loadButton)) then error "New local owner retained old loaded preview"
+        if (my matchingElement(p, "public-avatar-image", "Public avatar for the entered profile ID")) is not missing value then error "Same-ID owner switch retained previous image"
+        my pressIdentifier(p, "load-public-avatar", "Load Public Avatar", 12)
+        if not (my waitUntilText(p, "Public image; account ownership and sign-in are unverified.", 70)) then error "Second explicit public preview unavailable"
+        my pressIdentifier(p, "hide-usernames", "Hide Usernames", 12)
+        if not (my identifierAbsent(p, "load-public-avatar", 12)) then error "Masked avatar request control exposed"
+        if (my matchingElement(p, "public-avatar-image", "Public avatar for the entered profile ID")) is not missing value then error "Masked loaded avatar exposed"
+        my pressIdentifier(p, "hide-usernames", "Hide Usernames", 12)
+        set loadButton to my waitForElement(p, "load-public-avatar", "Load Public Avatar", 12)
+        if not (my verifyEnabled(loadButton)) then error "Unmask retained hidden preview state"
+        if (my matchingElement(p, "public-avatar-image", "Public avatar for the entered profile ID")) is not missing value then error "Unmask resurrected previous image"
+        return "Explicit live public preview, same-ID local owner reset and loaded-image masking passed; no deterministic in-flight cancellation claim."
+    end if
+    if phase is "avatar-ui-restart" or phase is "avatar-ui-final" then
+        set loadButton to my waitForElement(p, "load-public-avatar", "Load Public Avatar", 12)
+        if loadButton is missing value then error "Avatar owner selection/public metadata did not restore"
+        if not (my verifyEnabled(loadButton)) then error "Restart retained loaded/loading avatar state"
+        if (my matchingElement(p, "public-avatar-image", "Public avatar for the entered profile ID")) is not missing value then error "Avatar image persisted across restart"
+        return "Public metadata/selection restored without automatic image loading."
+    end if
+
     if phase is "columns-set" then
         my createProfile(p, "guicolumn_first", "Columns Alpha", "Column Team")
         my createProfile(p, "guicolumn_second", "Columns Beta", "")
@@ -628,26 +669,25 @@ on run argv
         my pressIdentifier(p, "hide-usernames", "Hide Usernames", 12)
         my accountColumnCommand(p, "Username", true, false)
         my copyManagedGroup(p, "Column Team")
-        set widthNote to "NOT_RUN"
+        set headerRef to my waitForElement(p, "profile-column-header", "Profile", 12)
+        if headerRef is missing value then error "Native Profile column header unavailable"
         tell application "System Events"
-            set resizeAvailable to false
-            try
-                set firstColumn to column 1 of tableRef
-                set resizeAvailable to settable of attribute "AXSize" of firstColumn
-            end try
-            if resizeAvailable then
-                set columnSize to size of firstColumn
-                set targetWidth to ((item 1 of columnSize) + 30) as integer
-                set size of firstColumn to {targetWidth, item 2 of columnSize}
-                delay 0.5
-                set resizedColumn to size of firstColumn
-                if (item 1 of resizedColumn) is not targetWidth then error "Native column resize failed"
-                set widthNote to targetWidth as text
-            end if
+            set headerPosition to position of headerRef
+            set headerSize to size of headerRef
+            set firstColumn to column 1 of tableRef
+            set beforeWidth to item 1 of (size of firstColumn)
         end tell
+        set startX to (item 1 of headerPosition) + (item 1 of headerSize) - 1
+        set startY to (item 2 of headerPosition) + ((item 2 of headerSize) / 2)
+        set dragScript to "ObjC.import('ApplicationServices'); if (!$.AXIsProcessTrusted()) throw Error('Pointer event permission unavailable'); var x=" & startX & ", y=" & startY & "; function post(t,dx){var e=$.CGEventCreateMouseEvent(null,t,$.CGPointMake(x+dx,y),0);$.CGEventPost(0,e);} post(5,0);delay(0.2);post(1,0);delay(0.2);for(var d=5;d<=30;d+=5){post(6,d);delay(0.08);}post(2,30);delay(0.4);"
+        do shell script "/usr/bin/osascript -l JavaScript -e " & quoted form of dragScript
+        delay 0.7
+        tell application "System Events" to set actualWidth to item 1 of (size of firstColumn)
+        if actualWidth < (beforeWidth + 28) or actualWidth > (beforeWidth + 32) then error "Native header drag did not resize column: " & beforeWidth & " -> " & actualWidth
+        log "Native header pointer drag resized Profile column: " & beforeWidth & " -> " & actualWidth
+        set widthNote to actualWidth as text
         set widthPath to (do shell script "/usr/bin/dirname " & quoted form of fixturePath) & "/rea-column-width.txt"
         do shell script "/usr/bin/printf %s " & quoted form of widthNote & " > " & quoted form of widthPath
-        if widthNote is "NOT_RUN" then log "Header drag/width persistence: NOT RUN (AXSize not writable); native resizing/autosaving implemented."
         return "Native columns create/select/edit/filter, privacy, keyboard and group copy passed."
     end if
     if phase is "columns-restart" then
