@@ -39,6 +39,26 @@ final class PublicJobReferenceTests: XCTestCase {
         XCTAssertNil(backup.accounts.first?.lastUsed)
         let before = organizer
         XCTAssertThrowsError(try organizer.editAccount(id: account.id, username: "Example", label: "", notes: "",
+                                                       group: "", preferredPlaceID: "99"))
+        XCTAssertEqual(organizer, before)
+        XCTAssertThrowsError(try organizer.editAccount(id: account.id, username: "Example", label: "", notes: "",
+                                                       group: "", preferredPlaceID: "99", preferredJobID: job))
+        XCTAssertEqual(organizer, before)
+        var equivalent = organizer
+        try equivalent.editAccount(id: account.id, username: "Example", label: "Alias", notes: "", group: "",
+                                   preferredPlaceID: "00042")
+        XCTAssertEqual(equivalent.accounts.first?.preferredJobID, job)
+        var replacement = organizer
+        let otherJob = "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"
+        try replacement.editAccount(id: account.id, username: "Example", label: "Alias", notes: "", group: "",
+                                    preferredPlaceID: "99", preferredJobID: otherJob)
+        XCTAssertEqual(replacement.accounts.first?.preferredPlaceID, "99")
+        XCTAssertEqual(replacement.accounts.first?.preferredJobID, otherJob)
+        try replacement.editAccount(id: account.id, username: "Example", label: "Alias", notes: "", group: "",
+                                    preferredPlaceID: "100", preferredJobID: "")
+        XCTAssertEqual(replacement.accounts.first?.preferredPlaceID, "100")
+        XCTAssertNil(replacement.accounts.first?.preferredJobID)
+        XCTAssertThrowsError(try organizer.editAccount(id: account.id, username: "Example", label: "", notes: "",
                                                        group: "", preferredPlaceID: ""))
         XCTAssertEqual(organizer, before)
         try organizer.editAccount(id: account.id, username: "Example", label: "", notes: "", group: "",

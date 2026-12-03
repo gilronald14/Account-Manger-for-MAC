@@ -94,3 +94,5 @@ history_note: older v11/v12/v121 fields above are chronological snapshots; curre
 public_job_stage: isolated optional public UUID reference paired with preferred Place ID; no direct joining, credential or client control
 public_job_expected_tests: 66 XCTest plus3 orchestration; not yet executed
 public_job_next: run full ARM64 and extended native metadata checks; keep main372d21a integration results separate
+
+public_job_correction: reviewer found stale pair on preferred-place edit; reject unchanged retained Job ID on canonical Place change, preserve equivalent Place and explicit clear/new pair; cancelled obsolete queued runs, no result claimed

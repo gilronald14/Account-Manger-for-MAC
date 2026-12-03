@@ -113,7 +113,7 @@ public struct Experience: Identifiable, Codable, Equatable {
 }
 
 public enum InputError: LocalizedError {
-    case username, label, placeID, duplicate, profileDetails, profileMetadata, profileDates, publicProfile, publicJobReference, missingGroup, missingProfile
+    case username, label, placeID, duplicate, profileDetails, profileMetadata, profileDates, publicProfile, publicJobReference, publicJobPlace, missingGroup, missingProfile
 
     public var errorDescription: String? {
         switch self {
@@ -126,6 +126,7 @@ public enum InputError: LocalizedError {
         case .profileDates: return "Use valid local profile dates."
         case .publicProfile: return "Enter a positive Roblox user ID or an HTTPS Roblox public profile URL without query or fragment."
         case .publicJobReference: return "Enter a public Job ID in UUID format with a preferred Place ID, or clear the Job ID."
+        case .publicJobPlace: return "Clear or change the saved public Job ID when changing its preferred Place ID."
         case .missingGroup: return "This group no longer exists."
         case .missingProfile: return "This profile no longer exists."
         }
@@ -287,14 +288,19 @@ public struct Organizer: Codable, Equatable {
                                      preferredJobID: String? = nil) throws {
         guard let account = accounts.first(where: { $0.id == id }) else { throw InputError.missingProfile }
         let preferred = preferredPlaceID.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
-        try save(Account(id: id, username: username, label: label, notes: notes, group: group,
+        let replacement = try Account(id: id, username: username, label: label, notes: notes, group: group,
                          description: description ?? account.description ?? "",
                          customFields: customFields ?? account.customFields ?? [],
                          preferredPlaceID: preferred == "" ? nil : preferred ?? account.preferredPlaceID,
                          lastUsed: account.lastUsed, recentPlaceIDs: account.recentPlaceIDs,
                          createdAt: account.createdAt, modifiedAt: Date(),
                          publicUserID: publicUserID ?? account.publicUserID,
-                         preferredJobID: preferredJobID ?? account.preferredJobID))
+                         preferredJobID: preferredJobID ?? account.preferredJobID)
+        if replacement.preferredPlaceID != account.preferredPlaceID,
+           let previousJob = account.preferredJobID, replacement.preferredJobID == previousJob {
+            throw InputError.publicJobPlace
+        }
+        try save(replacement)
     }
 
     public mutating func recordProfileHandoff(_ accountID: UUID, placeID: String, at date: Date = Date()) throws {

@@ -340,6 +340,10 @@ on run argv
         my editProfile(p, "Metadata Profile")
         my details(p)
         my verifyField(p, "Role", "Builder")
+        my lifecycleInput(p, "profile-preferred-place", "99")
+        my pressIdentifier(p, "entry-save-button", "Save", 12)
+        if not (my waitUntilText(p, "Clear or change the saved public Job ID", 12)) then error "Place change silently retained stale Job ID"
+        my lifecycleInput(p, "profile-preferred-place", "00012345")
         my nativeValue(p, my lifecycleField(p, "custom-field-name-", 1), "Team")
         my nativeValue(p, my lifecycleField(p, "custom-field-value-", 1), "Blue")
         my pressIdentifier(p, "add-custom-field", "Add Custom Field", 12)
