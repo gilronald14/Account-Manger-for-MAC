@@ -173,6 +173,10 @@ on run argv
         my pressIdentifier(p, "entry-save-button", "Save", 12)
         if not (my waitUntilText(p, "Keep sign-in details", 12)) then error "Credential-named field accepted"
         my nativeValue(p, my lifecycleField(p, "custom-field-name-", 1), "Role")
+        my lifecycleInput(p, "profile-preferred-place", "not-a-place")
+        my pressIdentifier(p, "entry-save-button", "Save", 12)
+        if not (my waitUntilText(p, "Enter a numeric place ID", 12)) then error "Invalid preferred place accepted"
+        my lifecycleInput(p, "profile-preferred-place", "00012345")
         my saveEditor(p)
         my editProfile(p, "Metadata Profile")
         my details(p)
@@ -193,6 +197,10 @@ on run argv
         my editProfile(p, "Metadata Profile")
         my details(p)
         my verifyField(p, "Team", "Blue")
+        set preferredField to my waitForElement(p, "profile-preferred-place", "", 12)
+        tell application "System Events"
+            if (value of attribute "AXValue" of preferredField as text) is not "12345" then error "Preferred place changed across restart or backup recovery"
+        end tell
         my pressIdentifier(p, "entry-cancel-button", "Cancel", 12)
         if not (my identifierAbsent(p, "entry-save-button", 12)) then error "Editor remained open"
         set backupPath to (do shell script "/usr/bin/dirname " & quoted form of fixturePath) & "/REA Metadata Backup.json"
@@ -211,6 +219,10 @@ on run argv
         my editProfile(p, "Metadata Profile")
         my details(p)
         my verifyField(p, "Team", "Blue")
+        set preferredField to my waitForElement(p, "profile-preferred-place", "", 12)
+        tell application "System Events"
+            if (value of attribute "AXValue" of preferredField as text) is not "12345" then error "Preferred place changed across restart or backup recovery"
+        end tell
         set removeButton to my lifecycleField(p, "remove-custom-field-", 1)
         tell application "System Events" to perform action "AXPress" of removeButton
         my saveEditor(p)

@@ -18,8 +18,7 @@ You need:
 Known limitations before you begin:
 
 - **Multi Roblox is unavailable.** REA does not open several signed-in Roblox Player
-  windows at once. Sequential account switching through Roblox's own gear menu is the
-  supported workflow. This is a deliberate compliance decision, not a bug.
+  windows at once. Official browser account switching is separate and does not fulfill simultaneous play. A documented supported production launch mechanism has not been established.
 - The build is **ad hoc signed and not notarized**. macOS Gatekeeper will ask for
   confirmation on first launch (section 3 shows the safe way).
 - Hosted automation verified profile selection, editing, removal, description, account/group ordering, backup recovery, and Settings reset. Physical Mac acceptance below remains separate.

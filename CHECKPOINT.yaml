@@ -19,7 +19,7 @@ live_player: NOT RUN
 multi_roblox: BLOCKED
 release_candidate: OPEN
 blockers: BLOCKERS.md
-next_task: Finish diagnostic export/layout check, audit remaining supported features and broader accessibility; final independent audit awaits reviewer capacity. RC remains open.
+next_task: Verify current accessibility-only revision full ARM64 run47053332481, extended preferred-place metadata suite, then continue supported-scope/accessibility audit. No RC designation.
 
 intel_diagnostic_run: 47022430308
 latest_favorites_arm_gui_run: 47052132120 PASSED at0afae89
@@ -49,4 +49,8 @@ app_bundle_version: 0.4.0; milestone name is not a package-version claim
 v121_verified_artifact: 15693104141; ARM64 app ZIP, DMG and SHA256SUMS; ad hoc, not notarized
 v121_hosted_sample: 77776 KiB resident and0.40 percent CPU over5.04 seconds; not physical M1
 v121_diagnostic_test_revision: 17693f56b493720759890da3b91cd1fdd0faf1e2; app source identical to0afae89
-v121_diagnostic_attempts: 47052374288 and47052844473 failed native button lookup; screenshot-visible control gets explicit accessibility label and identifier; new full/focused runs pending
+v121_latest_app_revision: c344977c17682f56ee240014e0b31b2a15b73117; diagnostic accessibility label/identifier only after verified0afae89
+v121_latest_arm64_run: 47053332481 queued at last inspection; no test execution claimed
+v121_diagnostics_run: 47053330231 PASSED atc344977; native resize and Save-panel JSON export validated
+v121_focused_review: no concrete security/data-loss regression; five record promotions supported by exact0af logs; source/log review only, not whole-product certification
+v121_preferred_place_check: extended metadata script checks invalid destination rejection, numeric normalization and restart/backup preservation; pending run
