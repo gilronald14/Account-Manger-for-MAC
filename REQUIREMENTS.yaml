@@ -4767,15 +4767,17 @@
       "dependencies": [
         "REQ-V3-RC-013"
       ],
-      "status": "PLANNED",
+      "status": "VERIFIED",
       "references": [
         "Sources/REA/REAApp.swift"
       ],
-      "tests": [],
-      "evidence": "",
+      "tests": [
+        "scripts/check-workspace-flows.applescript"
+      ],
+      "evidence": "482150b full ARM64 run47022812398: native profile creation and visible alias asserted.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
-      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
-      "updated": "2026-11-30"
+      "remaining": "Hosted macOS evidence only; physical M1 and full VoiceOver validation remain separate.",
+      "updated": "2026-12-03"
     },
     {
       "id": "REQ-V4-GUI-003",
@@ -4787,15 +4789,17 @@
       "dependencies": [
         "REQ-V3-RC-013"
       ],
-      "status": "PLANNED",
+      "status": "VERIFIED",
       "references": [
         "Sources/REA/REAApp.swift"
       ],
-      "tests": [],
-      "evidence": "",
+      "tests": [
+        "scripts/check-workspace-flows.applescript"
+      ],
+      "evidence": "482150b full ARM64 run47022812398: selected profile alias edited and saved in GUI; recovery47022816003 separately verifies description reopen.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
-      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
-      "updated": "2026-11-30"
+      "remaining": "Hosted macOS evidence only; physical M1 and full VoiceOver validation remain separate.",
+      "updated": "2026-12-03"
     },
     {
       "id": "REQ-V4-GUI-004",
@@ -4807,15 +4811,17 @@
       "dependencies": [
         "REQ-V3-RC-013"
       ],
-      "status": "PLANNED",
+      "status": "VERIFIED",
       "references": [
         "Sources/REA/REAApp.swift"
       ],
-      "tests": [],
-      "evidence": "",
+      "tests": [
+        "scripts/check-workspace-flows.applescript"
+      ],
+      "evidence": "482150b full ARM64 run47022812398: explicit removal confirmation, target disappearance and other profile preservation asserted.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
-      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
-      "updated": "2026-11-30"
+      "remaining": "Hosted macOS evidence only; physical M1 and full VoiceOver validation remain separate.",
+      "updated": "2026-12-03"
     },
     {
       "id": "REQ-V4-GUI-005",
@@ -4827,15 +4833,17 @@
       "dependencies": [
         "REQ-V3-RC-013"
       ],
-      "status": "PLANNED",
+      "status": "VERIFIED",
       "references": [
         "Sources/REA/REAApp.swift"
       ],
-      "tests": [],
-      "evidence": "",
+      "tests": [
+        "scripts/check-workspace-flows.applescript"
+      ],
+      "evidence": "482150b full ARM64 run47022812398: case-insensitive duplicate rejected inline; original alias retained.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
-      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
-      "updated": "2026-11-30"
+      "remaining": "Hosted macOS evidence only; physical M1 and full VoiceOver validation remain separate.",
+      "updated": "2026-12-03"
     },
     {
       "id": "REQ-V4-GUI-006",
@@ -4907,15 +4915,17 @@
       "dependencies": [
         "REQ-V3-RC-013"
       ],
-      "status": "PLANNED",
+      "status": "VERIFIED",
       "references": [
         "Sources/REA/REAApp.swift"
       ],
-      "tests": [],
-      "evidence": "",
+      "tests": [
+        ".github/workflows/backup-picker.yml"
+      ],
+      "evidence": "482150b ARM recovery47022816003: manual account move and order after app restart asserted.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
-      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
-      "updated": "2026-11-30"
+      "remaining": "Hosted macOS evidence only; physical M1 and full VoiceOver validation remain separate.",
+      "updated": "2026-12-03"
     },
     {
       "id": "REQ-V4-GUI-010",
@@ -4927,15 +4937,17 @@
       "dependencies": [
         "REQ-V3-RC-013"
       ],
-      "status": "PLANNED",
+      "status": "VERIFIED",
       "references": [
         "Sources/REA/REAApp.swift"
       ],
-      "tests": [],
-      "evidence": "",
+      "tests": [
+        ".github/workflows/backup-picker.yml"
+      ],
+      "evidence": "482150b ARM recovery47022816003: manual group move and order after app restart asserted.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
-      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
-      "updated": "2026-11-30"
+      "remaining": "Hosted macOS evidence only; physical M1 and full VoiceOver validation remain separate.",
+      "updated": "2026-12-03"
     },
     {
       "id": "REQ-V4-GUI-011",
@@ -4947,15 +4959,17 @@
       "dependencies": [
         "REQ-V3-RC-013"
       ],
-      "status": "PLANNED",
+      "status": "VERIFIED",
       "references": [
         "Sources/REA/REAApp.swift"
       ],
-      "tests": [],
-      "evidence": "",
+      "tests": [
+        "scripts/check-workspace-flows.applescript"
+      ],
+      "evidence": "482150b full ARM64 run47022812398: profile search excludes other row, retains target and clearing restores rows.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
-      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
-      "updated": "2026-11-30"
+      "remaining": "Hosted macOS evidence only; physical M1 and full VoiceOver validation remain separate.",
+      "updated": "2026-12-03"
     },
     {
       "id": "REQ-V4-GUI-012",
@@ -4987,15 +5001,17 @@
       "dependencies": [
         "REQ-V3-RC-013"
       ],
-      "status": "PLANNED",
+      "status": "VERIFIED",
       "references": [
         "Sources/REA/REAApp.swift"
       ],
-      "tests": [],
-      "evidence": "",
+      "tests": [
+        "scripts/check-workspace-flows.applescript"
+      ],
+      "evidence": "482150b full ARM64 run47022812398: alias edit saved and visible before confirmed removal.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
-      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
-      "updated": "2026-11-30"
+      "remaining": "Hosted macOS evidence only; physical M1 and full VoiceOver validation remain separate.",
+      "updated": "2026-12-03"
     },
     {
       "id": "REQ-V4-GUI-014",
@@ -5089,15 +5105,17 @@
       "dependencies": [
         "REQ-V3-RC-013"
       ],
-      "status": "PLANNED",
+      "status": "VERIFIED",
       "references": [
         "Sources/REA/REAApp.swift"
       ],
-      "tests": [],
-      "evidence": "",
+      "tests": [
+        ".github/workflows/backup-picker.yml"
+      ],
+      "evidence": "482150b favorites47022428834: favorites added, renamed, name/Place ID filtered, reordered, restarted and removed while retaining other favorite.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
-      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
-      "updated": "2026-11-30"
+      "remaining": "Hosted macOS evidence only; physical M1 and full VoiceOver validation remain separate.",
+      "updated": "2026-12-03"
     },
     {
       "id": "REQ-V4-GUI-019",
@@ -5129,15 +5147,17 @@
       "dependencies": [
         "REQ-V3-RC-013"
       ],
-      "status": "PLANNED",
+      "status": "VERIFIED",
       "references": [
         "Sources/REA/REAApp.swift"
       ],
-      "tests": [],
-      "evidence": "",
+      "tests": [
+        "scripts/check-workspace-flows.applescript"
+      ],
+      "evidence": "482150b full ARM64 run47022812398: invalid invitation rejected; changing input clears inline error; sheet cancellation asserted. No invitation dispatched.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
-      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
-      "updated": "2026-11-30"
+      "remaining": "Hosted macOS evidence only; physical M1 and full VoiceOver validation remain separate.",
+      "updated": "2026-12-03"
     },
     {
       "id": "REQ-V4-GUI-021",
@@ -5234,15 +5254,17 @@
       "dependencies": [
         "REQ-V3-RC-013"
       ],
-      "status": "PLANNED",
+      "status": "VERIFIED",
       "references": [
-        "Sources/REA/PreferencesView.swift"
+        "Sources/REA/REAApp.swift"
       ],
-      "tests": [],
-      "evidence": "",
+      "tests": [
+        ".github/workflows/backup-picker.yml"
+      ],
+      "evidence": "482150b Appearance47022819244: native modes/accent, custom theme, file round trip and confirmed reset persist across restart.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
-      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
-      "updated": "2026-11-30"
+      "remaining": "Hosted macOS evidence only; physical M1 and full VoiceOver validation remain separate.",
+      "updated": "2026-12-03"
     },
     {
       "id": "REQ-V4-GUI-026",
@@ -5318,15 +5340,17 @@
       "dependencies": [
         "REQ-V3-RC-013"
       ],
-      "status": "PLANNED",
+      "status": "VERIFIED",
       "references": [
-        "scripts/check-app-startup.sh"
+        "Sources/REA/REAApp.swift"
       ],
-      "tests": [],
-      "evidence": "",
+      "tests": [
+        "scripts/check-workspace-flows.applescript"
+      ],
+      "evidence": "482150b full ARM64 run47022812398: independent process restart restores profile, favorite and masking preference.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
-      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
-      "updated": "2026-11-30"
+      "remaining": "Hosted macOS evidence only; physical M1 and full VoiceOver validation remain separate.",
+      "updated": "2026-12-03"
     },
     {
       "id": "REQ-V4-GUI-030",
@@ -5338,15 +5362,17 @@
       "dependencies": [
         "REQ-V3-RC-013"
       ],
-      "status": "PLANNED",
+      "status": "VERIFIED",
       "references": [
-        "Sources/REA/KeychainStore.swift"
+        "Sources/REA/REAApp.swift"
       ],
-      "tests": [],
-      "evidence": "",
+      "tests": [
+        "scripts/check-workspace-flows.applescript"
+      ],
+      "evidence": "482150b full ARM64 run47022812398 plus recovery47022816003 and unreadable47022822693 verify saved and restored metadata across separate app launches.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
-      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
-      "updated": "2026-11-30"
+      "remaining": "Hosted macOS evidence only; physical M1 and full VoiceOver validation remain separate.",
+      "updated": "2026-12-03"
     },
     {
       "id": "REQ-V4-GUI-031",
@@ -5438,15 +5464,17 @@
       "dependencies": [
         "REQ-V3-RC-013"
       ],
-      "status": "PLANNED",
+      "status": "VERIFIED",
       "references": [
-        "scripts/check-app-startup.sh"
+        "Sources/REA/REAApp.swift"
       ],
-      "tests": [],
-      "evidence": "",
+      "tests": [
+        ".github/workflows/backup-picker.yml"
+      ],
+      "evidence": "482150b ARM Appearance47022819244 and unreadable47022822693 captured diagnostic screenshots in remote evidence artifacts.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
-      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
-      "updated": "2026-11-30"
+      "remaining": "Hosted macOS evidence only; physical M1 and full VoiceOver validation remain separate.",
+      "updated": "2026-12-03"
     },
     {
       "id": "REQ-V4-DEL-001",

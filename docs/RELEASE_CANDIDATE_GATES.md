@@ -5,7 +5,7 @@ These 25 gates track supported-scope readiness separately from physical acceptan
 | Gate | State | Evidence and remaining work |
 | --- | --- | --- |
 | RC01 · Upstream inventory | Audited | UPSTREAM_AUDIT.md and FEATURE_PARITY_MATRIX.md retain the upstream inventory and scope decisions. |
-| RC02 · Requirements traceability | Partial | 416 records: 215 planned, 109 implemented, 57 verified, 13 adapted, 18 blocked, 4 restricted. Several records overlap. V9 verified records now have required source/test references; full historical atomic reconciliation remains open. |
+| RC02 · Requirements traceability | Partial | 416 records: 201 planned, 109 implemented, 71 verified, 13 adapted, 18 blocked, 4 restricted. Several records overlap. V9 verified records now have required source/test references; full historical atomic reconciliation remains open. |
 | RC03 · Account management | Partial | Profile CRUD, duplicate rejection, description reopen and account/group ordering have hosted evidence. Custom-field and full group lifecycle GUI coverage remain open. |
 | RC04 · Authentication and switching | Adapted | Official browser sign-in and account-switcher routing only. Actual authentication and owner-registered OAuth remain separate. |
 | RC05 · Game launching | Adapted | Official public experience and private invitation handoff; selected local metadata is not Player identity. Real Player joining and Multi Roblox remain unverified/blocked. |
