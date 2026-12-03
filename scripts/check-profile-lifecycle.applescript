@@ -468,5 +468,27 @@ on run argv
         do shell script "/bin/test -f " & quoted form of reportPath
         return "Native narrow window retained both panels; diagnostic JSON exported through Save panel."
     end if
+    if phase is "window-quit" then
+        tell application "System Events"
+            set frontmost of p to true
+            keystroke "q" using command down
+        end tell
+        return "Normal app quit requested."
+    end if
+    if phase is "window-set" then
+        tell application "System Events"
+            set size of window 1 of p to {700, 480}
+            delay 1
+            set savedSize to size of window 1 of p
+            if (item 1 of savedSize) is not 700 or (item 2 of savedSize) is not 480 then error "Window did not accept saved size"
+        end tell
+        return "Native window resized to700x480 for restart check."
+    end if
+    if phase is "window-restart" or phase is "window-final" then
+        if (my waitForElement(p, "profile-list", "", 12)) is missing value then error "Restarted organizer missing"
+        tell application "System Events" to set restoredSize to size of window 1 of p
+        if (item 1 of restoredSize) is not 700 or (item 2 of restoredSize) is not 480 then error "Native window size not restored: " & (item 1 of restoredSize) & "x" & (item 2 of restoredSize)
+        return "Native window size survived restart."
+    end if
     error "Unknown lifecycle phase"
 end run

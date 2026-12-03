@@ -4,7 +4,7 @@ on:
     inputs:
       suite:
         type: choice
-        options: [appearance, recovery, favorites, keychain, unreadable, core, metadata, groups, selection, diagnostics]
+        options: [appearance, recovery, favorites, keychain, unreadable, core, metadata, groups, selection, diagnostics, window, avatar-live]
         default: appearance
       diagnostic_runner:
         type: choice
@@ -35,13 +35,36 @@ jobs:
         if: inputs.suite == 'keychain'
         run: swift test --filter RecoveryTests
       - name: Compile lifecycle automation
-        if: inputs.suite == 'metadata' || inputs.suite == 'groups' || inputs.suite == 'selection' || inputs.suite == 'diagnostics'
+        if: inputs.suite == 'metadata' || inputs.suite == 'groups' || inputs.suite == 'selection' || inputs.suite == 'diagnostics' || inputs.suite == 'window'
         run: osacompile -o "$RUNNER_TEMP/rea-lifecycle.scpt" scripts/check-profile-lifecycle.applescript
+      - name: Read-only public avatar provider smoke
+        if: inputs.suite == 'avatar-live'
+        run: |
+          cat > Tests/REAAppTests/HostedLiveAvatarProbeTests.swift <<'SWIFT'
+          import AppKit
+          import Foundation
+          import XCTest
+          import REACore
+          @testable import REA
+
+          final class HostedLiveAvatarProbeTests: XCTestCase {
+              func testPublicProviderAndBoundedImageDecoder() async throws {
+                  let data = try await PublicAvatar.load(userID: "1")
+                  XCTAssertLessThanOrEqual(data.count, 262_144)
+                  let image = try XCTUnwrap(boundedPublicAvatarImage(data))
+                  let bitmap = try XCTUnwrap(image.cgImage(forProposedRect: nil, context: nil, hints: nil))
+                  XCTAssertLessThanOrEqual(bitmap.width, 256)
+                  XCTAssertLessThanOrEqual(bitmap.height, 256)
+                  print("Live public response: \(data.count) bytes, \(bitmap.width)x\(bitmap.height) decoded pixels; no sign-in or Player test.")
+              }
+          }
+          SWIFT
+          swift test --filter HostedLiveAvatarProbeTests
       - name: Build debug executable
-        if: inputs.suite != 'keychain' && inputs.suite != 'core'
+        if: inputs.suite != 'keychain' && inputs.suite != 'core' && inputs.suite != 'avatar-live'
         run: swift build
       - name: Exercise isolated backup picker
-        if: inputs.suite != 'keychain' && inputs.suite != 'core'
+        if: inputs.suite != 'keychain' && inputs.suite != 'core' && inputs.suite != 'avatar-live'
         timeout-minutes: 9
         env:
           REA_GUI_SUITE: ${{ inputs.suite || 'favorites' }}
@@ -618,7 +641,7 @@ jobs:
               return "Native backup recovery, persisted description, manual account reorder and group reorder passed."
           end run
           '''
-          if os.environ["REA_GUI_SUITE"] in {"metadata", "groups", "selection", "diagnostics"}:
+          if os.environ["REA_GUI_SUITE"] in {"metadata", "groups", "selection", "diagnostics", "window"}:
               body = Path("scripts/check-profile-lifecycle.applescript").read_text()
           Path(os.environ["RUNNER_TEMP"], "picker.applescript").write_text(helpers + body)
           PY
@@ -636,13 +659,25 @@ jobs:
           unset REA_GUI_SEED_UNREADABLE
           trap 'status=$?; if [ "$status" -ne 0 ]; then screencapture -x "$RUNNER_TEMP/lifecycle-failure.png" || true; fi; kill "$app_pid" 2>/dev/null || true' EXIT
           sleep 4
-          if [[ "$REA_GUI_SUITE" =~ ^(metadata|groups|selection|diagnostics)$ ]]; then
+          if [[ "$REA_GUI_SUITE" =~ ^(metadata|groups|selection|diagnostics|window)$ ]]; then
             lifecycle_phases="set restart final"
             if [ "$REA_GUI_SUITE" = diagnostics ]; then lifecycle_phases="set"; fi
             for phase in $lifecycle_phases; do
               osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture" "$REA_GUI_SUITE-$phase"
               if [ "$phase" != final ] && [ "$REA_GUI_SUITE" != diagnostics ]; then
-                kill "$app_pid"
+                if [ "$REA_GUI_SUITE" = window ]; then
+                  osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture" window-quit
+                  for attempt in {1..20}; do
+                    if ! kill -0 "$app_pid" 2>/dev/null; then break; fi
+                    sleep 0.2
+                  done
+                  if kill -0 "$app_pid" 2>/dev/null; then
+                    echo "Normal app quit did not finish."
+                    exit 1
+                  fi
+                else
+                  kill "$app_pid"
+                fi
                 wait "$app_pid" 2>/dev/null || true
                 "$binary" >"$RUNNER_TEMP/rea-picker-app.log" 2>&1 &
                 app_pid=$!

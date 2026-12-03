@@ -1,6 +1,6 @@
 # Account workspace
 
-Use **Add Profile** for a local profile or a username-only import. **Edit** opens aliases, descriptions, notes, custom fields, group, and preferred public experience. A profile remains local metadata. Selection is saved in the same protected organizer and restored only for available rows. Filtering, collapsing or deleting a selected row clears its selection; clearing a filter does not select it again. Importing a backup creates new local IDs and does not restore selection. Expanded details show **Local profile created** and **Details last saved**; older imported profiles show **Unknown** until applicable details are saved. These dates describe this organizer, not the age of a Roblox account. Browser handoff history is recorded separately.
+Use **Add Profile** for a local profile or a username-only import. **Edit** opens aliases, descriptions, notes, custom fields, group, and preferred public experience. A profile remains local metadata. Optional public user IDs or HTTPS Roblox profile URLs are user-entered information, not proof of account ownership or sign-in. Saved public IDs support copy/profile-page actions when usernames are visible. Selection is saved in the same protected organizer and restored only for available rows. Filtering, collapsing or deleting a selected row clears its selection; clearing a filter does not select it again. Importing a backup creates new local IDs and does not restore selection. Expanded details show **Local profile created** and **Details last saved**; older imported profiles show **Unknown** until applicable details are saved. These dates describe this organizer, not the age of a Roblox account. Browser handoff history is recorded separately.
 
 - In **Order**, add a group or switch between alphabetical, recent handoff, and manual profile order. Use a group's context menu to rename, collapse, reorder, or remove it. Removing a group keeps its profiles.
 - For manual ordering, clear search and either drag a profile onto a row above it in the same group or use the up and down commands.
@@ -8,6 +8,8 @@ Use **Add Profile** for a local profile or a username-only import. **Edit** open
 - Expand **Profile details** to add, rename or remove custom non-sensitive fields. Names must be nonempty and unique, with at most ten fields. Obvious credential names and known cookie markers are rejected, but this is not complete secret detection. Keep all sign-in information in Roblox or your password manager.
 - Group deletion requires confirmation and retains member profiles as ungrouped entries. Empty groups and collapse state persist across restart.
 - **Backup** exports readable JSON of local metadata and public favorites. Keep it private. Import validates and merges backup versions 1 and 2. Existing entries take precedence.
+
+Select a visible profile with a public ID to see **Load Public Avatar**. It performs one manual public image request; nothing loads automatically. The preview stays in memory and clears when switching profile/ID, masking identities or leaving the view. Images never enter metadata backups. Unavailable or rate-limited images are reported honestly.
 
 # Roblox and experiences
 

@@ -1262,13 +1262,20 @@
       "description": "Optional profile avatars.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "IMPLEMENTED",
+      "references": [
+        "Sources/REA/PublicAvatarView.swift",
+        "Sources/REACore/PublicAvatar.swift"
+      ],
+      "tests": [
+        "Tests/REACoreTests/PublicAvatarTests.swift",
+        "Tests/REAAppTests/PublicAvatarImageTests.swift",
+        "scripts/check-profile-lifecycle.applescript"
+      ],
+      "evidence": "3848bd0:62 XCTest +3 orchestration passed47059768056; native optional control/masking passed47058731255. Provider/image tests are synthetic; live provider check pending.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
-      "updated": "2026-11-30"
+      "remaining": "One manually loaded selected-profile preview, not an all-row avatar grid. No live-provider image or GUI in-flight cancellation/physical M1 proof yet.",
+      "updated": "2026-12-03"
     },
     {
       "id": "REQ-V2-ACC-022",
@@ -4404,7 +4411,7 @@
       ],
       "tests": [],
       "evidence": "",
-      "remaining": "UUID, local labels, custom non-secret fields, local dates, preferred public Place ID and independent handoff history exist. Avatar references and structured identity/authorization/job metadata remain incomplete or require approved supported API. No authentication secrets in profile storage.",
+      "remaining": "UUID, labels, custom fields, local dates, optional user-entered public ID, preferred Place ID and independent handoff history exist. Selected public avatar preview is implemented; verified lookup/authorization and saved Job ID remain incomplete. Local/public metadata never establishes authenticated identity.",
       "updated": "2026-12-03"
     },
     {

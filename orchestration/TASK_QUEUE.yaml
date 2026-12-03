@@ -522,12 +522,35 @@
         "REQ-ACC-006"
       ],
       "dependencies": [],
-      "status": "REVIEW_REQUIRED",
+      "status": "VERIFIED",
       "attempts": 1,
       "acceptance": "Legacy data remains readable; malformed URLs rejected; public ID survives edit/group/handoff/reload/backup and clears explicitly; native UI tested.",
       "tests": "PublicProfileTests and extended metadata suite, full ARM64 model/storage/GUI regressions.",
       "evidence": [
-        "Implementation and tests prepared for remote validation; no lookup, ownership verification or avatar fetch is delivered by this task."
+        "Implementation and tests prepared for remote validation; no lookup, ownership verification or avatar fetch is delivered by this task.",
+        "4d7e53d:55 XCTest +3 orchestration passed47054595609;3848bd0:62+3 passed47059768056; canonical copy and masked native fields/menu actions passed47058731255. No authentication or actual browser/Player identity claim."
+      ],
+      "blockers": [],
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "V12-504",
+      "title": "Explicit bounded public avatar preview",
+      "description": "Manual public thumbnail request for one visible unmasked selected profile; strict destinations, bounded image decode, request cancellation and local owner/public ID lifecycle.",
+      "priority": 1,
+      "agent": "V3-A09",
+      "requirements": [
+        "REQ-V2-ACC-021"
+      ],
+      "dependencies": [
+        "V12-503"
+      ],
+      "status": "REVIEW_REQUIRED",
+      "attempts": 1,
+      "acceptance": "No automatic or credentialed reads; existing server safeguards retained; preview state clears safely; actual provider availability recorded separately.",
+      "tests": "PublicAvatarTests, PublicAvatarImageTests, original transport tests and native control/privacy suite; separate manual public-provider probe.",
+      "evidence": [
+        "3848bd0:62 XCTest +3 orchestration passed47059768056; native controls/privacy47058731255 passed; focused review accepted ownerUUID+publicID key. Real provider read pending."
       ],
       "blockers": [],
       "updated": "2026-12-03"

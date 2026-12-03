@@ -1,12 +1,12 @@
 milestone: 0.4.2-v12-verified-metadata-groups-selection
-branch: codex/v12-public-avatar-preview
+branch: main
 previous_verified_commit: e94dff61fe38eed618d909ab395a3c2483d4caaa
 previous_verified_run: 47026373961
-verified_artifact: 15694823595
-current_app_commit: 4d7e53d1e6683e7beb47cd8ba8aba9677b1ff651
-current_validation_revision: 4d7e53d1e6683e7beb47cd8ba8aba9677b1ff651
-current_full_arm64_run: 47054595609
-automated_tests: 55 XCTest and3 orchestration tests passed at4d7e53d; new avatar tests pending
+verified_artifact: 15696698549
+current_app_commit: 3848bd0781ab064bb44dd4f632ba18676ebba4c6
+current_validation_revision: 3848bd0781ab064bb44dd4f632ba18676ebba4c6
+current_full_arm64_run: 47059768056
+automated_tests: 62 XCTest and3 orchestration tests passed at3848bd0; unchanged credential scan and416-record validation passed
 favorites_gui_run: 47016514700
 unreadable_gui_run: 47016513083
 appearance_gui_run: 47017041146
@@ -19,7 +19,7 @@ live_player: NOT RUN
 multi_roblox: BLOCKED
 release_candidate: OPEN
 blockers: BLOCKERS.md
-next_task: Verify staged optional avatar provider/image validation and preserved V11 transport tests, native controls/privacy, then integrate without force only after checks pass.
+next_task: Verify normal-quit window-size restoration and one read-only public avatar provider/decode smoke; finish remaining supported feature and broader accessibility audit. RC remains OPEN.
 
 intel_diagnostic_run: 47022430308
 latest_favorites_arm_gui_run: 47052132120 PASSED at0afae89
@@ -60,3 +60,11 @@ avatar_stage: explicit manual load for one selected user-entered public ID; no a
 avatar_network: extracted existing bounded credential-free no-redirect reader; original server failure mapping and cancellation retained; all existing transport assertions remain
 avatar_expected_tests: 62 XCTest (55 prior plus5 provider and2 image-validation tests), pending actual execution
 main_preserved_at: 56094ee7d2916f30a48986795cc031d39269244a
+
+v121_avatar_integrated: reviewed3848bd0 fast-forwarded from tested branch to main without force; same local profile/public-ID preview lifecycle fix
+v121_main_artifact: 15696698549 from47059768056; app bundle0.4.0, ad hoc ARM64 app/DMG/ZIP/SHA-256
+v121_main_hosted_sample: 78192 KiB resident and0.20 percent CPU over5.04 seconds; not M1, peak, cold-start or thermal evidence
+v121_avatar_native_metadata: 47058731255 PASSED at3848bd0; custom/public metadata, canonical clipboard, secure masking, avatar control visibility and backup/restart assertions
+v121_integrated_regressions: favorites47059766210, Appearance47059769536, normal recovery47059772613, unreadable47059776717, groups47059780895, diagnostics47059787900 PASSED at3848bd0; selection47059784731 queued at last inspection
+v121_independent_avatar_review: ownerUUID+publicID key fixed same-ID owner switch; no further concrete security/data-loss/resource regression; source review only, no independent executed tests or GUI in-flight image proof
+v121_additional_checks: normal-quit window-size suite and explicitly dispatched public-provider read/decode smoke prepared; no result claimed
