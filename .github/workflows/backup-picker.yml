@@ -513,6 +513,9 @@ jobs:
                       end repeat
                   end repeat
               end tell
+              if not (my waitUntilText(testProcess, "Local profile created", 12)) then error "Local creation date label missing"
+              if not (my waitUntilText(testProcess, "Details last saved", 12)) then error "Local modification date label missing"
+              if not (my waitUntilText(testProcess, "Unknown", 12)) then error "Legacy profile dates were fabricated"
               my setFieldValue(testProcess, "profile-description", "Hosted persisted description", 12)
               my pressIdentifier(testProcess, "entry-save-button", "Save", 12)
               if not (my identifierAbsent(testProcess, "entry-save-button", 15)) then error "Description editor did not close"
