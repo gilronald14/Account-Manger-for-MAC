@@ -69,15 +69,19 @@ public enum PublicRobloxServers {
     }
 
     public static func load(placeID: String, cursor: String? = nil) async throws -> PublicRobloxServerPage {
+        try await load(placeID: placeID, cursor: cursor, configuration: .ephemeral)
+    }
+
+    static func load(placeID: String, cursor: String? = nil,
+                     configuration: URLSessionConfiguration) async throws -> PublicRobloxServerPage {
         let request = try request(placeID: placeID, cursor: cursor)
-        let configuration = URLSessionConfiguration.ephemeral
         configuration.httpShouldSetCookies = false
         configuration.httpCookieStorage = nil
         configuration.urlCredentialStorage = nil
         configuration.urlCache = nil
         configuration.timeoutIntervalForResource = 20
         let session = URLSession(configuration: configuration, delegate: RejectRedirects(), delegateQueue: nil)
-        defer { session.finishTasksAndInvalidate() }
+        defer { session.invalidateAndCancel() }
 
         let (bytes, response) = try await session.bytes(for: request)
         guard let http = response as? HTTPURLResponse else { throw Failure.unavailable }
