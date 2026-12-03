@@ -4794,7 +4794,8 @@
         "Sources/REA/REAApp.swift"
       ],
       "tests": [
-        "scripts/check-workspace-flows.applescript"
+        "scripts/check-workspace-flows.applescript",
+        ".github/workflows/backup-picker.yml"
       ],
       "evidence": "482150b full ARM64 run47022812398: selected profile alias edited and saved in GUI; recovery47022816003 separately verifies description reopen.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
@@ -5345,7 +5346,8 @@
         "Sources/REA/REAApp.swift"
       ],
       "tests": [
-        "scripts/check-workspace-flows.applescript"
+        "scripts/check-workspace-flows.applescript",
+        "scripts/check-app-startup.sh"
       ],
       "evidence": "482150b full ARM64 run47022812398: independent process restart restores profile, favorite and masking preference.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
@@ -5367,7 +5369,8 @@
         "Sources/REA/REAApp.swift"
       ],
       "tests": [
-        "scripts/check-workspace-flows.applescript"
+        "scripts/check-workspace-flows.applescript",
+        ".github/workflows/backup-picker.yml"
       ],
       "evidence": "482150b full ARM64 run47022812398 plus recovery47022816003 and unreadable47022822693 verify saved and restored metadata across separate app launches.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
@@ -6292,7 +6295,7 @@
       "tests": [
         "Tests/REACoreTests/AccountDateTests.swift"
       ],
-      "evidence": "482150b: full ARM64 run47022812398 passed48 XCTest, including two local-date tests; normal recovery GUI47022816003 passed. Explicit label assertions tracked separately.",
+      "evidence": "482150b: full ARM64 run47022812398 passed48 XCTest, including two local-date tests; normal recovery GUI47022816003 passed. Explicit label assertions tracked separately. ARM recovery47026187112 at26d6c62 explicitly passed both local-date labels and Unknown for legacy dates; app source unchanged.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
       "remaining": "Physical M1 UI not tested. Dates describe local profiles; legacy values remain unknown.",
       "updated": "2026-12-03"
