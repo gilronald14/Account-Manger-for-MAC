@@ -189,7 +189,14 @@ on openProfileContext(processRef)
         set textSize to size of textRef
         set clickX to ((item 1 of textPosition) + 10) as integer
         set clickY to ((item 2 of textPosition) + ((item 2 of textSize) / 2)) as integer
-        click at {clickX, clickY} using control down
+        key down control
+        try
+            click at {clickX, clickY}
+        on error errorText number errorNumber
+            key up control
+            error errorText number errorNumber
+        end try
+        key up control
         delay 0.4
     end tell
 end openProfileContext

@@ -34,6 +34,9 @@ jobs:
       - name: Test isolated Keychain recovery
         if: inputs.suite == 'keychain'
         run: swift test --filter RecoveryTests
+      - name: Compile lifecycle automation
+        if: inputs.suite == 'metadata' || inputs.suite == 'groups' || inputs.suite == 'selection' || inputs.suite == 'diagnostics'
+        run: osacompile -o "$RUNNER_TEMP/rea-lifecycle.scpt" scripts/check-profile-lifecycle.applescript
       - name: Build debug executable
         if: inputs.suite != 'keychain' && inputs.suite != 'core'
         run: swift build
