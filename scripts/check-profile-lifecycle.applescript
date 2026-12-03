@@ -131,6 +131,45 @@ on createGroup(processRef, groupName)
     if (my waitForElement(processRef, "group-header-" & groupName, "", 12)) is missing value then error "Empty group missing"
 end createGroup
 
+on describeFolderInputs(processRef)
+    set reportText to ""
+    tell application "System Events"
+        try
+            set reportText to reportText & " frontmost=" & (name of first application process whose frontmost is true)
+        end try
+        try
+            set focusedNode to value of attribute "AXFocusedUIElement" of processRef
+            set reportText to reportText & " focused:"
+            repeat with keyName in {"AXRole", "AXSubrole", "AXDescription", "AXIdentifier", "AXPlaceholderValue"}
+                try
+                    set reportText to reportText & (keyName as text) & "=" & (value of attribute (keyName as text) of focusedNode as text) & ";"
+                end try
+            end repeat
+        end try
+        set fieldCount to 0
+        repeat with w in windows of processRef
+            set windowNodes to entire contents of w
+            repeat with node in windowNodes
+                try
+                    set nodeRole to role of node as text
+                    set metadataText to ""
+                    repeat with keyName in {"AXDescription", "AXIdentifier", "AXPlaceholderValue"}
+                        try
+                            set metadataText to metadataText & (keyName as text) & "=" & (value of attribute (keyName as text) of node as text) & ";"
+                        end try
+                    end repeat
+                    if nodeRole contains "Text" or nodeRole contains "Combo" or metadataText contains "folder" then
+                        set reportText to reportText & " [" & nodeRole & ":" & metadataText & "]"
+                        set fieldCount to fieldCount + 1
+                        if fieldCount >= 40 then return reportText
+                    end if
+                end try
+            end repeat
+        end repeat
+    end tell
+    return reportText
+end describeFolderInputs
+
 on goToFolderInput(processRef)
     tell application "System Events"
         repeat with w in windows of processRef
@@ -171,7 +210,7 @@ on chooseLifecyclePath(processRef, targetPath, buttonText)
         if folderField is not missing value then exit repeat
         delay 0.2
     end repeat
-    if folderField is missing value then error "Go to Folder input did not appear"
+    if folderField is missing value then error "Go to Folder input did not appear; control metadata:" & my describeFolderInputs(processRef)
     my nativeValue(processRef, folderField, targetPath)
     tell application "System Events" to key code 36
     repeat 20 times
