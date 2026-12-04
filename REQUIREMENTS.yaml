@@ -365,12 +365,23 @@
       "id": "REQ-SEC-29",
       "section": "29",
       "description": "UPDATE SYSTEM",
-      "status": "PLANNED",
+      "status": "IMPLEMENTED",
       "dependencies": [],
-      "references": [],
-      "tests": [],
-      "evidence": "",
-      "remaining": "See the master section for outstanding detailed acceptance criteria."
+      "references": [
+        "Sources/REACore/ReleaseChecker.swift",
+        "Sources/REACore/ReleaseAssetDownload.swift",
+        "Sources/REA/ReleaseUpdateView.swift",
+        "Sources/REA/ReleaseDownloadView.swift",
+        "docs/UPDATE_CHECKING.md"
+      ],
+      "tests": [
+        "Tests/REACoreTests/ReleaseCheckerTests.swift",
+        "Tests/REACoreTests/ReleaseAssetDownloadTests.swift",
+        "scripts/check-update-ui.applescript"
+      ],
+      "evidence": "Runtime17afb004 full82+3 ARM6447255614305 at test-onlyc6b8123 passed synthetic asset/download/hash/quarantine/atomic-save/cancel tests and packaged live no-stable-release UI;artifact15804755288,screenshot15804165500. Source reviewer no blocker,no reviewer-executed tests. Manual explicit download only,no install/execute; newer stable/digest/tag/name/size guards.",
+      "remaining": "Actual published-release/CDN/native download-save end-to-end proof is NOTRUN because no stable release exists. Optional beta channel not provided. Apple signing/notarization/publisher identity,physical M1 and manual installation/recovery acceptance remain separate; GitHub digest proves integrity only.",
+      "updated": "2026-12-04"
     },
     {
       "id": "REQ-SEC-30",
@@ -1146,13 +1157,20 @@
       "description": "Last-used sorting.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "ADAPTED",
+      "references": [
+        "Sources/REA/REAApp.swift",
+        "Sources/REACore/Organizer.swift",
+        "docs/ACCOUNT_ORDERING.md"
+      ],
+      "tests": [
+        "scripts/check-profile-lifecycle.applescript",
+        "Tests/REACoreTests/ProfileOrderingTests.swift"
+      ],
+      "evidence": "Existing last-browser-handoff sorting passed native47253715757 at test-only5cfc2f8,source7de4faa: accepted official browser URL handoff,changed visibleorder,manual precedence/disabled state,restart and Table/List persistence,disable restoration. Full75-test ARM64 runtime7de4faa47250195673 and integrated e1d817747252635442 passed.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
-      "updated": "2026-11-30"
+      "remaining": "Adapted from account last-used sorting to explicitly labeled local browser-handoff time. It does not measure actual gameplay/account login/onlinepresence. Whole VoiceOver/physical M1 separate.",
+      "updated": "2026-12-04"
     },
     {
       "id": "REQ-V2-ACC-015",
@@ -4633,7 +4651,7 @@
       ],
       "tests": [],
       "evidence": "",
-      "remaining": "Update checks, run at login, launch delay, notifications, region format, and aging alert pending."
+      "remaining": "Manual stable update checking and bounded verified download are implemented separately in REQ-SEC-29. Run-at-login,local aging indication,region formatting,notifications andglobal image-disable/settings work remain;unsupported batch launch delays remain separate."
     },
     {
       "id": "REQ-SET-002",
@@ -6237,10 +6255,10 @@
         "Tests/REAAppTests/ProfileColumnPrivacyTests.swift",
         "scripts/check-profile-lifecycle.applescript"
       ],
-      "evidence": "Same app source3b70c07 full63+3 ARM6447077882212; native columns47078630171 at test-only6aa092b passed real header resize155->185, exact restart width, visible/hidden preferences, masking/filter/keyboard/edit/group copy and List/Table restart transitions. Focused reviewer read source/assertions/logs; Light/Dark captures visually inspected.",
+      "evidence": "Same app source3b70c07 full63+3 ARM6447077882212; native columns47078630171 at test-only6aa092b passed real header resize155->185, exact restart width, visible/hidden preferences, masking/filter/keyboard/edit/group copy and List/Table restart transitions. Focused reviewer read source/assertions/logs; Light/Dark captures visually inspected. Native47252965029 at test-only2838236 also passed actual Group-before-Profile drag and persisted order/exact post-reorder width acrossrestart andList/Table;artifact15801532723.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
-      "remaining": "Column reorder dragging, whole VoiceOver and physical M1 remain unverified. Existing List remains default; no authentication or Player behavior implied.",
-      "updated": "2026-12-03"
+      "remaining": "Whole VoiceOver and physical M1 remain unverified. Existing List stays default; no authentication or Player behavior implied.",
+      "updated": "2026-12-04"
     },
     {
       "id": "REQ-V1-PROD-006",

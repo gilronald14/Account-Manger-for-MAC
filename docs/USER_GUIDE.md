@@ -39,3 +39,8 @@ When the workspace is narrow,action controls wrap onto another row so their labe
 
 
 For metadata migration from another organizer,use [the JSON migration guide](METADATA_MIGRATION.md). REA imports public usernames,aliases,groups and favorites; it does not convert Windows login/session databases.
+
+
+When a newer stable release provides a supported package and published digest,**General → Check for Updates → Download and Verify…** offers ZIP or DMG. Confirm the download,wait for verification,then choose where to save. A missing or unsuitable package leaves downloading unavailable. REA does not install or open it. Integrity verification against GitHub does not replace Apple signing/notarization checks;back up your organizer and review release notes before manually changing builds. With no published stable release,you will see the normal no-release message.
+
+See [Account ordering](ACCOUNT_ORDERING.md) for manual order,local browser-handoff sorting and native column dragging.

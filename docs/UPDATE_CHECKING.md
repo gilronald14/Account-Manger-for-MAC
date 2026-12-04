@@ -33,3 +33,8 @@ Seven synthetic tests and full ARM64/native no-release regression are pending. N
 
 
 First staged run47254467826 at17afb004 passed all82 XCTest+3 orchestration,package integrity and packaged workspace/restart. Optional live update check encountered a correctly reported GitHub rate limit; its availability-only probe failed and no package artifact was uploaded. The probe now verifies that exact expected rate-limit state,no release/download action and recovered manual button,while explicitly reporting live availability/binary transfer NOT RUN. Independent source review found no blocker and executed no tests. Complete corrected pipeline remains pending.
+
+
+## Verified staged checkpoint
+
+Test-onlyc6b8123 (same17afb004 app source) passed full run47255614305:82 XCTest+3 orchestration,all7new synthetic tests,ARM64/ad hoc app,mountedDMG,ZIP/SHA-256,packaged workspace/restart and explicit native update check. The actual provider response was no published stable release; screenshot15804165500 was inspected readable. Package artifact15804755288. No actual published asset/CDN transfer,native download Save-panel interaction,installation or execution was performed. A focused independent source reviewer found no concrete blocker and executed no tests. Hosted sample79,952KiB resident,0.20%CPU over5.07s is not physical M1,cold-start,peak or thermal evidence.

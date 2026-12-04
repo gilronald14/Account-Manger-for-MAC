@@ -164,3 +164,15 @@ v13_ordering_progress: nativecolumns47252965029 PASSED separate exact resize/res
 v13_download_first_result: 17afb004 run47254467826 passed82tests+3orchestration/package/GUI;optional live check failed on actual expected provider rate-limit state;no uploaded package artifact,not overallpassing
 v13_download_review: focused independent source review found no concrete blocker; no reviewer-executed tests; actual publishedrelease/CDN/saveUI E2E remains unverified
 v13_download_native_correction: exact rate-limit status/action absence asserted and live availability/transfer markedNOTRUN; no other error accepted asavailability; fullrerunneeded forcompletepipeline/artifact
+
+v13_download_verified: runtime17afb004,test-onlyc6b8123 full47255614305 PASSED82 XCTest+3 orchestration/all7asset tests/package/GUI/restart/live-no-releaseUI;artifact15804755288,screenshot15804165500 inspected;no sourcechanges after17afb004
+v13_download_limits: no actual stableasset/CDN/native Save interaction because no published stable release;no signature/notarization/installation/physical M1 proof;source reviewer no blocker,no executed tests
+v13_download_sample: 79952KiB resident,0.20percentCPU over5.07s hostedonly
+v13_ordering_final: nativecolumns47252965029/artifact15801532723 and recent47253715757 PASSED at same7de4faa app source;recorded in docs/ACCOUNT_ORDERING.md;no authentication/Playeruse
+v13_next_task: V13-515 remaining native ordinary settings READY;do not request premature physical acceptance;RC OPEN
+
+v14_directive_date: 2026-12-04 Asia/Manila
+v14_recovery_verified: main e1d8177;downloadsc6b8123 full47255614305 SUCCESS82+3;ordering75c89d8 withnativecolumns47252965029/recent47253715757 SUCCESS;actualrefs rechecked
+v14_integration: combine validated download source with relevant native ordering script/workflow/records while retaining main security/template/server work;exact-main validation follows push
+v14_active: V14-516 GitBook API/native parity audit;V14-517 fiveMac projects plusofficial OAuth/multifeasibility READY;V13-515 ordinarysettings remains READY;no premature physical acceptance
+v14_remote_only: no local project/artifact files,installs,Windows changes,paid runners or untrusted execution;no forcepush

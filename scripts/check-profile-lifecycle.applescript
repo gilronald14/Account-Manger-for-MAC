@@ -451,6 +451,109 @@ on pointerResizeWidth(processRef, targetWidth)
     do shell script "/usr/bin/osascript -l JavaScript -e " & quoted form of dragScript
 end pointerResizeWidth
 
+on verifyGroupBeforeProfile(processRef)
+    set profileHeader to my waitForElement(processRef, "profile-column-header", "Profile", 12)
+    set groupHeader to my waitForElement(processRef, "profile-column-group-header", "Group", 12)
+    if profileHeader is missing value or groupHeader is missing value then error "Reordered column headers missing"
+    tell application "System Events"
+        set profilePosition to position of profileHeader
+        set groupPosition to position of groupHeader
+    end tell
+    if (item 1 of groupPosition) >= (item 1 of profilePosition) then error "Group column did not precede Profile"
+end verifyGroupBeforeProfile
+
+on profileColumnByPosition(processRef, tableRef)
+    set profileHeader to my waitForElement(processRef, "profile-column-header", "Profile", 12)
+    tell application "System Events"
+        set headerPosition to position of profileHeader
+        repeat with columnRef in columns of tableRef
+            set columnPosition to position of columnRef
+            set offsetX to (item 1 of columnPosition) - (item 1 of headerPosition)
+            if offsetX >= -2 and offsetX <= 2 then return contents of columnRef
+        end repeat
+    end tell
+    error "Profile accessibility column not found at its header position"
+end profileColumnByPosition
+
+on moveGroupBeforeProfile(processRef)
+    set profileHeader to my waitForElement(processRef, "profile-column-header", "Profile", 12)
+    set groupHeader to my waitForElement(processRef, "profile-column-group-header", "Group", 12)
+    if profileHeader is missing value or groupHeader is missing value then error "Column reorder headers missing"
+    tell application "System Events"
+        set profilePosition to position of profileHeader
+        set groupPosition to position of groupHeader
+        set groupSize to size of groupHeader
+    end tell
+    if (item 1 of groupPosition) <= (item 1 of profilePosition) then error "Unexpected initial Group column position"
+    set startX to (item 1 of groupPosition) + ((item 1 of groupSize) / 2)
+    set startY to (item 2 of groupPosition) + ((item 2 of groupSize) / 2)
+    set changeX to ((item 1 of profilePosition) + 10) - startX
+    set dragScript to "ObjC.import('ApplicationServices'); if (!$.AXIsProcessTrusted()) throw Error('Pointer event permission unavailable'); var x=" & startX & ", y=" & startY & ", dx=" & changeX & "; function post(t,d){var e=$.CGEventCreateMouseEvent(null,t,$.CGPointMake(x+d,y),0);$.CGEventPost(0,e);}post(5,0);delay(0.2);post(1,0);delay(0.7);for(var i=1;i<=20;i++){post(6,dx*i/20);delay(0.08);}post(2,dx);delay(0.7);"
+    do shell script "/usr/bin/osascript -l JavaScript -e " & quoted form of dragScript
+    my verifyGroupBeforeProfile(processRef)
+    log "Native header pointer drag reordered Group before Profile."
+end moveGroupBeforeProfile
+
+on verifyRecentProfileOrder(processRef, firstTitle, secondTitle)
+    repeat 20 times
+        set firstNode to my findTextElement(processRef, firstTitle)
+        set secondNode to my findTextElement(processRef, secondTitle)
+        if firstNode is not missing value and secondNode is not missing value then
+            tell application "System Events"
+                set firstPosition to position of firstNode
+                set secondPosition to position of secondNode
+            end tell
+            if (item 2 of firstPosition) < (item 2 of secondPosition) then
+                log "Verified recent order: " & firstTitle & " before " & secondTitle
+                return
+            end if
+        end if
+        delay 0.3
+    end repeat
+    error "Recent sort did not settle: " & firstTitle & " before " & secondTitle & "; visible: " & my visibleTexts(processRef)
+end verifyRecentProfileOrder
+
+on recordColumnGeometry(processRef, tableRef)
+    tell application "System Events"
+        repeat with titleText in {"Profile", "Group"}
+            set headerNode to my matchingElement(processRef, "column-geometry-" & titleText, titleText as text)
+            if headerNode is not missing value then
+                set nodePosition to position of headerNode
+                set nodeSize to size of headerNode
+                log "COLUMN HEADER " & titleText & " x=" & (item 1 of nodePosition) & " w=" & (item 1 of nodeSize)
+            end if
+        end repeat
+        set ordinal to 0
+        repeat with columnRef in columns of tableRef
+            set ordinal to ordinal + 1
+            set columnPosition to position of columnRef
+            set columnSize to size of columnRef
+            set headerText to "unavailable"
+            try
+                set associatedHeader to value of attribute "AXHeader" of columnRef
+                set headerText to value of attribute "AXTitle" of associatedHeader as text
+            end try
+            log "COLUMN OBJECT " & ordinal & " header=" & headerText & " x=" & (item 1 of columnPosition) & " w=" & (item 1 of columnSize)
+        end repeat
+    end tell
+end recordColumnGeometry
+
+on changeOrderToggle(processRef, titleText)
+    tell application "System Events"
+        set frontmost of processRef to true
+        set workspacePosition to position of window 1 of processRef
+        click at {(item 1 of workspacePosition) + 25, (item 2 of workspacePosition) + 50}
+        delay 0.3
+    end tell
+    log "Order toggle requested: " & titleText
+    my pressMenuItem(processRef, "order-menu", "Order", titleText)
+    tell application "System Events"
+        delay 0.2
+        key code 36
+    end tell
+    delay 0.4
+end changeOrderToggle
+
 on run argv
     set appPID to item 1 of argv as integer
     set fixturePath to item 2 of argv
@@ -459,6 +562,54 @@ on run argv
         set p to first application process whose unix id is appPID
         set frontmost of p to true
     end tell
+    if phase is "recent-set" then
+        my createProfile(p, "guirecentalpha", "Recent Alpha", "")
+        my createProfile(p, "guirecentzulu", "Recent Zulu", "")
+        my editProfile(p, "Recent Zulu")
+        my details(p)
+        my lifecycleInput(p, "profile-preferred-place", "1818")
+        my saveEditor(p)
+        my verifyRecentProfileOrder(p, "Recent Alpha", "Recent Zulu")
+        my pressIdentifier(p, "open-preferred-experience", "Open Preferred", 12)
+        if not (my waitUntilText(p, "Experience link handed to your browser.", 30)) then error "Official browser handoff was not accepted"
+        tell application "System Events" to set frontmost of p to true
+        my changeOrderToggle(p, "Sort by Last Browser Handoff")
+        delay 0.4
+        my verifyRecentProfileOrder(p, "Recent Zulu", "Recent Alpha")
+        my changeOrderToggle(p, "Manual Profile Order")
+        delay 0.4
+        my verifyRecentProfileOrder(p, "Recent Alpha", "Recent Zulu")
+        set orderNode to my waitForElement(p, "order-menu", "Order", 12)
+        tell application "System Events" to perform action "AXPress" of orderNode
+        delay 0.3
+        set sortNode to my lifecycleContextItem(p, "Sort by Last Browser Handoff")
+        if sortNode is missing value then error "Recent sort menu action missing"
+        tell application "System Events"
+            if enabled of sortNode then error "Recent sorting remained actionable in manual mode"
+            key code 53
+        end tell
+        my changeOrderToggle(p, "Manual Profile Order")
+        delay 0.4
+        my verifyRecentProfileOrder(p, "Recent Zulu", "Recent Alpha")
+        return "Last-browser-handoff ordering and manual-mode precedence passed. Browser URL acceptance only,no login or Player observation."
+    end if
+    if phase is "recent-restart" then
+        my verifyRecentProfileOrder(p, "Recent Zulu", "Recent Alpha")
+        my accountViewCommand(p, "Account Columns")
+        set tableRef to my columnTable(p)
+        my verifyRecentProfileOrder(p, "Recent Zulu", "Recent Alpha")
+        my changeOrderToggle(p, "Sort by Last Browser Handoff")
+        delay 0.4
+        my verifyRecentProfileOrder(p, "Recent Alpha", "Recent Zulu")
+        return "Recent ordering persisted through restart and native table; disabling restores alphabetical order."
+    end if
+    if phase is "recent-final" then
+        set tableRef to my columnTable(p)
+        my verifyRecentProfileOrder(p, "Recent Alpha", "Recent Zulu")
+        my accountViewCommand(p, "Account Columns")
+        my verifyRecentProfileOrder(p, "Recent Alpha", "Recent Zulu")
+        return "Disabled recent sorting and native table mode persisted; List restored."
+    end if
     if phase is "metadata-set" then
         my createProfile(p, "guimetadatav12", "Metadata Profile", "")
         my editProfile(p, "Metadata Profile")
@@ -948,9 +1099,18 @@ on run argv
         set widthPath to (do shell script "/usr/bin/dirname " & quoted form of fixturePath) & "/rea-column-width.txt"
         set expectedWidth to do shell script "/bin/cat " & quoted form of widthPath
         if expectedWidth is not "NOT_RUN" then
-            tell application "System Events" to set restoredColumn to size of column 1 of tableRef
-            if (item 1 of restoredColumn) is not (expectedWidth as integer) then error "Native column width did not persist"
+            my recordColumnGeometry(p, tableRef)
+            set restoredProfile to my profileColumnByPosition(p, tableRef)
+            tell application "System Events" to set restoredColumn to size of restoredProfile
+            if (item 1 of restoredColumn) is not (expectedWidth as integer) then error "Native column width did not persist: expected=" & expectedWidth & " actual=" & (item 1 of restoredColumn)
         end if
+        my moveGroupBeforeProfile(p)
+        my recordColumnGeometry(p, tableRef)
+        set movedProfile to my profileColumnByPosition(p, tableRef)
+        tell application "System Events" to set movedSize to size of movedProfile
+        set movedWidth to item 1 of movedSize as text
+        do shell script "/usr/bin/printf %s " & quoted form of movedWidth & " > " & quoted form of widthPath
+        log "Post-reorder Profile AX width baseline: " & movedWidth
         my accountViewCommand(p, "Account Columns")
         if (my waitForElement(p, "group-header-Column Team", "", 12)) is missing value then error "List group workflow missing after columns"
         return "Column visibility and mode persisted; List View and group headers restored."
@@ -959,6 +1119,14 @@ on run argv
         if (my waitForElement(p, "group-header-Column Team", "", 12)) is missing value then error "List mode did not survive restart"
         my accountViewCommand(p, "Account Columns")
         set tableRef to my columnTable(p)
+        my verifyGroupBeforeProfile(p)
+        set widthPath to (do shell script "/usr/bin/dirname " & quoted form of fixturePath) & "/rea-column-width.txt"
+        set expectedWidth to do shell script "/bin/cat " & quoted form of widthPath
+        my recordColumnGeometry(p, tableRef)
+        set finalProfile to my profileColumnByPosition(p, tableRef)
+        tell application "System Events" to set finalSize to size of finalProfile
+        if (item 1 of finalSize) is not (expectedWidth as integer) then error "Post-reorder width did not persist: " & expectedWidth & " -> " & (item 1 of finalSize)
+        log "Native column order and post-reorder exact width survived restarts and List/Table transitions."
         my accountColumnCommand(p, "Username", false, false)
         my accountColumnCommand(p, "Description", false, true)
         my editProfile(p, "Columns Edited")

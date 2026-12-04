@@ -744,13 +744,15 @@
       "dependencies": [
         "V13-508"
       ],
-      "status": "REVIEW_REQUIRED",
-      "attempts": 2,
+      "status": "VERIFIED",
+      "attempts": 3,
       "acceptance": "Extend existing native table suite with real header reorder Group before Profile; retain width,privacy,keyboard and restart assertions.",
       "tests": "Optional manually dispatched native columns/recent suites at same7de4faa runtime; no source/product behavior changed.",
       "evidence": [
         "Test extensions prepared; no new native ordering result claimed.",
-        "c60fff0 native47250723851/artifact15802900319 executed real Profile155->185 resize and Group-before-Profile drag; restart order assertion passed but width check failed. Screenshot visually shows reordered headers and wide Profile; add exact header/column AX geometry and expected/actual logs without relaxing width assertion before source attribution."
+        "c60fff0 native47250723851/artifact15802900319 executed real Profile155->185 resize and Group-before-Profile drag; restart order assertion passed but width check failed. Screenshot visually shows reordered headers and wide Profile; add exact header/column AX geometry and expected/actual logs without relaxing width assertion before source attribution.",
+        "51131a4 native47251607761 measured actual Profile AX185 before reorder versus187 after moving to interior; Group/Profile order persisted. Separate original exact resized-width restart check BEFORE drag,and a new exact post-drag baseline across second restart; preserve both assertions and geometry logs,no source defect attributed.",
+        "2838236 native47252965029/artifact15801532723 PASSED exact155->185 resize and first restart,pointer Group-before-Profile reorder,post-reorder187AX baseline exactly retained through nextrestart/List-Table,and all existing privacy/edit/filter/keyboard/copy/theme assertions. No production source change; same7de4faa runtime. No source persistence defect reproduced once independent baselines were measured."
       ],
       "blockers": [],
       "updated": "2026-12-04"
@@ -767,13 +769,16 @@
       "dependencies": [
         "V13-508"
       ],
-      "status": "REVIEW_REQUIRED",
-      "attempts": 2,
+      "status": "VERIFIED",
+      "attempts": 4,
       "acceptance": "Exercise already-implemented sort after an accepted official public experience browser handoff;manual precedence,disabled menu state,List/Table and restart persistence. No login or Player use inferred.",
       "tests": "Optional manually dispatched native columns/recent suites at same7de4faa runtime; no source/product behavior changed.",
       "evidence": [
         "Test extensions prepared; no new native ordering result claimed.",
-        "c60fff0 native47250726803/artifact15801635298 accepted official browser link and screenshot showsZulu beforeAlpha,then immediate exact row lookup stopped. Preserve order assertion with bounded row/position settling; no native pass or real Player use claimed."
+        "c60fff0 native47250726803/artifact15801635298 accepted official browser link and screenshot showsZulu beforeAlpha,then immediate exact row lookup stopped. Preserve order assertion with bounded row/position settling; no native pass or real Player use claimed.",
+        "51131a4 native47251611291 bounded row/order checks passed alphabetical,recent and manual precedence; second Manual toggle menu lookup stopped. Reuse already-proven native toggle Return-dismiss behavior from column helper; retain disabled-state/order/restart assertions.",
+        "2838236 native47252968512 again passed alphabetical/recent/manual ordering,then menu reopen failed after disabled-state inspection. Native safe heading click explicitly dismisses any retained popup before opening a new toggle menu; preserve all order/disabled/restart checks. Exact integrated main e1d8177 full47252635442 PASSED75+3/package/GUI artifact15802243750.",
+        "5cfc2f8 native47253715757 PASSED actual official browser URL acceptance,alphabetical/recent/manual precedence and disabled menu state,recent preference+handoff persistence,Table/List transitions,disable-sort restoration and second restart. No screenshot artifact produced on success; logs are evidence. No authentication,accountownership or Playeruse observed."
       ],
       "blockers": [],
       "updated": "2026-12-04"
@@ -792,14 +797,15 @@
         "V13-507",
         "V13-511"
       ],
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "attempts": 2,
       "acceptance": "Strict official release asset destinations,bounded manual download,hash/integrity checks and safe failure/cancel handling; signing/publishing/live stable release proof separate.",
       "tests": "Focused synthetic asset/integrity/network tests,native states where available,full ARM64.",
       "evidence": [
         "Independent functional source/spec audit confirms current release checker has no asset/digest/download workflow. Missing stable release blocks live E2E proof,not implementation.",
         "Bounded manual asset workflow prepared:exact ARM64 ZIP/DMG names,official URL/tag/digest allowlist,newer-version guard,100MiB/120s limits,64KiB streaming,private temporary files,SHA-256 before save/quarantine/atomic overwrite,cancellation and cleanup. Seven synthetic tests expected82 total; no new-source result or live stable release download claimed.",
-        "17afb004 full47254467826 passed82 XCTest+3 orchestration,all7synthetic downloader tests,ARM64/app/ad hoc signature/mountedDMG/ZIP/SHA and packagedworkspace/restart. Optional live UI stopped on actual correctly displayed GitHub rate limit because probe expected availability only. No package artifact uploaded after this failure. Source reviewer found no concrete blocker,executed no tests. Add exact rate-limit UI assertions,no review/download actions and explicit availability/transfer NOTRUN; preserve no-release/newer/no-downgrade assertions."
+        "17afb004 full47254467826 passed82 XCTest+3 orchestration,all7synthetic downloader tests,ARM64/app/ad hoc signature/mountedDMG/ZIP/SHA and packagedworkspace/restart. Optional live UI stopped on actual correctly displayed GitHub rate limit because probe expected availability only. No package artifact uploaded after this failure. Source reviewer found no concrete blocker,executed no tests. Add exact rate-limit UI assertions,no review/download actions and explicit availability/transfer NOTRUN; preserve no-release/newer/no-downgrade assertions.",
+        "Source17afb004,test-onlyc6b8123 full47255614305 PASSED82 XCTest+3 orchestration,7synthetic asset/integrity/cancel/redirect/tamper/quarantine/save tests,ARM64/ad hoc app/mountedDMG/ZIP/SHA/packageGUI/restart and explicit live no-stable-release UI. Artifact15804755288; screenshot15804165500 reviewed readable. Focused independent source review no concrete blocker,reviewer executed no tests. Actual published-asset/CDN/native Save interaction remains NOTRUN until release exists; no release published or package executed."
       ],
       "blockers": [],
       "updated": "2026-12-04"
@@ -817,12 +823,56 @@
       "dependencies": [
         "V13-514"
       ],
-      "status": "PENDING",
+      "status": "READY",
       "attempts": 0,
       "acceptance": "Native explicit opt-ins,clear permission/status feedback,no unsolicited networking or unsupported Player behavior; preserve defaults/privacy.",
       "tests": "Focused preference/format/aging models and native settings/regressions.",
       "evidence": [
         "Independent functional assessment distinguishes real missing settings from already implemented sort/columns/history/storage/Quick Login guidance."
+      ],
+      "blockers": [],
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "V14-516",
+      "title": "Compare upstream GitBook operations with native REA",
+      "description": "Register and audit the RAM GitBook API,trace native equivalents and genuine supported gaps;no local HTTP credential endpoints.",
+      "priority": 1,
+      "agent": "V3-A09",
+      "requirements": [
+        "REQ-ACC-006",
+        "REQ-UTIL-001"
+      ],
+      "dependencies": [
+        "V13-514"
+      ],
+      "status": "IN_PROGRESS",
+      "attempts": 1,
+      "acceptance": "Source/API-backed concise comparison with actual REA evidence and security/platform classifications;retain original requirements.",
+      "tests": "Remote primary documentation/source inspection and appropriate implementation tests for any supported gap.",
+      "evidence": [
+        "V14 directive read2026-12-04;upstream GitBook is a required permanent reference. Initial comparison pending;no source/functionality claim yet."
+      ],
+      "blockers": [],
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "V14-517",
+      "title": "Reassess Mac multi-account architectures and official identity scope",
+      "description": "Verify and inspect all5named macOS references,licenses/revisions/compatibility evidence;recheck official modified-client/Terms/account switching/OAuth/OIDC/OpenCloud and Apple launch APIs.",
+      "priority": 1,
+      "agent": "V3-A09",
+      "requirements": [
+        "REQ-MULTI-001",
+        "REQ-SEC-25"
+      ],
+      "dependencies": [],
+      "status": "READY",
+      "attempts": 0,
+      "acceptance": "Existing feasibility document updated with source-backed comparison and precisely unresolved identity/concurrency/resource boundaries. No enforcement bypass,credential extraction,bundle changes or unverified Multi enablement.",
+      "tests": "Read-only remote repo/issue/license audits,official source review;independent review/reproducible isolated plan only if suitable candidate found.",
+      "evidence": [
+        "User supplied5Mac references inV14;existence/current source/claims not yet verified. Prior Unavailable finding is not a technical-impossibility claim."
       ],
       "blockers": [],
       "updated": "2026-12-04"
