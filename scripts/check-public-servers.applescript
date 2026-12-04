@@ -94,7 +94,8 @@ on run argv
         set p to first application process whose unix id is appPID
         set frontmost of p to true
     end tell
-    repeat with placeIDText in {"1818", "4924922222"}
+    repeat with placeReference in {"1818", "4924922222"}
+        set placeIDText to placeReference as text
         my pressIdentifier(p, "add-experience-button", "Add Experience", 12)
         my setFieldValue(p, "entry-first-field", placeIDText, 12)
         my setFieldValue(p, "entry-second-field", "Public Server Probe " & placeIDText, 12)

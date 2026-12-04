@@ -673,13 +673,14 @@
         "V13-508"
       ],
       "status": "REVIEW_REQUIRED",
-      "attempts": 3,
+      "attempts": 4,
       "acceptance": "Native page sorting,Hide full,minimum/shuffle selection,public UUID copying,refresh and available pagination measured; provider absence/errors reported honestly. No sign-in,browser handoff or Player join.",
       "tests": "Optional manually dispatched hosted public-servers suite; full71-test ARM64 for exact source.",
       "evidence": [
         "Official Games API documentation at https://create.roblox.com/docs/cloud/reference/domains/games lists GET/v1/games/{placeId}/servers/{serverType} with Cookie None. Read-only probe4924922222 returned10 rows and next cursor on2026-12-04; this is not native UI proof. No new native result claimed.",
         "Native47247520390 atc7819a8 reached actual provider rows but failed because AppleScript capacity variable collided with System Events property(-10006). Rename only the test variable,preserve assertions; no passing native result or application regression claimed.",
-        "5a9d25c native47247941257 parsed actual rows but sort helper assumed native name metadata; real segmented control visible in failurecapture15795446101. Reuse existing Title/Description-aware accessibility lookup. Add1818 public page alongside4924922222 to observe varied populations when returned; API aggregate probe1818 showed4/9 of15,492 paginated full rows. No native control pass claimed yet."
+        "5a9d25c native47247941257 parsed actual rows but sort helper assumed native name metadata; real segmented control visible in failurecapture15795446101. Reuse existing Title/Description-aware accessibility lookup. Add1818 public page alongside4924922222 to observe varied populations when returned; API aggregate probe1818 showed4/9 of15,492 paginated full rows. No native control pass claimed yet.",
+        "d28a84f native47248561423 stopped at existing strict field-input verification because repeated place argument was an AppleScript list reference despite matching printed text. Materialize loop item as text before calling existing helper; no app/source change and no relaxed field assertion. Exact layout mainc776257 full47247426814 PASSED71+3/package/GUI;artifact15795710245."
       ],
       "blockers": [],
       "updated": "2026-12-04"
