@@ -698,12 +698,13 @@
       "dependencies": [
         "V13-508"
       ],
-      "status": "REVIEW_REQUIRED",
+      "status": "VERIFIED",
       "attempts": 1,
       "acceptance": "Real committed example imports through model API,repeat import is idempotent,existing case-insensitive usernames retained; guide accurately excludes cookies/passwords/DPAPI extraction.",
       "tests": "One integration test consumes committed JSON; full72 XCTest+3 orchestration/ARM64 packaging expected,no result claimed.",
       "evidence": [
-        "Existing OrganizerBackup uses schema1/2,1MBbound,new local IDs,atomic draft and duplicate preservation. Documentation/template prepared without changing app import/storage/auth behavior."
+        "Existing OrganizerBackup uses schema1/2,1MBbound,new local IDs,atomic draft and duplicate preservation. Documentation/template prepared without changing app import/storage/auth behavior.",
+        "Committed JSON migration example passed real merge/idempotence/existing-label assertions in full72-run47248967311 and corrected full75-run47250195673. Guide/template do not extract Windows credentials; broad migration/physical acceptance separate."
       ],
       "blockers": [],
       "updated": "2026-12-04"
@@ -720,16 +721,15 @@
         "REQ-V3-RC-011"
       ],
       "dependencies": [],
-      "status": "REVIEW_REQUIRED",
+      "status": "VERIFIED",
       "attempts": 1,
       "acceptance": "Forbidden names/known cookie markers reject across direct construction,decode,import and primary loading without echo or partial mutation; unreadable bytes/recovery archive remain protected and intact; existing validmetadata/natives preserved.",
       "tests": "Two focused core regressions and isolated Keychain credential-primary recovery regression;full75 XCTest expected,native metadata/unreadable suites.",
       "evidence": [
-        "Independent security source audit atc7819a8 confirmed P2 editor-only policy bypass in OrganizerBackup/Core. No exploit executed,no real secrets. Shared core validation+validating Codable initializer prepared; no corrected-source pass yet."
+        "Independent security source audit atc7819a8 confirmed P2 editor-only policy bypass in OrganizerBackup/Core. No exploit executed,no real secrets. Shared core validation+validating Codable initializer prepared; no corrected-source pass yet.",
+        "7de4faa full47250195673 PASSED75 XCTest+3 orchestration/credential/records/package/DMG/ZIP/SHA/GUI/restart artifact15800945396; new construction/decode/atomic-import/Keychain-preservation/archive/reexport tests passed. Metadata47250194592 and unreadable47250198001 PASSED native editor/backup/cancel/recovery/restart; artifact15800655282 for unreadable. Independent reviewer confirmed source fix,no tests executed by reviewer."
       ],
-      "blockers": [
-        "Holds security acceptance until corrected-source tests and review pass."
-      ],
+      "blockers": [],
       "updated": "2026-12-04"
     },
     {
@@ -745,12 +745,13 @@
         "V13-508"
       ],
       "status": "REVIEW_REQUIRED",
-      "attempts": 2,
+      "attempts": 3,
       "acceptance": "Extend existing native table suite with real header reorder Group before Profile; retain width,privacy,keyboard and restart assertions.",
       "tests": "Optional manually dispatched native columns/recent suites at same7de4faa runtime; no source/product behavior changed.",
       "evidence": [
         "Test extensions prepared; no new native ordering result claimed.",
-        "c60fff0 native47250723851/artifact15802900319 executed real Profile155->185 resize and Group-before-Profile drag; restart order assertion passed but width check failed. Screenshot visually shows reordered headers and wide Profile; add exact header/column AX geometry and expected/actual logs without relaxing width assertion before source attribution."
+        "c60fff0 native47250723851/artifact15802900319 executed real Profile155->185 resize and Group-before-Profile drag; restart order assertion passed but width check failed. Screenshot visually shows reordered headers and wide Profile; add exact header/column AX geometry and expected/actual logs without relaxing width assertion before source attribution.",
+        "51131a4 native47251607761 measured actual Profile AX185 before reorder versus187 after moving to interior; Group/Profile order persisted. Separate original exact resized-width restart check BEFORE drag,and a new exact post-drag baseline across second restart; preserve both assertions and geometry logs,no source defect attributed."
       ],
       "blockers": [],
       "updated": "2026-12-04"
@@ -768,12 +769,60 @@
         "V13-508"
       ],
       "status": "REVIEW_REQUIRED",
-      "attempts": 2,
+      "attempts": 3,
       "acceptance": "Exercise already-implemented sort after an accepted official public experience browser handoff;manual precedence,disabled menu state,List/Table and restart persistence. No login or Player use inferred.",
       "tests": "Optional manually dispatched native columns/recent suites at same7de4faa runtime; no source/product behavior changed.",
       "evidence": [
         "Test extensions prepared; no new native ordering result claimed.",
-        "c60fff0 native47250726803/artifact15801635298 accepted official browser link and screenshot showsZulu beforeAlpha,then immediate exact row lookup stopped. Preserve order assertion with bounded row/position settling; no native pass or real Player use claimed."
+        "c60fff0 native47250726803/artifact15801635298 accepted official browser link and screenshot showsZulu beforeAlpha,then immediate exact row lookup stopped. Preserve order assertion with bounded row/position settling; no native pass or real Player use claimed.",
+        "51131a4 native47251611291 bounded row/order checks passed alphabetical,recent and manual precedence; second Manual toggle menu lookup stopped. Reuse already-proven native toggle Return-dismiss behavior from column helper; retain disabled-state/order/restart assertions."
+      ],
+      "blockers": [],
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "V13-514",
+      "title": "Implement verified user-confirmed update assets",
+      "description": "Complete original supported updater asset/digest/downloading/integrity gap while preserving no-release handling,no downgrade and no automatic execution/install.",
+      "priority": 1,
+      "agent": "V3-A09",
+      "requirements": [
+        "REQ-SEC-29",
+        "REQ-V2-SET-001"
+      ],
+      "dependencies": [
+        "V13-507",
+        "V13-511"
+      ],
+      "status": "READY",
+      "attempts": 0,
+      "acceptance": "Strict official release asset destinations,bounded manual download,hash/integrity checks and safe failure/cancel handling; signing/publishing/live stable release proof separate.",
+      "tests": "Focused synthetic asset/integrity/network tests,native states where available,full ARM64.",
+      "evidence": [
+        "Independent functional source/spec audit confirms current release checker has no asset/digest/download workflow. Missing stable release blocks live E2E proof,not implementation."
+      ],
+      "blockers": [],
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "V13-515",
+      "title": "Complete remaining ordinary settings",
+      "description": "Assess and implement requested launch-at-login,optional local aging,region formatting,notifications,global image-disable and relevant developer availability/support-folder controls using native APIs.",
+      "priority": 1,
+      "agent": "V3-A09",
+      "requirements": [
+        "REQ-SET-001",
+        "REQ-DEV-001"
+      ],
+      "dependencies": [
+        "V13-514"
+      ],
+      "status": "PENDING",
+      "attempts": 0,
+      "acceptance": "Native explicit opt-ins,clear permission/status feedback,no unsolicited networking or unsupported Player behavior; preserve defaults/privacy.",
+      "tests": "Focused preference/format/aging models and native settings/regressions.",
+      "evidence": [
+        "Independent functional assessment distinguishes real missing settings from already implemented sort/columns/history/storage/Quick Login guidance."
       ],
       "blockers": [],
       "updated": "2026-12-04"

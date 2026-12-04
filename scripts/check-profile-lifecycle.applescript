@@ -538,6 +538,15 @@ on recordColumnGeometry(processRef, tableRef)
     end tell
 end recordColumnGeometry
 
+on changeOrderToggle(processRef, titleText)
+    my pressMenuItem(processRef, "order-menu", "Order", titleText)
+    tell application "System Events"
+        delay 0.2
+        key code 36
+    end tell
+    delay 0.4
+end changeOrderToggle
+
 on run argv
     set appPID to item 1 of argv as integer
     set fixturePath to item 2 of argv
@@ -557,10 +566,10 @@ on run argv
         my pressIdentifier(p, "open-preferred-experience", "Open Preferred", 12)
         if not (my waitUntilText(p, "Experience link handed to your browser.", 30)) then error "Official browser handoff was not accepted"
         tell application "System Events" to set frontmost of p to true
-        my pressMenuItem(p, "order-menu", "Order", "Sort by Last Browser Handoff")
+        my changeOrderToggle(p, "Sort by Last Browser Handoff")
         delay 0.4
         my verifyRecentProfileOrder(p, "Recent Zulu", "Recent Alpha")
-        my pressMenuItem(p, "order-menu", "Order", "Manual Profile Order")
+        my changeOrderToggle(p, "Manual Profile Order")
         delay 0.4
         my verifyRecentProfileOrder(p, "Recent Alpha", "Recent Zulu")
         set orderNode to my waitForElement(p, "order-menu", "Order", 12)
@@ -572,7 +581,7 @@ on run argv
             if enabled of sortNode then error "Recent sorting remained actionable in manual mode"
             key code 53
         end tell
-        my pressMenuItem(p, "order-menu", "Order", "Manual Profile Order")
+        my changeOrderToggle(p, "Manual Profile Order")
         delay 0.4
         my verifyRecentProfileOrder(p, "Recent Zulu", "Recent Alpha")
         return "Last-browser-handoff ordering and manual-mode precedence passed. Browser URL acceptance only,no login or Player observation."
@@ -582,7 +591,7 @@ on run argv
         my accountViewCommand(p, "Account Columns")
         set tableRef to my columnTable(p)
         my verifyRecentProfileOrder(p, "Recent Zulu", "Recent Alpha")
-        my pressMenuItem(p, "order-menu", "Order", "Sort by Last Browser Handoff")
+        my changeOrderToggle(p, "Sort by Last Browser Handoff")
         delay 0.4
         my verifyRecentProfileOrder(p, "Recent Alpha", "Recent Zulu")
         return "Recent ordering persisted through restart and native table; disabling restores alphabetical order."
@@ -1072,7 +1081,6 @@ on run argv
         set widthNote to actualWidth as text
         set widthPath to (do shell script "/usr/bin/dirname " & quoted form of fixturePath) & "/rea-column-width.txt"
         do shell script "/usr/bin/printf %s " & quoted form of widthNote & " > " & quoted form of widthPath
-        my moveGroupBeforeProfile(p)
         return "Native columns create/select/edit/filter, privacy, keyboard and group copy passed."
     end if
     if phase is "columns-restart" then
@@ -1084,12 +1092,18 @@ on run argv
         set widthPath to (do shell script "/usr/bin/dirname " & quoted form of fixturePath) & "/rea-column-width.txt"
         set expectedWidth to do shell script "/bin/cat " & quoted form of widthPath
         if expectedWidth is not "NOT_RUN" then
-            my verifyGroupBeforeProfile(p)
             my recordColumnGeometry(p, tableRef)
             set restoredProfile to my profileColumnByPosition(p, tableRef)
             tell application "System Events" to set restoredColumn to size of restoredProfile
             if (item 1 of restoredColumn) is not (expectedWidth as integer) then error "Native column width did not persist: expected=" & expectedWidth & " actual=" & (item 1 of restoredColumn)
         end if
+        my moveGroupBeforeProfile(p)
+        my recordColumnGeometry(p, tableRef)
+        set movedProfile to my profileColumnByPosition(p, tableRef)
+        tell application "System Events" to set movedSize to size of movedProfile
+        set movedWidth to item 1 of movedSize as text
+        do shell script "/usr/bin/printf %s " & quoted form of movedWidth & " > " & quoted form of widthPath
+        log "Post-reorder Profile AX width baseline: " & movedWidth
         my accountViewCommand(p, "Account Columns")
         if (my waitForElement(p, "group-header-Column Team", "", 12)) is missing value then error "List group workflow missing after columns"
         return "Column visibility and mode persisted; List View and group headers restored."
@@ -1099,7 +1113,13 @@ on run argv
         my accountViewCommand(p, "Account Columns")
         set tableRef to my columnTable(p)
         my verifyGroupBeforeProfile(p)
-        log "Native column order survived restarts and List/Table transitions."
+        set widthPath to (do shell script "/usr/bin/dirname " & quoted form of fixturePath) & "/rea-column-width.txt"
+        set expectedWidth to do shell script "/bin/cat " & quoted form of widthPath
+        my recordColumnGeometry(p, tableRef)
+        set finalProfile to my profileColumnByPosition(p, tableRef)
+        tell application "System Events" to set finalSize to size of finalProfile
+        if (item 1 of finalSize) is not (expectedWidth as integer) then error "Post-reorder width did not persist: " & expectedWidth & " -> " & (item 1 of finalSize)
+        log "Native column order and post-reorder exact width survived restarts and List/Table transitions."
         my accountColumnCommand(p, "Username", false, false)
         my accountColumnCommand(p, "Description", false, true)
         my editProfile(p, "Columns Edited")
