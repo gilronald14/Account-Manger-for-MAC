@@ -596,17 +596,59 @@
         "V12-503",
         "V12-505"
       ],
-      "status": "REVIEW_REQUIRED",
+      "status": "VERIFIED",
       "attempts": 2,
       "acceptance": "Legacy optional fields remain readable; invalid/orphaned references fail atomically; canonical pair survives model/native restart and backup; clear/copy/masking verified separately from real Player behavior.",
       "tests": "PublicJobReferenceTests, ProfileMetadataDraftTests, extended native metadata suite and full ARM64.",
       "evidence": [
         "Implementation prepared on isolated branch;66 XCTest expected, no passing new-source result claimed.",
         "Focused review found changing Place ID could retain old Job ID at0bfcda2; queued runs47081205296/5393/4072 cancelled without passing claims. Correction rejects stale retained references atomically; adds changed/equivalent/clear/replacement model cases and native rejection check.",
-        "97f4b8c native metadata47081570519 PASSED valid/invalid Job ID, changed-place rejection, restart/native backup/copy/masking/explicit-clear. Source reviewer confirmed stale-pair fix. Full66-test ARM6447081572888 queued; native column copy checks prepared, no pass claimed."
+        "97f4b8c native metadata47081570519 PASSED valid/invalid Job ID, changed-place rejection, restart/native backup/copy/masking/explicit-clear. Source reviewer confirmed stale-pair fix. Full66-test ARM6447081572888 queued; native column copy checks prepared, no pass claimed.",
+        "V13 inspection: full66 XCTest+3 orchestration47081572888/artifact15708465293 at97f4b8c; metadata47088543970,columns47088547958,diagnostics47088539617 passed1aac2f0; all other staged regressions passed. Later commits change no app sources/resources. Stale-pair source correction independently rechecked; no server join/ownership proof."
       ],
       "blockers": [],
-      "updated": "2026-12-03"
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "V13-507",
+      "title": "User-initiated published release checking",
+      "description": "Bounded credential-free official GitHub stable release check,version comparison,no-release/rate-limit/error states and safe development-build navigation.",
+      "priority": 1,
+      "agent": "V3-A09",
+      "requirements": [
+        "REQ-V2-SET-001",
+        "REQ-V2-MISC-005"
+      ],
+      "dependencies": [
+        "V12-506"
+      ],
+      "status": "PENDING",
+      "attempts": 0,
+      "acceptance": "Missing stable releases are a successful no-release state; explicit accessible check only,strict official destinations,no automatic download/execution; focused model and native packaged GUI evidence.",
+      "tests": "Focused version/provider tests plus full ARM64 and optional packaged live update UI check.",
+      "evidence": [],
+      "blockers": [],
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "V13-508",
+      "title": "Inspect narrow workspace layout bounds",
+      "description": "Investigate recorded700x480 capture for account heading/search clipping and privacy-toggle wrapping; confirm actual bounds before changing layout.",
+      "priority": 1,
+      "agent": "V3-A09",
+      "requirements": [
+        "REQ-V1-PROD-005"
+      ],
+      "dependencies": [],
+      "status": "PENDING",
+      "attempts": 0,
+      "acceptance": "Visible heading,search and action controls remain within narrow window; preserve resizable panes,selection,masking and keyboard behavior.",
+      "tests": "Native bounds and screenshot checks at narrow/wide sizes; appropriate regression only if corrected.",
+      "evidence": [
+        "Hosted diagnostics capture15708428629 lifecycle-resized.png requires follow-up visual/bounds review; existing presence assertions do not certify full visibility."
+      ],
+      "blockers": [],
+      "updated": "2026-12-04"
     }
   ]
 }

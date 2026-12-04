@@ -4418,8 +4418,8 @@
       ],
       "tests": [],
       "evidence": "",
-      "remaining": "UUID, labels, custom fields, dates, optional user-entered public ID, preferred Place ID and handoff history exist. Selected public avatar has hosted proof. Optional saved public Job ID reference is staged and unverified; authenticated identity/authorization and actual server joining are not delivered. Local/public metadata never establishes a signed-in session.",
-      "updated": "2026-12-03"
+      "remaining": "Public Job ID reference with preferred Place ID now has hosted model/native validation,copy,masking,restart and backup proof. Broader authenticated identity/authorization and actual server joining remain unimplemented or externally dependent; local metadata is not authenticated identity.",
+      "updated": "2026-12-04"
     },
     {
       "id": "REQ-ACC-007",

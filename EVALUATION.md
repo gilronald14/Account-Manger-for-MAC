@@ -141,3 +141,12 @@ Metadata/privacy47058731255 passed at exact3848bd0. Main regressions favorites47
 Two additional manually dispatched checks are prepared: window-size restoration after normal Command-Q and a single public-thumbnail read/decode for public fixture ID1 through the production client. The latter performs no sign-in, session verification, private account action or Player test and does not run in the default mock test suite. Results remain unclaimed until execution.
 
 Remaining ordinary supported work and broader accessibility/whole-product audit remain open. Multi Roblox, physical M1, live Player and production signing/notarization remain distinct unavailable or unexecuted gates. No RC or complete parity claim is made.
+
+
+## V13 staged integration — December 4, 2026
+
+Verified runtime97f4b8cbf8e099bea0c6dd4eee1aa83a84ff3481 passed ARM64 run47081572888:66 XCTest and3 orchestration tests,unchanged credential scanning,record validation,ad hoc signature,mounted DMG,ZIP/SHA-256 and packaged startup/restart. Artifact15708465293 is0.4.2 build6. Hosted sample80,240 KiB resident and0.60% CPU over5.03s is not physical M1,cold-start,peak or thermal evidence.
+
+Final metadata47088543970,columns47088547958 and diagnostics47088539617 passed at1aac2f0. Appearance47083828809,normal recovery47083833847,favorites47084532218,groups47084537984,selection47084542458 and unreadable recovery47084547316 also passed at identical application source. Later differences are tests/workflows/records only. PathTextField identification and bounded file-panel/input/enabled-confirmation/file-creation checks remain intact.
+
+TaskV12-506 is narrowly hosted VERIFIED; broad REQ-ACC-006 remains PLANNED. Registry counts remain416 overlapping records:193 planned,109 implemented,79 verified,13 adapted,18 blocked,4 restricted. Source review resolved stale Job ID association before tests. No actual server availability,join or authenticated identity is established. Exact-main integration CI follows the guarded fast-forward; no result is claimed before it finishes. Release candidate remains OPEN. Physical M1 and live Player are NOT RUN; Multi Roblox is BLOCKED. A narrow-layout capture remains queued for bounds review,not certified visually complete.

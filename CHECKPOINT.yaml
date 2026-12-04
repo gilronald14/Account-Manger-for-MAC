@@ -1,25 +1,25 @@
-milestone: 0.4.2-v12-native-columns-and-public-avatar
-branch: codex/v12-public-job-reference
+milestone: 0.4.2-v13-integrated-public-job-reference
+branch: main
 previous_verified_commit: e94dff61fe38eed618d909ab395a3c2483d4caaa
 previous_verified_run: 47026373961
-verified_artifact: 15703669694
-current_app_commit: 3b70c07a11694ceaf8b0d4ed413cd3a2c9651e73
-current_validation_revision: 6aa092b5d8ca8c7731f61e6ababe39c424f86c52
-current_full_arm64_run: 47077882212
-automated_tests: 63 XCTest and3 orchestration passed at3b70c07; unchanged credential scan and416-record validation passed
+verified_artifact: 15708465293
+current_app_commit: 97f4b8cbf8e099bea0c6dd4eee1aa83a84ff3481
+current_validation_revision: 1aac2f0a02b3d2f592034404d7bb3c7f7414b553
+current_full_arm64_run: 47081572888
+automated_tests: 66 XCTest and3 orchestration passed; credential scan,416-record validation,ARM64 ad hoc app,mounted DMG,ZIP andSHA-256 passed
 favorites_gui_run: 47016514700
 unreadable_gui_run: 47016513083
 appearance_gui_run: 47017041146
 normal_recovery_gui_run: 47017044673
-hosted_gui: native columns47078630171 and live public avatar UI47077884310 passed; seven previous main regressions at3848bd0 passed; new integrated regression execution pending
+hosted_gui: all eight regression suites plus native columns passed at identical97f4b8c application source; later1aac2f0 file-panel assertions passed
 independent_review: focused recovery, DEBUG fixtures, dates and transport source reviewed without confirmed defect; not independent execution
-updated: 2026-12-03
+updated: 2026-12-04
 physical_m1: NOT RUN
 live_player: NOT RUN
 multi_roblox: BLOCKED
 release_candidate: OPEN
 blockers: BLOCKERS.md
-next_task: Verify exact integrated main ARM64 build and seven regression suites, then audit remaining supported metadata/update/accessibility gaps; no premature physical acceptance request.
+next_task: Implement user-initiated stable GitHub release checking with bounded credential-free transport and focused model/packaged-native UI tests; then investigate recorded narrow-window layout observation.
 
 intel_diagnostic_run: 47022430308
 latest_favorites_arm_gui_run: 47052132120 PASSED at0afae89
@@ -45,7 +45,7 @@ v12_selection_gui_run: 47051668344 PASSED at0afae89
 v12_prior_gui: 47028872219 failed details lookup; 47028875195 failed context-menu lookup; bounded waits and existing menu paths reused at fce4fc8
 v12_selection_review: reviewer confirmed later-save reconciliation fixes stale selection path; source-only, failed-write injection not executed
 v121_correction: split harmless detection literal preserves credential rejection and unchanged scanner; materialize native AX contents before traversal; new integrated run pending
-app_bundle_version: 0.4.2 build5; internal engineering build, not release candidate
+app_bundle_version: 0.4.2 build6; internal development build,not release candidate
 v121_verified_artifact: 15693104141; ARM64 app ZIP, DMG and SHA256SUMS; ad hoc, not notarized
 v121_hosted_sample: 77776 KiB resident and0.40 percent CPU over5.04 seconds; not physical M1
 v121_diagnostic_test_revision: 17693f56b493720759890da3b91cd1fdd0faf1e2; app source identical to0afae89
@@ -88,28 +88,35 @@ v121_avatar_accessibility: explicit labeled image element and public-avatar-imag
 columns_visual_review: Light/Dark custom palette captures from15705077378 inspected in memory; readable foreground/selection and native headers; no physical-display or whole VoiceOver claim
 v121_requirement_review: independent reviewer read exact source/assertions/logs and supported three narrow hosted promotions; no tests executed by reviewer
 current_requirement_counts: 416 records;193 PLANNED,109 IMPLEMENTED,79 VERIFIED,13 ADAPTED,18 BLOCKED,4 RESTRICTED; overlapping records, not feature counts
-integration_validation: source already passed focused and full branch checks; exact main CI and seven native regressions will be dispatched after guarded push
+integration_validation: staged full66+3 and nine native suites passed; one exact-main integration workflow will run after guarded push
 history_note: older v11/v12/v121 fields above are chronological snapshots; current_app_commit/current_full_arm64_run and latest named evidence take precedence
 
-public_job_stage: isolated optional public UUID reference paired with preferred Place ID; no direct joining, credential or client control
-public_job_expected_tests: 66 XCTest plus3 orchestration; not yet executed
-public_job_next: run full ARM64 and extended native metadata checks; keep main372d21a integration results separate
+public_job_stage: integrated verified local UUID reference with preferred Place ID; no actual server availability,join or authenticated identity claim
+public_job_expected_tests: 66 XCTest plus3 orchestration PASSED47081572888
+public_job_next: completed; V13-507 update checking is next
 
 public_job_correction: reviewer found stale pair on preferred-place edit; reject unchanged retained Job ID on canonical Place change, preserve equivalent Place and explicit clear/new pair; cancelled obsolete queued runs, no result claimed
 
 main_v121_full_arm64: 47080166248 PASSED exact372d21a;63 XCTest and3 orchestration, artifact15705937040
-main_v121_native_results: favorites47080166234, groups47080185934, selection47080190278, unreadable47080177273, diagnostics47080194822 PASSED; appearance47080168119,recovery47080172544,metadata47080182074 queued at last inspection
+main_v121_native_results: five suites passed at372d21a; Appearance47080168119,recovery47080172544,metadata47080182074 ran zero steps after hosted capacity failure; superseded by passing staged tests
 public_job_app_revision: 97f4b8cbf8e099bea0c6dd4eee1aa83a84ff3481
 public_job_native_metadata: 47081570519 PASSED at97f4b8c; invalid/valid UUID, stale pair rejection, canonical restart/backup/copy/masking/clear; no actual server availability or join proof
-public_job_pending_full_arm64: 47081572888; queued at last inspection
-public_job_pending_columns: extended native column copy/privacy checks prepared, no result claimed
+public_job_pending_full_arm64: 47081572888 PASSED at97f4b8c
+public_job_pending_columns: 47088547958 PASSED at1aac2f0; copy/privacy,resize/restart and shared native file helper
 
 hosted_capacity_failures: main Appearance47080168119, recovery47080172544 and metadata47080182074 ended failure; jobs cancelled with zero steps after runner acquisition failed; GitHub annotations explicitly report macOS ARM64 capacity constraints
-hosted_fallback: optional standard free macos-26 ARM64 input prepared; macos-15 remains default, no larger runners or Windows changes; no fallback result claimed
+hosted_fallback: optional standard macos-26 ARM64 implemented and exercised; macos-15 remains default; no paid larger runners
 hosted_runner_reference: https://docs.github.com/en/actions/reference/runners/github-hosted-runners; public repository verified, standard macos-26 is ARM64 and free
 
 public_job_full_arm64: 47081572888 PASSED at97f4b8c;66 XCTest and3 orchestration, architecture/ad hoc signature/mounted DMG/ZIP/SHA-256 and packaged GUI/restart; artifact15708465293; no Swift compiler warning found
 public_job_hosted_sample: 80240 KiB resident,0.60 percent CPU over5.03 seconds; not M1/peak/cold-start/thermal evidence
 public_job_mac26_results: columns47083823510,Appearance47083828809,normal recovery47083833847 PASSED; actual arm64 architecture recorded; columns include saved Job ID copy and masked absence assertions
 public_job_diagnostics_failure: 47084552756 executed on macos26 ARM64 but stopped before file export; capture shows empty Go to Folder overlay, so no pass claimed; native file-panel readiness/input/enabled-Save waits and bounded file check prepared, no app source weakened
-public_job_mac26_remaining: favorites47084532218 and selection47084542458 PASSED; groups47084537984 and unreadable47084547316 queued at last inspection
+public_job_mac26_remaining: favorites47084532218,groups47084537984,selection47084542458,unreadable47084547316 PASSED
+
+v13_recovery_date: 2026-12-04 Asia/Manila
+v13_source_equivalence: GitHub compare97f4b8c...1aac2f0 changes only workflows,checkpoint,queue and native test script; no Sources or application resources changed
+v13_final_native: metadata47088543970,columns47088547958,diagnostics47088539617 PASSED at1aac2f0 on hosted macos26 ARM64
+v13_other_native: Appearance47083828809,recovery47083833847,favorites47084532218,groups47084537984,selection47084542458,unreadable47084547316 PASSED at56a973b; same97f4b8c app source
+v13_job_review: earlier focused reviewer found and rechecked stale-pair fix; current source/diff review finds no unresolved Job ID source blocker; not whole-product independent acceptance
+v13_layout_followup: inspect700x480 narrow-window capture15708428629 lifecycle-resized.png for account header/search clipping and wrapping; validate native bounds before deciding correction; no claim of complete visual acceptance
