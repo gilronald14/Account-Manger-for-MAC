@@ -4,12 +4,32 @@ public struct AccountField: Codable, Equatable {
     public let name: String
     public let value: String
 
+    private static let credentialNames: Set<String> = [
+        "password", "passwd", "passphrase", "cookie", "cookies", "roblosecurity",
+        "token", "accesstoken", "refreshtoken", "authtoken", "authorization",
+        "authenticationticket", "loginticket", "apikey", "secret", "clientsecret",
+        "otp", "totp", "recoverycode", "backupcode"
+    ]
+
     public init(name: String, value: String) throws {
         let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
         let value = value.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !name.isEmpty, name.count <= 40, value.count <= 250 else { throw InputError.profileMetadata }
+        let key = name.lowercased().filter { $0.isLetter || $0.isNumber }
+        guard !Self.credentialNames.contains(key),
+              !value.localizedCaseInsensitiveContains(".ROBLOSECURITY"),
+              !value.localizedCaseInsensitiveContains("_|WARNING:" + "-DO-NOT-SHARE-THIS")
+        else { throw InputError.profileCredentials }
         self.name = name
         self.value = value
+    }
+
+    private enum CodingKeys: String, CodingKey { case name, value }
+
+    public init(from decoder: Decoder) throws {
+        let fields = try decoder.container(keyedBy: CodingKeys.self)
+        try self.init(name: fields.decode(String.self, forKey: .name),
+                      value: fields.decode(String.self, forKey: .value))
     }
 }
 
@@ -113,7 +133,7 @@ public struct Experience: Identifiable, Codable, Equatable {
 }
 
 public enum InputError: LocalizedError {
-    case username, label, placeID, duplicate, profileDetails, profileMetadata, profileDates, publicProfile, publicJobReference, publicJobPlace, missingGroup, missingProfile
+    case username, label, placeID, duplicate, profileDetails, profileMetadata, profileCredentials, profileDates, publicProfile, publicJobReference, publicJobPlace, missingGroup, missingProfile
 
     public var errorDescription: String? {
         switch self {
@@ -123,6 +143,7 @@ public enum InputError: LocalizedError {
         case .profileDetails: return "Use up to 500 characters for notes and 60 for a group name."
         case .duplicate: return "This entry is already saved."
         case .profileMetadata: return "Use up to 250 characters for a description and up to 10 unique fields."
+        case .profileCredentials: return "Custom fields are for non-sensitive labels. Keep sign-in details in Roblox or your password manager."
         case .profileDates: return "Use valid local profile dates."
         case .publicProfile: return "Enter a positive Roblox user ID or an HTTPS Roblox public profile URL without query or fragment."
         case .publicJobReference: return "Enter a public Job ID in UUID format with a preferred Place ID, or clear the Job ID."

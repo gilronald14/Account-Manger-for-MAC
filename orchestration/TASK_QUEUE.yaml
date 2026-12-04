@@ -706,6 +706,30 @@
       ],
       "blockers": [],
       "updated": "2026-12-04"
+    },
+    {
+      "id": "V13-511",
+      "title": "Enforce custom-field credential rejection at all model boundaries",
+      "description": "Fix independent P2 audit finding: editor-only credential policy was bypassed by backup/primary decode. Reuse same policy in AccountField construction and Codable decoding.",
+      "priority": 0,
+      "agent": "V3-A09",
+      "requirements": [
+        "REQ-V1-PROD-042",
+        "REQ-BACKUP-001",
+        "REQ-V3-RC-011"
+      ],
+      "dependencies": [],
+      "status": "REVIEW_REQUIRED",
+      "attempts": 1,
+      "acceptance": "Forbidden names/known cookie markers reject across direct construction,decode,import and primary loading without echo or partial mutation; unreadable bytes/recovery archive remain protected and intact; existing validmetadata/natives preserved.",
+      "tests": "Two focused core regressions and isolated Keychain credential-primary recovery regression;full75 XCTest expected,native metadata/unreadable suites.",
+      "evidence": [
+        "Independent security source audit atc7819a8 confirmed P2 editor-only policy bypass in OrganizerBackup/Core. No exploit executed,no real secrets. Shared core validation+validating Codable initializer prepared; no corrected-source pass yet."
+      ],
+      "blockers": [
+        "Holds security acceptance until corrected-source tests and review pass."
+      ],
+      "updated": "2026-12-04"
     }
   ]
 }

@@ -147,4 +147,7 @@ v13_layout_hosted_sample: 79184KiB resident,0.00percentCPU over5.07s; not physic
 v13_next_assignment: optional native public-server interaction coverage using official unauthenticated endpoint,no browser handoff or Player join; RC remains OPEN
 
 v13_layout_exact_main: c776257 full47247426814 PASSED71+3/package/GUI;artifact15795710245
-v13_metadata_migration_stage: existing public-metadata JSON merge guide/template plus real example integration test prepared on isolated branch;72tests expected,no result yet; no new credentials/storage/auth behavior
+v13_migration_model: e604ca8 full47248967311 PASSED72 XCTest+3 orchestration/package/GUI;artifact15797331092; docs remain staged
+v13_security_finding: focused independent source audit found editor-only credential-field policy could be bypassed by backup/primary decode; security acceptance held
+v13_security_correction_stage: same policy centralized in AccountField initializer/decoder,UI reuses it;75tests expected and native metadata/unreadable needed; no corrected-source pass yet
+v13_server_ui_pending: branchb9b5c45 native47248832680 in progress after queued acquisition; previous automation failures recorded;sourcec7819a8 full71 passed47247524028
