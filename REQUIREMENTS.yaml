@@ -4571,7 +4571,7 @@
         "Tests/REACoreTests/RobloxBrowserAndServerTests.swift"
       ],
       "evidence": "",
-      "remaining": "Ping, FPS, region, filtering, and join handoff pending; only officially provided fields displayed."
+      "remaining": "Hosted native list/sort/HideFull/copy/refresh/pagination now verified separately in REQ-V4-GUI-019. Ping,FPS,region and specific-server join are not provided; only documented public metadata fields displayed."
     },
     {
       "id": "REQ-UTIL-002",
@@ -4699,15 +4699,19 @@
       "id": "REQ-BACKUP-002",
       "section": "26",
       "description": "Documented CSV or JSON import template for upstream AccountData metadata migration without DPAPI bypass, with secret-free exports",
-      "status": "PLANNED",
+      "status": "VERIFIED",
       "dependencies": [],
       "references": [
-        "docs/UPSTREAM_AUDIT.md",
-        "Sources/REACore/OrganizerBackup.swift"
+        "Sources/REACore/OrganizerBackup.swift",
+        "docs/METADATA_MIGRATION.md",
+        "docs/examples/metadata-import.json"
       ],
-      "tests": [],
-      "evidence": "",
-      "remaining": "Import template and migration guide pending; never request decrypted credential databases."
+      "tests": [
+        "Tests/REACoreTests/OrganizerBackupTests.swift"
+      ],
+      "evidence": "Committed metadata-only JSON example passed actual merge,repeated import,existing case-insensitive username preservation and expected groups/favorite/custom fields in72-test47248967311 and corrected75-test47250195673 at7de4faa. Official reauthorization required; no Windows database decoding or DPAPI bypass.",
+      "remaining": "Manual template route permitted by Master§26; no automatic extraction/conversion of original AccountData or sign-in sessions. Physical user-session authorization remains separate.",
+      "updated": "2026-12-04"
     },
     {
       "id": "REQ-NET-001",
@@ -5177,15 +5181,19 @@
       "dependencies": [
         "REQ-V3-RC-013"
       ],
-      "status": "PLANNED",
+      "status": "VERIFIED",
       "references": [
         "Sources/REA/PublicServerBrowserView.swift"
       ],
-      "tests": [],
-      "evidence": "",
+      "tests": [
+        "scripts/check-public-servers.applescript",
+        "Tests/REACoreTests/RobloxBrowserAndServerTests.swift",
+        "Tests/REACoreTests/PublicServerTransportTests.swift"
+      ],
+      "evidence": "Runtimec7819a8 full71+3 ARM6447247524028/artifact15792524276; source-equivalent test-onlyb9b5c45 live native47248832680/artifact15799915003 passed varied1818Fewest/Most,full4924922222filter,least/shuffle/public UUIDcopy,refresh andNext/Previous. Screenshots reviewed. No browserhandoff/auth/Playerjoin.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
-      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
-      "updated": "2026-11-30"
+      "remaining": "Live external responses can change; native controlled timeout/error/empty-provider branches,whole VoiceOver and physical M1 not verified. Broader ping/FPS/region and specific-server join not delivered.",
+      "updated": "2026-12-04"
     },
     {
       "id": "REQ-V4-GUI-020",

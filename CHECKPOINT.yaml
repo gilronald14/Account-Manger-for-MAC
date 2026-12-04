@@ -145,3 +145,12 @@ v13_layout_columns: 47246156973/artifact15794412571 PASSED real resize155->185,r
 v13_layout_review: focused independent source review no blocker,no reviewer-executed tests; broader VoiceOver/text-size/locale/physical checks remain open
 v13_layout_hosted_sample: 79184KiB resident,0.00percentCPU over5.07s; not physical M1,cold-start,peak or thermal evidence
 v13_next_assignment: optional native public-server interaction coverage using official unauthenticated endpoint,no browser handoff or Player join; RC remains OPEN
+
+v13_layout_exact_main: c776257 full47247426814 PASSED71+3/package/GUI artifact15795710245
+v13_public_server_verified: sourcec7819a8 full47247524028 PASSED71+3 artifact15792524276;test-onlyb9b5c45 native47248832680 PASSED varied sort,HideFull,least/shuffle/copy/refresh andNext/Previous;artifact15799915003 screenshots inspected
+v13_metadata_template: e604ca8 full47248967311 PASSED72+3 artifact15797331092; actual template rechecked in full75 corrected source; narrow migration record verified
+v13_security_corrected: runtime7de4faa full47250195673 PASSED75 XCTest+3 orchestration/package/GUI/restart artifact15800945396;native metadata47250194592 and unreadable47250198001 PASSED;source reviewer rechecked P2 policy fix with no unresolved source blocker,no reviewer-executed tests
+v13_security_behavior: shared construction/decoding validation rejects known credential fields;existing unreadable primary preserved and archived only through explicit recovery;arbitrary free-text secret classification not guaranteed
+v13_security_hosted_sample: 79296KiB resident,0.20percentCPU over5.03seconds;not physical M1,cold-start,peak or thermal
+v13_ordering_active: branchcodex/v13-ordering-checks at51131a4;source equivalent7de4faa;prior c60fff0 column drag succeeded but restart width lookup failed;recent handoff/sort rendered correctly but immediate row lookup failed;bounded settling and exact geometry logs prepared,reruns pending
+v13_next_implementation: verified update assets/download/integrity,then remaining native settings;independent functional assessment confirms real gaps,RC remains OPEN

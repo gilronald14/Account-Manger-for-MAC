@@ -66,3 +66,10 @@ Manual stable checking passed71-test full ARM6447238511816 at1e37043,including e
 
 
 Workspace resizing: hosted whole-control wrapping verified at650/700widths and actual650×452minimumouterwindow; pointer700 and native columns regression passed. See docs/WORKSPACE_LAYOUT.md. Whole VoiceOver/locale/text-size and physical M1 remain unverified.
+
+
+## V13 integrated security and utilities checkpoint
+
+Shared credential-field validation correction7de4faa passed75 XCTest+3 orchestration and full ARM6447250195673/artifact15800945396,plus native metadata47250194592 and unreadable47250198001. Independent source reviewer rechecked the fixed P2 finding;see docs/SECURITY_AUDIT_V13.md. Native public-server47248832680 passed actual varied sorting/filtering/copy/refresh/pagination at source-equivalentb9b5c45;artifact15799915003 visually inspected. Metadata JSON template tested through real model merge. Registry416 overlapping records:188planned,109implemented,84verified,13adapted,18blocked,4restricted.
+
+Column reorder/recent sorting native extensions are still under investigation. Verified release download/integrity and remaining ordinary settings are real supported gaps;RC stays OPEN. Physical M1/live Player NOT RUN,Multi Roblox BLOCKED/NOT DELIVERED,package ad hoc/not notarized. Exact merged-main validation follows push; no passing result claimed in advance.

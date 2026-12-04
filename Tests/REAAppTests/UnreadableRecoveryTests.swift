@@ -82,6 +82,40 @@ final class UnreadableRecoveryTests: XCTestCase {
         }
     }
 
+    func testCredentialMetadataRejectionPreservesPrimaryAndProtectedRecovery() throws {
+        let service = "com.gilronald14.rea.test." + UUID().uuidString
+        defer { removeFixture(service) }
+        let store = KeychainStore(service: service)
+        let profile: [String: Any] = [
+            "id": "207B608C-A95B-452A-A762-33EB484EF2D3",
+            "username": "Imported", "label": "Rejected metadata",
+            "customFields": [["name": "password", "value": "synthetic-private-value"]]
+        ]
+        let raw = try JSONSerialization.data(withJSONObject: ["accounts": [profile], "experiences": []])
+        try insert(raw, service: service)
+        let unreadable = try unreadableSnapshot(store)
+        XCTAssertEqual(try readItem(service, account: "organizer-v1"), raw)
+        var restored = Organizer()
+        let invalidBackup = try JSONSerialization.data(withJSONObject: [
+            "version": 2, "profiles": [profile], "favorites": []
+        ])
+        XCTAssertThrowsError(try restored.mergeBackup(invalidBackup))
+        XCTAssertEqual(restored, Organizer())
+        XCTAssertEqual(try readItem(service, account: "organizer-v1"), raw)
+        XCTAssertEqual(try allItems(service).count, 1)
+
+        try restored.save(Account(username: "Restored", label: "Public metadata only"))
+        _ = try store.recover(restored, replacing: unreadable)
+        XCTAssertEqual(try store.loadSnapshot().organizer, restored)
+        let archive = try XCTUnwrap(try allItems(service).first {
+            ($0[kSecAttrAccount as String] as? String)?.hasPrefix("organizer-recovery-") == true
+        })
+        let archiveAccount = try XCTUnwrap(archive[kSecAttrAccount as String] as? String)
+        XCTAssertEqual(try readItem(service, account: archiveAccount), raw)
+        let exported = String(decoding: try restored.backupData(), as: UTF8.self)
+        XCTAssertFalse(exported.contains("synthetic-private-value"))
+    }
+
     private func readItem(_ service: String, account: String) throws -> Data {
         var request = query(service)
         request[kSecAttrAccount as String] = account

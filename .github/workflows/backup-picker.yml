@@ -4,7 +4,7 @@ on:
     inputs:
       suite:
         type: choice
-        options: [appearance, recovery, favorites, keychain, unreadable, core, metadata, groups, selection, diagnostics, window, avatar-live, columns, avatar-ui]
+        options: [appearance, recovery, favorites, keychain, unreadable, core, metadata, groups, selection, diagnostics, window, avatar-live, columns, avatar-ui, public-servers]
         default: appearance
       diagnostic_runner:
         type: choice
@@ -37,6 +37,9 @@ jobs:
       - name: Compile lifecycle automation
         if: inputs.suite == 'metadata' || inputs.suite == 'groups' || inputs.suite == 'selection' || inputs.suite == 'diagnostics' || inputs.suite == 'window' || inputs.suite == 'columns' || inputs.suite == 'avatar-ui'
         run: osacompile -o "$RUNNER_TEMP/rea-lifecycle.scpt" scripts/check-profile-lifecycle.applescript
+      - name: Compile public server interaction automation
+        if: inputs.suite == 'public-servers'
+        run: osacompile -o "$RUNNER_TEMP/rea-public-servers.scpt" scripts/check-public-servers.applescript
       - name: Read-only public avatar provider smoke
         if: inputs.suite == 'avatar-live'
         run: |
@@ -644,6 +647,8 @@ jobs:
           '''
           if os.environ["REA_GUI_SUITE"] in {"metadata", "groups", "selection", "diagnostics", "window", "columns", "avatar-ui"}:
               body = Path("scripts/check-profile-lifecycle.applescript").read_text()
+          if os.environ["REA_GUI_SUITE"] == "public-servers":
+              body = Path("scripts/check-public-servers.applescript").read_text()
           Path(os.environ["RUNNER_TEMP"], "picker.applescript").write_text(helpers + body)
           PY
           app="$RUNNER_TEMP/REA Picker.app"
@@ -660,6 +665,10 @@ jobs:
           unset REA_GUI_SEED_UNREADABLE
           trap 'status=$?; if [ "$status" -ne 0 ]; then screencapture -x "$RUNNER_TEMP/lifecycle-failure.png" || true; fi; kill "$app_pid" 2>/dev/null || true' EXIT
           sleep 4
+          if [ "$REA_GUI_SUITE" = public-servers ]; then
+            osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture"
+            exit 0
+          fi
           if [[ "$REA_GUI_SUITE" =~ ^(metadata|groups|selection|diagnostics|window|columns|avatar-ui)$ ]]; then
             lifecycle_phases="set restart final"
             if [ "$REA_GUI_SUITE" = diagnostics ]; then lifecycle_phases="set"; fi

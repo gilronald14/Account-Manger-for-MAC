@@ -58,3 +58,10 @@ Runtime97f4b8c passed66 XCTest+3 orchestration and full ARM64 packaging470815728
 Runtime59fc962 passed71 XCTest+3 orchestration and full ARM6447245484857/artifact15794086764. Whole-control wrapping corrects measured Remove truncation and multiline privacy labels. Test-only85c5236 native diagnostics47246153564/artifact15795055169 passed650/700widths,actual650×452minimumouterwindow and pointer700; screenshots inspected readable. Native columns47246156973/artifact15794412571 passed preserved selection/edit/filter/keyboard/privacy/copy/restart/theme behavior and header resize155→185. Focused source review found no blocker and executed no tests. Details:docs/WORKSPACE_LAYOUT.md.
 
 One narrow resizing record is VERIFIED. Registry416 overlapping records:190 planned,109 implemented,82 verified,13 adapted,18 blocked,4 restricted. Public-server GUI,broader accessibility and final independent whole-product review remain open. RC stays OPEN; physical M1/live Player NOT RUN and Multi Roblox BLOCKED/NOT DELIVERED.
+
+
+## V13 integrated security and utilities checkpoint
+
+Shared credential-field validation correction7de4faa passed75 XCTest+3 orchestration and full ARM6447250195673/artifact15800945396,plus native metadata47250194592 and unreadable47250198001. Independent source reviewer rechecked the fixed P2 finding;see docs/SECURITY_AUDIT_V13.md. Native public-server47248832680 passed actual varied sorting/filtering/copy/refresh/pagination at source-equivalentb9b5c45;artifact15799915003 visually inspected. Metadata JSON template tested through real model merge. Registry416 overlapping records:188planned,109implemented,84verified,13adapted,18blocked,4restricted.
+
+Column reorder/recent sorting native extensions are still under investigation. Verified release download/integrity and remaining ordinary settings are real supported gaps;RC stays OPEN. Physical M1/live Player NOT RUN,Multi Roblox BLOCKED/NOT DELIVERED,package ad hoc/not notarized. Exact merged-main validation follows push; no passing result claimed in advance.

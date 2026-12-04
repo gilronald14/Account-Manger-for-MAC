@@ -36,3 +36,6 @@ Use **General → Check for Updates** to check published stable versions. No pub
 
 
 When the workspace is narrow,action controls wrap onto another row so their labels remain readable. Drag the window edge or pane divider to resize the workspace.
+
+
+For metadata migration from another organizer,use [the JSON migration guide](METADATA_MIGRATION.md). REA imports public usernames,aliases,groups and favorites; it does not convert Windows login/session databases.

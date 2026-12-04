@@ -31,4 +31,33 @@ final class OrganizerBackupTests: XCTestCase {
         XCTAssertThrowsError(try organizer.mergeBackup(Data(repeating: 0, count: Organizer.maximumBackupSize)))
         XCTAssertEqual(organizer, original)
     }
+
+    func testDocumentedMetadataMigrationExample() throws {
+        let root = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let data = try Data(contentsOf: root.appendingPathComponent("docs/examples/metadata-import.json"))
+        let payload = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        XCTAssertEqual(Set(payload.keys), ["version", "profiles", "favorites", "groups"])
+        let profiles = try XCTUnwrap(payload["profiles"] as? [[String: Any]])
+        let allowed: Set<String> = ["id", "username", "label", "group", "description", "customFields", "preferredPlaceID"]
+        XCTAssertTrue(profiles.allSatisfy { Set($0.keys).isSubset(of: allowed) })
+
+        var organizer = Organizer()
+        try organizer.mergeBackup(data)
+        try organizer.mergeBackup(data)
+        XCTAssertEqual(organizer.accounts.map(\.username), ["ExampleBuilder", "ExampleTester"])
+        XCTAssertEqual(organizer.accounts.map(\.group), ["Building", "Playing"])
+        XCTAssertEqual(organizer.accounts.first?.customFields, [try AccountField(name: "Role", value: "Builder")])
+        XCTAssertEqual(organizer.accounts.first?.preferredPlaceID, "1818")
+        XCTAssertTrue(organizer.accounts.allSatisfy { $0.lastUsed == nil })
+        XCTAssertEqual(organizer.experiences.map(\.placeID), ["1818"])
+        XCTAssertEqual(organizer.groups.map(\.name), ["Building", "Playing"])
+
+        var existing = Organizer()
+        try existing.save(Account(username: "examplebuilder", label: "Keep my alias"))
+        try existing.mergeBackup(data)
+        XCTAssertEqual(existing.accounts.first?.label, "Keep my alias")
+        XCTAssertEqual(existing.accounts.count, 2)
+    }
+
 }

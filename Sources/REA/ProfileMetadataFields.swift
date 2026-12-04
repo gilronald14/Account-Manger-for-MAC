@@ -32,27 +32,7 @@ struct ProfileMetadataDraft {
     }
 
     func validatedFields() throws -> [AccountField] {
-        let credentialNames: Set<String> = [
-            "password", "passwd", "passphrase", "cookie", "cookies", "roblosecurity",
-            "token", "accesstoken", "refreshtoken", "authtoken", "authorization",
-            "authenticationticket", "loginticket", "apikey", "secret", "clientsecret",
-            "otp", "totp", "recoverycode", "backupcode"
-        ]
-        return try fields.map { field in
-            let key = field.name.lowercased().filter { $0.isLetter || $0.isNumber }
-            guard !credentialNames.contains(key),
-                  !field.value.localizedCaseInsensitiveContains(".ROBLOSECURITY"),
-                  !field.value.localizedCaseInsensitiveContains("_|WARNING:" + "-DO-NOT-SHARE-THIS")
-            else { throw FieldError.credentials }
-            return try AccountField(name: field.name, value: field.value)
-        }
-    }
-
-    enum FieldError: LocalizedError {
-        case credentials
-        var errorDescription: String? {
-            "Custom fields are for non-sensitive labels. Keep sign-in details in Roblox or your password manager."
-        }
+        try fields.map { try AccountField(name: $0.name, value: $0.value) }
     }
 }
 
