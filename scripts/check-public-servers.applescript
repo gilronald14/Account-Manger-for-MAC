@@ -55,17 +55,10 @@ on verifyServerSort(pageRows, ascendingOrder)
 end verifyServerSort
 
 on chooseServerSort(processRef, titleText)
-    set choiceNode to missing value
+    set choiceNode to my waitForElement(processRef, "public-server-sort-choice-" & titleText, titleText, 12)
+    if choiceNode is missing value then error "Server sort choice unavailable: " & titleText
     tell application "System Events"
-        repeat with w in windows of processRef
-            set nodes to entire contents of w
-            repeat with node in nodes
-                try
-                    if (role of node is "AXRadioButton" or role of node is "AXButton") and name of node is titleText then set choiceNode to contents of node
-                end try
-            end repeat
-        end repeat
-        if choiceNode is missing value then error "Server sort choice unavailable: " & titleText
+        log "Server sort native role: " & (role of choiceNode as text)
         perform action "AXPress" of choiceNode
     end tell
     delay 0.4
@@ -101,54 +94,61 @@ on run argv
         set p to first application process whose unix id is appPID
         set frontmost of p to true
     end tell
-    my pressIdentifier(p, "add-experience-button", "Add Experience", 12)
-    my setFieldValue(p, "entry-first-field", "4924922222", 12)
-    my setFieldValue(p, "entry-second-field", "Public Server Probe", 12)
-    my pressIdentifier(p, "entry-save-button", "Save", 12)
-    if not (my identifierAbsent(p, "entry-save-button", 12)) then error "Server probe favorite editor remained open"
-    my pressMenuItem(p, "experience-actions-4924922222", "Experience Actions", "Browse Public Servers")
-    set pageRows to my waitServerPage(p)
-    my checkCopyDisabled(p)
-    my verifyServerSort(pageRows, true)
-    my chooseServerSort(p, "Most First")
-    set pageRows to my serverRows(p)
-    my verifyServerSort(pageRows, false)
-    my pressIdentifier(p, "public-server-least", "Select Least Populated", 12)
-    my verifyServerCopy(p, pageRows, true)
-    my pressIdentifier(p, "public-server-shuffle", "Shuffle Selection", 12)
-    my verifyServerCopy(p, pageRows, false)
-    my pressIdentifier(p, "public-server-hide-full", "Hide full", 12)
-    delay 0.4
-    repeat with rowData in (my serverRows(p))
-        if (item 1 of rowData) >= (item 2 of rowData) then error "Hide full retained a full server"
-    end repeat
-    my pressIdentifier(p, "public-server-hide-full", "Hide full", 12)
-    my chooseServerSort(p, "Fewest First")
-    my pressIdentifier(p, "public-server-refresh", "Refresh", 12)
-    set pageRows to my waitServerPage(p)
-    my checkCopyDisabled(p)
-    my verifyServerSort(pageRows, true)
-    set nextNode to my waitForElement(p, "public-server-next", "", 12)
-    tell application "System Events" to set hasNext to enabled of nextNode
-    if hasNext then
-        my pressIdentifier(p, "public-server-next", "Next", 12)
+    repeat with placeIDText in {"1818", "4924922222"}
+        my pressIdentifier(p, "add-experience-button", "Add Experience", 12)
+        my setFieldValue(p, "entry-first-field", placeIDText, 12)
+        my setFieldValue(p, "entry-second-field", "Public Server Probe " & placeIDText, 12)
+        my pressIdentifier(p, "entry-save-button", "Save", 12)
+        if not (my identifierAbsent(p, "entry-save-button", 12)) then error "Server probe favorite editor remained open"
+        my pressMenuItem(p, ("experience-actions-" & placeIDText), "Experience Actions", "Browse Public Servers")
+        set pageRows to my waitServerPage(p)
+        set distinctPopulations to {}
+        repeat with rowData in pageRows
+            if (item 1 of rowData) is not in distinctPopulations then set end of distinctPopulations to item 1 of rowData
+        end repeat
+        log "Live page " & placeIDText & " rows=" & (count of pageRows) & " distinct populations=" & (count of distinctPopulations)
+        my checkCopyDisabled(p)
+        my verifyServerSort(pageRows, true)
+        my chooseServerSort(p, "Most First")
+        set pageRows to my serverRows(p)
+        my verifyServerSort(pageRows, false)
+        my pressIdentifier(p, "public-server-least", "Select Least Populated", 12)
+        my verifyServerCopy(p, pageRows, true)
+        my pressIdentifier(p, "public-server-shuffle", "Shuffle Selection", 12)
+        my verifyServerCopy(p, pageRows, false)
+        my pressIdentifier(p, "public-server-hide-full", "Hide full", 12)
+        delay 0.4
+        repeat with rowData in (my serverRows(p))
+            if (item 1 of rowData) >= (item 2 of rowData) then error "Hide full retained a full server"
+        end repeat
+        my pressIdentifier(p, "public-server-hide-full", "Hide full", 12)
+        my chooseServerSort(p, "Fewest First")
+        my pressIdentifier(p, "public-server-refresh", "Refresh", 12)
         set pageRows to my waitServerPage(p)
         my checkCopyDisabled(p)
         my verifyServerSort(pageRows, true)
-        set previousNode to my waitForElement(p, "public-server-previous", "", 12)
-        tell application "System Events"
-            if not enabled of previousNode then error "Provider next page has no previous action"
-        end tell
-        my pressIdentifier(p, "public-server-previous", "Previous", 12)
-        set pageRows to my waitServerPage(p)
-        my checkCopyDisabled(p)
-        log "Live provider next/previous pages exercised."
-    else
-        log "Live provider pagination: NOT RUN (no next cursor on this response)."
-    end if
-    do shell script "/usr/sbin/screencapture -x " & quoted form of ((do shell script "/usr/bin/printenv RUNNER_TEMP") & "/lifecycle-public-servers.png")
-    my pressIdentifier(p, "public-server-done", "Done", 12)
-    if not (my identifierAbsent(p, "public-server-list", 12)) then error "Server browser did not dismiss"
-    if (my waitForElement(p, "add-experience-button", "", 12)) is missing value then error "Organizer missing after server browser"
+        set nextNode to my waitForElement(p, "public-server-next", "", 12)
+        tell application "System Events" to set hasNext to enabled of nextNode
+        if hasNext then
+            my pressIdentifier(p, "public-server-next", "Next", 12)
+            set pageRows to my waitServerPage(p)
+            my checkCopyDisabled(p)
+            my verifyServerSort(pageRows, true)
+            set previousNode to my waitForElement(p, "public-server-previous", "", 12)
+            tell application "System Events"
+                if not enabled of previousNode then error "Provider next page has no previous action"
+            end tell
+            my pressIdentifier(p, "public-server-previous", "Previous", 12)
+            set pageRows to my waitServerPage(p)
+            my checkCopyDisabled(p)
+            log "Live provider next/previous pages exercised."
+        else
+            log "Live provider pagination: NOT RUN (no next cursor on this response)."
+        end if
+        do shell script "/usr/sbin/screencapture -x " & quoted form of ((do shell script "/usr/bin/printenv RUNNER_TEMP") & "/lifecycle-public-servers-" & placeIDText & ".png")
+        my pressIdentifier(p, "public-server-done", "Done", 12)
+        if not (my identifierAbsent(p, "public-server-list", 12)) then error "Server browser did not dismiss"
+        if (my waitForElement(p, "add-experience-button", "", 12)) is missing value then error "Organizer missing after server browser"
+    end repeat
     return "Live public server GUI sorting/filtering/selection/copy/refresh passed; pagination reported separately. No authentication,browser handoff or Player join executed."
 end run
