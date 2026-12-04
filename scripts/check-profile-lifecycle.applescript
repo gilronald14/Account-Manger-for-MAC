@@ -495,15 +495,48 @@ on moveGroupBeforeProfile(processRef)
 end moveGroupBeforeProfile
 
 on verifyRecentProfileOrder(processRef, firstTitle, secondTitle)
-    set firstNode to my findTextElement(processRef, firstTitle)
-    set secondNode to my findTextElement(processRef, secondTitle)
-    if firstNode is missing value or secondNode is missing value then error "Recent sort profile rows missing"
-    tell application "System Events"
-        set firstPosition to position of firstNode
-        set secondPosition to position of secondNode
-    end tell
-    if (item 2 of firstPosition) >= (item 2 of secondPosition) then error "Recent sort profile order incorrect: " & firstTitle
+    repeat 20 times
+        set firstNode to my findTextElement(processRef, firstTitle)
+        set secondNode to my findTextElement(processRef, secondTitle)
+        if firstNode is not missing value and secondNode is not missing value then
+            tell application "System Events"
+                set firstPosition to position of firstNode
+                set secondPosition to position of secondNode
+            end tell
+            if (item 2 of firstPosition) < (item 2 of secondPosition) then
+                log "Verified recent order: " & firstTitle & " before " & secondTitle
+                return
+            end if
+        end if
+        delay 0.3
+    end repeat
+    error "Recent sort did not settle: " & firstTitle & " before " & secondTitle & "; visible: " & my visibleTexts(processRef)
 end verifyRecentProfileOrder
+
+on recordColumnGeometry(processRef, tableRef)
+    tell application "System Events"
+        repeat with titleText in {"Profile", "Group"}
+            set headerNode to my matchingElement(processRef, "column-geometry-" & titleText, titleText as text)
+            if headerNode is not missing value then
+                set nodePosition to position of headerNode
+                set nodeSize to size of headerNode
+                log "COLUMN HEADER " & titleText & " x=" & (item 1 of nodePosition) & " w=" & (item 1 of nodeSize)
+            end if
+        end repeat
+        set ordinal to 0
+        repeat with columnRef in columns of tableRef
+            set ordinal to ordinal + 1
+            set columnPosition to position of columnRef
+            set columnSize to size of columnRef
+            set headerText to "unavailable"
+            try
+                set associatedHeader to value of attribute "AXHeader" of columnRef
+                set headerText to value of attribute "AXTitle" of associatedHeader as text
+            end try
+            log "COLUMN OBJECT " & ordinal & " header=" & headerText & " x=" & (item 1 of columnPosition) & " w=" & (item 1 of columnSize)
+        end repeat
+    end tell
+end recordColumnGeometry
 
 on run argv
     set appPID to item 1 of argv as integer
@@ -1052,9 +1085,10 @@ on run argv
         set expectedWidth to do shell script "/bin/cat " & quoted form of widthPath
         if expectedWidth is not "NOT_RUN" then
             my verifyGroupBeforeProfile(p)
+            my recordColumnGeometry(p, tableRef)
             set restoredProfile to my profileColumnByPosition(p, tableRef)
             tell application "System Events" to set restoredColumn to size of restoredProfile
-            if (item 1 of restoredColumn) is not (expectedWidth as integer) then error "Native column width did not persist"
+            if (item 1 of restoredColumn) is not (expectedWidth as integer) then error "Native column width did not persist: expected=" & expectedWidth & " actual=" & (item 1 of restoredColumn)
         end if
         my accountViewCommand(p, "Account Columns")
         if (my waitForElement(p, "group-header-Column Team", "", 12)) is missing value then error "List group workflow missing after columns"
