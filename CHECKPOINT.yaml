@@ -1,17 +1,17 @@
-milestone: 0.4.2-v13-verified-manual-update-checking
-branch: codex/v13-workspace-layout
-previous_verified_commit: e94dff61fe38eed618d909ab395a3c2483d4caaa
-previous_verified_run: 47026373961
-verified_artifact: 15790176044
-current_app_commit: 1e3704365f2b202e813ff0da20464b248a3a50bd
-current_validation_revision: 1e3704365f2b202e813ff0da20464b248a3a50bd
-current_full_arm64_run: 47238511816
-automated_tests: 71 XCTest+3 orchestration and full ARM64 packaging passed47238511816; unchanged original transport assertions preserved
+milestone: 0.4.2-v14-native-settings-upstream-audit
+branch: main
+previous_verified_commit: f574add94f5349bae552043b10af580be1afab16
+previous_verified_run: 47277722446
+verified_artifact: 15817716137
+current_app_commit: d28fd4b107067eeb87e23ac520731d8dfb3f1e63
+current_validation_revision: d28fd4b107067eeb87e23ac520731d8dfb3f1e63
+current_full_arm64_run: 47284690775
+automated_tests: 87 XCTest and3orchestration PASSED;records/resume/credential/ARM64/package/DMG/ZIP/SHA/workspace/restart PASSED atd28fd4b
 favorites_gui_run: 47016514700
 unreadable_gui_run: 47016513083
 appearance_gui_run: 47017041146
 normal_recovery_gui_run: 47017044673
-hosted_gui: all eight regression suites plus native columns passed at identical97f4b8c application source; later1aac2f0 file-panel assertions passed
+hosted_gui: V14 behavior47284709186,utilities47284705063 anddiagnostics47284713019 PASSED;no OSlogin/notificationapproval/M1/Playerclaim
 independent_review: focused recovery, DEBUG fixtures, dates and transport source reviewed without confirmed defect; not independent execution
 updated: 2026-12-04
 physical_m1: NOT RUN
@@ -192,3 +192,10 @@ v14_final_stage_pending: fixed utilityheader to separate heading plusActionFlowL
 v14_stage13_verified: 1c1f56d full47283805183 SUCCESS87XCTest+3/allpackage/GUI/restart artifact15817007895;behavior47283833651 SUCCESS;bounds+diagnosticJSON47283842503 SUCCESS artifact15817202018;sample77552KiB/0.40percentCPU5.04shostedonly
 v14_utilities_native_issue: 47283838564 failedmissingNSAlert AXidentifier;capture15816441799 confirmedfocusedtextinput;testfallback usesverifieddialog/focusedAXTextField;exactcontentandexportscope assertions retained
 v14_ordinary_audit_corrections: AccountControlresetkeys,appearance-onlyreset,officialpassword/graphicsguidance,explicitpublicAPIstatus request added;latestregression pending;no permission/M1/Playerproof
+
+v14_supported_gates_verified: d28fd4b full47284690775 artifact15817716137;behavior47284709186 capture15817496509;utilities47284705063 capture15816994134;diagnostics47284713019 capture15816587601;allSUCCESS;explicitpublicAPIrequest succeeded
+v14_native_utilities_verified: exact append concatenation and selected/group nativeSave exports parsedhostside foronlyintendedprofile/group,no favorites/history;twonormalrestarts preservebothprofiles
+v14_independent_audit: focusedresearch,security,metadata,layout andfinalordinarysettings source reviews foundno remainingblocker aftercorrections;reviewerexecutednotests
+v14_registry: 416overlappingrecords;161PLANNED124IMPLEMENTED85VERIFIED23ADAPTED19BLOCKED4RESTRICTED;notfeaturecount;wholetraceabilityreconciliationopen
+v14_next_action: exact-main integration CI andartifactmanifest verification;then externalnormal-userM1/loginnotification/livePlayer gates andbroaderaccessibility;RCOPEN,no stablepublication
+v14_limits: MultiBLOCKED_NOTDELIVERED;supportedcompleteindependentproductionlaunchcandidate_notestablished;nottechnicalimpossibility;noOSpermissions/physicalM1/livePlayer/publishedassetE2E/notarizationproof

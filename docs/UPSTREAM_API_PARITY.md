@@ -24,3 +24,7 @@ The master settings and backup requirements remain applicable. This audit adds n
 Main f574add94f5349bae552043b10af580be1afab16 passed [ARM64 47277722446](https://github.com/gilronald14/Account-Manger-for-MAC/actions/runs/47277722446): 82 XCTest, three orchestration tests, credential/records validation, ARM64 package/DMG/ZIP/SHA checks, packaged workspace and restart. [Artifact 15815000029](https://github.com/gilronald14/Account-Manger-for-MAC/actions/runs/47277722446/artifacts/15815000029). Exact-main native favorites [47277722414](https://github.com/gilronald14/Account-Manger-for-MAC/actions/runs/47277722414) also passed. Runtime source is unchanged from 17afb004 (0.4.2 build11).
 
 Hosted native column reorder/width and handoff sorting remain recorded in ACCOUNT_ORDERING.md. Browser handoff is not observed gameplay. Actual published update-asset transfer/Save interaction, physical M1, live Player and concurrent accounts remain NOT RUN. Multi remains BLOCKED / NOT DELIVERED; RC OPEN; ad hoc/not notarized.
+
+## V14 implementation result
+
+The two native gaps are now implemented: validated append and selected/group metadata export. d28fd4b full47284690775 passed87XCTest+3;nativeutilities47284705063 passed actualdialogs/Save,exactconcatenation,hostparsedscopes andtworestarts. No secretHTTP endpoints introduced. Remaining authenticated avatar/social/credential/Player operations retain their adapted/restricted/blocked scope.

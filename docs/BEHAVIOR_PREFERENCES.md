@@ -25,3 +25,7 @@ Final functional audit corrected global reset of AccountControl's refresh/status
 Diagnostics now offers an explicit bounded public-server API request using the existing cookie-free transport for fixed Place1818;Not checked/succeeded/failed-or-unavailable are distinct from offline feature labels. Closing cancels pending work;no background health polling. Actual latest-stage manual status UI is pending.
 
 At1c1f56d,full47283805183 passed87XCTest+3/allpackage/workspace/restart,artifact15817007895;behavior47283833651 passed anddiagnostics47283842503 verified newmenu/Order/fullbounds at650/700widths and actual650x448minimumouterwindow,plus five-field JSONSave. Utility47283838564 stopped becauseNSAlert textfieldAXidentifier was unavailable;failurecapture15816441799 showed real focused field. Native probe now uses the verified dialog's focused AXTextField when the identifier is absent,while retaining exact concatenation/export assertions. No product failure or utilities pass is claimed from that run.
+
+## Final staged validation
+
+d28fd4b full47284690775 PASSED87XCTest+3/artifact15817716137;behavior47284709186 PASSED expandedappearance/privacy/controlflags/log/defaults/reset/restarts;diagnostics47284713019 PASSED bounds/JSONSave andmanualpublicAPIrequest(success);utilities47284705063 PASSED with exactappend/selected/groupSave/scope/restarts. Independent source review no remainingblocker,no executedtests. OSpermissions/nextlogin/M1/Player unrun. Exact-main follows integration.

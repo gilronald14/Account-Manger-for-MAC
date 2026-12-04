@@ -823,12 +823,13 @@
       "dependencies": [
         "V13-514"
       ],
-      "status": "IN_PROGRESS",
-      "attempts": 0,
+      "status": "VERIFIED",
+      "attempts": 1,
       "acceptance": "Native explicit opt-ins,clear permission/status feedback,no unsolicited networking or unsupported Player behavior; preserve defaults/privacy.",
       "tests": "Focused preference/format/aging models and native settings/regressions.",
       "evidence": [
-        "Independent functional assessment distinguishes real missing settings from already implemented sort/columns/history/storage/Quick Login guidance."
+        "Independent functional assessment distinguishes real missing settings from already implemented sort/columns/history/storage/Quick Login guidance.",
+        "d28fd4b full47284690775 PASSED87XCTest+3/ARM64/package/workspace/restart artifact15817716137;behavior47284709186 PASSED appearance-only reset preservingprivacy,AccountControl reset,logoptin/clear,newpreferences/persistence/reset;diagnostics47284713019 PASSED650/700bounds,JSONallowlist andexplicitpublicAPIrequest success. Independent source review no remaining blocker;OSlogin/notificationapproval/delivery/physicalM1 notrun."
       ],
       "blockers": [],
       "updated": "2026-12-04"
@@ -846,13 +847,14 @@
       "dependencies": [
         "V13-514"
       ],
-      "status": "REVIEW_REQUIRED",
+      "status": "VERIFIED",
       "attempts": 1,
       "acceptance": "Source/API-backed concise comparison with actual REA evidence and security/platform classifications;retain original requirements.",
       "tests": "Remote primary documentation/source inspection and appropriate implementation tests for any supported gap.",
       "evidence": [
         "V14 directive read2026-12-04;upstream GitBook is a required permanent reference. Initial comparison pending;no source/functionality claim yet.",
-        "Pinned GitBook/Windows routing and current REA audit documented in docs/UPSTREAM_API_PARITY.md;append/selected-export convenience gaps remain implementation work."
+        "Pinned GitBook/Windows routing and current REA audit documented in docs/UPSTREAM_API_PARITY.md;append/selected-export convenience gaps remain implementation work.",
+        "Pinned GitBook/Windows/currentREA comparison complete in UPSTREAM_API_PARITY.md;safeappend/scopedexport completed andnativeverified47284705063;authenticatedavatar/social/credential/launch APIs explicitlyadapted/restricted,not copied."
       ],
       "blockers": [],
       "updated": "2026-12-04"
@@ -893,12 +895,13 @@
       "dependencies": [
         "V14-516"
       ],
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "attempts": 1,
       "acceptance": "Append preserves other metadata/history,validates 250-character bound and atomic failure;scope exports exclude other profiles/groups/favorites/history,retain shared validation and portable import.",
       "tests": "Focused real model append/export/roundtrip tests,hosted native action/Save/restart checks;full ARM64.",
       "evidence": [
-        "GitBook/Windows comparison identified two genuine safe convenience gaps;implementation stage pending CI."
+        "GitBook/Windows comparison identified two genuine safe convenience gaps;implementation stage pending CI.",
+        "d28fd4b utilities47284705063 PASSED native twoappend operations,exactFirstSecondThird,selected/group nativeSavepanels,hostJSON scope assertions andtwo normalrestarts;artifact15816994134 inspected.87-testfullpassed;no accountauthentication/Player claim."
       ],
       "blockers": [],
       "updated": "2026-12-04"

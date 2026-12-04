@@ -44,3 +44,15 @@ For metadata migration from another organizer,use [the JSON migration guide](MET
 When a newer stable release provides a supported package and published digest,**General → Check for Updates → Download and Verify…** offers ZIP or DMG. Confirm the download,wait for verification,then choose where to save. A missing or unsuitable package leaves downloading unavailable. REA does not install or open it. Integrity verification against GitHub does not replace Apple signing/notarization checks;back up your organizer and review release notes before manually changing builds. With no published stable release,you will see the normal no-release message.
 
 See [Account ordering](ACCOUNT_ORDERING.md) for manual order,local browser-handoff sorting and native column dragging.
+
+## V14 native settings and metadata utilities
+
+Open Settings with Command-comma. Behavior offers explicit launch-at-login and generic browser-handoff notification opt-ins, date region, optional local inactivity, global image disabling and page-local least-populated shuffle preference. Nothing signs in for you. Login items may require System Settings approval; unsupported installations show unavailable. Notification permission is requested only when you turn it on. Changing either choice is reversible.
+
+Appearance → Reset Appearance restores palette/text/density/headings without changing privacy,startup or notifications. General → Reset Preferences also restores Account Control refresh/status settings,turns off login/notification/diagnostic choices and preserves profiles/favorites. macOS notification permission itself is unchanged. An unregister error leaves other preferences intact and explains the issue.
+
+Diagnostics offers optional bounded local event logging, public-image clearing and an explicit public-server API status check. A successful status concerns one request,not all services or Player authentication. No request runs automatically. The log has fixed generic events only and stays in memory. About links official password-manager and graphics instructions.
+
+Choose one profile,then Profile Utilities → Append Description… to add non-sensitive text without an automatic separator. Existing250-character validation applies; Cancel leaves it unchanged. Backup → Export Selected Profile Metadata… or a group's Export Group Metadata… saves portable version2 JSON for only those profiles/groups. Scoped exports exclude favorites and browser-handoff history. Files are unencrypted metadata: review the warning and store them privately. Import remains the existing organizer merge;existing aliases/data are preserved under its duplicate rules.
+
+See [behavior settings and validation limits](BEHAVIOR_PREFERENCES.md),[upstream API comparison](UPSTREAM_API_PARITY.md) and[pinned Mac feasibility research](MULTI_ROBLOX_FEASIBILITY.md). Multi Roblox remains disabled and undelivered;these settings do not enable concurrent signed-in Players.
