@@ -823,7 +823,7 @@
       "dependencies": [
         "V13-514"
       ],
-      "status": "READY",
+      "status": "IN_PROGRESS",
       "attempts": 0,
       "acceptance": "Native explicit opt-ins,clear permission/status feedback,no unsolicited networking or unsupported Player behavior; preserve defaults/privacy.",
       "tests": "Focused preference/format/aging models and native settings/regressions.",
@@ -846,12 +846,13 @@
       "dependencies": [
         "V13-514"
       ],
-      "status": "IN_PROGRESS",
+      "status": "REVIEW_REQUIRED",
       "attempts": 1,
       "acceptance": "Source/API-backed concise comparison with actual REA evidence and security/platform classifications;retain original requirements.",
       "tests": "Remote primary documentation/source inspection and appropriate implementation tests for any supported gap.",
       "evidence": [
-        "V14 directive read2026-12-04;upstream GitBook is a required permanent reference. Initial comparison pending;no source/functionality claim yet."
+        "V14 directive read2026-12-04;upstream GitBook is a required permanent reference. Initial comparison pending;no source/functionality claim yet.",
+        "Pinned GitBook/Windows routing and current REA audit documented in docs/UPSTREAM_API_PARITY.md;append/selected-export convenience gaps remain implementation work."
       ],
       "blockers": [],
       "updated": "2026-12-04"
@@ -867,12 +868,13 @@
         "REQ-SEC-25"
       ],
       "dependencies": [],
-      "status": "READY",
-      "attempts": 0,
+      "status": "REVIEW_REQUIRED",
+      "attempts": 1,
       "acceptance": "Existing feasibility document updated with source-backed comparison and precisely unresolved identity/concurrency/resource boundaries. No enforcement bypass,credential extraction,bundle changes or unverified Multi enablement.",
       "tests": "Read-only remote repo/issue/license audits,official source review;independent review/reproducible isolated plan only if suitable candidate found.",
       "evidence": [
-        "User supplied5Mac references inV14;existence/current source/claims not yet verified. Prior Unavailable finding is not a technical-impossibility claim."
+        "User supplied5Mac references inV14;existence/current source/claims not yet verified. Prior Unavailable finding is not a technical-impossibility claim.",
+        "Five pinned Mac repositories,licenses/source/issue reports and official FAQ/Terms/OAuth/Apple reviewed;research-only normal request distinguished from prohibited credential/control methods;focused independent classification review pending."
       ],
       "blockers": [],
       "updated": "2026-12-04"
