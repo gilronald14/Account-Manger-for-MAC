@@ -5,6 +5,7 @@ import REACore
 struct PublicServerBrowserView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
+    @AppStorage("shufflePrefersLeast") private var shufflePrefersLeast = false
     @State private var request = PageRequest()
     @State private var page: PublicRobloxServerPage?
     @State private var selected: UUID?
@@ -80,7 +81,12 @@ struct PublicServerBrowserView: View {
                 }
                 .disabled(loading || visibleServers.isEmpty)
                 .accessibilityIdentifier("public-server-least")
-                Button("Shuffle Selection") { selected = visibleServers.randomElement()?.id }
+                Button("Shuffle Selection") {
+                    let candidates = shufflePrefersLeast
+                        ? visibleServers.filter { $0.playing == visibleServers.map(\.playing).min() }
+                        : visibleServers
+                    selected = candidates.randomElement()?.id
+                }
                     .disabled(loading || visibleServers.isEmpty)
                     .accessibilityIdentifier("public-server-shuffle")
             }

@@ -2,13 +2,13 @@ import AppKit
 import SwiftUI
 import REACore
 
-func profileColumnText(_ account: Account, column: String, hideUsernames: Bool) -> String {
+func profileColumnText(_ account: Account, column: String, hideUsernames: Bool, regionFormat: RegionFormat = .system) -> String {
     switch column {
     case "alias": return account.label.isEmpty ? (hideUsernames ? "Profile" : account.username) : account.label
     case "username": return hideUsernames ? "" : account.username
     case "group": return account.group ?? "Ungrouped"
     case "description": return hideUsernames ? "" : account.description ?? account.notes ?? ""
-    case "handoff": return account.lastUsed?.formatted(date: .abbreviated, time: .shortened) ?? "None"
+    case "handoff": return account.lastUsed.map { regionFormat.date($0) } ?? "None"
     case "publicID": return hideUsernames ? "" : account.publicUserID ?? ""
     default: return ""
     }
@@ -16,6 +16,7 @@ func profileColumnText(_ account: Account, column: String, hideUsernames: Bool) 
 
 @MainActor
 struct ProfileColumnTable: NSViewRepresentable {
+    @AppStorage("regionFormat") private var regionFormat = RegionFormat.system
     @Environment(\.isEnabled) private var isEnabled
     let accounts: [Account]
     @Binding var selected: Set<UUID>
@@ -94,8 +95,10 @@ struct ProfileColumnTable: NSViewRepresentable {
         table.rowHeight = CGFloat(max(min(max(textSize, 11), 20) + (compact ? 6 : 12), 20))
         if coordinator.cachedAccounts != accounts || previous.hideUsernames != hideUsernames ||
             previous.textSize != textSize || previous.compact != compact ||
-            previous.visibleColumns != visibleColumns || previous.palette != palette {
+            previous.visibleColumns != visibleColumns || previous.palette != palette ||
+            coordinator.cachedRegion != regionFormat {
             coordinator.cachedAccounts = accounts
+            coordinator.cachedRegion = regionFormat
             table.reloadData()
         }
         table.backgroundColor = palette.map { NSColor($0.color($0.background)) } ?? .controlBackgroundColor
@@ -132,6 +135,7 @@ struct ProfileColumnTable: NSViewRepresentable {
     final class Coordinator: NSObject, NSTableViewDataSource, NSTableViewDelegate, NSMenuDelegate {
         var parent: ProfileColumnTable
         var cachedAccounts: [Account] = []
+        var cachedRegion: RegionFormat?
         var updating = false
         var lastFocusRequest: Int
         weak var table: NSTableView?
@@ -164,7 +168,7 @@ struct ProfileColumnTable: NSViewRepresentable {
                 ])
             }
             cell.textField?.stringValue = profileColumnText(parent.accounts[row], column: identifier.rawValue,
-                                                            hideUsernames: parent.hideUsernames)
+                                                            hideUsernames: parent.hideUsernames, regionFormat: parent.regionFormat)
             cell.textField?.font = .systemFont(ofSize: CGFloat(min(max(parent.textSize, 11), 20)))
             cell.forcedColor = parent.palette.map { NSColor($0.color($0.foreground)) }
             return cell

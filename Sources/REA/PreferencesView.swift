@@ -1,4 +1,5 @@
 import SwiftUI
+import ServiceManagement
 import REACore
 
 enum AppAppearance: String, CaseIterable, Identifiable {
@@ -51,6 +52,7 @@ struct PreferencesView: View {
     @AppStorage("recentLimit") private var recentLimit = 10
     @AppStorage("themeJSON") private var themeJSON = ""
     @AppStorage("showPanelHeaders") private var showPanelHeaders = true
+    @State private var resetError: String?
     @State private var confirmReset = false
     @State private var editTheme = false
     @State private var importTheme = false
@@ -151,6 +153,8 @@ struct PreferencesView: View {
 
             DiagnosticsView()
                 .tabItem { Label("Diagnostics", systemImage: "waveform.path.ecg") }
+            BehaviorSettingsView()
+                .tabItem { Label("Behavior", systemImage: "switch.2") }
         }
         .padding(12)
         .frame(width: 520, height: 560)
@@ -184,8 +188,26 @@ struct PreferencesView: View {
                 .keyboardShortcut(.defaultAction)
                 .accessibilityIdentifier("theme-error-ok")
         } message: { Text(themeError ?? "") }
+        .alert("Reset Preferences", isPresented: Binding(
+            get: { resetError != nil }, set: { if !$0 { resetError = nil } }
+        )) {
+            Button("OK") { resetError = nil }
+        } message: { Text(resetError ?? "") }
         .confirmationDialog("Reset appearance and organizer preferences?", isPresented: $confirmReset) {
             Button("Reset Preferences", role: .destructive) {
+                do {
+                    if [SMAppService.Status.enabled, .requiresApproval].contains(SMAppService.mainApp.status) {
+                        try SMAppService.mainApp.unregister()
+                    }
+                } catch {
+                    resetError = "Could not disable launch at login. Preferences were not reset. Check macOS Login Items."
+                    return
+                }
+                HandoffNotifications.disable()
+                UserDefaults.standard.set(false, forKey: "disablePublicImages")
+                UserDefaults.standard.set(false, forKey: "showLocalAge")
+                UserDefaults.standard.set(false, forKey: "shufflePrefersLeast")
+                UserDefaults.standard.set(RegionFormat.system.rawValue, forKey: "regionFormat")
                 hideUsernames = false
                 showAccountColumns = false
                 columnUsername = true

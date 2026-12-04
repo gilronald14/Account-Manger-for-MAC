@@ -612,6 +612,7 @@ private struct OrganizerView: View {
             handoff = accepted ? "Experience link handed to your browser." : "Could not open your browser."
             publicDestinationLabel = accepted ? experience.name : nil
             guard accepted else { return }
+            HandoffNotifications.postIfEnabled()
             change { data in
                 data.recordHandoff(experience.id)
                 if let profileID, data.accounts.contains(where: { $0.id == profileID }) {

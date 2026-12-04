@@ -1,0 +1,15 @@
+# Native behavior preferences
+
+V14 implementation stage; no new test result claimed before CI.
+
+Behavior Settings adds explicit reversible launch-at-login using SMAppService.mainApp (macOS13+); no helper/daemon and no automatic registration. Status refreshes when Settings becomes active; requiresApproval offers Apple's Login Items panel. Unsupported installations show unavailable. Reset attempts to unregister only enabled/pending items first; an error preserves other preferences and is surfaced. CI must never enable a login item or approve system permissions.
+
+Notifications are off by default. Only the user's toggle requests macOS alert permission; denial/error leaves off. Only an accepted experience browser handoff can post, after rechecking preference and system permission. Fixed generic content contains no account/destination data and makes no Player claim. Turning off/reset removes REA's single bounded notification identifier; macOS authorization itself is not revoked.
+
+Disable Public Images cancels the selected public-avatar request, invalidates its generation, clears loaded data and blocks both start/completion. Re-enabling does not automatically request an image. Existing masking/owner lifecycle remains. No image cache/background fetch was added.
+
+Date region applies to metadata dates and Last Browser Handoff table text; existing table cells reload on region changes. OS time zone and stored instants stay unchanged. Optional Local Profile Inactivity is displayed in profile details, calculated from last browser handoff or creation, never modification time. Missing/future/nonfinite dates report Unknown. This is not session validity or gameplay detection; no timers or network checks.
+
+Shuffle Prefers Least changes only candidate choice on the currently displayed,filtered public-server page. Equal-lowest candidates are randomly selected; ordinary shuffle remains default. Selection is not server joining.
+
+Existing recent-limit, appearance, privacy, history, explicit update checks, Keychain and recovery settings remain. Launch delay for unavailable batch Player launching remains dependent; no fake working control was added. Real login-item approval/next-login, owner notification permission/delivery, physical M1 and live Player require external testing. RC remains OPEN.

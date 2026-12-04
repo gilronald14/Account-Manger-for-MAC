@@ -37,6 +37,8 @@ struct ProfileMetadataDraft {
 }
 
 struct ProfileMetadataFields: View {
+    @AppStorage("regionFormat") private var regionFormat = RegionFormat.system
+    @AppStorage("showLocalAge") private var showLocalAge = false
     @Binding var draft: ProfileMetadataDraft
     var maskIdentity = false
 
@@ -82,14 +84,20 @@ struct ProfileMetadataFields: View {
                     .disabled(draft.fields.count >= 10)
                     .help("Keep passwords and other credentials out of profile details.")
                 LabeledContent("Local profile created", value: draft.createdAt.map {
-                    $0.formatted(date: .abbreviated, time: .shortened)
+                    regionFormat.date($0)
                 } ?? "Unknown")
                 LabeledContent("Details last saved", value: draft.modifiedAt.map {
-                    $0.formatted(date: .abbreviated, time: .shortened)
+                    regionFormat.date($0)
                 } ?? "Unknown")
                 if let date = draft.lastHandoff {
                     LabeledContent("Last browser handoff") {
-                        Text(date.formatted(date: .abbreviated, time: .shortened))
+                        Text(regionFormat.date(date))
+                    }
+                }
+                if showLocalAge {
+                    LabeledContent("Local inactivity") {
+                        Text(LocalProfileAge.days(lastHandoff: draft.lastHandoff, createdAt: draft.createdAt)
+                            .map { "\($0) days" } ?? "Unknown")
                     }
                 }
                 if !draft.recentPlaceIDs.isEmpty {

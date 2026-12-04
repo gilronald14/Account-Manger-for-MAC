@@ -18,6 +18,7 @@ func boundedPublicAvatarImage(_ data: Data) -> NSImage? {
 @MainActor
 struct PublicAvatarView: View {
     let userID: String
+    @AppStorage("disablePublicImages") private var disablePublicImages = false
     @State private var image: NSImage?
     @State private var message: String?
     @State private var loading = false
@@ -37,12 +38,13 @@ struct PublicAvatarView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Button(loading ? "Loading Public Avatar…" : "Load Public Avatar") { load() }
                     .accessibilityIdentifier("load-public-avatar")
-                    .disabled(loading || image != nil)
-                Text(message ?? "Optional public image for entered ID \(userID).")
+                    .disabled(disablePublicImages || loading || image != nil)
+                Text(disablePublicImages ? "Public images are disabled in Settings." : (message ?? "Optional public image for entered ID \(userID)."))
                     .font(.caption).foregroundStyle(.secondary)
             }
             Spacer(minLength: 0)
         }
+        .onChange(of: disablePublicImages) { _ in reset() }
         .onChange(of: userID) { _ in reset() }
         .onDisappear { reset() }
     }
@@ -57,7 +59,7 @@ struct PublicAvatarView: View {
     }
 
     private func load() {
-        guard !loading else { return }
+        guard !disablePublicImages, !loading else { return }
         let token = UUID()
         generation = token
         loading = true
@@ -65,12 +67,12 @@ struct PublicAvatarView: View {
         task = Task {
             do {
                 let data = try await PublicAvatar.load(userID: userID)
-                guard !Task.isCancelled, generation == token else { return }
+                guard !disablePublicImages, !Task.isCancelled, generation == token else { return }
                 guard let decoded = boundedPublicAvatarImage(data) else { throw PublicAvatar.Failure.unavailable }
                 image = decoded
                 message = "Public image; account ownership and sign-in are unverified."
             } catch {
-                guard !Task.isCancelled, generation == token else { return }
+                guard !disablePublicImages, !Task.isCancelled, generation == token else { return }
                 message = (error as? PublicAvatar.Failure)?.errorDescription ?? "The public avatar is unavailable."
             }
             if generation == token { loading = false }
