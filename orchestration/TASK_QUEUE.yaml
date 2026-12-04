@@ -792,7 +792,7 @@
         "V13-507",
         "V13-511"
       ],
-      "status": "PLANNED",
+      "status": "READY",
       "attempts": 0,
       "acceptance": "Strict official release asset destinations,bounded manual download,hash/integrity checks and safe failure/cancel handling; signing/publishing/live stable release proof separate.",
       "tests": "Focused synthetic asset/integrity/network tests,native states where available,full ARM64.",
@@ -815,7 +815,7 @@
       "dependencies": [
         "V13-514"
       ],
-      "status": "PLANNED",
+      "status": "PENDING",
       "attempts": 0,
       "acceptance": "Native explicit opt-ins,clear permission/status feedback,no unsolicited networking or unsupported Player behavior; preserve defaults/privacy.",
       "tests": "Focused preference/format/aging models and native settings/regressions.",

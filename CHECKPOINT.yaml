@@ -154,3 +154,5 @@ v13_security_behavior: shared construction/decoding validation rejects known cre
 v13_security_hosted_sample: 79296KiB resident,0.20percentCPU over5.03seconds;not physical M1,cold-start,peak or thermal
 v13_ordering_active: branchcodex/v13-ordering-checks at51131a4;source equivalent7de4faa;prior c60fff0 column drag succeeded but restart width lookup failed;recent handoff/sort rendered correctly but immediate row lookup failed;bounded settling and exact geometry logs prepared,reruns pending
 v13_next_implementation: verified update assets/download/integrity,then remaining native settings;independent functional assessment confirms real gaps,RC remains OPEN
+
+v13_merged_main: 97935eb0c36cb9eb569a101ccb9ae4fafa6e6dc7 pushed with preserved staged histories; full47252006902 stopped before app tests because new tasks used unsupported PLANNED status;correct to READY/PENDING,do not count as app pass
