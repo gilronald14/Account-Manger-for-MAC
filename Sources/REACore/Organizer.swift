@@ -324,6 +324,14 @@ public struct Organizer: Codable, Equatable {
         try save(replacement)
     }
 
+    public mutating func appendDescription(id: UUID, text: String) throws {
+        guard let account = accounts.first(where: { $0.id == id }) else { throw InputError.missingProfile }
+        guard !text.isEmpty else { return }
+        try editAccount(id: id, username: account.username, label: account.label,
+                        notes: account.notes ?? "", group: account.group ?? "",
+                        description: (account.description ?? "") + text)
+    }
+
     public mutating func recordProfileHandoff(_ accountID: UUID, placeID: String, at date: Date = Date()) throws {
         guard let account = accounts.first(where: { $0.id == accountID }) else { throw InputError.missingProfile }
         let placeID = try ExperienceDestination(input: placeID).placeID

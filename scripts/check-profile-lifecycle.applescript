@@ -562,6 +562,82 @@ on run argv
         set p to first application process whose unix id is appPID
         set frontmost of p to true
     end tell
+    if phase is "behavior-set" then
+        my createProfile(p, "guibehavior_v14", "Behavior Profile", "")
+        my editProfile(p, "Behavior Profile")
+        my details(p)
+        my lifecycleInput(p, "profile-public-user-id", "1")
+        my saveEditor(p)
+        tell application "System Events" to keystroke "," using command down
+        my pressIdentifier(p, "settings-tab-Behavior", "Behavior", 12)
+        repeat with toggleID in {"settings-disable-images", "settings-local-age", "settings-shuffle-least", "settings-notifications"}
+            set toggleNode to my waitForElement(p, toggleID as text, "", 12)
+            if toggleNode is missing value then error "Behavior toggle missing: " & toggleID
+            tell application "System Events"
+                if (value of attribute "AXValue" of toggleNode as integer) is not 0 then error "Behavior opt-in enabled by default"
+            end tell
+        end repeat
+        if (my waitForElement(p, "settings-launch-login", "", 12)) is missing value then error "Launch login control missing"
+        repeat with toggleID in {"settings-disable-images", "settings-local-age", "settings-shuffle-least"}
+            my pressIdentifier(p, toggleID as text, "", 12)
+        end repeat
+        set popupNode to my waitForElement(p, "settings-region", "", 12)
+        tell application "System Events" to perform action "AXPress" of popupNode
+        delay 0.3
+        set choiceNode to my lifecycleContextItem(p, "United Kingdom")
+        if choiceNode is missing value then error "Region choice missing"
+        tell application "System Events" to perform action "AXPress" of choiceNode
+        do shell script "/usr/sbin/screencapture -x " & quoted form of ((do shell script "/usr/bin/printenv RUNNER_TEMP") & "/lifecycle-behavior-set.png")
+        tell application "System Events" to keystroke "w" using command down
+        set loadNode to my waitForElement(p, "load-public-avatar", "", 12)
+        if loadNode is missing value then error "Profile avatar control missing"
+        if my verifyEnabled(loadNode) then error "Global image disable did not disable request"
+        my editProfile(p, "Behavior Profile")
+        my details(p)
+        if not (my waitUntilText(p, "0 days", 12)) then error "Local inactivity did not use local creation"
+        my pressIdentifier(p, "entry-cancel-button", "Cancel", 12)
+        return "Behavior opt-ins default off; region, image disable and local inactivity set. No login registration, permission request, image network or Player operation."
+    end if
+    if phase is "behavior-restart" then
+        tell application "System Events" to keystroke "," using command down
+        my pressIdentifier(p, "settings-tab-Behavior", "Behavior", 12)
+        repeat with toggleID in {"settings-disable-images", "settings-local-age", "settings-shuffle-least"}
+            set toggleNode to my waitForElement(p, toggleID as text, "", 12)
+            tell application "System Events"
+                if (value of attribute "AXValue" of toggleNode as integer) is not 1 then error "Behavior preference did not persist"
+            end tell
+        end repeat
+        if not (my waitUntilText(p, "United Kingdom", 12)) then error "Date region did not persist"
+        my pressIdentifier(p, "settings-tab-General", "General", 12)
+        my pressIdentifier(p, "settings-reset-preferences", "Reset Preferences", 12)
+        my pressIdentifier(p, "confirm-reset-preferences", "Reset Preferences", 12)
+        delay 0.5
+        my pressIdentifier(p, "settings-tab-Behavior", "Behavior", 12)
+        repeat with toggleID in {"settings-disable-images", "settings-local-age", "settings-shuffle-least", "settings-notifications"}
+            set toggleNode to my waitForElement(p, toggleID as text, "", 12)
+            tell application "System Events"
+                if (value of attribute "AXValue" of toggleNode as integer) is not 0 then error "Behavior reset did not restore opt-in off"
+            end tell
+        end repeat
+        do shell script "/usr/sbin/screencapture -x " & quoted form of ((do shell script "/usr/bin/printenv RUNNER_TEMP") & "/lifecycle-behavior-reset.png")
+        tell application "System Events" to keystroke "w" using command down
+        set loadNode to my waitForElement(p, "load-public-avatar", "", 12)
+        if not (my verifyEnabled(loadNode)) then error "Reset did not restore explicit avatar control"
+        if (my matchingElement(p, "public-avatar-image", "")) is not missing value then error "Reset automatically loaded avatar"
+        return "Behavior region/opt-ins persisted; confirmed reset restored defaults without loading images."
+    end if
+    if phase is "behavior-final" then
+        if not (my waitUntilText(p, "Behavior Profile", 12)) then error "Preferences reset lost profile"
+        tell application "System Events" to keystroke "," using command down
+        my pressIdentifier(p, "settings-tab-Behavior", "Behavior", 12)
+        repeat with toggleID in {"settings-disable-images", "settings-local-age", "settings-shuffle-least", "settings-notifications"}
+            set toggleNode to my waitForElement(p, toggleID as text, "", 12)
+            tell application "System Events"
+                if (value of attribute "AXValue" of toggleNode as integer) is not 0 then error "Reset did not persist"
+            end tell
+        end repeat
+        return "Reset persisted through second normal restart. OS permission/login approval and actual notifications NOT RUN."
+    end if
     if phase is "recent-set" then
         my createProfile(p, "guirecentalpha", "Recent Alpha", "")
         my createProfile(p, "guirecentzulu", "Recent Zulu", "")

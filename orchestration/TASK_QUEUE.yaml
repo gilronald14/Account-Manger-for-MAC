@@ -868,13 +868,37 @@
         "REQ-SEC-25"
       ],
       "dependencies": [],
-      "status": "REVIEW_REQUIRED",
+      "status": "VERIFIED",
       "attempts": 1,
       "acceptance": "Existing feasibility document updated with source-backed comparison and precisely unresolved identity/concurrency/resource boundaries. No enforcement bypass,credential extraction,bundle changes or unverified Multi enablement.",
       "tests": "Read-only remote repo/issue/license audits,official source review;independent review/reproducible isolated plan only if suitable candidate found.",
       "evidence": [
         "User supplied5Mac references inV14;existence/current source/claims not yet verified. Prior Unavailable finding is not a technical-impossibility claim.",
-        "Five pinned Mac repositories,licenses/source/issue reports and official FAQ/Terms/OAuth/Apple reviewed;research-only normal request distinguished from prohibited credential/control methods;focused independent classification review pending."
+        "Five pinned Mac repositories,licenses/source/issue reports and official FAQ/Terms/OAuth/Apple reviewed;research-only normal request distinguished from prohibited credential/control methods;focused independent classification review pending.",
+        "Independent focused review confirmed FAQ scope and distinct official/isolation,unmodified-direct and modified/semaphore source modes;no executed tests. Research is complete;feature remains blocked,not technically impossible."
+      ],
+      "blockers": [],
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "V14-518",
+      "title": "Complete native metadata append and scoped exports",
+      "description": "Reuse validated edits and versioned metadata backup for explicit append and selected/group profile export;no local HTTP API or credential routes.",
+      "priority": 1,
+      "agent": "V3-A09",
+      "requirements": [
+        "REQ-ACC-006",
+        "REQ-UTIL-001"
+      ],
+      "dependencies": [
+        "V14-516"
+      ],
+      "status": "IN_PROGRESS",
+      "attempts": 1,
+      "acceptance": "Append preserves other metadata/history,validates 250-character bound and atomic failure;scope exports exclude other profiles/groups/favorites/history,retain shared validation and portable import.",
+      "tests": "Focused real model append/export/roundtrip tests,hosted native action/Save/restart checks;full ARM64.",
+      "evidence": [
+        "GitBook/Windows comparison identified two genuine safe convenience gaps;implementation stage pending CI."
       ],
       "blockers": [],
       "updated": "2026-12-04"

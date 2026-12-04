@@ -123,6 +123,9 @@ private struct OrganizerView: View {
     @State private var recoveryPlan: RecoveryPlan?
     @State private var showBackupExport = false
     @State private var confirmBackupExport = false
+    @State private var exportAccountIDs: Set<UUID>?
+    @State private var showAppendDescription = false
+    @State private var appendText = ""
     @State private var backupDocument: BackupDocument?
     @State private var usernames = ""
     @State private var importError: String?
@@ -138,7 +141,7 @@ private struct OrganizerView: View {
         organizer != nil && !requiresReload && editor == nil && error == nil &&
         !showImport && !showInvitation && !showAccountControl && serverExperience == nil &&
         !showBackupImport && !showBackupExport && !readingBackup &&
-        !confirmRemoval && !confirmBackupExport && groupToRemove == nil
+        !confirmRemoval && !confirmBackupExport && !showAppendDescription && groupToRemove == nil
     }
 
     var body: some View {
@@ -195,11 +198,27 @@ private struct OrganizerView: View {
             backupDocument = nil
             if case let .failure(error) = result { self.error = error.localizedDescription }
         }
+        .alert("Append to description?", isPresented: $showAppendDescription) {
+            TextField("Text to append", text: $appendText)
+                .accessibilityIdentifier("append-description-text")
+            Button("Append") {
+                guard let account = singleSelectedAccount else { return }
+                change { try $0.appendDescription(id: account.id, text: appendText) }
+                appendText = ""
+            }
+            .disabled(appendText.isEmpty)
+            .accessibilityIdentifier("confirm-append-description")
+            Button("Cancel", role: .cancel) { appendText = "" }
+        } message: {
+            Text("Appends without adding a separator, up to the existing 250-character limit. Use non-sensitive metadata only.")
+        }
         .alert("Export local data?", isPresented: $confirmBackupExport) {
             Button("Cancel", role: .cancel) {}
             Button("Export") { exportBackup() }
         } message: {
-            Text("This unencrypted JSON includes usernames, groups, notes, custom fields, public profile IDs, local profile dates, and saved experiences.")
+            Text(exportAccountIDs == nil
+                ? "This unencrypted JSON includes usernames, groups, notes, custom fields, public profile IDs, local profile dates, and saved experiences."
+                : "This unencrypted JSON includes only the selected profiles and their groups, including usernames, notes, custom fields, public profile IDs and local profile dates. It excludes favorites and browser-handoff history.")
         }
         .sheet(item: $editor) { entry in
             EntryForm(entry: entry, maskUsername: hideUsernames) { editor in
@@ -376,10 +395,23 @@ private struct OrganizerView: View {
                 }
                 .fixedSize()
                 .accessibilityIdentifier("order-menu")
+                Menu("Profile Utilities") {
+                    Button("Append Description…") { appendText = ""; showAppendDescription = true }
+                        .disabled(singleSelectedAccount == nil || hideUsernames)
+                        .accessibilityIdentifier("append-description")
+                }
+                .fixedSize()
+                .accessibilityIdentifier("profile-utilities-menu")
                 Menu("Backup") {
                     Button("Import Organizer Backup") { showBackupImport = true }
                         .disabled(readingBackup)
-                    Button("Export Organizer Backup") { confirmBackupExport = true }
+                    Button("Export Organizer Backup") { exportAccountIDs = nil; confirmBackupExport = true }
+                    Button("Export Selected Profile Metadata…") {
+                        exportAccountIDs = selected
+                        confirmBackupExport = true
+                    }
+                    .disabled(selected.isEmpty)
+                    .accessibilityIdentifier("export-selected-metadata")
                 }
                 .fixedSize()
                 .accessibilityIdentifier("backup-menu")
@@ -674,7 +706,7 @@ private struct OrganizerView: View {
     private func exportBackup() {
         do {
             guard let organizer else { return }
-            backupDocument = BackupDocument(data: try organizer.backupData())
+            backupDocument = BackupDocument(data: try organizer.backupData(accountIDs: exportAccountIDs))
             showBackupExport = true
         } catch { self.error = error.localizedDescription }
     }
@@ -714,6 +746,11 @@ private struct OrganizerView: View {
             .disabled(!organizer.canMoveGroup(group, .down))
         Button("Rename Group") { editor = Editor(groupName: group) }
         Button("Copy Group Name") { copyPublicValue(group) }
+        Button("Export Group Metadata…") {
+            exportAccountIDs = Set(organizer.accounts.filter { $0.group == group }.map(\.id))
+            confirmBackupExport = true
+        }
+        .disabled(!organizer.accounts.contains { $0.group == group })
         Button("Remove Group", role: .destructive) { groupToRemove = group }
     }
 

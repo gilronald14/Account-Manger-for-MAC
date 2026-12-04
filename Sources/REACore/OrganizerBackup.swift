@@ -23,16 +23,24 @@ public enum BackupError: LocalizedError {
 public extension Organizer {
     static var maximumBackupSize: Int { 1_000_000 }
 
-    func backupData() throws -> Data {
-        let profiles = try accounts.map {
+    func backupData(accountIDs: Set<UUID>? = nil) throws -> Data {
+        if let accountIDs {
+            guard !accountIDs.isEmpty, accountIDs.isSubset(of: Set(accounts.map(\.id))) else {
+                throw BackupError.invalid
+            }
+        }
+        let included = accounts.filter { accountIDs?.contains($0.id) ?? true }
+        let profiles = try included.map {
             try Account(id: $0.id, username: $0.username, label: $0.label, notes: $0.notes ?? "",
                         group: $0.group ?? "", description: $0.description ?? "",
                         customFields: $0.customFields ?? [], preferredPlaceID: $0.preferredPlaceID,
                         createdAt: $0.createdAt, modifiedAt: $0.modifiedAt, publicUserID: $0.publicUserID, preferredJobID: $0.preferredJobID)
         }
-        let groupMetadata = groups.map { BackupGroup(name: $0.name, isCollapsed: $0.isCollapsed) }
+        let includedGroups = Set(included.compactMap(\.group))
+        let groupMetadata = groups.filter { accountIDs == nil || includedGroups.contains($0.name) }
+            .map { BackupGroup(name: $0.name, isCollapsed: $0.isCollapsed) }
         let data = try JSONEncoder().encode(BackupPayload(version: 2, profiles: profiles,
-                                                          favorites: experiences, groups: groupMetadata))
+                                                          favorites: accountIDs == nil ? experiences : [], groups: groupMetadata))
         guard data.count < Self.maximumBackupSize else { throw BackupError.invalid }
         return data
     }

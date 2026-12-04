@@ -100,6 +100,7 @@ struct PublicServerBrowserView: View {
                 Button("Open Experience on Roblox") {
                     guard let destination = try? ExperienceDestination(input: placeID) else { return }
                     openURL(destination.url) { accepted in
+                        if accepted { HandoffNotifications.postIfEnabled() }
                         handoff = accepted
                             ? "Experience link handed to your browser."
                             : "Could not open your browser."

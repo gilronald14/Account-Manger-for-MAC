@@ -17,6 +17,18 @@ struct DiagnosticsView: View {
             Button("Export Diagnostics") { exportDiagnostics() }
                 .accessibilityLabel("Export Diagnostics")
                 .accessibilityIdentifier("export-diagnostics")
+            Section("Integration availability") {
+                LabeledContent("Authentication", value: "Official browser; no OAuth integration")
+                LabeledContent("Public data", value: "Explicit public profile, avatar and server actions")
+                LabeledContent("Local HTTP API", value: "Not exposed")
+                LabeledContent("Multi Roblox", value: "Blocked; not delivered")
+                Text("Availability describes implemented actions, not a live provider health check.")
+                    .font(.caption).foregroundStyle(.secondary)
+                Button("Open Application Support") { openApplicationSupport() }
+                    .accessibilityIdentifier("open-application-support")
+                Text("Primary organizer metadata stays in Keychain. This folder is for non-sensitive application files.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
             if let exportError {
                 Text(exportError).foregroundStyle(.secondary)
             }
@@ -28,6 +40,27 @@ struct DiagnosticsView: View {
             }
         .onAppear {
             thermalState = ProcessInfo.processInfo.thermalState
+        }
+    }
+
+    private func openApplicationSupport() {
+        do {
+            let root = try FileManager.default.url(for: .applicationSupportDirectory,
+                                                   in: .userDomainMask, appropriateFor: nil, create: true)
+            let folder = root.appendingPathComponent("REA Account Manager", isDirectory: true)
+            if FileManager.default.fileExists(atPath: folder.path) {
+                let values = try folder.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey])
+                guard values.isDirectory == true, values.isSymbolicLink != true else {
+                    throw CocoaError(.fileWriteNoPermission)
+                }
+            } else {
+                try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false,
+                    attributes: [.posixPermissions: 0o700])
+            }
+            guard NSWorkspace.shared.open(folder) else { throw CocoaError(.fileReadUnknown) }
+            exportError = nil
+        } catch {
+            exportError = "Could not open the application support folder."
         }
     }
 
