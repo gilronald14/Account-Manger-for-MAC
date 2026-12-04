@@ -751,6 +751,11 @@ on run argv
         my recordWorkspaceBounds(p, "650 settled")
         my verifyWorkspaceBounds(p, 650, item 1 of removeBaseline, item 2 of toggleBaseline)
         do shell script "/usr/sbin/screencapture -x " & quoted form of ((do shell script "/usr/bin/printenv RUNNER_TEMP") & "/lifecycle-resized-minimum.png")
+        tell application "System Events" to set size of window 1 of p to {650, 420}
+        delay 1.5
+        my recordWorkspaceBounds(p, "650x420 minimum")
+        my verifyWorkspaceBounds(p, 650, item 1 of removeBaseline, item 2 of toggleBaseline)
+        do shell script "/usr/sbin/screencapture -x " & quoted form of ((do shell script "/usr/bin/printenv RUNNER_TEMP") & "/lifecycle-minimum-height.png")
         tell application "System Events" to set size of window 1 of p to {850, 480}
         delay 0.5
         my pointerResizeWidth(p, 700)
