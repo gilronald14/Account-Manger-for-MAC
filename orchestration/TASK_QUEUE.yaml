@@ -657,6 +657,30 @@
       ],
       "blockers": [],
       "updated": "2026-12-04"
+    },
+    {
+      "id": "V13-509",
+      "title": "Verify native public server browser controls",
+      "description": "Exercise existing public metadata GUI with official unauthenticated provider; add stable accessibility identifiers without changing server or join behavior.",
+      "priority": 1,
+      "agent": "V3-A09",
+      "requirements": [
+        "REQ-UTIL-001",
+        "REQ-V4-GUI-019",
+        "REQ-V1-PROD-026"
+      ],
+      "dependencies": [
+        "V13-508"
+      ],
+      "status": "REVIEW_REQUIRED",
+      "attempts": 1,
+      "acceptance": "Native page sorting,Hide full,minimum/shuffle selection,public UUID copying,refresh and available pagination measured; provider absence/errors reported honestly. No sign-in,browser handoff or Player join.",
+      "tests": "Optional manually dispatched hosted public-servers suite; full71-test ARM64 for exact source.",
+      "evidence": [
+        "Official Games API documentation at https://create.roblox.com/docs/cloud/reference/domains/games lists GET/v1/games/{placeId}/servers/{serverType} with Cookie None. Read-only probe4924922222 returned10 rows and next cursor on2026-12-04; this is not native UI proof. No new native result claimed."
+      ],
+      "blockers": [],
+      "updated": "2026-12-04"
     }
   ]
 }

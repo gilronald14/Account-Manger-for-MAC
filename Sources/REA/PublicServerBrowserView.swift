@@ -26,12 +26,16 @@ struct PublicServerBrowserView: View {
                     Text("Most First").tag(SortOrder.most)
                 }
                 .pickerStyle(.segmented)
+                .accessibilityIdentifier("public-server-sort")
                 Toggle("Hide full", isOn: $hideFull)
+                    .accessibilityIdentifier("public-server-hide-full")
             }
             List(visibleServers, selection: $selected) { server in
                 VStack(alignment: .leading) {
                     Text("\(server.playing) of \(server.maxPlayers) players")
+                        .accessibilityIdentifier("public-server-population-\(server.id)")
                     Text("\(server.availableSlots) open · \(server.id.uuidString.lowercased())")
+                        .accessibilityIdentifier("public-server-job-\(server.id)")
                         .foregroundStyle(.secondary)
                         .font(.caption.monospaced())
                 }
@@ -51,6 +55,7 @@ struct PublicServerBrowserView: View {
                     Text("No servers match on this page.").foregroundStyle(.secondary)
                 }
             }
+            .accessibilityIdentifier("public-server-list")
             .onChange(of: visibleServers.map(\.id)) { ids in
                 if let selected, !ids.contains(selected) { self.selected = nil }
             }
@@ -60,19 +65,24 @@ struct PublicServerBrowserView: View {
                     if let cursor = page?.previousPageCursor { request = PageRequest(cursor: cursor) }
                 }
                 .disabled(loading || page?.previousPageCursor == nil)
+                .accessibilityIdentifier("public-server-previous")
                 Button("Next") {
                     if let cursor = page?.nextPageCursor { request = PageRequest(cursor: cursor) }
                 }
                 .disabled(loading || page?.nextPageCursor == nil)
+                .accessibilityIdentifier("public-server-next")
                 Button("Refresh") { request = PageRequest() }
                     .disabled(loading)
+                    .accessibilityIdentifier("public-server-refresh")
                 Spacer()
                 Button("Select Least Populated") {
                     selected = visibleServers.min { $0.playing < $1.playing }?.id
                 }
                 .disabled(loading || visibleServers.isEmpty)
+                .accessibilityIdentifier("public-server-least")
                 Button("Shuffle Selection") { selected = visibleServers.randomElement()?.id }
                     .disabled(loading || visibleServers.isEmpty)
+                    .accessibilityIdentifier("public-server-shuffle")
             }
 
             HStack {
@@ -80,6 +90,7 @@ struct PublicServerBrowserView: View {
                     if let selected { copy(selected) }
                 }
                 .disabled(selected == nil)
+                .accessibilityIdentifier("public-server-copy")
                 Button("Open Experience on Roblox") {
                     guard let destination = try? ExperienceDestination(input: placeID) else { return }
                     openURL(destination.url) { accepted in
@@ -90,6 +101,7 @@ struct PublicServerBrowserView: View {
                 }
                 Spacer()
                 Button("Done") { dismiss() }.keyboardShortcut(.cancelAction)
+                    .accessibilityIdentifier("public-server-done")
             }
             Text("Sorting and selection use this page. Pick a server on Roblox to join.")
                 .foregroundStyle(.secondary)
