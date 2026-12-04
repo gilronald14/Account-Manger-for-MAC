@@ -30,3 +30,6 @@ Primary sources reviewed December4,2026:
 - [Apple quarantine resource key](https://developer.apple.com/documentation/foundation/urlresourcekey/quarantinepropertieskey) and [quarantine type](https://developer.apple.com/documentation/coreservices/klsquarantinetypewebdownload).
 
 Seven synthetic tests and full ARM64/native no-release regression are pending. No published stable release exists at the last check; no release is fabricated or published to obtain a live download result. This remains an explicit live end-to-end validation limit. The app does not alter organizer data during downloads; preserve a metadata backup and review release notes before manually installing a future build.
+
+
+First staged run47254467826 at17afb004 passed all82 XCTest+3 orchestration,package integrity and packaged workspace/restart. Optional live update check encountered a correctly reported GitHub rate limit; its availability-only probe failed and no package artifact was uploaded. The probe now verifies that exact expected rate-limit state,no release/download action and recovered manual button,while explicitly reporting live availability/binary transfer NOT RUN. Independent source review found no blocker and executed no tests. Complete corrected pipeline remains pending.

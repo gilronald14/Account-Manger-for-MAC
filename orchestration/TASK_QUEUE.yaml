@@ -793,12 +793,13 @@
         "V13-511"
       ],
       "status": "IN_PROGRESS",
-      "attempts": 1,
+      "attempts": 2,
       "acceptance": "Strict official release asset destinations,bounded manual download,hash/integrity checks and safe failure/cancel handling; signing/publishing/live stable release proof separate.",
       "tests": "Focused synthetic asset/integrity/network tests,native states where available,full ARM64.",
       "evidence": [
         "Independent functional source/spec audit confirms current release checker has no asset/digest/download workflow. Missing stable release blocks live E2E proof,not implementation.",
-        "Bounded manual asset workflow prepared:exact ARM64 ZIP/DMG names,official URL/tag/digest allowlist,newer-version guard,100MiB/120s limits,64KiB streaming,private temporary files,SHA-256 before save/quarantine/atomic overwrite,cancellation and cleanup. Seven synthetic tests expected82 total; no new-source result or live stable release download claimed."
+        "Bounded manual asset workflow prepared:exact ARM64 ZIP/DMG names,official URL/tag/digest allowlist,newer-version guard,100MiB/120s limits,64KiB streaming,private temporary files,SHA-256 before save/quarantine/atomic overwrite,cancellation and cleanup. Seven synthetic tests expected82 total; no new-source result or live stable release download claimed.",
+        "17afb004 full47254467826 passed82 XCTest+3 orchestration,all7synthetic downloader tests,ARM64/app/ad hoc signature/mountedDMG/ZIP/SHA and packagedworkspace/restart. Optional live UI stopped on actual correctly displayed GitHub rate limit because probe expected availability only. No package artifact uploaded after this failure. Source reviewer found no concrete blocker,executed no tests. Add exact rate-limit UI assertions,no review/download actions and explicit availability/transfer NOTRUN; preserve no-release/newer/no-downgrade assertions."
       ],
       "blockers": [],
       "updated": "2026-12-04"

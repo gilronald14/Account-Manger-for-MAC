@@ -25,10 +25,15 @@ on run argv
     if statusNode is missing value then error "Bounded update check did not complete"
     tell application "System Events" to set statusText to value of attribute "AXValue" of statusNode as text
     set isAvailable to statusText starts with "A newer published REA release is available:"
-    if statusText is not "No published stable REA release is available." and not (statusText starts with "No newer stable release found.") and not isAvailable then error "Live release check unavailable: " & statusText
+    set isRateLimited to statusText is "GitHub is limiting update checks. Wait before trying again."
+    if statusText is not "No published stable REA release is available." and not (statusText starts with "No newer stable release found.") and not isAvailable and not isRateLimited then error "Live release check unavailable: " & statusText
     set releaseLink to my matchingElement(p, "view-published-release", "")
     if isAvailable and releaseLink is missing value then error "Newer release lacks review link"
     if not isAvailable and releaseLink is not missing value then error "Unavailable or older release offered a review link"
+    set downloadButton to my matchingElement(p, "download-published-release", "")
+    if isAvailable and downloadButton is missing value then error "Newer release lacks download availability control"
+    if not isAvailable and downloadButton is not missing value then error "Unavailable or older release offered a download"
+    if isRateLimited then log "Live stable-release availability and binary transfer: NOT RUN (provider rate limited); exact accessible rate-limit message and absence of release/download actions verified."
     set becameEnabled to false
     repeat 20 times
         if my verifyEnabled(checkButton) then

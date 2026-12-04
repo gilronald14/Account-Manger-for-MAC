@@ -160,3 +160,7 @@ v13_merged_main: 97935eb0c36cb9eb569a101ccb9ae4fafa6e6dc7 pushed with preserved 
 v13_exact_main_corrected: e1d81776215f8a151f7b901721b16c0542290fab full47252635442 PASSED75 XCTest+3 orchestration/package/GUI/restart;artifact15802243750
 v13_download_stage: bounded explicit asset/digest/download/quarantine/verified-save workflow prepared;82tests expected,no new-source pass;no install/execute/live stable release
 v13_ordering_progress: nativecolumns47252965029 PASSED separate exact resize/restart and real reorder/post-reorder187pt baseline/restart;recent popup dismissal correction on5cfc2f8 awaiting result;same7de4faa app source
+
+v13_download_first_result: 17afb004 run47254467826 passed82tests+3orchestration/package/GUI;optional live check failed on actual expected provider rate-limit state;no uploaded package artifact,not overallpassing
+v13_download_review: focused independent source review found no concrete blocker; no reviewer-executed tests; actual publishedrelease/CDN/saveUI E2E remains unverified
+v13_download_native_correction: exact rate-limit status/action absence asserted and live availability/transfer markedNOTRUN; no other error accepted asavailability; fullrerunneeded forcompletepipeline/artifact
