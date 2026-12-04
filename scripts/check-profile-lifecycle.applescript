@@ -381,6 +381,33 @@ on columnAppearance(processRef, choice)
     delay 0.5
 end columnAppearance
 
+on logLayoutNode(processRef, node, labelText)
+    if node is missing value then
+        log "LAYOUT " & labelText & " MISSING"
+        return
+    end if
+    tell application "System Events"
+        set nodePosition to position of node
+        set nodeSize to size of node
+    end tell
+    log "LAYOUT " & labelText & " x=" & (item 1 of nodePosition) & " y=" & (item 2 of nodePosition) & " w=" & (item 1 of nodeSize) & " h=" & (item 2 of nodeSize)
+end logLayoutNode
+
+on recordWorkspaceBounds(processRef, widthText)
+    tell application "System Events"
+        set mainWindow to window 1 of processRef
+        set windowPosition to position of mainWindow
+        set windowSize to size of mainWindow
+    end tell
+    log "LAYOUT WINDOW requested=" & widthText & " x=" & (item 1 of windowPosition) & " y=" & (item 2 of windowPosition) & " w=" & (item 1 of windowSize) & " h=" & (item 2 of windowSize)
+    my logLayoutNode(processRef, my findTextElement(processRef, "Accounts"), "accounts-heading")
+    my logLayoutNode(processRef, my findTextElement(processRef, "Experiences"), "experiences-heading")
+    repeat with nodeID in {"profile-search", "profile-list", "add-profile-menu", "profile-edit-button", "profile-remove-button", "hide-usernames", "order-menu", "backup-menu", "experience-search", "add-experience-button", "account-control"}
+        my logLayoutNode(processRef, my matchingElement(processRef, nodeID as text, ""), nodeID as text)
+    end repeat
+    my logLayoutNode(processRef, my matchingElement(processRef, "private-link-layout", "Open Private Server Link"), "private-link")
+end recordWorkspaceBounds
+
 on run argv
     set appPID to item 1 of argv as integer
     set fixturePath to item 2 of argv
@@ -656,6 +683,14 @@ on run argv
         if (my waitForElement(p, "profile-list", "", 12)) is missing value then error "Profile list lost after resize"
         if (my waitForElement(p, "add-experience-button", "Add Experience", 12)) is missing value then error "Experience controls lost after resize"
         do shell script "/usr/sbin/screencapture -x " & quoted form of ((do shell script "/usr/bin/printenv RUNNER_TEMP") & "/lifecycle-resized.png")
+        delay 1.5
+        my recordWorkspaceBounds(p, "700 settled")
+        do shell script "/usr/sbin/screencapture -x " & quoted form of ((do shell script "/usr/bin/printenv RUNNER_TEMP") & "/lifecycle-resized-settled.png")
+        tell application "System Events" to set size of window 1 of p to {650, 480}
+        delay 1.5
+        my recordWorkspaceBounds(p, "650 settled")
+        do shell script "/usr/sbin/screencapture -x " & quoted form of ((do shell script "/usr/bin/printenv RUNNER_TEMP") & "/lifecycle-resized-minimum.png")
+
         tell application "System Events"
             set size of window 1 of p to {850, 530}
             keystroke "," using command down
