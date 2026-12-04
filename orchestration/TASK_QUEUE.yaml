@@ -640,10 +640,11 @@
       "priority": 1,
       "agent": "V3-A09",
       "requirements": [
+        "REQ-V4-GUI-031",
         "REQ-V1-PROD-005"
       ],
       "dependencies": [],
-      "status": "REVIEW_REQUIRED",
+      "status": "VERIFIED",
       "attempts": 2,
       "acceptance": "Visible heading,search and action controls remain within narrow window; preserve resizable panes,selection,masking and keyboard behavior.",
       "tests": "Native bounds and screenshot checks at narrow/wide sizes; appropriate regression only if corrected.",
@@ -651,7 +652,8 @@
         "Hosted diagnostics capture15708428629 lifecycle-resized.png requires follow-up visual/bounds review; existing presence assertions do not certify full visibility.",
         "Read-only native geometry probe prepared for settled700/650 widths,heading/search/action coordinates and screenshots; no app code changed and no measurement result claimed.",
         "e90ee7b native probe47242026230/artifact15792335001 measured privacy toggle48/64pt tall at700/650 widths and Remove48pt versus66pt baseline at650. Heading/search AX bounds remain inside;700 capture painting anomaly not yet attributed. Shared whole-control flow layout and stricter native bounds/pointer checks prepared; new-source results pending.",
-        "59fc962 native47245483558/artifact15793018681 PASSED full control bounds at700/650,full Remove and single-line privacy labels,pointer resize700,diagnostic native Save and JSON allowlist.650 and pointer screenshots inspected readable. Focused source review no blocker. Add actual650x420 minimum-height assertion before integration; full ARM64 pending."
+        "59fc962 native47245483558/artifact15793018681 PASSED full control bounds at700/650,full Remove and single-line privacy labels,pointer resize700,diagnostic native Save and JSON allowlist.650 and pointer screenshots inspected readable. Focused source review no blocker. Add actual650x420 minimum-height assertion before integration; full ARM64 pending.",
+        "Full ARM6447245484857 at59fc962 PASSED71 XCTest+3 orchestration and app/DMG/ZIP/SHA-256 artifact15794086764,packaged GUI/restart.85c5236 native diagnostics47246153564/artifact15795055169 PASSED actual650x452 minimumouterwindow,650/700widths and pointer700; minimum screenshot inspected. Columns47246156973/artifact15794412571 PASSED keyboard/edit/filter/masking/JobIDcopy/groupcopy,real resize155->185,restart/preferences/List/Table transitions and custom Light/Dark theme. No app source changes after59fc962."
       ],
       "blockers": [],
       "updated": "2026-12-04"

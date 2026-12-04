@@ -63,3 +63,6 @@ Integrated0.4.2 app source3b70c07 passed63 XCTest +3 orchestration in ARM64 run4
 V13 runtime97f4b8c passed66 XCTest+3 orchestration47081572888. Public Job ID validation,normalization,stale Place association rejection,explicit replacement/clearing,restart,backup and List/Columns copy masking passed native metadata47088543970 and columns47088547958. A saved reference does not prove server availability,joining or authentication. Narrow700x480 layout capture is under bounds review; presence-only assertions are not full visual acceptance.
 
 Manual stable checking passed71-test full ARM6447238511816 at1e37043,including explicit packaged live no-release GUI. Newer-release URI/version states have model/source coverage; no actual release download or installation is claimed. Source/model changes do not enable Multi Roblox.
+
+
+Workspace resizing: hosted whole-control wrapping verified at650/700widths and actual650×452minimumouterwindow; pointer700 and native columns regression passed. See docs/WORKSPACE_LAYOUT.md. Whole VoiceOver/locale/text-size and physical M1 remain unverified.

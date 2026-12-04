@@ -138,3 +138,10 @@ v13_exact_main_validation: bf10933 had no automatic workflow listed; one require
 
 v13_layout_measured: probe47242026230 artifact15792335001 confirms wrapped privacy label and truncated Remove; flow layout correction staged,not validated
 v13_exact_main_result: bf109336008bc35d6d5fc446f205fbd59b82a97f full47241768154 PASSED71 XCTest+3 orchestration;artifact15792275206
+
+v13_layout_verified: shared whole-control wrapping runtime59fc962 full47245484857 PASSED71 XCTest+3 orchestration,package/DMG/ZIP/SHA-256/GUI/restart;artifact15794086764
+v13_layout_native_final: test-only85c5236 diagnostics47246153564/artifact15795055169 PASSED650/700widths,actual650x452minimumouterwindow,pointer700,wholelabel/bounds assertions and native diagnostic Save/allowlist; captures reviewed
+v13_layout_columns: 47246156973/artifact15794412571 PASSED real resize155->185,restart/visibility/masking/filter/keyboard/edit/JobIDcopy/groupcopy and List/Table/theme transitions at85c5236
+v13_layout_review: focused independent source review no blocker,no reviewer-executed tests; broader VoiceOver/text-size/locale/physical checks remain open
+v13_layout_hosted_sample: 79184KiB resident,0.00percentCPU over5.07s; not physical M1,cold-start,peak or thermal evidence
+v13_next_assignment: optional native public-server interaction coverage using official unauthenticated endpoint,no browser handoff or Player join; RC remains OPEN

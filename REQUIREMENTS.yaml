@@ -5436,15 +5436,20 @@
       "dependencies": [
         "REQ-V3-RC-013"
       ],
-      "status": "PLANNED",
+      "status": "VERIFIED",
       "references": [
-        "Sources/REA/REAApp.swift"
+        "Sources/REA/REAApp.swift",
+        "Sources/REA/ActionFlowLayout.swift",
+        "docs/WORKSPACE_LAYOUT.md"
       ],
-      "tests": [],
-      "evidence": "",
+      "tests": [
+        "scripts/check-profile-lifecycle.applescript",
+        "scripts/check-workspace-flows.applescript"
+      ],
+      "evidence": "59fc962 full ARM6447245484857 passed71 XCTest+3 orchestration,packaged GUI/restart and app/DMG/ZIP/SHA-256 artifact15794086764. Native47245483558 at59fc962 and47246153564 at test-only85c5236 verify650/700widths,actual650x452 minimumouterwindow and pointerresize700; captures15793018681/15795055169 visually reviewed. Whole action controls wrap without truncated Remove or multiline privacy label. Focused source reviewer found no blocker; no tests run by reviewer.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
-      "remaining": "No exact hosted interaction evidence found at the audited baseline.",
-      "updated": "2026-11-30"
+      "remaining": "Whole VoiceOver,all text-size/theme/locale combinations and physical M1 remain unverified; narrow proof is native hosted default text/palette only.",
+      "updated": "2026-12-04"
     },
     {
       "id": "REQ-V4-GUI-032",

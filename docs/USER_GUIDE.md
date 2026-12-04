@@ -33,3 +33,6 @@ Open **Settings → Appearance** for System, Light or Dark mode and native accen
 Use **Command-N** to create a local profile, **Command-F** to focus profile search, and **Return** in search to move focus to the profile list. Select a profile with the arrow keys and use **Command-E** to edit it. **Return** saves a valid editor, **Escape** cancels, and **Command-comma** opens Settings. Workspace commands are disabled while a modal sheet is active.
 
 Use **General → Check for Updates** to check published stable versions. No published release is a normal result. A newer version offers its GitHub release and notes page for your review. **Browse REA Builds** opens development builds separately. Checks do not download,install or rewrite organizer data. Keep backups before manually changing builds; package integrity and signing remain separate checks.
+
+
+When the workspace is narrow,action controls wrap onto another row so their labels remain readable. Drag the window edge or pane divider to resize the workspace.

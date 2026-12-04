@@ -51,3 +51,10 @@ Runtime97f4b8c passed66 XCTest+3 orchestration and full ARM64 packaging470815728
 ## Manual update-check checkpoint
 
 1e37043 passed71 XCTest+3 orchestration and ARM6447238511816,artifact15790176044 (0.4.2 build7). Explicit packaged native checking correctly handled the live404/no-stable-release case; source/model tests cover version precedence,hostile destinations,other HTTP outcomes and old consumer mappings. Focused source review found no blocker. This closes two narrow checking records,not the broad download/integrity/install system. Narrow-layout bounds,broader server GUI/accessibility and final audit still keep RC02/RC13/RC24/RC25 open. Physical M1/live Player remain NOT RUN; Multi Roblox remains BLOCKED.
+
+
+## V13 narrow workspace correction — December 4, 2026
+
+Runtime59fc962 passed71 XCTest+3 orchestration and full ARM6447245484857/artifact15794086764. Whole-control wrapping corrects measured Remove truncation and multiline privacy labels. Test-only85c5236 native diagnostics47246153564/artifact15795055169 passed650/700widths,actual650×452minimumouterwindow and pointer700; screenshots inspected readable. Native columns47246156973/artifact15794412571 passed preserved selection/edit/filter/keyboard/privacy/copy/restart/theme behavior and header resize155→185. Focused source review found no blocker and executed no tests. Details:docs/WORKSPACE_LAYOUT.md.
+
+One narrow resizing record is VERIFIED. Registry416 overlapping records:190 planned,109 implemented,82 verified,13 adapted,18 blocked,4 restricted. Public-server GUI,broader accessibility and final independent whole-product review remain open. RC stays OPEN; physical M1/live Player NOT RUN and Multi Roblox BLOCKED/NOT DELIVERED.
