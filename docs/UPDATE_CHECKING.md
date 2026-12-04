@@ -1,0 +1,16 @@
+# Manual published-release checking
+
+General settings offer Check for Updates and the existing Browse REA Builds link. The check runs only after an explicit click. It reads the authorized repository's public latest stable release; no account metadata,Roblox session or credentials are sent. No release is a normal result. Newer releases offer a canonical project release/notes link; equal or older versions do not offer it. Development builds remain on the separate Actions page.
+
+Semantic Versioning precedence includes numeric component ordering,prerelease identifiers and ignored build metadata,with bounded ASCII parsing and an optional v tag prefix. Draft and prerelease responses are rejected even if the provider mislabels the tag. Response destinations must match the exact project release path; the browser link is reconstructed locally. The shared reader retains its262144-byte limit,request/resource timeouts,ephemeral credential-free configuration,redirect rejection and invalidation. HTTP404 has a separate internal result; existing public-server and avatar failure mappings remain unavailable. HTTP429 and403 with GitHub rate-limit headers are reported as rate-limited. There are no automatic retries or background checks. View cancellation/generation guards discard obsolete completion.
+
+This implements release discovery and user-controlled release-note navigation. It does not verify or install release binaries. Verified download,production signing/notarization and optional beta distribution remain separate original requirements. User data is not rewritten during checks.
+
+Five focused tests cover SemVer/hostile versions,stable payload and canonical URL validation,no downgrade/credential-free requests,HTTP outcomes with existing consumer mappings,and cancellation before networking. Existing transport assertions remain unchanged. A manually enabled full ARM64 workflow probe uses the actual packaged app and bundled version,then tests the accessible check control,status,release-link availability and separate development navigation. It fails rather than silently passing if GUI authorization or the live provider is unavailable. No new-source passing result is claimed yet.
+
+Primary references reviewed December4,2026:
+- [GitHub latest published release API](https://docs.github.com/en/rest/releases/releases#get-the-latest-release)
+- [GitHub REST rate limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api)
+- [Semantic Versioning2.0.0](https://semver.org/spec/v2.0.0.html)
+
+The live unauthenticated endpoint returned404 during research. No stable release was published for testing.

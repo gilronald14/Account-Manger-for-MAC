@@ -1,11 +1,11 @@
 milestone: 0.4.2-v13-integrated-public-job-reference
-branch: main
+branch: codex/v13-update-checking
 previous_verified_commit: e94dff61fe38eed618d909ab395a3c2483d4caaa
 previous_verified_run: 47026373961
-verified_artifact: 15708465293
+verified_artifact: 15788059060
 current_app_commit: 97f4b8cbf8e099bea0c6dd4eee1aa83a84ff3481
-current_validation_revision: 1aac2f0a02b3d2f592034404d7bb3c7f7414b553
-current_full_arm64_run: 47081572888
+current_validation_revision: 50ae184833009339d5147560f81611250fd099c8
+current_full_arm64_run: 47236854583
 automated_tests: 66 XCTest and3 orchestration passed; credential scan,416-record validation,ARM64 ad hoc app,mounted DMG,ZIP andSHA-256 passed
 favorites_gui_run: 47016514700
 unreadable_gui_run: 47016513083
@@ -88,7 +88,7 @@ v121_avatar_accessibility: explicit labeled image element and public-avatar-imag
 columns_visual_review: Light/Dark custom palette captures from15705077378 inspected in memory; readable foreground/selection and native headers; no physical-display or whole VoiceOver claim
 v121_requirement_review: independent reviewer read exact source/assertions/logs and supported three narrow hosted promotions; no tests executed by reviewer
 current_requirement_counts: 416 records;193 PLANNED,109 IMPLEMENTED,79 VERIFIED,13 ADAPTED,18 BLOCKED,4 RESTRICTED; overlapping records, not feature counts
-integration_validation: staged full66+3 and nine native suites passed; one exact-main integration workflow will run after guarded push
+integration_validation: exact main50ae184 passed full66+3 ARM6447236854583 and automatic favorites47236854595; artifact15788059060
 history_note: older v11/v12/v121 fields above are chronological snapshots; current_app_commit/current_full_arm64_run and latest named evidence take precedence
 
 public_job_stage: integrated verified local UUID reference with preferred Place ID; no actual server availability,join or authenticated identity claim
@@ -120,3 +120,8 @@ v13_final_native: metadata47088543970,columns47088547958,diagnostics47088539617 
 v13_other_native: Appearance47083828809,recovery47083833847,favorites47084532218,groups47084537984,selection47084542458,unreadable47084547316 PASSED at56a973b; same97f4b8c app source
 v13_job_review: earlier focused reviewer found and rechecked stale-pair fix; current source/diff review finds no unresolved Job ID source blocker; not whole-product independent acceptance
 v13_layout_followup: inspect700x480 narrow-window capture15708428629 lifecycle-resized.png for account header/search clipping and wrapping; validate native bounds before deciding correction; no claim of complete visual acceptance
+
+v13_update_stage: isolated manual stable-release metadata checker; expected71 Swift tests,not yet executed; app bundle0.4.2 build7 staged only
+v13_update_live_state: unauthenticated public latest-release endpoint returned404 on2026-12-04; no stable release created or published
+v13_update_network: existing bounded no-cookie/no-credential/no-cache/no-redirect reader retained; internal404 distinguished,403 rate-limit headers recognized; old public server/avatar mappings tested
+v13_update_next: run one full ARM64 workflow with check_public_updates=true against packaged app; inspect actual results and review new source before integration

@@ -2262,13 +2262,21 @@
       "description": "Update checking.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "IMPLEMENTED",
+      "references": [
+        "Sources/REACore/ReleaseChecker.swift",
+        "Sources/REA/ReleaseUpdateView.swift",
+        "Sources/REA/PreferencesView.swift",
+        "docs/UPDATE_CHECKING.md"
+      ],
+      "tests": [
+        "Tests/REACoreTests/ReleaseCheckerTests.swift",
+        "scripts/check-update-ui.applescript"
+      ],
+      "evidence": "User-initiated official stable-release metadata checking staged; SemVer precedence,no-release/rate-limit/error states,canonical repository links and packaged native UI probe prepared; not executed yet.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
-      "updated": "2026-11-30"
+      "remaining": "Run71-test ARM64 workflow with explicit packaged live check,review shared transport changes and verify actual results. This is metadata/release-notes navigation,not authenticated binary download,signature verification or installation.",
+      "updated": "2026-12-04"
     },
     {
       "id": "REQ-V2-SET-002",
@@ -2614,13 +2622,21 @@
       "description": "Update checking.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "IMPLEMENTED",
+      "references": [
+        "Sources/REACore/ReleaseChecker.swift",
+        "Sources/REA/ReleaseUpdateView.swift",
+        "Sources/REA/PreferencesView.swift",
+        "docs/UPDATE_CHECKING.md"
+      ],
+      "tests": [
+        "Tests/REACoreTests/ReleaseCheckerTests.swift",
+        "scripts/check-update-ui.applescript"
+      ],
+      "evidence": "User-initiated official stable-release metadata checking staged; SemVer precedence,no-release/rate-limit/error states,canonical repository links and packaged native UI probe prepared; not executed yet.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
-      "updated": "2026-11-30"
+      "remaining": "Run71-test ARM64 workflow with explicit packaged live check,review shared transport changes and verify actual results. This is metadata/release-notes navigation,not authenticated binary download,signature verification or installation.",
+      "updated": "2026-12-04"
     },
     {
       "id": "REQ-V2-MISC-006",

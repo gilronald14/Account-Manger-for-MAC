@@ -622,11 +622,13 @@
       "dependencies": [
         "V12-506"
       ],
-      "status": "PENDING",
-      "attempts": 0,
+      "status": "REVIEW_REQUIRED",
+      "attempts": 1,
       "acceptance": "Missing stable releases are a successful no-release state; explicit accessible check only,strict official destinations,no automatic download/execution; focused model and native packaged GUI evidence.",
       "tests": "Focused version/provider tests plus full ARM64 and optional packaged live update UI check.",
-      "evidence": [],
+      "evidence": [
+        "First implementation prepared on isolated update branch;71 Swift tests expected. No new-source test or native update result claimed. Live public latest-release endpoint returned404 on2026-12-04."
+      ],
       "blockers": [],
       "updated": "2026-12-04"
     },

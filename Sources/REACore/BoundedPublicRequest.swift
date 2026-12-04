@@ -2,7 +2,7 @@ import Foundation
 
 /// Cookie-free public reads, bounded bodies and no redirect handoff.
 enum BoundedPublicRequest {
-    enum Failure: Error { case unavailable, rateLimited, oversized }
+    enum Failure: Error { case unavailable, rateLimited, oversized, notFound }
 
     static func load(_ request: URLRequest, configuration: URLSessionConfiguration,
                      onRedirectDecision: (@Sendable (URLRequest?) -> Void)? = nil) async throws -> Data {
@@ -16,7 +16,12 @@ enum BoundedPublicRequest {
 
         let (bytes, response) = try await session.bytes(for: request)
         guard let http = response as? HTTPURLResponse else { throw Failure.unavailable }
-        if http.statusCode == 429 { throw Failure.rateLimited }
+        if http.statusCode == 429 || (http.statusCode == 403 &&
+            (http.value(forHTTPHeaderField: "X-RateLimit-Remaining") == "0" ||
+             !(http.value(forHTTPHeaderField: "Retry-After") ?? "").isEmpty)) {
+            throw Failure.rateLimited
+        }
+        if http.statusCode == 404 { throw Failure.notFound }
         guard http.statusCode == 200 else { throw Failure.unavailable }
 
         var data = Data()

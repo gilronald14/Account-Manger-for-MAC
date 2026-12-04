@@ -88,6 +88,8 @@ struct PreferencesView: View {
                 Link("Browse REA Builds", destination: URL(string:
                     "https://github.com/gilronald14/Account-Manger-for-MAC/actions/workflows/mac.yml"
                 )!)
+                .accessibilityIdentifier("browse-rea-builds")
+                ReleaseUpdateView()
                 Button("Reset Preferences") { confirmReset = true }
                     .accessibilityIdentifier("settings-reset-preferences")
             }

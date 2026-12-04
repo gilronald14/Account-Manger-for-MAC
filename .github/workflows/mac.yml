@@ -6,6 +6,10 @@ on:
   pull_request:
   workflow_dispatch:
     inputs:
+      check_public_updates:
+        type: boolean
+        default: false
+        description: Run an explicit live public release check in the packaged app
       arm64_runner:
         type: choice
         options: [macos-15, macos-26]
@@ -39,6 +43,17 @@ jobs:
         run: bash scripts/package-mac.sh
       - name: Smoke test packaged app startup
         run: bash scripts/check-app-startup.sh
+      - name: Check published release UI in packaged app
+        if: inputs.check_public_updates == true
+        run: bash scripts/check-update-ui.sh
+      - name: Preserve update UI capture
+        if: always() && inputs.check_public_updates == true
+        uses: actions/upload-artifact@v4
+        with:
+          name: packaged-update-ui
+          path: ${{ runner.temp }}/update-check-*.png
+          if-no-files-found: ignore
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         with:
           name: REA-Account-Manager-arm64

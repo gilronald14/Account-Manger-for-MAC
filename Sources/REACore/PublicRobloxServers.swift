@@ -82,7 +82,7 @@ public enum PublicRobloxServers {
             return try decodePage(data)
         } catch let failure as BoundedPublicRequest.Failure {
             switch failure {
-            case .unavailable: throw Failure.unavailable
+            case .unavailable, .notFound: throw Failure.unavailable
             case .rateLimited: throw Failure.rateLimited
             case .oversized: throw Failure.invalidPage
             }
