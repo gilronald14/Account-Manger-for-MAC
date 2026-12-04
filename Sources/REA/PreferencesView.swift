@@ -204,6 +204,10 @@ struct PreferencesView: View {
                     return
                 }
                 HandoffNotifications.disable()
+                UserDefaults.standard.set(false, forKey: "developerDiagnostics")
+                UserDefaults.standard.set(false, forKey: "verboseDiagnostics")
+                DeveloperDiagnostics.shared.clear()
+                NotificationCenter.default.post(name: .reaClearPublicImages, object: nil)
                 UserDefaults.standard.set(false, forKey: "disablePublicImages")
                 UserDefaults.standard.set(false, forKey: "showLocalAge")
                 UserDefaults.standard.set(false, forKey: "shufflePrefersLeast")

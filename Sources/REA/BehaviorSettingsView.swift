@@ -48,7 +48,7 @@ struct BehaviorSettingsView: View {
     var body: some View {
         Form {
             Section("Startup") {
-                Button(loginStatus == .notRegistered ? "Enable Launch at Login" : "Disable Launch at Login") {
+                Button(loginStatus == .notFound ? "Launch at Login Unavailable" : (loginStatus == .notRegistered ? "Enable Launch at Login" : "Disable Launch at Login")) {
                     do {
                         if SMAppService.mainApp.status == .notRegistered {
                             try SMAppService.mainApp.register()

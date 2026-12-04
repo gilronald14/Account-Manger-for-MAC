@@ -46,6 +46,7 @@ struct PublicAvatarView: View {
         }
         .onChange(of: disablePublicImages) { _ in reset() }
         .onChange(of: userID) { _ in reset() }
+        .onReceive(NotificationCenter.default.publisher(for: .reaClearPublicImages)) { _ in reset() }
         .onDisappear { reset() }
     }
 

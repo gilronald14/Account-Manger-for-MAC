@@ -366,9 +366,8 @@ private struct OrganizerView: View {
         let editing = accounts.first { selected.contains($0.id) && visibleIDs.contains($0.id) }
         let moveID = manualAccountOrder && search.isEmpty && selected.count == 1 ? editing?.id : nil
         return VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                if showPanelHeaders { Text("Accounts").font(.title2.bold()) }
-                Spacer()
+            if showPanelHeaders { Text("Accounts").font(.title2.bold()) }
+            ActionFlowLayout {
                 Menu("Order") {
                     Toggle("Manual Profile Order", isOn: $manualAccountOrder)
                     Toggle("Sort by Last Browser Handoff", isOn: $sortByRecentHandoff)
@@ -641,6 +640,7 @@ private struct OrganizerView: View {
     private func openExperience(_ url: URL, experience: Experience) {
         let profileID = singleSelectedAccount?.id
         openURL(url) { accepted in
+            DeveloperDiagnostics.shared.record(accepted ? .browserAccepted : .browserRejected)
             handoff = accepted ? "Experience link handed to your browser." : "Could not open your browser."
             publicDestinationLabel = accepted ? experience.name : nil
             guard accepted else { return }
@@ -796,6 +796,7 @@ private struct OrganizerView: View {
             throw KeychainStore.WriteError.changed
         }
         organizer = draft
+        DeveloperDiagnostics.shared.record(.metadataSaved)
     }
 }
 

@@ -13,3 +13,9 @@ Date region applies to metadata dates and Last Browser Handoff table text; exist
 Shuffle Prefers Least changes only candidate choice on the currently displayed,filtered public-server page. Equal-lowest candidates are randomly selected; ordinary shuffle remains default. Selection is not server joining.
 
 Existing recent-limit, appearance, privacy, history, explicit update checks, Keychain and recovery settings remain. Launch delay for unavailable batch Player launching remains dependent; no fake working control was added. Real login-item approval/next-login, owner notification permission/delivery, physical M1 and live Player require external testing. RC remains OPEN.
+
+## Developer controls and staged evidence
+
+Diagnostics adds two explicit off-by-default opt-ins. Verbose events accept only three fixed enum codes (browser accepted/rejected, local metadata saved), bounded to50 in memory; no arbitrary values or error strings. Turning off/reset clears events. Diagnostic JSON remains exactly the existing five-field allowlist. Current preview clearing is a local notification that cancels/invalidates avatars; no persistent/game-thumbnail cache is claimed. Explicit Finder support-folder action creates only REA's0700directory and rejects an existing symlink/non-directory.
+
+Settings runtime d7330eb passed84XCTest+3/fullARM6447282560969/artifact15816825299. Native behavior47283125738 at1307901 passed off-default checks,date/image/inactivity/shuffle changes,persistence and confirmed reset over two normal restarts;capture15816520883 inspected. It intentionally did not register login items,request notification permission,fetch avatars or run Player. Source review identified the missing public-server notification caller (corrected) and new utility-menu narrow header risk (wrapping correction pending native bounds). New developer controls/utilities require latest-stage regression; earlier tests do not certify new changes.

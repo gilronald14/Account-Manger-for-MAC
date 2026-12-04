@@ -402,7 +402,7 @@ on recordWorkspaceBounds(processRef, widthText)
     log "LAYOUT WINDOW requested=" & widthText & " x=" & (item 1 of windowPosition) & " y=" & (item 2 of windowPosition) & " w=" & (item 1 of windowSize) & " h=" & (item 2 of windowSize)
     my logLayoutNode(processRef, my findTextElement(processRef, "Accounts"), "accounts-heading")
     my logLayoutNode(processRef, my findTextElement(processRef, "Experiences"), "experiences-heading")
-    repeat with nodeID in {"profile-search", "profile-list", "add-profile-menu", "profile-edit-button", "profile-remove-button", "hide-usernames", "order-menu", "backup-menu", "experience-search", "add-experience-button", "account-control"}
+    repeat with nodeID in {"profile-search", "profile-list", "add-profile-menu", "profile-edit-button", "profile-remove-button", "hide-usernames", "order-menu", "backup-menu", "profile-utilities-menu", "order-menu", "experience-search", "add-experience-button", "account-control"}
         my logLayoutNode(processRef, my matchingElement(processRef, nodeID as text, ""), nodeID as text)
     end repeat
     my logLayoutNode(processRef, my matchingElement(processRef, "open-private-invitation", "Open Private Server Link"), "private-link")
@@ -562,6 +562,56 @@ on run argv
         set p to first application process whose unix id is appPID
         set frontmost of p to true
     end tell
+    if phase is "utilities-set" then
+        my createProfile(p, "guiutility_first", "Utility Profile", "Utility Team")
+        my editProfile(p, "Utility Profile")
+        my details(p)
+        my lifecycleInput(p, "profile-description", "First")
+        my saveEditor(p)
+        my createProfile(p, "guiutility_other", "Excluded Profile", "Other Team")
+        set editButton to my waitForElement(p, "profile-edit-button", "Edit", 12)
+        if not (my selectProfileRow(p, "Utility Profile", editButton)) then error "Utility selection failed"
+        repeat with appendValue in {"Second", "Third"}
+            my pressMenuItem(p, "profile-utilities-menu", "Profile Utilities", "Append Description…")
+            my lifecycleInput(p, "append-description-text", appendValue as text)
+            my pressIdentifier(p, "confirm-append-description", "Append", 12)
+            delay 0.3
+        end repeat
+        my editProfile(p, "Utility Profile")
+        my details(p)
+        set descriptionNode to my waitForElement(p, "profile-description", "", 12)
+        tell application "System Events"
+            if (value of attribute "AXValue" of descriptionNode as text) is not "FirstSecondThird" then error "Native append inserted or replaced text"
+        end tell
+        my pressIdentifier(p, "entry-cancel-button", "Cancel", 12)
+        my pressMenuItem(p, "backup-menu", "Backup", "Export Selected Profile Metadata…")
+        if not (my waitUntilText(p, "Export local data?", 12)) then error "Scoped export warning missing"
+        tell application "System Events" to key code 36
+        delay 0.6
+        set selectedPath to (do shell script "/usr/bin/dirname " & quoted form of fixturePath) & "/REA Selected Metadata.json"
+        my chooseLifecyclePath(p, selectedPath, "Export")
+        delay 0.5
+        my groupAction(p, "Utility Team", "Export Group Metadata…")
+        if not (my waitUntilText(p, "Export local data?", 12)) then error "Group export warning missing"
+        tell application "System Events" to key code 36
+        delay 0.6
+        set groupPath to (do shell script "/usr/bin/dirname " & quoted form of fixturePath) & "/REA Group Metadata.json"
+        my chooseLifecyclePath(p, groupPath, "Export")
+        delay 0.5
+        do shell script "/usr/sbin/screencapture -x " & quoted form of ((do shell script "/usr/bin/printenv RUNNER_TEMP") & "/lifecycle-utilities.png")
+        return "Native append concatenation and explicit selected/group metadata Save panels executed."
+    end if
+    if phase is "utilities-restart" or phase is "utilities-final" then
+        my editProfile(p, "Utility Profile")
+        my details(p)
+        set descriptionNode to my waitForElement(p, "profile-description", "", 12)
+        tell application "System Events"
+            if (value of attribute "AXValue" of descriptionNode as text) is not "FirstSecondThird" then error "Append did not persist"
+        end tell
+        my pressIdentifier(p, "entry-cancel-button", "Cancel", 12)
+        if not (my waitUntilText(p, "Excluded Profile", 12)) then error "Scoped export altered unrelated profile"
+        return "Append and unrelated profile survived normal restart; scoped JSON validated separately."
+    end if
     if phase is "behavior-set" then
         my createProfile(p, "guibehavior_v14", "Behavior Profile", "")
         my editProfile(p, "Behavior Profile")
@@ -587,6 +637,7 @@ on run argv
         set choiceNode to my lifecycleContextItem(p, "United Kingdom")
         if choiceNode is missing value then error "Region choice missing"
         tell application "System Events" to perform action "AXPress" of choiceNode
+        delay 0.6
         do shell script "/usr/sbin/screencapture -x " & quoted form of ((do shell script "/usr/bin/printenv RUNNER_TEMP") & "/lifecycle-behavior-set.png")
         tell application "System Events" to keystroke "w" using command down
         set loadNode to my waitForElement(p, "load-public-avatar", "", 12)

@@ -184,3 +184,7 @@ v14_next: finish focused research review and remaining ordinarysettings plusnati
 v14_settings_stage: d7330eb00484cab5ebd2f0a8497dccaedc05e7f7 hostedARM6447282560969 pending;nativeSMAppService optin,notificationoptin,image-disable,date/local-age/shuffle wiring;no permission or login activation tests
 v14_settings_review: source-only independent review no securityblocker;identified publicserverhandoff notificationcaller omission corrected in nextstage;no executed tests
 v14_metadata_stage: append uses validated existing edit;selected/group export uses bounded version2 backup with onlyscopedgroups/no favorites/history;newfocusedtests/nativeworkflow pending
+
+v14_settings_base_verified: d7330eb full47282560969 SUCCESS84XCTest+3orchestration/ARM64/package/workspace/restart;artifact15816825299;sample79936KiB/0percentCPU5.01s hostedonly
+v14_behavior_native_verified: 1307901 behavior47283125738 SUCCESS optin-defaults/date/images/localage/shuffle/persistence/reset over2normalrestarts;capture15816520883 inspected;no loginregistration,permissionrequest,imagefetch or Player
+v14_final_stage_pending: fixed utilityheader to separate heading plusActionFlowLayout;newboundedfixed-enum diagnostics/supportfolder/cacheclear andnative utilities assertions;full/nativebounds/behavior/utility checks required;no newpassclaimed

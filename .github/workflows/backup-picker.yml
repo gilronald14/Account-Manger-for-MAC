@@ -4,7 +4,7 @@ on:
     inputs:
       suite:
         type: choice
-        options: [appearance, recovery, favorites, keychain, unreadable, core, metadata, groups, selection, diagnostics, window, avatar-live, columns, avatar-ui, public-servers, recent, behavior]
+        options: [appearance, recovery, favorites, keychain, unreadable, core, metadata, groups, selection, diagnostics, window, avatar-live, columns, avatar-ui, public-servers, recent, behavior, utilities]
         default: appearance
       diagnostic_runner:
         type: choice
@@ -35,7 +35,7 @@ jobs:
         if: inputs.suite == 'keychain'
         run: swift test --filter RecoveryTests
       - name: Compile lifecycle automation
-        if: inputs.suite == 'metadata' || inputs.suite == 'groups' || inputs.suite == 'selection' || inputs.suite == 'diagnostics' || inputs.suite == 'window' || inputs.suite == 'columns' || inputs.suite == 'avatar-ui' || inputs.suite == 'recent' || inputs.suite == 'behavior'
+        if: inputs.suite == 'metadata' || inputs.suite == 'groups' || inputs.suite == 'selection' || inputs.suite == 'diagnostics' || inputs.suite == 'window' || inputs.suite == 'columns' || inputs.suite == 'avatar-ui' || inputs.suite == 'recent' || inputs.suite == 'behavior' || inputs.suite == 'utilities'
         run: osacompile -o "$RUNNER_TEMP/rea-lifecycle.scpt" scripts/check-profile-lifecycle.applescript
       - name: Compile public server interaction automation
         if: inputs.suite == 'public-servers'
@@ -645,7 +645,7 @@ jobs:
               return "Native backup recovery, persisted description, manual account reorder and group reorder passed."
           end run
           '''
-          if os.environ["REA_GUI_SUITE"] in {"metadata", "groups", "selection", "diagnostics", "window", "columns", "avatar-ui", "recent", "behavior"}:
+          if os.environ["REA_GUI_SUITE"] in {"metadata", "groups", "selection", "diagnostics", "window", "columns", "avatar-ui", "recent", "behavior", "utilities"}:
               body = Path("scripts/check-profile-lifecycle.applescript").read_text()
           if os.environ["REA_GUI_SUITE"] == "public-servers":
               body = Path("scripts/check-public-servers.applescript").read_text()
@@ -669,13 +669,13 @@ jobs:
             osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture"
             exit 0
           fi
-          if [[ "$REA_GUI_SUITE" =~ ^(metadata|groups|selection|diagnostics|window|columns|avatar-ui|recent|behavior)$ ]]; then
+          if [[ "$REA_GUI_SUITE" =~ ^(metadata|groups|selection|diagnostics|window|columns|avatar-ui|recent|behavior|utilities)$ ]]; then
             lifecycle_phases="set restart final"
             if [ "$REA_GUI_SUITE" = diagnostics ]; then lifecycle_phases="set"; fi
             for phase in $lifecycle_phases; do
               osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture" "$REA_GUI_SUITE-$phase"
               if [ "$phase" != final ] && [ "$REA_GUI_SUITE" != diagnostics ]; then
-                if [ "$REA_GUI_SUITE" = window ] || [ "$REA_GUI_SUITE" = columns ] || [ "$REA_GUI_SUITE" = avatar-ui ] || [ "$REA_GUI_SUITE" = recent ] || [ "$REA_GUI_SUITE" = behavior ]; then
+                if [ "$REA_GUI_SUITE" = window ] || [ "$REA_GUI_SUITE" = columns ] || [ "$REA_GUI_SUITE" = avatar-ui ] || [ "$REA_GUI_SUITE" = recent ] || [ "$REA_GUI_SUITE" = behavior ] || [ "$REA_GUI_SUITE" = utilities ]; then
                   osascript "$RUNNER_TEMP/picker.applescript" "$app_pid" "$fixture" window-quit
                   for attempt in {1..20}; do
                     if ! kill -0 "$app_pid" 2>/dev/null; then break; fi
@@ -694,6 +694,23 @@ jobs:
                 sleep 4
               fi
             done
+            if [ "$REA_GUI_SUITE" = utilities ]; then
+              python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          for filename in ("REA Selected Metadata.json", "REA Group Metadata.json"):
+              payload = json.loads(Path(os.environ["RUNNER_TEMP"], filename).read_text())
+              assert payload["version"] == 2
+              assert len(payload["profiles"]) == 1
+              profile = payload["profiles"][0]
+              assert profile["username"] == "guiutility_first"
+              assert profile["description"] == "FirstSecondThird"
+              assert "lastUsed" not in profile and "recentPlaceIDs" not in profile
+              assert payload["favorites"] == []
+              assert [g["name"] for g in payload["groups"]] == ["Utility Team"]
+          print("Both native scoped Save exports contain only intended profile/group, correct append, no unrelated profiles/favorites/history.")
+          PY
+            fi
             if [ "$REA_GUI_SUITE" = diagnostics ]; then
               python3 - <<'PY'
           import json, os

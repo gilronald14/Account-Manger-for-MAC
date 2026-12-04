@@ -5,11 +5,31 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct DiagnosticsView: View {
+    @AppStorage("developerDiagnostics") private var developerDiagnostics = false
+    @AppStorage("verboseDiagnostics") private var verboseDiagnostics = false
+    @AppStorage("disablePublicImages") private var disablePublicImages = false
+    @ObservedObject private var diagnostics = DeveloperDiagnostics.shared
     @State private var thermalState = ProcessInfo.processInfo.thermalState
     @State private var exportError: String?
 
     var body: some View {
         Form {
+            Toggle("Enable developer diagnostics", isOn: $developerDiagnostics)
+                .accessibilityIdentifier("settings-developer-diagnostics")
+            Toggle("Verbose local event log", isOn: $verboseDiagnostics)
+                .disabled(!developerDiagnostics)
+                .accessibilityIdentifier("settings-verbose-diagnostics")
+            Text("Off by default. Up to 50 fixed event labels and timestamps in memory only; no profiles, URLs, credentials or arbitrary errors.")
+                .font(.caption).foregroundStyle(.secondary)
+            if developerDiagnostics && verboseDiagnostics {
+                ForEach(diagnostics.events.suffix(5)) { event in
+                    HStack {
+                        Text(event.time, style: .time)
+                        Text(event.code.rawValue)
+                    }.font(.caption)
+                }
+                Button("Clear Event Log") { diagnostics.clear() }
+            }
             LabeledContent("Build architecture", value: architecture)
             LabeledContent("macOS version", value: ProcessInfo.processInfo.operatingSystemVersionString)
             LabeledContent("Physical memory", value: physicalMemory)
@@ -20,6 +40,14 @@ struct DiagnosticsView: View {
             Section("Integration availability") {
                 LabeledContent("Authentication", value: "Official browser; no OAuth integration")
                 LabeledContent("Public data", value: "Explicit public profile, avatar and server actions")
+                LabeledContent("Test environment", value: testEnvironment)
+                Toggle("Disable public images", isOn: $disablePublicImages)
+                Button("Clear Public Image Cache") {
+                    NotificationCenter.default.post(name: .reaClearPublicImages, object: nil)
+                }
+                .accessibilityIdentifier("clear-public-images")
+                Text("Clears current in-memory avatar previews. No persistent avatar or game-thumbnail cache is stored.")
+                    .font(.caption).foregroundStyle(.secondary)
                 LabeledContent("Local HTTP API", value: "Not exposed")
                 LabeledContent("Multi Roblox", value: "Blocked; not delivered")
                 Text("Availability describes implemented actions, not a live provider health check.")
@@ -38,9 +66,23 @@ struct DiagnosticsView: View {
             .receive(on: RunLoop.main)) { _ in
                 thermalState = ProcessInfo.processInfo.thermalState
             }
+        .onChange(of: developerDiagnostics) { enabled in
+            if !enabled { verboseDiagnostics = false; diagnostics.clear() }
+        }
+        .onChange(of: verboseDiagnostics) { enabled in
+            if !enabled { diagnostics.clear() }
+        }
         .onAppear {
             thermalState = ProcessInfo.processInfo.thermalState
         }
+    }
+
+    private var testEnvironment: String {
+        #if DEBUG
+        return "Debug build; not physical hardware acceptance"
+        #else
+        return "Packaged build; hardware acceptance not inferred"
+        #endif
     }
 
     private func openApplicationSupport() {
