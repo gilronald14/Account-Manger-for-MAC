@@ -744,14 +744,15 @@
       "dependencies": [
         "V13-508"
       ],
-      "status": "REVIEW_REQUIRED",
+      "status": "VERIFIED",
       "attempts": 3,
       "acceptance": "Extend existing native table suite with real header reorder Group before Profile; retain width,privacy,keyboard and restart assertions.",
       "tests": "Optional manually dispatched native columns/recent suites at same7de4faa runtime; no source/product behavior changed.",
       "evidence": [
         "Test extensions prepared; no new native ordering result claimed.",
         "c60fff0 native47250723851/artifact15802900319 executed real Profile155->185 resize and Group-before-Profile drag; restart order assertion passed but width check failed. Screenshot visually shows reordered headers and wide Profile; add exact header/column AX geometry and expected/actual logs without relaxing width assertion before source attribution.",
-        "51131a4 native47251607761 measured actual Profile AX185 before reorder versus187 after moving to interior; Group/Profile order persisted. Separate original exact resized-width restart check BEFORE drag,and a new exact post-drag baseline across second restart; preserve both assertions and geometry logs,no source defect attributed."
+        "51131a4 native47251607761 measured actual Profile AX185 before reorder versus187 after moving to interior; Group/Profile order persisted. Separate original exact resized-width restart check BEFORE drag,and a new exact post-drag baseline across second restart; preserve both assertions and geometry logs,no source defect attributed.",
+        "2838236 native47252965029/artifact15801532723 PASSED exact155->185 resize and first restart,pointer Group-before-Profile reorder,post-reorder187AX baseline exactly retained through nextrestart/List-Table,and all existing privacy/edit/filter/keyboard/copy/theme assertions. No production source change; same7de4faa runtime. No source persistence defect reproduced once independent baselines were measured."
       ],
       "blockers": [],
       "updated": "2026-12-04"
@@ -768,7 +769,7 @@
       "dependencies": [
         "V13-508"
       ],
-      "status": "REVIEW_REQUIRED",
+      "status": "VERIFIED",
       "attempts": 4,
       "acceptance": "Exercise already-implemented sort after an accepted official public experience browser handoff;manual precedence,disabled menu state,List/Table and restart persistence. No login or Player use inferred.",
       "tests": "Optional manually dispatched native columns/recent suites at same7de4faa runtime; no source/product behavior changed.",
@@ -776,7 +777,8 @@
         "Test extensions prepared; no new native ordering result claimed.",
         "c60fff0 native47250726803/artifact15801635298 accepted official browser link and screenshot showsZulu beforeAlpha,then immediate exact row lookup stopped. Preserve order assertion with bounded row/position settling; no native pass or real Player use claimed.",
         "51131a4 native47251611291 bounded row/order checks passed alphabetical,recent and manual precedence; second Manual toggle menu lookup stopped. Reuse already-proven native toggle Return-dismiss behavior from column helper; retain disabled-state/order/restart assertions.",
-        "2838236 native47252968512 again passed alphabetical/recent/manual ordering,then menu reopen failed after disabled-state inspection. Native safe heading click explicitly dismisses any retained popup before opening a new toggle menu; preserve all order/disabled/restart checks. Exact integrated main e1d8177 full47252635442 PASSED75+3/package/GUI artifact15802243750."
+        "2838236 native47252968512 again passed alphabetical/recent/manual ordering,then menu reopen failed after disabled-state inspection. Native safe heading click explicitly dismisses any retained popup before opening a new toggle menu; preserve all order/disabled/restart checks. Exact integrated main e1d8177 full47252635442 PASSED75+3/package/GUI artifact15802243750.",
+        "5cfc2f8 native47253715757 PASSED actual official browser URL acceptance,alphabetical/recent/manual precedence and disabled menu state,recent preference+handoff persistence,Table/List transitions,disable-sort restoration and second restart. No screenshot artifact produced on success; logs are evidence. No authentication,accountownership or Playeruse observed."
       ],
       "blockers": [],
       "updated": "2026-12-04"
@@ -795,12 +797,13 @@
         "V13-507",
         "V13-511"
       ],
-      "status": "READY",
-      "attempts": 0,
+      "status": "IN_PROGRESS",
+      "attempts": 1,
       "acceptance": "Strict official release asset destinations,bounded manual download,hash/integrity checks and safe failure/cancel handling; signing/publishing/live stable release proof separate.",
       "tests": "Focused synthetic asset/integrity/network tests,native states where available,full ARM64.",
       "evidence": [
-        "Independent functional source/spec audit confirms current release checker has no asset/digest/download workflow. Missing stable release blocks live E2E proof,not implementation."
+        "Independent functional source/spec audit confirms current release checker has no asset/digest/download workflow. Missing stable release blocks live E2E proof,not implementation.",
+        "Bounded manual asset workflow prepared:exact ARM64 ZIP/DMG names,official URL/tag/digest allowlist,newer-version guard,100MiB/120s limits,64KiB streaming,private temporary files,SHA-256 before save/quarantine/atomic overwrite,cancellation and cleanup. Seven synthetic tests expected82 total; no new-source result or live stable release download claimed."
       ],
       "blockers": [],
       "updated": "2026-12-04"
