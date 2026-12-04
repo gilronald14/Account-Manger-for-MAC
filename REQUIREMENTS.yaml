@@ -2262,7 +2262,7 @@
       "description": "Update checking.",
       "priority": "normal",
       "dependencies": [],
-      "status": "IMPLEMENTED",
+      "status": "VERIFIED",
       "references": [
         "Sources/REACore/ReleaseChecker.swift",
         "Sources/REA/ReleaseUpdateView.swift",
@@ -2273,9 +2273,9 @@
         "Tests/REACoreTests/ReleaseCheckerTests.swift",
         "scripts/check-update-ui.applescript"
       ],
-      "evidence": "User-initiated official stable-release metadata checking staged; SemVer precedence,no-release/rate-limit/error states,canonical repository links and packaged native UI probe prepared; not executed yet.",
+      "evidence": "1e37043:71 XCTest+3 orchestration and full ARM6447238511816 passed; packaged explicit live check correctly displayed no published stable release,checked accessible status/control/link availability and Settings reopen. Screenshot15789921547 reviewed; focused independent source review found no blocker and executed no tests.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Run71-test ARM64 workflow with explicit packaged live check,review shared transport changes and verify actual results. This is metadata/release-notes navigation,not authenticated binary download,signature verification or installation.",
+      "remaining": "Verified scope: manual stable-release metadata checking and canonical release/development navigation. Newer-release UI source/model coverage only until real release exists; binary download/integrity/install and broad update-system requirements remain separate. No physical M1 proof.",
       "updated": "2026-12-04"
     },
     {
@@ -2622,7 +2622,7 @@
       "description": "Update checking.",
       "priority": "normal",
       "dependencies": [],
-      "status": "IMPLEMENTED",
+      "status": "VERIFIED",
       "references": [
         "Sources/REACore/ReleaseChecker.swift",
         "Sources/REA/ReleaseUpdateView.swift",
@@ -2633,9 +2633,9 @@
         "Tests/REACoreTests/ReleaseCheckerTests.swift",
         "scripts/check-update-ui.applescript"
       ],
-      "evidence": "User-initiated official stable-release metadata checking staged; SemVer precedence,no-release/rate-limit/error states,canonical repository links and packaged native UI probe prepared; not executed yet.",
+      "evidence": "1e37043:71 XCTest+3 orchestration and full ARM6447238511816 passed; packaged explicit live check correctly displayed no published stable release,checked accessible status/control/link availability and Settings reopen. Screenshot15789921547 reviewed; focused independent source review found no blocker and executed no tests.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Run71-test ARM64 workflow with explicit packaged live check,review shared transport changes and verify actual results. This is metadata/release-notes navigation,not authenticated binary download,signature verification or installation.",
+      "remaining": "Verified scope: manual stable-release metadata checking and canonical release/development navigation. Newer-release UI source/model coverage only until real release exists; binary download/integrity/install and broad update-system requirements remain separate. No physical M1 proof.",
       "updated": "2026-12-04"
     },
     {

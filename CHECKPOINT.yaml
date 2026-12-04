@@ -1,12 +1,12 @@
-milestone: 0.4.2-v13-integrated-public-job-reference
-branch: codex/v13-update-checking
+milestone: 0.4.2-v13-verified-manual-update-checking
+branch: main
 previous_verified_commit: e94dff61fe38eed618d909ab395a3c2483d4caaa
 previous_verified_run: 47026373961
-verified_artifact: 15788059060
-current_app_commit: 97f4b8cbf8e099bea0c6dd4eee1aa83a84ff3481
-current_validation_revision: 50ae184833009339d5147560f81611250fd099c8
-current_full_arm64_run: 47236854583
-automated_tests: 66 XCTest and3 orchestration passed; credential scan,416-record validation,ARM64 ad hoc app,mounted DMG,ZIP andSHA-256 passed
+verified_artifact: 15790176044
+current_app_commit: 1e3704365f2b202e813ff0da20464b248a3a50bd
+current_validation_revision: 1e3704365f2b202e813ff0da20464b248a3a50bd
+current_full_arm64_run: 47238511816
+automated_tests: 71 XCTest+3 orchestration and full ARM64 packaging passed47238511816; unchanged original transport assertions preserved
 favorites_gui_run: 47016514700
 unreadable_gui_run: 47016513083
 appearance_gui_run: 47017041146
@@ -19,7 +19,7 @@ live_player: NOT RUN
 multi_roblox: BLOCKED
 release_candidate: OPEN
 blockers: BLOCKERS.md
-next_task: Implement user-initiated stable GitHub release checking with bounded credential-free transport and focused model/packaged-native UI tests; then investigate recorded narrow-window layout observation.
+next_task: Investigate narrow700x480 workspace capture with native bounds before changing layout; then supported public-server GUI and final audit gaps.
 
 intel_diagnostic_run: 47022430308
 latest_favorites_arm_gui_run: 47052132120 PASSED at0afae89
@@ -45,7 +45,7 @@ v12_selection_gui_run: 47051668344 PASSED at0afae89
 v12_prior_gui: 47028872219 failed details lookup; 47028875195 failed context-menu lookup; bounded waits and existing menu paths reused at fce4fc8
 v12_selection_review: reviewer confirmed later-save reconciliation fixes stale selection path; source-only, failed-write injection not executed
 v121_correction: split harmless detection literal preserves credential rejection and unchanged scanner; materialize native AX contents before traversal; new integrated run pending
-app_bundle_version: 0.4.2 build6; internal development build,not release candidate
+app_bundle_version: 0.4.2 build7; internal development build,not release candidate
 v121_verified_artifact: 15693104141; ARM64 app ZIP, DMG and SHA256SUMS; ad hoc, not notarized
 v121_hosted_sample: 77776 KiB resident and0.40 percent CPU over5.04 seconds; not physical M1
 v121_diagnostic_test_revision: 17693f56b493720759890da3b91cd1fdd0faf1e2; app source identical to0afae89
@@ -87,7 +87,7 @@ v121_avatar_gui_run: 47077884310 PASSED at3b70c07; explicit public ID1 loading, 
 v121_avatar_accessibility: explicit labeled image element and public-avatar-image identifier; positive and negative native checks executed
 columns_visual_review: Light/Dark custom palette captures from15705077378 inspected in memory; readable foreground/selection and native headers; no physical-display or whole VoiceOver claim
 v121_requirement_review: independent reviewer read exact source/assertions/logs and supported three narrow hosted promotions; no tests executed by reviewer
-current_requirement_counts: 416 records;193 PLANNED,109 IMPLEMENTED,79 VERIFIED,13 ADAPTED,18 BLOCKED,4 RESTRICTED; overlapping records, not feature counts
+current_requirement_counts: 416 overlapping records;191 PLANNED,109 IMPLEMENTED,81 VERIFIED,13 ADAPTED,18 BLOCKED,4 RESTRICTED
 integration_validation: exact main50ae184 passed full66+3 ARM6447236854583 and automatic favorites47236854595; artifact15788059060
 history_note: older v11/v12/v121 fields above are chronological snapshots; current_app_commit/current_full_arm64_run and latest named evidence take precedence
 
@@ -121,7 +121,14 @@ v13_other_native: Appearance47083828809,recovery47083833847,favorites47084532218
 v13_job_review: earlier focused reviewer found and rechecked stale-pair fix; current source/diff review finds no unresolved Job ID source blocker; not whole-product independent acceptance
 v13_layout_followup: inspect700x480 narrow-window capture15708428629 lifecycle-resized.png for account header/search clipping and wrapping; validate native bounds before deciding correction; no claim of complete visual acceptance
 
-v13_update_stage: isolated manual stable-release metadata checker; expected71 Swift tests,not yet executed; app bundle0.4.2 build7 staged only
+v13_update_stage: manual stable metadata checking VERIFIED; packaged live no-release branch passed,other provider outcomes model/source covered
 v13_update_live_state: unauthenticated public latest-release endpoint returned404 on2026-12-04; no stable release created or published
 v13_update_network: existing bounded no-cookie/no-credential/no-cache/no-redirect reader retained; internal404 distinguished,403 rate-limit headers recognized; old public server/avatar mappings tested
-v13_update_next: run one full ARM64 workflow with check_public_updates=true against packaged app; inspect actual results and review new source before integration
+v13_update_next: complete; inspect narrow workspace bounds next
+
+v13_update_verified: full47238511816 at1e37043;71 XCTest+3 orchestration,credential/record checks,ARM64 app/ad hoc signature/mounted DMG/ZIP/SHA-256 and packaged GUI/restart passed; artifact15790176044
+v13_update_native: explicit packaged live no-stable-release GUI passed,accessible controls/status/links checked; screenshot15789921547 inspected; no release created and no installer/browser handoff executed
+v13_update_review: focused independent source reviewer found no concrete network,version,cancellation or consumer-mapping blocker; source-only,not independent executed testing
+v13_update_broad_limits: automatic download/install,release-binary verification,optional beta channel,production signing,physical M1 and whole-product acceptance remain unverified or incomplete
+
+v13_update_hosted_sample: 79792 KiB resident,0.20 percent CPU over5.08 seconds; not physical M1,cold-start,peak or thermal proof

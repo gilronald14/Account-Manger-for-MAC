@@ -5,7 +5,7 @@ These 25 gates track supported-scope readiness separately from physical acceptan
 | Gate | State | Evidence and remaining work |
 | --- | --- | --- |
 | RC01 · Upstream inventory | Audited | UPSTREAM_AUDIT.md and FEATURE_PARITY_MATRIX.md retain the upstream inventory and scope decisions. |
-| RC02 · Requirements traceability | Partial | 416 records: 193 planned, 109 implemented, 79 verified, 13 adapted, 18 blocked, 4 restricted. Several records overlap. V9 verified records now have required source/test references; full historical atomic reconciliation remains open. |
+| RC02 · Requirements traceability | Partial | 416 records: 191 planned, 109 implemented, 81 verified, 13 adapted, 18 blocked, 4 restricted. Several records overlap. V9 verified records now have required source/test references; full historical atomic reconciliation remains open. |
 | RC03 · Account management | Partial | Profile CRUD, duplicate rejection, description reopen and account/group ordering have hosted evidence. Custom-field CRUD/restart/native backup recovery, empty group creation/rename/member move/collapse/expand/confirmed deletion and persistent selection passed at3848bd0. Public metadata, manual selected-profile avatar and resizable/hidden columns have later hosted proof; saved public Job ID metadata now has66-test/native proof; broad authorization and accessibility remain open. |
 | RC04 · Authentication and switching | Adapted | Official browser sign-in and account-switcher routing only. Actual authentication and owner-registered OAuth remain separate. |
 | RC05 · Game launching | Adapted | Official public experience and private invitation handoff; selected local metadata is not Player identity. Real Player joining and Multi Roblox remain unverified/blocked. |
@@ -47,3 +47,7 @@ App source3b70c07 passed full ARM64 run47077882212 (63 XCTest +3 orchestration),
 ## V13 current checkpoint
 
 Runtime97f4b8c passed66 XCTest+3 orchestration and full ARM64 packaging47081572888/artifact15708465293. All eight native regression suites plus columns passed at identical app source; final metadata47088543970,columns47088547958 and diagnostics47088539617 passed at test-only1aac2f0. Integration records follow in CHECKPOINT.yaml. Stable release checking,recorded narrow-layout bounds review,broader public-server GUI/accessibility and independent final audit remain open; no RC designation or physical acceptance request is justified yet.
+
+## Manual update-check checkpoint
+
+1e37043 passed71 XCTest+3 orchestration and ARM6447238511816,artifact15790176044 (0.4.2 build7). Explicit packaged native checking correctly handled the live404/no-stable-release case; source/model tests cover version precedence,hostile destinations,other HTTP outcomes and old consumer mappings. Focused source review found no blocker. This closes two narrow checking records,not the broad download/integrity/install system. Narrow-layout bounds,broader server GUI/accessibility and final audit still keep RC02/RC13/RC24/RC25 open. Physical M1/live Player remain NOT RUN; Multi Roblox remains BLOCKED.
