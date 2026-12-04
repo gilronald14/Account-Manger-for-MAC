@@ -492,7 +492,7 @@ private struct OrganizerView: View {
             if !hideUsernames, selected.count == 1, let account = editing, let publicID = account.publicUserID {
                 PublicAvatarView(userID: publicID).id(account.id.uuidString + ":" + publicID)
             }
-            HStack {
+            ActionFlowLayout {
                 Menu("Add Profile") {
                     Button("Create Local Profile") { editor = Editor(.account) }
                         .accessibilityIdentifier("create-local-profile")
@@ -516,8 +516,8 @@ private struct OrganizerView: View {
                         }
                         .accessibilityIdentifier("confirm-remove-profiles")
                     }
-                Spacer()
                 Toggle("Hide Usernames", isOn: $hideUsernames)
+                    .fixedSize(horizontal: true, vertical: false)
                     .help("Masks dedicated username fields. Custom aliases and group labels remain visible.")
                     .accessibilityIdentifier("hide-usernames")
             }
@@ -533,7 +533,7 @@ private struct OrganizerView: View {
         }
         return VStack(alignment: .leading, spacing: 12) {
             if showPanelHeaders { Text("Experiences").font(.title2.bold()) }
-            HStack {
+            ActionFlowLayout {
                 RobloxBrowserMenu(
                     selectedAccount: hideUsernames ? nil : singleSelectedAccount,
                     reportHandoff: { message in
@@ -549,6 +549,7 @@ private struct OrganizerView: View {
                    let url = experience.url {
                     Button("Open Preferred") { openExperience(url, experience: experience) }
                         .help("Open the preferred experience for this local profile in the browser.")
+                        .accessibilityIdentifier("open-preferred-experience")
                 }
             }
             Text("Use the gear menu on Roblox to switch accounts. Confirm the active account before selecting Play.")
@@ -585,7 +586,7 @@ private struct OrganizerView: View {
                 .buttonStyle(.borderless)
             }
             .listStyle(.inset)
-            HStack {
+            ActionFlowLayout {
                 Button("Add Experience") { editor = Editor(.experience) }
                     .accessibilityIdentifier("add-experience-button")
                 Button("Open Private Server Link") { showInvitation = true }

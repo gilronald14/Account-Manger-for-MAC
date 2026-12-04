@@ -135,3 +135,6 @@ v13_update_hosted_sample: 79792 KiB resident,0.20 percent CPU over5.08 seconds; 
 
 v13_layout_probe: log native window/control bounds after settled700/650 resize; source unchanged from verified1e37043; no measurement result yet
 v13_exact_main_validation: bf10933 had no automatic workflow listed; one required default ARM64 workflow manually dispatched,not passed at last inspection
+
+v13_layout_measured: probe47242026230 artifact15792335001 confirms wrapped privacy label and truncated Remove; flow layout correction staged,not validated
+v13_exact_main_result: bf109336008bc35d6d5fc446f205fbd59b82a97f full47241768154 PASSED71 XCTest+3 orchestration;artifact15792275206

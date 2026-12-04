@@ -405,8 +405,51 @@ on recordWorkspaceBounds(processRef, widthText)
     repeat with nodeID in {"profile-search", "profile-list", "add-profile-menu", "profile-edit-button", "profile-remove-button", "hide-usernames", "order-menu", "backup-menu", "experience-search", "add-experience-button", "account-control"}
         my logLayoutNode(processRef, my matchingElement(processRef, nodeID as text, ""), nodeID as text)
     end repeat
-    my logLayoutNode(processRef, my matchingElement(processRef, "private-link-layout", "Open Private Server Link"), "private-link")
+    my logLayoutNode(processRef, my matchingElement(processRef, "open-private-invitation", "Open Private Server Link"), "private-link")
 end recordWorkspaceBounds
+
+on verifyWorkspaceBounds(processRef, requestedWidth, removeWidth, toggleHeight)
+    tell application "System Events"
+        set windowPosition to position of window 1 of processRef
+        set windowSize to size of window 1 of processRef
+    end tell
+    if (item 1 of windowSize) is not requestedWidth then error "Workspace width did not settle"
+    repeat with nodeID in {"profile-search", "add-profile-menu", "profile-edit-button", "profile-remove-button", "hide-usernames", "order-menu", "backup-menu", "experience-search", "add-experience-button", "account-control", "open-private-invitation", "open-preferred-experience"}
+        set node to my waitForElement(processRef, nodeID as text, "", 12)
+        if node is missing value then error "Layout control missing: " & nodeID
+        tell application "System Events"
+            set nodePosition to position of node
+            set nodeSize to size of node
+        end tell
+        if (item 1 of nodePosition) < (item 1 of windowPosition) or ((item 1 of nodePosition) + (item 1 of nodeSize)) > ((item 1 of windowPosition) + (item 1 of windowSize)) then error "Horizontal control clipping: " & nodeID
+        if (item 2 of nodePosition) < (item 2 of windowPosition) or ((item 2 of nodePosition) + (item 2 of nodeSize)) > ((item 2 of windowPosition) + (item 2 of windowSize)) then error "Vertical control clipping: " & nodeID
+        if (nodeID as text) is "hide-usernames" and (item 2 of nodeSize) > (toggleHeight + 1) then error "Privacy label wrapped inside its control"
+        if (nodeID as text) is "profile-remove-button" and (item 1 of nodeSize) < (removeWidth - 1) then error "Remove label truncated"
+    end repeat
+    repeat with headingText in {"Accounts", "Experiences"}
+        set headingNode to my findTextElement(processRef, headingText as text)
+        if headingNode is missing value then error "Workspace heading missing"
+        tell application "System Events"
+            set headingPosition to position of headingNode
+            set headingSize to size of headingNode
+        end tell
+        if (item 1 of headingPosition) < (item 1 of windowPosition) or ((item 1 of headingPosition) + (item 1 of headingSize)) > ((item 1 of windowPosition) + (item 1 of windowSize)) then error "Heading outside workspace"
+    end repeat
+    log "LAYOUT VERIFIED width=" & requestedWidth & " full control bounds,privacy label and Remove label"
+end verifyWorkspaceBounds
+
+on pointerResizeWidth(processRef, targetWidth)
+    tell application "System Events"
+        set frontmost of processRef to true
+        set windowPosition to position of window 1 of processRef
+        set windowSize to size of window 1 of processRef
+    end tell
+    set startX to (item 1 of windowPosition) + (item 1 of windowSize) - 1
+    set startY to (item 2 of windowPosition) + ((item 2 of windowSize) / 2)
+    set changeX to targetWidth - (item 1 of windowSize)
+    set dragScript to "ObjC.import('ApplicationServices'); if (!$.AXIsProcessTrusted()) throw Error('Pointer event permission unavailable'); var x=" & startX & ", y=" & startY & ", dx=" & changeX & "; function post(t,d){var e=$.CGEventCreateMouseEvent(null,t,$.CGPointMake(x+d,y),0);$.CGEventPost(0,e);} post(5,0);delay(0.2);post(1,0);delay(0.2);for(var i=1;i<=15;i++){post(6,dx*i/15);delay(0.08);}post(2,dx);delay(0.5);"
+    do shell script "/usr/bin/osascript -l JavaScript -e " & quoted form of dragScript
+end pointerResizeWidth
 
 on run argv
     set appPID to item 1 of argv as integer
@@ -674,6 +717,22 @@ on run argv
         return "Deleted selection stayed cleared after restart."
     end if
     if phase is "diagnostics-set" then
+        my createProfile(p, "guilayout_v13", "Layout Profile", "")
+        my editProfile(p, "Layout Profile")
+        my details(p)
+        my lifecycleInput(p, "profile-preferred-place", "12345")
+        my saveEditor(p)
+        if (my waitForElement(p, "open-preferred-experience", "", 12)) is missing value then error "Preferred action missing for layout fixture"
+        tell application "System Events"
+            set size of window 1 of p to {850, 530}
+        end tell
+        delay 1
+        set removeNode to my waitForElement(p, "profile-remove-button", "", 12)
+        set toggleNode to my waitForElement(p, "hide-usernames", "", 12)
+        tell application "System Events"
+            set removeBaseline to size of removeNode
+            set toggleBaseline to size of toggleNode
+        end tell
         tell application "System Events"
             set size of window 1 of p to {700, 480}
             delay 0.5
@@ -685,11 +744,20 @@ on run argv
         do shell script "/usr/sbin/screencapture -x " & quoted form of ((do shell script "/usr/bin/printenv RUNNER_TEMP") & "/lifecycle-resized.png")
         delay 1.5
         my recordWorkspaceBounds(p, "700 settled")
+        my verifyWorkspaceBounds(p, 700, item 1 of removeBaseline, item 2 of toggleBaseline)
         do shell script "/usr/sbin/screencapture -x " & quoted form of ((do shell script "/usr/bin/printenv RUNNER_TEMP") & "/lifecycle-resized-settled.png")
         tell application "System Events" to set size of window 1 of p to {650, 480}
         delay 1.5
         my recordWorkspaceBounds(p, "650 settled")
+        my verifyWorkspaceBounds(p, 650, item 1 of removeBaseline, item 2 of toggleBaseline)
         do shell script "/usr/sbin/screencapture -x " & quoted form of ((do shell script "/usr/bin/printenv RUNNER_TEMP") & "/lifecycle-resized-minimum.png")
+        tell application "System Events" to set size of window 1 of p to {850, 480}
+        delay 0.5
+        my pointerResizeWidth(p, 700)
+        my recordWorkspaceBounds(p, "700 pointer drag")
+        my verifyWorkspaceBounds(p, 700, item 1 of removeBaseline, item 2 of toggleBaseline)
+        do shell script "/usr/sbin/screencapture -x " & quoted form of ((do shell script "/usr/bin/printenv RUNNER_TEMP") & "/lifecycle-resized-pointer.png")
+
 
         tell application "System Events"
             set size of window 1 of p to {850, 530}
