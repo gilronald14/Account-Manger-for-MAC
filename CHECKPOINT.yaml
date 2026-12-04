@@ -146,5 +146,6 @@ v13_layout_review: focused independent source review no blocker,no reviewer-exec
 v13_layout_hosted_sample: 79184KiB resident,0.00percentCPU over5.07s; not physical M1,cold-start,peak or thermal evidence
 v13_next_assignment: optional native public-server interaction coverage using official unauthenticated endpoint,no browser handoff or Player join; RC remains OPEN
 
-v13_layout_main: c7762575d20c301c0c197d34144f3a28c7eeaa6e pushed and exact ref verified; exact-main full workflow result pending
-v13_public_server_stage: stable AX identifiers and optional live native suite prepared; no native result yet; all joins/authentication/browser handoff remain untested
+v13_layout_exact_main: c776257 full47247426814 PASSED71+3/package/GUI;artifact15795710245
+v13_server_ui_verified: sourcec7819a8 full47247524028 PASSED71+3/package/GUI artifact15792524276;test-onlyb9b5c45 live native47248832680 PASSED varied sort,HideFull,least/shuffle/copy/refresh andavailablepagination;artifact15799915003 screenshots reviewed
+v13_security_hold: independent source audit found shared credential-field validation gap; correction7de4faa oncodex/v13-metadata-migration reviewed fixed in source butfull75/native validation pending;no product security acceptance

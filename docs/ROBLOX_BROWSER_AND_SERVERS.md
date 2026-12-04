@@ -16,3 +16,16 @@ Public server sorting, filtering, least-populated selection and shuffle are scop
 - OAuth remains unavailable pending an owner-registered app and approval of a supported callback and scope design. The owner must use Roblox Creator Dashboard with an ID-verified account they control, register the app, configure minimum scopes and the agreed redirect, and complete program review when publishing. Do not provide a client secret to REA. Registration grants no authority to create Player sessions. [Roblox OAuth overview](https://create.roblox.com/docs/cloud/auth/oauth2-overview) · [Registration](https://create.roblox.com/docs/cloud/auth/oauth2-registration)
 - REA uses whichever browser and browser profile handle the system HTTPS request. Profile-specific automated browser selection and direct Player account verification remain unavailable.
 - Concurrent independently authenticated Player windows remain unavailable pending an official supported flow. Public server discovery does not alter that status. [Multi Roblox feasibility](MULTI_ROBLOX_FEASIBILITY.md)
+
+
+## Hosted native evidence — December 4, 2026
+
+The [official Games API reference](https://create.roblox.com/docs/cloud/reference/domains/games) lists the public servers endpoint with Cookie None (reviewed December 4). REA's bounded credential-free reader is unchanged. Stable accessibility identifiers were added to existing controls for native interaction checks.
+
+Runtime c7819a8 passed full ARM64 run 47247524028: 71 XCTest plus 3 orchestration tests, record/credential checks, ad hoc app, mounted DMG, ZIP/SHA-256 and packaged workspace/restart. Artifact 15792524276. Hosted sample: 78,896 KiB resident and 1.38% CPU over 5.09 seconds; not physical M1, cold-start, peak or thermal evidence.
+
+Test-only b9b5c45 passed native run 47248832680 on standard macOS 26 ARM64. Artifact 15799915003 includes both reviewed screenshots. The 1818 response had two distinct player populations, so Fewest/Most order assertions exercised actual differences. That response had no next cursor; pagination was honestly NOT RUN for that place. The 4924922222 response had ten full servers and Next/Previous was exercised. Hide Full filtering, least-populated selection, shuffle membership, copying a selected public UUID, refresh selection clearing, dismissal and organizer return passed. Tests do not assert statistical randomness or stable provider populations.
+
+Earlier failures were automation issues, retained in task V13-509: a System Events property-name collision, incorrect segmented-name lookup and an unmaterialized AppleScript list reference. The final script reuses the existing Title/Description-aware helper and preserves strict input/order/copy assertions. No server logic or authentication was changed.
+
+No sign-in, account ownership, browser handoff, specific-server join or Player operation was executed. Controlled native UI timeout/error/empty-provider branches, whole VoiceOver and physical M1 remain unverified. A separate credential-field import defect found during security audit holds product security acceptance pending its staged correction; passing server controls is not whole-product release approval.
