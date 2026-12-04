@@ -1,0 +1,41 @@
+{
+  "version": 2,
+  "profiles": [
+    {
+      "id": "C2614AE3-B324-4D85-A742-D0AB93CB2411",
+      "username": "ExampleBuilder",
+      "label": "Building profile",
+      "group": "Building",
+      "description": "Public metadata example only",
+      "customFields": [
+        {
+          "name": "Role",
+          "value": "Builder"
+        }
+      ],
+      "preferredPlaceID": "1818"
+    },
+    {
+      "id": "A6D44129-BFC2-44E7-9340-5FF2BCEAA0D7",
+      "username": "ExampleTester",
+      "label": "Testing profile",
+      "group": "Playing"
+    }
+  ],
+  "favorites": [
+    {
+      "placeID": "1818",
+      "name": "Example experience"
+    }
+  ],
+  "groups": [
+    {
+      "name": "Building",
+      "isCollapsed": false
+    },
+    {
+      "name": "Playing",
+      "isCollapsed": false
+    }
+  ]
+}

@@ -657,6 +657,55 @@
       ],
       "blockers": [],
       "updated": "2026-12-04"
+    },
+    {
+      "id": "V13-509",
+      "title": "Verify native public server browser controls",
+      "description": "Exercise existing public metadata GUI with official unauthenticated provider; add stable accessibility identifiers without changing server or join behavior.",
+      "priority": 1,
+      "agent": "V3-A09",
+      "requirements": [
+        "REQ-UTIL-001",
+        "REQ-V4-GUI-019",
+        "REQ-V1-PROD-026"
+      ],
+      "dependencies": [
+        "V13-508"
+      ],
+      "status": "REVIEW_REQUIRED",
+      "attempts": 4,
+      "acceptance": "Native page sorting,Hide full,minimum/shuffle selection,public UUID copying,refresh and available pagination measured; provider absence/errors reported honestly. No sign-in,browser handoff or Player join.",
+      "tests": "Optional manually dispatched hosted public-servers suite; full71-test ARM64 for exact source.",
+      "evidence": [
+        "Official Games API documentation at https://create.roblox.com/docs/cloud/reference/domains/games lists GET/v1/games/{placeId}/servers/{serverType} with Cookie None. Read-only probe4924922222 returned10 rows and next cursor on2026-12-04; this is not native UI proof. No new native result claimed.",
+        "Native47247520390 atc7819a8 reached actual provider rows but failed because AppleScript capacity variable collided with System Events property(-10006). Rename only the test variable,preserve assertions; no passing native result or application regression claimed.",
+        "5a9d25c native47247941257 parsed actual rows but sort helper assumed native name metadata; real segmented control visible in failurecapture15795446101. Reuse existing Title/Description-aware accessibility lookup. Add1818 public page alongside4924922222 to observe varied populations when returned; API aggregate probe1818 showed4/9 of15,492 paginated full rows. No native control pass claimed yet.",
+        "d28a84f native47248561423 stopped at existing strict field-input verification because repeated place argument was an AppleScript list reference despite matching printed text. Materialize loop item as text before calling existing helper; no app/source change and no relaxed field assertion. Exact layout mainc776257 full47247426814 PASSED71+3/package/GUI;artifact15795710245."
+      ],
+      "blockers": [],
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "V13-510",
+      "title": "Document and validate public metadata migration template",
+      "description": "JSON template and beginner guide for existing bounded merge API; public metadata only,no Windows credential database conversion.",
+      "priority": 1,
+      "agent": "V3-A09",
+      "requirements": [
+        "REQ-BACKUP-002"
+      ],
+      "dependencies": [
+        "V13-508"
+      ],
+      "status": "REVIEW_REQUIRED",
+      "attempts": 1,
+      "acceptance": "Real committed example imports through model API,repeat import is idempotent,existing case-insensitive usernames retained; guide accurately excludes cookies/passwords/DPAPI extraction.",
+      "tests": "One integration test consumes committed JSON; full72 XCTest+3 orchestration/ARM64 packaging expected,no result claimed.",
+      "evidence": [
+        "Existing OrganizerBackup uses schema1/2,1MBbound,new local IDs,atomic draft and duplicate preservation. Documentation/template prepared without changing app import/storage/auth behavior."
+      ],
+      "blockers": [],
+      "updated": "2026-12-04"
     }
   ]
 }

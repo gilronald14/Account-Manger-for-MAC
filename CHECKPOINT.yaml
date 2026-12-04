@@ -145,3 +145,6 @@ v13_layout_columns: 47246156973/artifact15794412571 PASSED real resize155->185,r
 v13_layout_review: focused independent source review no blocker,no reviewer-executed tests; broader VoiceOver/text-size/locale/physical checks remain open
 v13_layout_hosted_sample: 79184KiB resident,0.00percentCPU over5.07s; not physical M1,cold-start,peak or thermal evidence
 v13_next_assignment: optional native public-server interaction coverage using official unauthenticated endpoint,no browser handoff or Player join; RC remains OPEN
+
+v13_layout_exact_main: c776257 full47247426814 PASSED71+3/package/GUI;artifact15795710245
+v13_metadata_migration_stage: existing public-metadata JSON merge guide/template plus real example integration test prepared on isolated branch;72tests expected,no result yet; no new credentials/storage/auth behavior
