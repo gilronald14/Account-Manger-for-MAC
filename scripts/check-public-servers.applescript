@@ -14,9 +14,9 @@ on serverRows(processRef)
                     set end of seenIDs to marker
                     set labelText to value of attribute "AXValue" of node as text
                     set population to word 1 of labelText as integer
-                    set capacity to word 3 of labelText as integer
+                    set serverMaximumCount to word 3 of labelText as integer
                     set jobID to text 26 thru -1 of marker
-                    set end of resultRows to {population, capacity, jobID}
+                    set end of resultRows to {population, serverMaximumCount, jobID}
                 end if
             end repeat
         end repeat

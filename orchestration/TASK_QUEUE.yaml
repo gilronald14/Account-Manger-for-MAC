@@ -673,11 +673,12 @@
         "V13-508"
       ],
       "status": "REVIEW_REQUIRED",
-      "attempts": 1,
+      "attempts": 2,
       "acceptance": "Native page sorting,Hide full,minimum/shuffle selection,public UUID copying,refresh and available pagination measured; provider absence/errors reported honestly. No sign-in,browser handoff or Player join.",
       "tests": "Optional manually dispatched hosted public-servers suite; full71-test ARM64 for exact source.",
       "evidence": [
-        "Official Games API documentation at https://create.roblox.com/docs/cloud/reference/domains/games lists GET/v1/games/{placeId}/servers/{serverType} with Cookie None. Read-only probe4924922222 returned10 rows and next cursor on2026-12-04; this is not native UI proof. No new native result claimed."
+        "Official Games API documentation at https://create.roblox.com/docs/cloud/reference/domains/games lists GET/v1/games/{placeId}/servers/{serverType} with Cookie None. Read-only probe4924922222 returned10 rows and next cursor on2026-12-04; this is not native UI proof. No new native result claimed.",
+        "Native47247520390 atc7819a8 reached actual provider rows but failed because AppleScript capacity variable collided with System Events property(-10006). Rename only the test variable,preserve assertions; no passing native result or application regression claimed."
       ],
       "blockers": [],
       "updated": "2026-12-04"
