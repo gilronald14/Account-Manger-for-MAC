@@ -61,9 +61,34 @@ public enum ReleaseChecker {
         }
     }
 
+    public struct Asset: Equatable, Identifiable, Sendable {
+        public static let maximumSize: Int64 = 100 * 1_024 * 1_024
+        static let names: Set<String> = ["REA-Account-Manager-arm64.zip", "REA-Account-Manager-arm64.dmg"]
+        public let name: String
+        public let size: Int64
+        public let sha256: String
+        public let url: URL
+        public var id: String { name }
+
+        func isValid(tag: String) -> Bool {
+            guard Self.names.contains(name), size > 0, size <= Self.maximumSize,
+                  sha256.utf8.count == 64, sha256.utf8.allSatisfy({
+                      (48...57).contains($0) || (97...102).contains($0)
+                  }), let version = Version(tag), version.isStable,
+                  let parts = URLComponents(url: url, resolvingAgainstBaseURL: false)
+            else { return false }
+            return parts.scheme == "https" && parts.percentEncodedHost?.lowercased() == "github.com" &&
+                parts.user == nil && parts.password == nil && parts.port == nil &&
+                parts.query == nil && parts.fragment == nil &&
+                parts.path == "/gilronald14/Account-Manger-for-MAC/releases/download/\(tag)/\(name)"
+        }
+    }
+
     public struct Release: Equatable, Sendable {
         public let version: Version
         public let url: URL
+        public let tag: String
+        public let assets: [Asset]
     }
 
     public enum Outcome: Equatable, Sendable {
@@ -86,6 +111,15 @@ public enum ReleaseChecker {
         let html_url: String
         let draft: Bool
         let prerelease: Bool
+        let assets: [AssetPayload]?
+    }
+
+    private struct AssetPayload: Decodable {
+        let name: String
+        let state: String
+        let size: Int64
+        let digest: String?
+        let browser_download_url: String
     }
 
     static func request() -> URLRequest {
@@ -108,7 +142,24 @@ public enum ReleaseChecker {
               page.path == "/gilronald14/Account-Manger-for-MAC/releases/tag/\(payload.tag_name)",
               let url = URL(string: "https://github.com/gilronald14/Account-Manger-for-MAC/releases/tag/\(payload.tag_name)")
         else { throw Failure.unavailable }
-        return version > installed ? .available(Release(version: version, url: url)) : .noNewerRelease(version)
+        guard version > installed else { return .noNewerRelease(version) }
+        let candidates = (payload.assets ?? []).filter { Asset.names.contains($0.name) }
+        guard Set(candidates.map(\.name)).count == candidates.count else { throw Failure.unavailable }
+        let assets = candidates.compactMap { item -> Asset? in
+            guard item.state == "uploaded", let digest = item.digest, digest.hasPrefix("sha256:"),
+                  item.browser_download_url.utf8.count <= 4_096,
+                  let rawURL = URL(string: item.browser_download_url) else { return nil }
+            let asset = Asset(name: item.name, size: item.size,
+                              sha256: String(digest.dropFirst(7)).lowercased(), url: rawURL)
+            guard asset.isValid(tag: payload.tag_name) else { return nil }
+            var canonical = URLComponents()
+            canonical.scheme = "https"
+            canonical.host = "github.com"
+            canonical.path = "/gilronald14/Account-Manger-for-MAC/releases/download/\(payload.tag_name)/\(item.name)"
+            guard let canonicalURL = canonical.url else { return nil }
+            return Asset(name: asset.name, size: asset.size, sha256: asset.sha256, url: canonicalURL)
+        }
+        return .available(Release(version: version, url: url, tag: payload.tag_name, assets: assets))
     }
 
     public static func check(currentVersion: String) async throws -> Outcome {

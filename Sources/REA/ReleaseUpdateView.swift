@@ -3,6 +3,7 @@ import REACore
 
 @MainActor
 struct ReleaseUpdateView: View {
+    @State private var showDownload = false
     @State private var checking = false
     @State private var outcome: ReleaseChecker.Outcome?
     @State private var errorMessage: String?
@@ -20,6 +21,13 @@ struct ReleaseUpdateView: View {
                 if case let .available(release) = outcome {
                     Link("View Release and Notes on GitHub", destination: release.url)
                         .accessibilityIdentifier("view-published-release")
+                    Button("Download and Verify…") { showDownload = true }
+                        .accessibilityIdentifier("download-published-release")
+                        .disabled(release.assets.isEmpty)
+                    if release.assets.isEmpty {
+                        Text("This release has no supported package with a published SHA-256 digest.")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
                 }
             } else if let errorMessage {
                 Text(errorMessage).accessibilityIdentifier("update-check-status")
@@ -27,7 +35,11 @@ struct ReleaseUpdateView: View {
             Text("Checks published stable releases on request. Use Browse REA Builds for development builds.")
                 .font(.caption).foregroundStyle(.secondary)
         }
+        .sheet(isPresented: $showDownload) {
+            if case let .available(release) = outcome { ReleaseDownloadView(release: release) }
+        }
         .onDisappear {
+            showDownload = false
             generation = UUID()
             task?.cancel()
             task = nil

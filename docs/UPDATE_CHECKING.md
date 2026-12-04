@@ -14,3 +14,19 @@ Primary references reviewed December4,2026:
 - [Semantic Versioning2.0.0](https://semver.org/spec/v2.0.0.html)
 
 The live unauthenticated endpoint returned404 during research. No stable release was published for testing.
+
+
+## Verified manual package download (staged)
+
+The original Master§29 verified-download/integrity implementation gap is being closed separately from metadata discovery. Newer stable releases may offer the exact ARM64 ZIP/DMG package names only when GitHub publishes an uploaded asset,size and valid sha256 digest. The user explicitly confirms downloading and chooses a destination after verification. Nothing is opened,installed or executed.
+
+Metadata keeps the existing262KiB/no-redirect credential-free reader. Binary reads use a separate100MiB/120s bounded stream with64KiB buffers and private0700/0600 temporary storage. Only one canonical GitHub-to-release-assets.githubusercontent.com handoff is allowed; request headers are rebuilt without cookies/credentials and CDN query values are never displayed or stored. Missing/malformed digests leave downloading unavailable. Older/equal/unknown versions are refused.
+
+Bytes and size are checked before saving; a sibling staging copy is checked again before replacing an existing chosen file. Cancellation/failure removes owned partial files and does not replace a prior destination. Saved files must retain macOS quarantine metadata. Integrity against GitHub metadata is not Apple signing,notarization,malware scanning or package execution. Public release permission/publisher trust and production signing remain separate.
+
+Primary sources reviewed December4,2026:
+- [GitHub release asset API](https://docs.github.com/en/rest/releases/assets#get-a-release-asset): browser_download_url,size,digest and200/302 handling.
+- [GitHub runner network reference](https://docs.github.com/en/actions/reference/runners/github-hosted-runners): release-assets.githubusercontent.com for release downloads.
+- [Apple quarantine resource key](https://developer.apple.com/documentation/foundation/urlresourcekey/quarantinepropertieskey) and [quarantine type](https://developer.apple.com/documentation/coreservices/klsquarantinetypewebdownload).
+
+Seven synthetic tests and full ARM64/native no-release regression are pending. No published stable release exists at the last check; no release is fabricated or published to obtain a live download result. This remains an explicit live end-to-end validation limit. The app does not alter organizer data during downloads; preserve a metadata backup and review release notes before manually installing a future build.

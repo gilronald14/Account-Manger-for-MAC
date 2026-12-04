@@ -156,3 +156,7 @@ v13_ordering_active: branchcodex/v13-ordering-checks at51131a4;source equivalent
 v13_next_implementation: verified update assets/download/integrity,then remaining native settings;independent functional assessment confirms real gaps,RC remains OPEN
 
 v13_merged_main: 97935eb0c36cb9eb569a101ccb9ae4fafa6e6dc7 pushed with preserved staged histories; full47252006902 stopped before app tests because new tasks used unsupported PLANNED status;correct to READY/PENDING,do not count as app pass
+
+v13_exact_main_corrected: e1d81776215f8a151f7b901721b16c0542290fab full47252635442 PASSED75 XCTest+3 orchestration/package/GUI/restart;artifact15802243750
+v13_download_stage: bounded explicit asset/digest/download/quarantine/verified-save workflow prepared;82tests expected,no new-source pass;no install/execute/live stable release
+v13_ordering_progress: nativecolumns47252965029 PASSED separate exact resize/restart and real reorder/post-reorder187pt baseline/restart;recent popup dismissal correction on5cfc2f8 awaiting result;same7de4faa app source

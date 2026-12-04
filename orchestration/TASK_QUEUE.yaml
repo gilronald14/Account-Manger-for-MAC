@@ -792,12 +792,13 @@
         "V13-507",
         "V13-511"
       ],
-      "status": "READY",
-      "attempts": 0,
+      "status": "IN_PROGRESS",
+      "attempts": 1,
       "acceptance": "Strict official release asset destinations,bounded manual download,hash/integrity checks and safe failure/cancel handling; signing/publishing/live stable release proof separate.",
       "tests": "Focused synthetic asset/integrity/network tests,native states where available,full ARM64.",
       "evidence": [
-        "Independent functional source/spec audit confirms current release checker has no asset/digest/download workflow. Missing stable release blocks live E2E proof,not implementation."
+        "Independent functional source/spec audit confirms current release checker has no asset/digest/download workflow. Missing stable release blocks live E2E proof,not implementation.",
+        "Bounded manual asset workflow prepared:exact ARM64 ZIP/DMG names,official URL/tag/digest allowlist,newer-version guard,100MiB/120s limits,64KiB streaming,private temporary files,SHA-256 before save/quarantine/atomic overwrite,cancellation and cleanup. Seven synthetic tests expected82 total; no new-source result or live stable release download claimed."
       ],
       "blockers": [],
       "updated": "2026-12-04"
