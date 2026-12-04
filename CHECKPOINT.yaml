@@ -151,3 +151,7 @@ v13_migration_model: e604ca8 full47248967311 PASSED72 XCTest+3 orchestration/pac
 v13_security_finding: focused independent source audit found editor-only credential-field policy could be bypassed by backup/primary decode; security acceptance held
 v13_security_correction_stage: same policy centralized in AccountField initializer/decoder,UI reuses it;75tests expected and native metadata/unreadable needed; no corrected-source pass yet
 v13_server_ui_pending: branchb9b5c45 native47248832680 in progress after queued acquisition; previous automation failures recorded;sourcec7819a8 full71 passed47247524028
+
+v13_ordering_stage: native header reorder and recent-browser-handoff sorting checks prepared on same7de4faa app source; no pass yet; no authentication or Player use
+v13_security_source_recheck: independent reviewer confirmed P2 correction; source-review hold resolved,validation hold remains
+v13_security_unreadable_native: 47250198001 PASSED invalid-backup/cancel preservation,explicit native recovery and restart at7de4faa;artifact15800655282
