@@ -573,7 +573,15 @@ on run argv
         if not (my selectProfileRow(p, "Utility Profile", editButton)) then error "Utility selection failed"
         repeat with appendValue in {"Second", "Third"}
             my pressMenuItem(p, "profile-utilities-menu", "Profile Utilities", "Append Description…")
-            my lifecycleInput(p, "append-description-text", appendValue as text)
+            set appendNode to my waitForElement(p, "append-description-text", "", 2)
+            if appendNode is missing value then
+                if not (my waitUntilText(p, "Append to description?", 12)) then error "Append dialog missing"
+                tell application "System Events"
+                    set appendNode to value of attribute "AXFocusedUIElement" of p
+                    if role of appendNode is not "AXTextField" then error "Append dialog did not focus its text field"
+                end tell
+            end if
+            my nativeValue(p, appendNode, appendValue as text)
             my pressIdentifier(p, "confirm-append-description", "Append", 12)
             delay 0.3
         end repeat
@@ -618,7 +626,40 @@ on run argv
         my details(p)
         my lifecycleInput(p, "profile-public-user-id", "1")
         my saveEditor(p)
+        my pressIdentifier(p, "account-control", "Account Control", 12)
+        set refreshNode to my waitForElement(p, "account-control-refresh", "", 12)
+        tell application "System Events" to perform action "AXPress" of refreshNode
+        delay 0.3
+        set intervalNode to my lifecycleContextItem(p, "Every 30 seconds")
+        if intervalNode is missing value then error "Observation interval choice missing"
+        tell application "System Events" to perform action "AXPress" of intervalNode
+        my pressIdentifier(p, "account-control-status", "", 12)
+        my pressIdentifier(p, "account-control-done", "Done", 12)
+        my pressIdentifier(p, "hide-usernames", "Hide Usernames", 12)
+        my columnAppearance(p, "Dark")
+        my pressIdentifier(p, "reset-appearance", "Reset Appearance", 12)
+        set appearanceNode to my waitForElement(p, "appearance-picker", "", 12)
+        tell application "System Events"
+            if (value of attribute "AXValue" of appearanceNode as text) is not "System" then error "Appearance-only reset did not restore System"
+        end tell
+        my pressIdentifier(p, "settings-tab-General", "General", 12)
+        set privacyNode to my waitForElement(p, "settings-hide-usernames", "", 12)
+        tell application "System Events"
+            if (value of attribute "AXValue" of privacyNode as integer) is not 1 then error "Appearance-only reset changed privacy"
+        end tell
+        my pressIdentifier(p, "settings-hide-usernames", "", 12)
+        my pressIdentifier(p, "settings-tab-Diagnostics", "Diagnostics", 12)
+        my pressIdentifier(p, "settings-developer-diagnostics", "", 12)
+        my pressIdentifier(p, "settings-verbose-diagnostics", "", 12)
+        tell application "System Events" to keystroke "w" using command down
+        my editProfile(p, "Behavior Profile")
+        my lifecycleInput(p, "entry-second-field", "Behavior Profile")
+        my saveEditor(p)
         tell application "System Events" to keystroke "," using command down
+        my pressIdentifier(p, "settings-tab-Diagnostics", "Diagnostics", 12)
+        if not (my waitUntilText(p, "Local metadata saved", 12)) then error "Opt-in fixed event log did not record successful edit"
+        my pressIdentifier(p, "clear-event-log", "Clear Event Log", 12)
+        if not (my waitUntilAbsent(p, "Local metadata saved", 12)) then error "Event log did not clear"
         my pressIdentifier(p, "settings-tab-Behavior", "Behavior", 12)
         repeat with toggleID in {"settings-disable-images", "settings-local-age", "settings-shuffle-least", "settings-notifications"}
             set toggleNode to my waitForElement(p, toggleID as text, "", 12)
@@ -687,6 +728,21 @@ on run argv
                 if (value of attribute "AXValue" of toggleNode as integer) is not 0 then error "Reset did not persist"
             end tell
         end repeat
+        my pressIdentifier(p, "settings-tab-Diagnostics", "Diagnostics", 12)
+        repeat with toggleID in {"settings-developer-diagnostics", "settings-verbose-diagnostics"}
+            set toggleNode to my waitForElement(p, toggleID as text, "", 12)
+            tell application "System Events"
+                if (value of attribute "AXValue" of toggleNode as integer) is not 0 then error "Diagnostics opt-in reset did not persist"
+            end tell
+        end repeat
+        tell application "System Events" to keystroke "w" using command down
+        my pressIdentifier(p, "account-control", "Account Control", 12)
+        if not (my waitUntilText(p, "Every 10 seconds", 12)) then error "Global reset did not restore observation interval"
+        set statusNode to my waitForElement(p, "account-control-status", "", 12)
+        tell application "System Events"
+            if (value of attribute "AXValue" of statusNode as integer) is not 0 then error "Global reset did not restore observation status flag"
+        end tell
+        my pressIdentifier(p, "account-control-done", "Done", 12)
         return "Reset persisted through second normal restart. OS permission/login approval and actual notifications NOT RUN."
     end if
     if phase is "recent-set" then
@@ -1061,6 +1117,21 @@ on run argv
             delay 0.2
         end repeat
         if not reportExists then error "Diagnostic file was not created after Save"
+        my pressIdentifier(p, "check-public-api", "", 12)
+        set observedStatus to ""
+        repeat 40 times
+            if my waitUntilText(p, "Public server request succeeded.", 1) then
+                set observedStatus to "Public server request succeeded."
+                exit repeat
+            end if
+            if my waitUntilText(p, "Public server request failed or is unavailable.", 1) then
+                set observedStatus to "Public server request failed or is unavailable."
+                exit repeat
+            end if
+            delay 0.2
+        end repeat
+        if observedStatus is "" then error "Explicit public API status never completed"
+        log "Native explicit API result: " & observedStatus
         return "Native narrow window retained both panels; diagnostic JSON exported through Save panel."
     end if
     if phase is "window-quit" then

@@ -69,6 +69,16 @@ struct PreferencesView: View {
         return value
     }
 
+    private func resetAppearance() {
+        appearance = .system
+        accent = .system
+        themeJSON = ""
+        showPanelHeaders = true
+        compactProfiles = false
+        profileTextSize = 13
+        showProfileNotes = true
+    }
+
     private func applyTheme(_ theme: ThemeConfiguration) throws {
         let data = try theme.encoded()
         themeJSON = String(decoding: data, as: UTF8.self)
@@ -125,6 +135,8 @@ struct PreferencesView: View {
                         .accessibilityIdentifier("theme-native")
                         .disabled(themeJSON.isEmpty)
                 }
+                Button("Reset Appearance") { resetAppearance() }
+                    .accessibilityIdentifier("reset-appearance")
                 Text("Profile palette: \(ThemeConfiguration.stored(themeJSON)?.name ?? "Native")")
                     .accessibilityIdentifier("active-theme-name")
                 HStack {
@@ -147,6 +159,14 @@ struct PreferencesView: View {
 
                 LabeledContent("Profile storage", value: "Local Keychain")
                 LabeledContent("Authentication", value: "Roblox website")
+                Section("Sign-in guidance") {
+                    Text("Use Safari AutoFill or your macOS password manager on the official Roblox website. On macOS13–14, saved passwords are in System Settings or Safari; newer macOS versions offer the Passwords app. REA never reads them.")
+                    Link("Apple Password Manager Help", destination: URL(string: "https://support.apple.com/105115")!)
+                }
+                Section("Roblox graphics") {
+                    Text("While playing, press Esc and open Settings. Choose Automatic graphics, or Manual and adjust the quality slider. If Maximum Frame Rate is available, use that in-client control; options vary by client and device.")
+                    Link("Official Graphics Help", destination: URL(string: "https://en.help.roblox.com/hc/en-us/articles/203314310-Graphics-Quality")!)
+                }
             }
             .formStyle(.grouped)
             .tabItem { Label("About", systemImage: "info.circle") }
@@ -209,6 +229,8 @@ struct PreferencesView: View {
                 DeveloperDiagnostics.shared.clear()
                 NotificationCenter.default.post(name: .reaClearPublicImages, object: nil)
                 UserDefaults.standard.set(false, forKey: "disablePublicImages")
+                UserDefaults.standard.set(10, forKey: "accountControlRefreshSeconds")
+                UserDefaults.standard.set(false, forKey: "accountControlStatusUpdates")
                 UserDefaults.standard.set(false, forKey: "showLocalAge")
                 UserDefaults.standard.set(false, forKey: "shufflePrefersLeast")
                 UserDefaults.standard.set(RegionFormat.system.rawValue, forKey: "regionFormat")
@@ -221,14 +243,8 @@ struct PreferencesView: View {
                 columnPublicID = false
                 manualAccountOrder = false
                 sortByRecentHandoff = false
-                appearance = .system
-                themeJSON = ""
-                showPanelHeaders = true
+                resetAppearance()
                 recentLimit = 10
-                accent = .system
-                compactProfiles = false
-                profileTextSize = 13
-                showProfileNotes = true
             }
             .accessibilityIdentifier("confirm-reset-preferences")
         }

@@ -2303,13 +2303,17 @@
       "description": "Aging alerts.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "ADAPTED",
+      "references": [
+        "docs/BEHAVIOR_PREFERENCES.md"
+      ],
+      "tests": [
+        "scripts/check-profile-lifecycle.applescript"
+      ],
+      "evidence": "V14 staged settings/source review;1c1f56d full47283805183 passed87XCTest+3/package/workspace/restart/artifact15817007895;behavior47283833651 andbounds/diagnostics47283842503 passed. Final ordinary reset/guidance/APIstatus delta awaits its own CI;OSpermissions/next-login/M1/Player notrun.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
-      "updated": "2026-11-30"
+      "remaining": "Local inactivity from browser handoff/creation;not credential validity or gameplay.",
+      "updated": "2026-12-04"
     },
     {
       "id": "REQ-V2-SET-003",
@@ -2318,13 +2322,17 @@
       "description": "Launch at macOS login.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "IMPLEMENTED",
+      "references": [
+        "docs/BEHAVIOR_PREFERENCES.md"
+      ],
+      "tests": [
+        "scripts/check-profile-lifecycle.applescript"
+      ],
+      "evidence": "V14 staged settings/source review;1c1f56d full47283805183 passed87XCTest+3/package/workspace/restart/artifact15817007895;behavior47283833651 andbounds/diagnostics47283842503 passed. Final ordinary reset/guidance/APIstatus delta awaits its own CI;OSpermissions/next-login/M1/Player notrun.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
-      "updated": "2026-11-30"
+      "remaining": "Explicit SMAppService opt-in/status/reversible reset;real approval/next-login not run.",
+      "updated": "2026-12-04"
     },
     {
       "id": "REQ-V2-SET-004",
@@ -2333,13 +2341,17 @@
       "description": "Maximum recent games.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "IMPLEMENTED",
+      "references": [
+        "docs/BEHAVIOR_PREFERENCES.md"
+      ],
+      "tests": [
+        "scripts/check-profile-lifecycle.applescript"
+      ],
+      "evidence": "V14 staged settings/source review;1c1f56d full47283805183 passed87XCTest+3/package/workspace/restart/artifact15817007895;behavior47283833651 andbounds/diagnostics47283842503 passed. Final ordinary reset/guidance/APIstatus delta awaits its own CI;OSpermissions/next-login/M1/Player notrun.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
-      "updated": "2026-11-30"
+      "remaining": "Existing native recent limit1..10;browser handoff history,not actual gameplay.",
+      "updated": "2026-12-04"
     },
     {
       "id": "REQ-V2-SET-005",
@@ -2348,13 +2360,17 @@
       "description": "Supported launch preferences.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "ADAPTED",
+      "references": [
+        "docs/BEHAVIOR_PREFERENCES.md"
+      ],
+      "tests": [
+        "scripts/check-profile-lifecycle.applescript"
+      ],
+      "evidence": "V14 staged settings/source review;1c1f56d full47283805183 passed87XCTest+3/package/workspace/restart/artifact15817007895;behavior47283833651 andbounds/diagnostics47283842503 passed. Final ordinary reset/guidance/APIstatus delta awaits its own CI;OSpermissions/next-login/M1/Player notrun.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
-      "updated": "2026-11-30"
+      "remaining": "Supported explicit startup/browser behavior;batch-launch delay depends on blocked Player launch.",
+      "updated": "2026-12-04"
     },
     {
       "id": "REQ-V2-SET-006",
@@ -2363,13 +2379,17 @@
       "description": "Server-selection preferences.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "ADAPTED",
+      "references": [
+        "docs/BEHAVIOR_PREFERENCES.md"
+      ],
+      "tests": [
+        "scripts/check-profile-lifecycle.applescript"
+      ],
+      "evidence": "V14 staged settings/source review;1c1f56d full47283805183 passed87XCTest+3/package/workspace/restart/artifact15817007895;behavior47283833651 andbounds/diagnostics47283842503 passed. Final ordinary reset/guidance/APIstatus delta awaits its own CI;OSpermissions/next-login/M1/Player notrun.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
-      "updated": "2026-11-30"
+      "remaining": "Optional least-populated preference applies only to displayed public-server page.",
+      "updated": "2026-12-04"
     },
     {
       "id": "REQ-V2-SET-007",
@@ -2378,13 +2398,17 @@
       "description": "Multi Roblox availability status.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "IMPLEMENTED",
+      "references": [
+        "docs/BEHAVIOR_PREFERENCES.md"
+      ],
+      "tests": [
+        "scripts/check-profile-lifecycle.applescript"
+      ],
+      "evidence": "V14 staged settings/source review;1c1f56d full47283805183 passed87XCTest+3/package/workspace/restart/artifact15817007895;behavior47283833651 andbounds/diagnostics47283842503 passed. Final ordinary reset/guidance/APIstatus delta awaits its own CI;OSpermissions/next-login/M1/Player notrun.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
-      "updated": "2026-11-30"
+      "remaining": "Disabled Multi status accurately reports unavailable;feature not delivered.",
+      "updated": "2026-12-04"
     },
     {
       "id": "REQ-V2-SET-008",
@@ -2393,13 +2417,17 @@
       "description": "Data storage.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "IMPLEMENTED",
+      "references": [
+        "docs/BEHAVIOR_PREFERENCES.md"
+      ],
+      "tests": [
+        "scripts/check-profile-lifecycle.applescript"
+      ],
+      "evidence": "V14 staged settings/source review;1c1f56d full47283805183 passed87XCTest+3/package/workspace/restart/artifact15817007895;behavior47283833651 andbounds/diagnostics47283842503 passed. Final ordinary reset/guidance/APIstatus delta awaits its own CI;OSpermissions/next-login/M1/Player notrun.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
-      "updated": "2026-11-30"
+      "remaining": "Primary metadata Keychain;explicit protected recovery retained.",
+      "updated": "2026-12-04"
     },
     {
       "id": "REQ-V2-SET-009",
@@ -2408,13 +2436,17 @@
       "description": "Backup settings.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "IMPLEMENTED",
+      "references": [
+        "docs/BEHAVIOR_PREFERENCES.md"
+      ],
+      "tests": [
+        "scripts/check-profile-lifecycle.applescript"
+      ],
+      "evidence": "V14 staged settings/source review;1c1f56d full47283805183 passed87XCTest+3/package/workspace/restart/artifact15817007895;behavior47283833651 andbounds/diagnostics47283842503 passed. Final ordinary reset/guidance/APIstatus delta awaits its own CI;OSpermissions/next-login/M1/Player notrun.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
-      "updated": "2026-11-30"
+      "remaining": "Portable bounded version2 metadata JSON;selected/group scopes added;plaintext warning.",
+      "updated": "2026-12-04"
     },
     {
       "id": "REQ-V2-SET-010",
@@ -2423,13 +2455,17 @@
       "description": "Notification settings.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "IMPLEMENTED",
+      "references": [
+        "docs/BEHAVIOR_PREFERENCES.md"
+      ],
+      "tests": [
+        "scripts/check-profile-lifecycle.applescript"
+      ],
+      "evidence": "V14 staged settings/source review;1c1f56d full47283805183 passed87XCTest+3/package/workspace/restart/artifact15817007895;behavior47283833651 andbounds/diagnostics47283842503 passed. Final ordinary reset/guidance/APIstatus delta awaits its own CI;OSpermissions/next-login/M1/Player notrun.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
-      "updated": "2026-11-30"
+      "remaining": "Explicit notification optin;generic accepted browser-handoff event;OS permission/delivery not run.",
+      "updated": "2026-12-04"
     },
     {
       "id": "REQ-V2-SET-011",
@@ -2460,13 +2496,17 @@
       "description": "Developer diagnostics.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "IMPLEMENTED",
+      "references": [
+        "docs/BEHAVIOR_PREFERENCES.md"
+      ],
+      "tests": [
+        "scripts/check-profile-lifecycle.applescript"
+      ],
+      "evidence": "V14 staged settings/source review;1c1f56d full47283805183 passed87XCTest+3/package/workspace/restart/artifact15817007895;behavior47283833651 andbounds/diagnostics47283842503 passed. Final ordinary reset/guidance/APIstatus delta awaits its own CI;OSpermissions/next-login/M1/Player notrun.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
-      "updated": "2026-11-30"
+      "remaining": "Off-default diagnostics controls;no hidden client operations.",
+      "updated": "2026-12-04"
     },
     {
       "id": "REQ-V2-DEV-002",
@@ -2475,13 +2515,17 @@
       "description": "Redacted logging.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "IMPLEMENTED",
+      "references": [
+        "docs/BEHAVIOR_PREFERENCES.md"
+      ],
+      "tests": [
+        "scripts/check-profile-lifecycle.applescript"
+      ],
+      "evidence": "V14 staged settings/source review;1c1f56d full47283805183 passed87XCTest+3/package/workspace/restart/artifact15817007895;behavior47283833651 andbounds/diagnostics47283842503 passed. Final ordinary reset/guidance/APIstatus delta awaits its own CI;OSpermissions/next-login/M1/Player notrun.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
-      "updated": "2026-11-30"
+      "remaining": "Fixed3event enum,timestamps only,max50memory,twooptins;no arbitrary error/profile/URL strings.",
+      "updated": "2026-12-04"
     },
     {
       "id": "REQ-V2-DEV-003",
@@ -2490,13 +2534,17 @@
       "description": "Build information.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "IMPLEMENTED",
+      "references": [
+        "docs/BEHAVIOR_PREFERENCES.md"
+      ],
+      "tests": [
+        "scripts/check-profile-lifecycle.applescript"
+      ],
+      "evidence": "V14 staged settings/source review;1c1f56d full47283805183 passed87XCTest+3/package/workspace/restart/artifact15817007895;behavior47283833651 andbounds/diagnostics47283842503 passed. Final ordinary reset/guidance/APIstatus delta awaits its own CI;OSpermissions/next-login/M1/Player notrun.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
-      "updated": "2026-11-30"
+      "remaining": "Native bundle version display and five-field diagnostic export.",
+      "updated": "2026-12-04"
     },
     {
       "id": "REQ-V2-DEV-004",
@@ -2505,13 +2553,17 @@
       "description": "ARM64 architecture information.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "IMPLEMENTED",
+      "references": [
+        "docs/BEHAVIOR_PREFERENCES.md"
+      ],
+      "tests": [
+        "scripts/check-profile-lifecycle.applescript"
+      ],
+      "evidence": "V14 staged settings/source review;1c1f56d full47283805183 passed87XCTest+3/package/workspace/restart/artifact15817007895;behavior47283833651 andbounds/diagnostics47283842503 passed. Final ordinary reset/guidance/APIstatus delta awaits its own CI;OSpermissions/next-login/M1/Player notrun.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
-      "updated": "2026-11-30"
+      "remaining": "Compile-time architecture and hostedARM64 validation;not physicalM1 proof.",
+      "updated": "2026-12-04"
     },
     {
       "id": "REQ-V2-DEV-005",
@@ -2520,13 +2572,17 @@
       "description": "Feature availability.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "IMPLEMENTED",
+      "references": [
+        "docs/BEHAVIOR_PREFERENCES.md"
+      ],
+      "tests": [
+        "scripts/check-profile-lifecycle.applescript"
+      ],
+      "evidence": "V14 staged settings/source review;1c1f56d full47283805183 passed87XCTest+3/package/workspace/restart/artifact15817007895;behavior47283833651 andbounds/diagnostics47283842503 passed. Final ordinary reset/guidance/APIstatus delta awaits its own CI;OSpermissions/next-login/M1/Player notrun.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
-      "updated": "2026-11-30"
+      "remaining": "Offline feature availability separated from explicit one-request public-server API status;no automatic probe.",
+      "updated": "2026-12-04"
     },
     {
       "id": "REQ-V2-DEV-006",
@@ -2535,13 +2591,17 @@
       "description": "Cache management.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "ADAPTED",
+      "references": [
+        "docs/BEHAVIOR_PREFERENCES.md"
+      ],
+      "tests": [
+        "scripts/check-profile-lifecycle.applescript"
+      ],
+      "evidence": "V14 staged settings/source review;1c1f56d full47283805183 passed87XCTest+3/package/workspace/restart/artifact15817007895;behavior47283833651 andbounds/diagnostics47283842503 passed. Final ordinary reset/guidance/APIstatus delta awaits its own CI;OSpermissions/next-login/M1/Player notrun.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
-      "updated": "2026-11-30"
+      "remaining": "Clear existing in-memory avatar previews;no persistent avatar/game cache exists.",
+      "updated": "2026-12-04"
     },
     {
       "id": "REQ-V2-DEV-007",
@@ -2550,13 +2610,17 @@
       "description": "Diagnostic report export.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "VERIFIED",
+      "references": [
+        "docs/BEHAVIOR_PREFERENCES.md"
+      ],
+      "tests": [
+        "scripts/check-profile-lifecycle.applescript"
+      ],
+      "evidence": "V14 staged settings/source review;1c1f56d full47283805183 passed87XCTest+3/package/workspace/restart/artifact15817007895;behavior47283833651 andbounds/diagnostics47283842503 passed. Final ordinary reset/guidance/APIstatus delta awaits its own CI;OSpermissions/next-login/M1/Player notrun.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
-      "updated": "2026-11-30"
+      "remaining": "Existing native JSONSave/allowlist native47283842503 passed at1c1f56d;new settings delta regression pending.",
+      "updated": "2026-12-04"
     },
     {
       "id": "REQ-V2-DEV-008",
@@ -2565,13 +2629,17 @@
       "description": "Supported local integration capabilities where justified.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "ADAPTED",
+      "references": [
+        "docs/BEHAVIOR_PREFERENCES.md"
+      ],
+      "tests": [
+        "scripts/check-profile-lifecycle.applescript"
+      ],
+      "evidence": "V14 staged settings/source review;1c1f56d full47283805183 passed87XCTest+3/package/workspace/restart/artifact15817007895;behavior47283833651 andbounds/diagnostics47283842503 passed. Final ordinary reset/guidance/APIstatus delta awaits its own CI;OSpermissions/next-login/M1/Player notrun.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
-      "updated": "2026-11-30"
+      "remaining": "Explicit native public actions;no legacy localHTTP credential listener or OAuth integration.",
+      "updated": "2026-12-04"
     },
     {
       "id": "REQ-V2-MISC-001",
@@ -2580,13 +2648,17 @@
       "description": "Supported account presence.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "BLOCKED",
+      "references": [
+        "docs/BEHAVIOR_PREFERENCES.md"
+      ],
+      "tests": [
+        "scripts/check-profile-lifecycle.applescript"
+      ],
+      "evidence": "V14 staged settings/source review;1c1f56d full47283805183 passed87XCTest+3/package/workspace/restart/artifact15817007895;behavior47283833651 andbounds/diagnostics47283842503 passed. Final ordinary reset/guidance/APIstatus delta awaits its own CI;OSpermissions/next-login/M1/Player notrun.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
-      "updated": "2026-11-30"
+      "remaining": "Authenticated account presence requires documented approved integration;process observation is not presence.",
+      "updated": "2026-12-04"
     },
     {
       "id": "REQ-V2-MISC-002",
@@ -2595,13 +2667,17 @@
       "description": "Configurable refresh intervals.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "ADAPTED",
+      "references": [
+        "docs/BEHAVIOR_PREFERENCES.md"
+      ],
+      "tests": [
+        "scripts/check-profile-lifecycle.applescript"
+      ],
+      "evidence": "V14 staged settings/source review;1c1f56d full47283805183 passed87XCTest+3/package/workspace/restart/artifact15817007895;behavior47283833651 andbounds/diagnostics47283842503 passed. Final ordinary reset/guidance/APIstatus delta awaits its own CI;OSpermissions/next-login/M1/Player notrun.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
-      "updated": "2026-11-30"
+      "remaining": "AccountControl5/10/30second process observation interval;does not fulfill account-presence refresh.",
+      "updated": "2026-12-04"
     },
     {
       "id": "REQ-V2-MISC-003",
@@ -2610,13 +2686,17 @@
       "description": "Image loading settings.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "IMPLEMENTED",
+      "references": [
+        "docs/BEHAVIOR_PREFERENCES.md"
+      ],
+      "tests": [
+        "scripts/check-profile-lifecycle.applescript"
+      ],
+      "evidence": "V14 staged settings/source review;1c1f56d full47283805183 passed87XCTest+3/package/workspace/restart/artifact15817007895;behavior47283833651 andbounds/diagnostics47283842503 passed. Final ordinary reset/guidance/APIstatus delta awaits its own CI;OSpermissions/next-login/M1/Player notrun.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
-      "updated": "2026-11-30"
+      "remaining": "Global image disable cancels/clears/invalidates selected public previews;reenabling never auto-fetches.",
+      "updated": "2026-12-04"
     },
     {
       "id": "REQ-V2-MISC-004",
@@ -2625,13 +2705,17 @@
       "description": "Cache clearing.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "ADAPTED",
+      "references": [
+        "docs/BEHAVIOR_PREFERENCES.md"
+      ],
+      "tests": [
+        "scripts/check-profile-lifecycle.applescript"
+      ],
+      "evidence": "V14 staged settings/source review;1c1f56d full47283805183 passed87XCTest+3/package/workspace/restart/artifact15817007895;behavior47283833651 andbounds/diagnostics47283842503 passed. Final ordinary reset/guidance/APIstatus delta awaits its own CI;OSpermissions/next-login/M1/Player notrun.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
-      "updated": "2026-11-30"
+      "remaining": "Explicit clearing of current memory previews;no persistent game-thumbnail cache claimed.",
+      "updated": "2026-12-04"
     },
     {
       "id": "REQ-V2-MISC-005",
@@ -2663,13 +2747,17 @@
       "description": "Performance information.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "IMPLEMENTED",
+      "references": [
+        "docs/BEHAVIOR_PREFERENCES.md"
+      ],
+      "tests": [
+        "scripts/check-profile-lifecycle.applescript"
+      ],
+      "evidence": "V14 staged settings/source review;1c1f56d full47283805183 passed87XCTest+3/package/workspace/restart/artifact15817007895;behavior47283833651 andbounds/diagnostics47283842503 passed. Final ordinary reset/guidance/APIstatus delta awaits its own CI;OSpermissions/next-login/M1/Player notrun.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
-      "updated": "2026-11-30"
+      "remaining": "Existing thermal/memory-pressure and system-memory diagnostics;not per-PlayerCPU/memory telemetry.",
+      "updated": "2026-12-04"
     },
     {
       "id": "REQ-V2-MISC-007",
@@ -2678,13 +2766,17 @@
       "description": "Official graphics-setting guidance.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "ADAPTED",
+      "references": [
+        "docs/BEHAVIOR_PREFERENCES.md"
+      ],
+      "tests": [
+        "scripts/check-profile-lifecycle.applescript"
+      ],
+      "evidence": "V14 staged settings/source review;1c1f56d full47283805183 passed87XCTest+3/package/workspace/restart/artifact15817007895;behavior47283833651 andbounds/diagnostics47283842503 passed. Final ordinary reset/guidance/APIstatus delta awaits its own CI;OSpermissions/next-login/M1/Player notrun.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
-      "updated": "2026-11-30"
+      "remaining": "Native official in-client graphics/FPS guidance;no unlocker or client flags.",
+      "updated": "2026-12-04"
     },
     {
       "id": "REQ-V2-MISC-008",
@@ -2693,13 +2785,17 @@
       "description": "Appearance preferences.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
-      "references": [],
-      "tests": [],
-      "evidence": "",
+      "status": "IMPLEMENTED",
+      "references": [
+        "docs/BEHAVIOR_PREFERENCES.md"
+      ],
+      "tests": [
+        "scripts/check-profile-lifecycle.applescript"
+      ],
+      "evidence": "V14 staged settings/source review;1c1f56d full47283805183 passed87XCTest+3/package/workspace/restart/artifact15817007895;behavior47283833651 andbounds/diagnostics47283842503 passed. Final ordinary reset/guidance/APIstatus delta awaits its own CI;OSpermissions/next-login/M1/Player notrun.",
       "compliance": "Subject to project restrictions and official Roblox interfaces.",
-      "remaining": "Assess and verify against current implementation.",
-      "updated": "2026-11-30"
+      "remaining": "Existing themes plus targeted appearance-only reset;global reset remains separate.",
+      "updated": "2026-12-04"
     },
     {
       "id": "REQ-V2-THEME-001",
@@ -6901,15 +6997,18 @@
       "description": "Provide meaningful local account aging information.",
       "priority": "normal",
       "dependencies": [],
-      "status": "PLANNED",
+      "status": "ADAPTED",
       "references": [
-        "Sources/REA/REAApp.swift"
+        "Sources/REA/REAApp.swift",
+        "docs/BEHAVIOR_PREFERENCES.md"
       ],
-      "tests": [],
-      "evidence": "",
+      "tests": [
+        "scripts/check-profile-lifecycle.applescript"
+      ],
+      "evidence": "V14 staged settings/source review;1c1f56d full47283805183 passed87XCTest+3/package/workspace/restart/artifact15817007895;behavior47283833651 andbounds/diagnostics47283842503 passed. Final ordinary reset/guidance/APIstatus delta awaits its own CI;OSpermissions/next-login/M1/Player notrun.",
       "compliance": "Official browser and approved API scope. No credential or client controls.",
-      "remaining": "Sort by last handoff exists. Add explicit dates or opt-in signal as applicable.",
-      "updated": "2026-11-30"
+      "remaining": "Optional local inactivity;missing/future dates Unknown;no aging credential/network inference.",
+      "updated": "2026-12-04"
     },
     {
       "id": "REQ-V1-PROD-042",

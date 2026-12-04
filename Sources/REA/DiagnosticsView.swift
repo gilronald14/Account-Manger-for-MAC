@@ -3,6 +3,7 @@ import Combine
 import Foundation
 import SwiftUI
 import UniformTypeIdentifiers
+import REACore
 
 struct DiagnosticsView: View {
     @AppStorage("developerDiagnostics") private var developerDiagnostics = false
@@ -11,6 +12,9 @@ struct DiagnosticsView: View {
     @ObservedObject private var diagnostics = DeveloperDiagnostics.shared
     @State private var thermalState = ProcessInfo.processInfo.thermalState
     @State private var exportError: String?
+    @State private var apiStatus = "Not checked"
+    @State private var checkingAPI = false
+    @State private var apiTask: Task<Void, Never>?
 
     var body: some View {
         Form {
@@ -29,6 +33,7 @@ struct DiagnosticsView: View {
                     }.font(.caption)
                 }
                 Button("Clear Event Log") { diagnostics.clear() }
+                    .accessibilityIdentifier("clear-event-log")
             }
             LabeledContent("Build architecture", value: architecture)
             LabeledContent("macOS version", value: ProcessInfo.processInfo.operatingSystemVersionString)
@@ -41,6 +46,12 @@ struct DiagnosticsView: View {
                 LabeledContent("Authentication", value: "Official browser; no OAuth integration")
                 LabeledContent("Public data", value: "Explicit public profile, avatar and server actions")
                 LabeledContent("Test environment", value: testEnvironment)
+                Button(checkingAPI ? "Checking Public Server API…" : "Check Public Server API") { checkPublicAPI() }
+                    .disabled(checkingAPI)
+                    .accessibilityIdentifier("check-public-api")
+                Text(apiStatus).accessibilityIdentifier("public-api-status")
+                Text("One explicit credential-free request for a fixed public experience. This does not check all Roblox services, sign-in or Player.")
+                    .font(.caption).foregroundStyle(.secondary)
                 Toggle("Disable public images", isOn: $disablePublicImages)
                 Button("Clear Public Image Cache") {
                     NotificationCenter.default.post(name: .reaClearPublicImages, object: nil)
@@ -72,8 +83,29 @@ struct DiagnosticsView: View {
         .onChange(of: verboseDiagnostics) { enabled in
             if !enabled { diagnostics.clear() }
         }
+        .onDisappear {
+            apiTask?.cancel(); apiTask = nil
+            if checkingAPI { checkingAPI = false; apiStatus = "Check cancelled" }
+        }
         .onAppear {
             thermalState = ProcessInfo.processInfo.thermalState
+        }
+    }
+
+    private func checkPublicAPI() {
+        guard !checkingAPI else { return }
+        checkingAPI = true
+        apiStatus = "Checking…"
+        apiTask = Task {
+            do {
+                _ = try await PublicRobloxServers.load(placeID: "1818")
+                guard !Task.isCancelled else { return }
+                apiStatus = "Public server request succeeded."
+            } catch {
+                guard !Task.isCancelled else { return }
+                apiStatus = "Public server request failed or is unavailable."
+            }
+            checkingAPI = false
         }
     }
 

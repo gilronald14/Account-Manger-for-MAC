@@ -68,7 +68,9 @@ struct AccountControlView: View {
                         Text("Every 10 seconds").tag(10)
                         Text("Every 30 seconds").tag(30)
                     }
+                    .accessibilityIdentifier("account-control-refresh")
                     Toggle("Show latest observation", isOn: $showStatusUpdates)
+                        .accessibilityIdentifier("account-control-status")
                     if showStatusUpdates, let latest = monitor.observation.events.first {
                         Text(eventLabel(latest))
                     }
