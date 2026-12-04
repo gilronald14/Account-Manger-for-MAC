@@ -539,6 +539,13 @@ on recordColumnGeometry(processRef, tableRef)
 end recordColumnGeometry
 
 on changeOrderToggle(processRef, titleText)
+    tell application "System Events"
+        set frontmost of processRef to true
+        set workspacePosition to position of window 1 of processRef
+        click at {(item 1 of workspacePosition) + 25, (item 2 of workspacePosition) + 50}
+        delay 0.3
+    end tell
+    log "Order toggle requested: " & titleText
     my pressMenuItem(processRef, "order-menu", "Order", titleText)
     tell application "System Events"
         delay 0.2
