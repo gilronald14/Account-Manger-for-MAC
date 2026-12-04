@@ -1,8 +1,8 @@
 # Final user acceptance test — REA Account Manager for Mac
 
-This is the complete acceptance guide for the physical MacBook Air M1 (8 GB) build.
+This is the supported-scope acceptance guide for the physical MacBook Air M1 (8 GB) development build. No physical result is recorded until you execute it.
 It asks no development work: download, install, use the app, and record what you see.
-Expected time: about 30–45 minutes. Do the sections in order and stop at the first
+Allow time for the optional login/restart checks; duration has not been measured. Do the sections in order and stop at the first
 unexpected result so it can be fixed before the next step.
 
 ## Before you start
@@ -18,7 +18,7 @@ You need:
 Known limitations before you begin:
 
 - **Multi Roblox is unavailable.** REA does not open several signed-in Roblox Player
-  windows at once. Official browser account switching is separate and does not fulfill simultaneous play. A documented supported production launch mechanism has not been established.
+  windows at once. Official browser account switching is separate and does not fulfill simultaneous play. A complete supported independent authentication/production-launch mechanism has not been established after the December4 five-project audit. This is not a finding of technical impossibility.
 - The build is **ad hoc signed and not notarized**. macOS Gatekeeper will ask for
   confirmation on first launch (section 3 shows the safe way).
 - Hosted automation verified profile selection, editing, removal, description, account/group ordering, backup recovery, and Settings reset. Physical Mac acceptance below remains separate.
@@ -30,7 +30,7 @@ Known limitations before you begin:
 1. Open https://github.com/gilronald14/Account-Manger-for-MAC/actions/workflows/mac.yml
 2. Click the most recent workflow run with a green check mark.
 3. Scroll to the Artifacts section and download **REA-Account-Manager-arm64**.
-4. Unzip it. You get a folder containing the app, a DMG, a ZIP and SHA256SUMS.txt.
+4. Unzip the artifact. It contains a DMG, an app ZIP and SHA256SUMS.txt; the app is inside the DMG/ZIP.
 
 ## 2. Verify the package
 
@@ -122,15 +122,20 @@ Known limitations before you begin:
 ## 13. Settings
 
 1. Open **REA Account Manager → Settings** (Command-comma).
-2. Check the General, Appearance, About and Diagnostics tabs.
+2. Check General, Appearance, About, Diagnostics and Behavior.
 3. Change a few preferences, close and reopen Settings, and confirm they persisted.
-4. Try **Reset Preferences** and confirm the sensible defaults return.
+4. In Behavior, verify launch-at-login and notifications are off unless you explicitly enabled them. Change date region, local inactivity, image-disable and shuffle preferences; restart REA and confirm persistence. Image-disable should clear an existing preview and prevent requests; re-enabling must not fetch automatically.
+5. If you choose to test launch-at-login, enable it explicitly, follow any macOS Login Items approval, then log out/in or restart and verify REA opens once. Disable it and verify the next login does not open REA. Record SKIPPED if you decline or status is unavailable; never change macOS security protections to force it.
+6. If you choose notifications, explicitly enable and grant macOS permission. Open an experience link from REA; confirm any notification is generic and does not claim Player authentication or joining. Turn off and verify no new notification. OS delivery can depend on Focus/system settings; record the actual outcome, including denied permission. Do not submit passwords, cookies or tokens in results.
+7. In Diagnostics, enable the two optional event-log controls, edit local metadata, and verify only generic events appear. Clear the log. The explicit API check should produce a success or unavailable outcome; it must not run by itself. Clear public images and confirm no automatic fetch.
+8. Change Account Control's observation interval/status option, then use General → Reset Preferences. Confirm ordinary defaults and those control options return, diagnostic logs clear and login/notification preferences turn off, without losing profiles/favorites. macOS notification permission itself remains unchanged. If login unregistration fails, expect a clear error and preserved other preferences.
 
 ## 14. Appearance
 
 1. Switch macOS between light and dark mode and confirm REA follows (Appearance →
    System) or honors the forced Light/Dark choices.
 2. Change the accent color and profile text size and confirm the list updates.
+3. Use Appearance → Reset Appearance. Confirm palette/text/density/headings reset while privacy, startup and notification choices stay unchanged.
 
 ## 15. Account Control and process monitoring
 
@@ -146,9 +151,10 @@ Known limitations before you begin:
 1. Use **Backup → Export Organizer Backup** and save the JSON file.
 2. Add a temporary profile, then use **Backup → Import Organizer Backup** with the file
    you saved.
-3. Confirm the temporary profile was replaced by the exported state and nothing was
-   lost or duplicated.
+3. Confirm the temporary profile remains: import MERGES, not replaces. Exported profiles/favorites are added only when missing; existing same-username aliases are preserved. No profile should be silently removed or duplicated.
 4. Try importing a random non-JSON file. Expected: a clear error and unchanged data.
+5. Select one profile and use Profile Utilities → Append Description… twice. Check exact concatenation (no automatic separator), cancellation and the250-character limit. Restart and confirm persistence.
+6. Export Selected Profile Metadata and export a group from its menu. Confirm the files include only intended profiles/groups, no favorites or handoff history. These are unencrypted metadata files; keep them private. Import into a separate synthetic test organizer only if you want a round-trip check; never delete your real data merely to test.
 
 ## 17. Memory while working
 
@@ -172,14 +178,11 @@ Known limitations before you begin:
 ## 20. Report results
 
 Reply with one line per section: PASS, FAIL (what happened), or SKIPPED (why).
-Screenshots of anything unexpected are helpful. The items the hosted runner could not
-verify — profile editing and removal through row selection, real Keychain behavior in
-your session, game handoff, and performance numbers — are exactly what this run
-decides, so those sections matter most.
+Screenshots of anything unexpected are helpful. Hosted runners already checked synthetic profile edits/removal, backups and settings. This physical run separately checks your normal-user Keychain/permissions, installed login item and notification behavior, actual official-browser/Player flow, hardware resources, sleep/network and reinstall. A browser handoff alone is not a verified Player join.
 
 ## What a passing run means
 
-A full pass validates the supported-scope release candidate on the target hardware:
+A recorded pass supplies physical evidence for this exact development build's supported scope:
 native ARM64 execution, installation, local organization, official browser
 authentication and game handoff, backups, settings, and 8 GB-class resource behavior.
 Multi Roblox remains an explicitly tracked requirement that stays unavailable until an
